@@ -30,16 +30,18 @@ lead for six reports above threshold. Restored histories explain
 lingering motion and supply the evidence for closing the episode
 (Fig.~\ref{fig:problem-method}).
 
-We test this distinction on successive, nonoverlapping interventions from
-a fixed catalog of nine load buses and nine lines. We first compare the bank
-with a continuous generalized likelihood ratio (GLR) observer and
-previously fitted ExtraTrees adapters, using a common calibration target
-for alarms in normal operation. A separate experiment refits learned
-baselines on the bank's simulation cohort. We then ask what information
-a monitor needs to keep after it
-reports restoration. On paired sequences from two simulated plants, we
-compare retaining recovery histories, merging them into a single state
-mean, and resetting the physical part of that mean. We count an intervention
-as correctly attributed when the monitor names its family and asset before
-the intervention ends. We also count alarms that cannot be matched to an
-intervention.
+Our first contribution is a source estimator for successive switches
+that can leave the network in the same topology but at different rotor
+angles and speeds. The filter assigns a probability to each retained
+history and combines histories when reporting a bus or line. Our second
+contribution is a paired test of which part of this memory matters. At
+each inferred restoration we retain the competing histories, merge them
+into one mean, or reset the physical state. The same PMU records and
+event times serve all three arms. We count correct diagnoses before the
+intervention ends and charge every unmatched alarm.
+
+The primary test covers nine load buses and nine lines on two simulated
+plants. Section~\ref{sec:four-family-comparison} asks a separate question
+on a reduced plant: can the monitor also distinguish a new fault or a
+generator torque pulse within 1.5~s? Measurement integrity is evaluated
+separately on an archived competition record.

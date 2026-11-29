@@ -1,121 +1,96 @@
 \subsection{Transfer to Four Physical Event Families}
 \label{sec:four-family-comparison}
 
-Does a recovery forecast still help when a fault or a generator torque
-pulse can also explain the PMUs? We tested a four-family version on
-a reduced IEEE 39-bus plant with the same eight PMU sites. Its 31
-coordinates comprise eight voltage magnitudes and angles, eight
-current magnitudes and seven current-direction terms. It fits the
-first fault or line opening from the measured voltages, propagates the
-estimated generator and governor states after clearance, and compares
-new reports with continued recovery and with a second intervention.
-This implementation scores a bank of network responses with a Student
-likelihood. The two-family filter in Section~\ref{sec:narrative-method}
-uses a local Gaussian state update for each history. Both ask whether the
-next transient requires a new switch. The four-family predictor uses
-the reduced simulator's network equations. The selected
-operating point was fixed before we generated 15 new scenario blocks.
-The blocks reuse the reserved asset catalog and draw new times, event
-strengths, noise and governor parameters. The supplement gives the fit,
-the event prior and the alarm rule for this extension.
+On the reduced IEEE 39-bus plant we simulate bus faults, line openings,
+generator torque pulses and load changes. In the paired test, a fault
+can be followed by torque or load, and a line opening can be followed
+by torque or another opening. Each
+sequence has a control with the same first event and noise realization.
+The eight PMU sites stay fixed. A diagnosis must identify the family
+and the exact bus or line within 45 reports (1.5~s) of onset. An
+unmatched declaration counts as an extra even on a record containing
+a real event. We also score diagnoses made while the intervention is
+still active. The test uses fresh trajectories from a reserved catalog
+of assets. It does not test transfer to a different network.
+
+The four-family estimator has a different implementation from the local
+Gaussian filter in Section~\ref{sec:narrative-method}. Its recovery bank
+fits the first fault or line change, propagates the estimated generator
+and governor states through clearance, and scores predicted PMU
+responses under a Student likelihood. Isolated fault and line records
+in training set the residual scale at three stages of recovery. Bus
+and branch signatures come from the electrical model.
+Table~\ref{tab:four-family-comparison}
+compares this bank with physical and learned alternatives. It located
+\RepBankJoint{} of 420 events within the deadline and the refitted
+trees located \RepTreeJoint{}. The tradeoff was \RepBankExtras{}
+unmatched alarms for the bank and \RepTreeExtras{} for the trees.
+For the common-trigger comparison, each classifier had the same 29
+reports after the alarm. Of 120 scheduled second events, the bank
+correctly classified \RepBankSecond{}, the spectral CNN of Li and Wang
+\cite{liwang2019successive} classified \RepCnnSecond{}, and
+MultiRocket-Hydra classified \RepHydraSecond{}
+\cite{dempster2023hydra,middlehurst2024bakeoff}.
+Six missed triggers and seven late publications affected all three
+methods. The final panel measures transfer of a previously fitted
+classifier at its native 30-s window length.
 
 \input{tables/generated/restoration_comparison}
 
-The continuous test in Table~\ref{tab:four-family-comparison} counts a
-joint decision when the correct family and exact bus or line are
-published within 1.5~s of onset. The recovery bank met this deadline in
-\RepBankJoint{} of 420 events (95\% block-bootstrap interval
-$\RepBankJointCI$\%) and named \RepBankActive{} while the intervention
-was still active. The refitted trees made \RepTreeJoint{}
-joint diagnoses. The two methods issued \RepBankExtras{} and
-\RepTreeExtras{} unmatched alarms, respectively. Compared with the earlier
-physical bank, the recovery bank added 12 joint diagnoses within the
-deadline and both made \RepBankActive{} before clearance. Ten missed
-generator pulses and four generator-bus errors accounted for 14 of its
-21 unsuccessful joint diagnoses. The extra voltage check discarded
-eight correct joint diagnoses on balance and increased unmatched alarms
-from \RepBankExtras{} to \RepCheckExtras{}.
+Two observations motivate conditioning the recovery model on the
+first diagnosed event. First, voltage alone leaves similar torque
+responses at several generator buses. The generator estimator uses
+eight measured voltage phasors and seven branch-current angles and
+integrates over torque magnitude. Second, after a line opens, a
+second alarm must be consistent with the branch that is still open
+or has since reclosed. A discrete topology filter conditions the
+internal generator-source phasors on the previous PMU report and
+integrates them out when predicting the next report. In a paired
+test of this change both estimators located all \SwNewSecond{}
+second line openings and \SwNewJoint{} of 420 interventions overall.
+Unmatched alarms fell from \SwOldExtras{} to \SwNewExtras{}, with
+both avoided alarms in two governor variants of one sequence.
 
-For a first generator pulse, we asked which of the existing terminals
-could resolve a bus that voltages alone leave ambiguous. We propagated
-a seven-report torque pulse through each generator and let every rival
-bus adjust its onset, duration, inertia and amplitude. At the 1.5-s
-deadline, buses 35 and 36 remained the closest pair. The current angle
-at bus 22 on branch 21--22 gave the largest separation among seven
-available terminals. We froze two first-event readers. One used the
-eight voltage phasors, and the other added this current angle. Both
-summed over possible pulse onsets before choosing a bus. On a further
-15 blocks the original bank, voltage reader and terminal reader
-identified \TorqueBaseJoint{}, \TorqueVoltJoint{} and
-\TorqueTermJoint{} of 420 events within 1.5~s, respectively. All ten
-additional joint diagnoses over the bank were isolated short pulses.
-The terminal reader located \TorqueTermShort{} of these 30 pulses,
-including \TorqueTermShortActive{} while torque was still applied.
-The bank located \TorqueBaseShort{}, including \TorqueBaseShortActive{}
-while active. At bus 35, adding terminal 22 raised the voltage reader's
-timely diagnoses from \TorqueVoltBusThirtyFive{} to
-\TorqueTermBusThirtyFive{} of ten. The original bank issued
-\TorqueBaseExtra{} unmatched alarms and the terminal version issued
-\TorqueTermExtra{}. Both additional alarms correctly named bus 32 one
-report after the deadline in the two governor variants of the same
-scenario. We charged both as unmatched. The supplement reports the
-paired intervals and sensitivity to terminal-angle noise.
+After a fault clears, a governor can still be adjusting mechanical
+power when the next change begins. A torque pulse can then resemble
+an error in the inertia or droop assumed for the first fault. The
+post-fault filter fits the initial fault to the observed voltages and
+terminal-current angles. To declare a generator event, a pulse at one
+machine must explain the new reports better than refitting the entire
+recovery through the same report. For a load, the competing prediction
+instead changes the bus admittance and must improve the voltage fit
+without worsening the oriented-current fit. The supplement derives
+both comparisons and the rule for withdrawing a proposed second fault
+before publication.
 
-The two late declarations motivated a revision. For a first generator
-pulse we project the voltage reports and all seven current angles
-onto the rotor-motion subspace and integrate over torque magnitude.
-During recovery we check whether the shunt implied by a new fault
-declaration would produce the observed voltage jump. We froze both
-changes and repeated the experiment on 15 new scenario blocks from
-the same reserved assets. The revised estimator triggered on 416 of
-420 events, correctly classified all 416, and located 409 by the
-unchanged 1.5-s deadline (97.38\%, 95\% block-bootstrap interval
-95.71--98.81\%). The single-current estimator located 408. The
-additional diagnosis was a short pulse at bus 35. Across all 30
-short pulses, the revision raised the number located before clearance
-from 10 to 16. Both estimators had macro-F1 0.9896 and made the
-same five unmatched declarations, all on streams with two line trips.
+We froze this estimator and the preceding topology filter before drawing
+a new set of 15 scenario blocks. Both received the same PMU streams and
+initial alarms. Table~\ref{tab:postfault-primary} scores all 420 events.
+Of the 30 second generator events after a fault, the topology and
+post-fault filters located \PfOldGen{} and \PfNewGen{} on time.
+For the 30 second loads the corresponding counts were \PfOldLoad{} and
+\PfNewLoad{}. Both additional diagnoses identified the same torque
+pulse at bus~35, 0.70~s after onset, under two governor settings in
+one block (Fig.~\ref{fig:postfault-trace}). The paired 95\% block
+bootstrap interval for the gain was zero to six timely exact diagnoses.
+The post-fault filter identified \PfNewActive{} interventions while
+they were still active. Both filters issued the same three unmatched
+alarms. One attributed a torque pulse to bus~39 during recovery from
+an isolated fault. Two attributed faults to buses~30 and~31 after the
+same second line reclosure under different governor settings. Neither
+filter alarmed on the 165 quiet records.
 
-We therefore let the estimator track the circuit topology after the
-first line declaration. For each possible opening or reclosure, it
-conditions the generator-source phasors on the previous PMU report
-and integrates them out when predicting the next report. Line
-openings compete with load changes and faults. The monitor reports
-a new opening once and uses the inferred reclosure to recognize a
-later opening of the same line. On another 15 blind blocks, both
-estimators located all \SwNewSecond{} second line openings and
-made \SwNewJoint{} exact diagnoses in 420 events by the deadline.
-The switch filter reduced unmatched alarms from \SwOldExtras{}
-to \SwNewExtras{}. Both avoided alarms came from the two
-governor variants of one sequence. While line 21--22 remained
-open, the previous estimator announced a further opening on
-a different branch in each variant. The filter retained line
-21--22 as open in both.
+\input{tables/generated/postfault_trial}
 
-We also compared family decisions on the same alarm reports. Each
-classifier published 29 reports after the alarm when that report was
-available.
-All 120 scheduled second events count, including those whose trigger
-was absent or too late. The spectral CNN-F uses the subtraction of
-Li and Wang \cite{liwang2019successive}. MultiRocket-Hydra uses
-convolutional time-series features and a ridge classifier
-\cite{dempster2023hydra,middlehurst2024bakeoff}. Both learned four families on the same
-400 simulated training cases. The second events in this test were
-generator, load or line interventions. The bank retained its family
-decision from the alarm and reported it at the common deadline. The
-recovery bank, CNN-F and MultiRocket-Hydra correctly labeled
-\RepBankSecond{}, \RepCnnSecond{} and \RepHydraSecond{} second events,
-respectively. Equal publication times leave a difference in what each
-model remembers. The bank carries a network state from earlier reports,
-CNN-F can extrapolate a previous disturbance, and MultiRocket-Hydra
-receives the two seconds around the alarm. Six missed triggers and
-seven late readouts cost every method the same 13 second events.
-
-Finally, the archived ExtraTrees system assigns one family and
-location to a complete window. We gave it 84 independently simulated
-30-s windows at its native duration. At window close we compared its
-label with the bank's first declaration or normal if it remained
-silent. Quiet$^+$ counts quiet records labeled as events. This measures
-transfer of the archived weights to the reduced plant. Event strengths,
-the balanced three-phase reconstruction and the measurement noise all
-belong to this simulation.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/generated/postfault_trace.pdf}
+\caption{Departure of the PMU~22-to-PMU~2 voltage-angle difference
+from its operating-point value. The dashed trace
+comes from the paired fault-only simulation and is shown for
+interpretation. The middle panel subtracts that trace from the
+two-event record. Shading marks the fault and second intervention.
+Circles mark timely exact diagnoses, triangles other matched reports,
+and crosses unmatched alarms.}
+\label{fig:postfault-trace}
+\end{figure}

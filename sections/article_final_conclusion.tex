@@ -1,35 +1,24 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-After a load returns or a line recloses, the pre-restoration estimate
-supplies a physical prediction for what the PMUs should see next.
-Comparing new interventions against that prediction gave the history
-bank more correct source diagnoses before restoration than either
-comparator. It also issued more unmatched alarms than ExtraTrees and
-fewer than the continuous GLR. On both simulated plants, keeping the
-estimated physical state at closure produced more timely diagnoses
-than resetting it. Keeping separate histories met the prespecified criterion for a
-short-gap coverage gain on the original plant. On the second plant its
-measurable advantage was fewer unmatched alarms during event records.
-At common alarm times, spectral classification confused several second
-load changes with line events. Carrying the physical state gave the
-family estimator more supported diagnoses than resetting it. Summing
-the retained histories by family at a fixed lag matched the bank's
-original family decisions on the new pairs. Improving the common
-trigger remains important because a missed alarm prevents either
-classifier from reporting the event. On the reduced four-family plant,
-the closest generator signatures identified the angle of current on
-branch 21--22 as the most informative additional terminal for
-distinguishing two buses. In a new
-replication, adding this terminal to the first-pulse voltage reader
-raised the number of isolated short pulses located by the deadline
-from \TorqueVoltShort{} to \TorqueTermShort{} of 30. Both readers
-located \TorqueTermShortActive{} while torque was still applied.
-In a further blind test, using the seven measured current angles
-and integrating torque magnitude located all 30 short pulses,
-including 16 before clearance. All five unmatched declarations
-followed a second line opening. Tracking topology on a fresh cohort
-removed two spurious line declarations from one paired scenario and preserved
-all timely diagnoses. Six of the nine remaining unmatched alarms
-followed an initial fault. For these cases, recovery from a shunt
-fault is the relevant prediction problem.
+When a line recloses or a load returns, the rotor state at that instant
+provides a prediction for the next PMU reports. In the fixed-threshold
+reference-plant replay, resetting that state turned continued motion
+into repeated alarms. Carrying the state improved timely attribution on
+both plants. Keeping separate switch histories gave an additional
+short-gap coverage gain on the reference plant. On the second plant the
+gain was in unmatched alarms, with substantial source errors remaining.
+On the reduced plant, refitting the initial fault recovered a second
+torque pulse in two governor configurations with the same three
+unmatched alarms as the preceding filter. The noise and dropout
+experiments on the primary plants show that even a correct network
+model can lose a load signature when the assumed
+cross-PMU noise or the available measurements change.
+
+\section*{Data and Code Availability}
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{P07 manuscript repository}
+contains the per-block counts, paired test summaries, and LaTeX sources
+for the comparison tables. The simulation
+code, frozen estimator implementations and raw PMU streams are maintained
+in a separate research archive. The reported experiments use simulated
+IEEE 39-bus records and a retrospective competition record.

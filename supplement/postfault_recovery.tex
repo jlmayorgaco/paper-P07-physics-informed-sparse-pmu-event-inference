@@ -1,0 +1,152 @@
+\paragraph{What does a second disturbance add to the post-fault trajectory?}
+The first alarm supplies a fault location and an approximate onset. Its
+location can itself be wrong. A recovery forecast conditioned on that
+single bus can therefore explain neither the rotor motion nor the PMU
+currents after the shunt is removed. We use the first voltage step to
+retain competing first-fault buses, then estimate which bus and fault
+strength best explain the observed trajectory. The next disturbance
+must explain the measurements left over after that fit.
+
+Let $x=(\delta,\omega,p_m)$ collect rotor angles, per-unit speed
+deviations and mechanical powers. For a shunt of admittance $d$ at bus
+$b$, the network and machine models used in this replay are
+\begin{align*}
+ Y_d &= Y_0 + d e_b e_b^\top, \qquad v=Y_d^{-1} J u(\delta), \\
+ \dot\delta_i &= \omega_s\omega_i, \\
+ 2H_i\dot\omega_i &= p_{m,i}-P_{e,i}(v,\delta)-D_i\omega_i+u_{T,i},\\
+ \tau\dot p_{m,i} &= P_i^0-p_{m,i}-(P_i^0/R)\omega_i .
+\end{align*}
+Here $u(\delta)$ contains the internal generator phasors relative to
+their operating-point values, and $J$ maps these to bus currents.
+For fixed rotor angles, write $Z=Y_0^{-1}$ and $v_0=ZJu(\delta)$.
+The rank-one inverse formula gives the voltage step at the meters,
+\[
+  S_V(v_d-v_0)=-\frac{d\,v_{0,b}}{1+dZ_{bb}}\,S_V Z e_b ,
+\]
+where $S_V$ selects the measured buses. Each candidate bus predicts
+a direction in the eight complex voltages even when the shunt strength
+is unknown. We retain the buses whose predicted steps fit the first
+jump, along with the initially reported bus. Applying the oriented
+branch-current rows to the same network voltages gives the terminal
+currents. Removing $d$ restores the original admittance. The terminal
+voltage changes instantaneously while $x$ stays continuous. Since the rotor
+may already be accelerating, we look for the reversal of the shunt's
+voltage step in the change of consecutive voltage increments.
+
+For each candidate first-fault bus, we adjust its conductance, a common
+inertia multiplier, a damping multiplier, governor time constant and
+droop. With $\theta$ denoting these parameters, the objective over an
+available prefix $\mathcal I$ is
+\[
+ \begin{aligned}
+ L_b(\theta) &=
+ \sum_{k\in\mathcal I}\left\|h(V_k/\hat V_{b,k}(\theta))\right\|^2\\
+ &\quad+\left\|\log(\theta_m/\theta_m^0)\right\|^2_{\Lambda^{-1}},\\
+ h(z)&=(\log|z|,\arg z)/0.001 .
+ \end{aligned}
+\]
+Division and angles are componentwise. The prior acts on the four
+mechanical parameters $\theta_m$. The observation scale is the
+simulator's per-component PMU voltage noise. Each trial uses the same
+PMUs and integrates the differential equations with four Runge--Kutta
+steps per report. Minimizing this objective gives a conditional
+parameter estimate. Source screening, bounded optimization and the
+choice of when to publish remain approximations.
+We checked the forward equations separately on 48 development segments
+spanning a fault, its clearance, a torque pulse and a load change. With
+identical parameters and initial conditions, the largest difference
+between the replay and plant voltages was $1.82\times10^{-14}$ or less
+in normalized magnitude of the complex difference. This checks the
+implementation. In the blind comparison the model still has the
+simulator's network and machine equations; it must infer the fault,
+mechanical parameters and subsequent source from sparse observations.
+
+For a possible second load change at $s$, a local step in the phasors
+nominates onset times. The step contrast is orthogonal to a constant,
+a slope and a quadratic trend over six reports. For each nomination
+the recovery parameters are fitted through $s-1$. Each competing
+intervention then starts from that same inferred state. Shunts change
+the admittance, line openings remove the branch stamp, and torque
+perturbs the swing equation at one machine. With $r$ the whitened
+voltage discrepancy from continued recovery and $g_j$ the predicted
+change for intervention $j$ at unit strength, its approximate voltage
+likelihood ratio is
+\[
+ B_j = \frac{1}{0.6}\int_{0.7}^{1.3}
+       \exp\!\left(a\,g_j^\top r-\tfrac12a^2 g_j^\top g_j\right)\,da.
+\]
+The line-opening strength is fixed. A proposed load must have at least
+0.99 probability in the screened comparison and pass its evidence
+threshold. We propagate its fitted strength through the nonlinear
+network to check the voltage fit. Its oriented branch currents must
+also fit at least as well as those predicted by continued recovery.
+The current check compares two predictions on the same reports.
+It adds no independent likelihood factor.
+
+Conversely, an alarm for a second fault can be contradicted by
+continued recovery. We require the withheld voltage innovations to
+pass a nominal 5\% upper-tail test under the first-fault fit and
+the new-fault likelihood to fall below one hundredth of the
+recovery likelihood. The alternative averages over candidate onset,
+duration and strong or weak shunts. The noise test is a model-fit
+criterion. The false-alarm rate is measured on full trajectories.
+
+\paragraph{Can changing the first-fault parameters imitate a torque pulse?}
+A torque input leaves the network admittance fixed. The first few
+reports of a torque pulse can also be explained by a change in the
+estimated inertia or governor response to the original fault. To
+nominate a second onset, we linearize the recovery trajectory in its
+five parameters. If $J_t$ is the corresponding PMU sensitivity and
+$r_t$ the discrepancy from the reference trajectory, the conditional
+linear correction at a proposed onset $s$ is
+\[
+ \Delta\hat\theta_{s-1}
+ =\left(\Lambda_0^{-1}+\sum_{t<s}J_t^\top J_t\right)^{-1}
+    \sum_{t<s}J_t^\top r_t.
+\]
+Only observations before $s$ enter that correction. The screen
+compares subsequent discrepancies with the projected responses of the
+ten machines to a torque pulse. Its two reference trajectories are
+initialized at inferred clearance and 18 reports later. A reference
+can first propose an onset after its own initialization.
+
+For each nominated onset we refit the first fault using eight voltage
+phasors and seven terminal-current angles through $s-1$. We forward
+simulate a pulse at each machine, integrate over a bounded torque
+magnitude and a discrete duration prior, and check the winning
+machine against the nonlinear voltage and current predictions. The
+working scale for terminal angles is 1~mrad. A nearly de-energized
+terminal has reduced weight. Before attributing a pulse, we also
+check the prefix through $s-1$ at each terminal's calibrated angular
+noise scale. For $N$ terminal-report pairs the largest standardized
+absolute residual must lie below $\Phi^{-1}(1-0.001/(2N))$, where
+$\Phi$ is the standard normal distribution function. This check rejects
+a proposed onset if the observations preceding it already contradict
+the fitted first fault. We also refit recovery alone through
+the proposed publication report $k$. Let $L_0(1{:}k)$ be the
+minimized penalized residual for this fit and $L_g(s{:}k)$ the
+residual under the proposed pulse with the pre-onset estimate held
+fixed. A declaration requires
+\[
+ \tfrac12\{L_0(1{:}k)-L_0(1{:}s-1)-L_g(s{:}k)\}
+     > \log(30\cdot 86400/0.01).
+\]
+Indices here start at the first fault. This last comparison allows
+the original fault and its governor parameters to account for all
+of the new observations. A second confirmation at least six reports
+later must support the same machine and onset. These decisions use
+the PMU reporting clock. The threshold and local parameter fits do
+not establish global Bayesian optimality or 1.5-s computational latency.
+
+\paragraph{Development test at short separation}
+We compared both filters on 444 development streams with 792 events.
+In paired records the second onset followed fault clearance by one,
+three or nine reports. On the 72 brief torque pulses the topology filter
+located none and the post-fault filter located 37 within 45 reports.
+All 37 diagnoses arrived after the pulse had ended. For the longer
+second torque pulses the counts were 57 and 66 of 72, all before
+clearance. Both filters located 67 of 72 second loads. Across the
+whole panel the exact counts were 687 and 733, with 40 unmatched
+alarms each. These records informed model selection. The blind study
+in the article used a separate asset partition and longer gaps of
+32--110 reports.

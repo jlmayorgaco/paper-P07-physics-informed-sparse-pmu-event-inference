@@ -15,10 +15,12 @@
 \input{generated/restoration_macros}
 \input{generated/torque_terminal_macros}
 \input{generated/switch_trial_macros}
+\input{generated/postfault_trial_macros}
 \input{generated/pmu_contrast_macros}
 \input{generated/pmu_history_macros}
 \input{generated/modal_recovery}
 \input{generated/revision_20261104_macros}
+\input{generated/revision_baselines_macros}
 
 \begin{document}
 \input{metadata}
@@ -30,33 +32,26 @@
 }
 
 \begin{abstract}
-A line can reclose while generators are still responding to its opening.
-If a phasor measurement unit (PMU) then records another change in
-current, continued recovery and a new intervention are competing
-explanations. We predict the next PMU report under both by carrying
-the estimated machine and instrument states through restoration. A
-multiple-hypothesis filter integrates over load severity and sums the
-weights of switch histories by asset. Its posterior mean minimizes
-squared state error within the retained local model. We calibrate the
-alarm threshold on separate records. On the simulated IEEE 39-bus system
-with eight PMUs, the filter identified the family and asset before
-restoration in \RecBankTimely{} cases, compared with \RecGlrTimely{} for a
-continuous generalized likelihood ratio observer and \RecTreesTimely{}
-for a streaming ExtraTrees adapter. They issued \RecBankExtras{},
-\RecGlrExtras{} and \RecTreesExtras{} unmatched alarms over 0.54
-monitored event-hours. Carrying the estimated state improved timely
-attribution over resetting it on two plants. Retaining separate
-histories gave a further gain on the reference plant, with little
-observed change on the plant with different machine dynamics. On a
-four-family reduced plant, a torque estimator using eight PMU voltages
-and seven current angles located all 30 isolated short generator
-pulses within 1.5~s, including 16 while torque was still applied.
-The single-current estimator located 29 and 10, respectively.
-Both issued five unmatched alarms in 465 streams. Independent PMU noise
-prevented startup of the original two-family filter. In a paired
-replay, widening the startup range admitted both plants. Modeling the
-added noise improved attribution on the reference plant and reduced
-it on the second.
+A transmission line can reclose while nearby generators are still swinging.
+When a phasor measurement unit (PMU) records a second transient, that
+motion can resemble another line opening or a change in load. We estimate
+the source by carrying the machine and instrument states through restoration.
+At each report, a multiple-hypothesis filter compares continued recovery with
+a new intervention, integrates over uncertain load magnitude, and sums the
+probabilities of switch histories that implicate the same asset. We test
+the filter with eight PMUs on the simulated IEEE 39-bus system. In a
+fixed-threshold replay, carrying the state identified 108 of 108
+interventions before restoration and issued one unmatched alarm. Resetting
+the state identified 75 and issued 166 unmatched alarms. On a separate
+72-event test, the dynamic bank located \FBBankTop{} sources and an
+ExtraTrees classifier trained on simulations from the same cohort located
+\FBBestTop{}. The advantage depends on the recovery model. After short
+gaps, the history filter attributed \CThreeFOneHistoryShortTimely{} of
+144 interventions on the reference plant and \CThreePTwoHistoryShortTimely{}
+of 144 on a second plant with different machine dynamics. Independent
+PMU noise also prevented the original filter from starting. These tests
+identify where preserving state helps and where plant or instrument
+mismatch still prevents a timely source diagnosis.
 \end{abstract}
 
 \begin{keywords}

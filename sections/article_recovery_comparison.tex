@@ -4,8 +4,13 @@ The history bank correctly attributed \RecBankTimely{} interventions
 before restoration. The continuous GLR attributed \RecGlrTimely{}
 and the previously fitted ExtraTrees adapters \RecTreesTimely{}
 (Fig.~\ref{fig:recovery-c02}). These adapters retained their original
-weights. The supplement reports the comparison with learners trained on
-the bank's own simulations.
+weights. A separate comparison trained signature-based ExtraTrees on
+24 records from the bank's simulation cohort and fixed its threshold on
+24 calibration records. On 12 held-out event records the bank located
+\FBBankTop{} of \FBEvents{} sources and issued \FBBankExtras{} unmatched
+alarms. The refitted trees located \FBBestTop{} and issued
+\FBBestExtras{}. The physical methods had previously been evaluated on
+these records. The learners first saw them at scoring.
 The paired gain over the GLR was \RecGlrDiff{} percentage points
 (95\% interval \RecGlrCI). All nine bank misses occurred in the mixed
 branch-parameter perturbation condition, where the bank attributed 27
