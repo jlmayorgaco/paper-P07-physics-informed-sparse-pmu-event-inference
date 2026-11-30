@@ -28,4 +28,6 @@ In Overleaf, set the compiler to pdfLaTeX and the main document to `main.tex`. S
 
 The method overview has an [editable TikZ source](figures/method_overview/overview.tex) and a [standalone vector PDF](figures/generated/method_overview.pdf). Its lower panel uses the report indices from an opened development trajectory. The fixed figures and their verification files follow the [protected figure instructions](docs/PROTECTED_FIGURES.md). Earlier repository contents remain available in Git history.
 
+The [nine-panel results figure](figures/generated/seven_class_results.pdf) compares seven-class decisions, mixed-event localization and the time to deliver a second diagnosis. Its [plot sources and evidence](figures/results_summary/README.md) identify the cohort and scoring clock for each panel.
+
 Use `src/` for local research code. Git ignores this directory, so its contents stay off Overleaf. Build the manuscript from the tracked LaTeX sources.

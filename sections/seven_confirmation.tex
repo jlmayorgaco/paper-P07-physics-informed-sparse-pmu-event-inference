@@ -188,3 +188,25 @@ load calls delivered late, plus one redundant fault call. No alarm
 was emitted on any of the 165 wholly quiet streams. The primary
 schedule tests all seven classes. Only the paired challenge requires
 another intervention after the full fault--load or mixed history.
+
+Figure~\ref{fig:seven-results-page} shows where an exact diagnosis
+was gained or lost. In the earlier comparison with ExtraTrees, both
+readers found the missing PMU in all 30 mixed events. Identifying the
+generator at the same time accounted for the difference between them.
+In the later-intervention challenge, the main loss occurred between
+the last identifying report and delivery of the diagnosis.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.995\textwidth]{figures/generated/seven_class_results.pdf}
+\caption{Seven-class diagnosis from eight PMUs on the simulated IEEE 39-bus network.
+A--C use elapsed time. Blank cells in A are zero. B gives the fraction of
+all 510 events with the correct class and site delivered by each time. Late
+declarations count as unmatched in C. D--F compare an earlier physics estimator and refitted ExtraTrees
+on a separate blind cohort using PMU timestamps. Both issued three unmatched alarms.
+Each symbol in F represents one simultaneous torque pulse and PMU loss.
+G pairs the one timely later diagnosis with a recovery-only simulation shown for
+reference. H counts every later intervention. I shows the 23 with a correct
+diagnosis within 1.5~s of PMU observations.}
+\label{fig:seven-results-page}
+\end{figure*}
