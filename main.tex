@@ -40,21 +40,21 @@ integrity monitor with an estimator that predicts voltage and branch
 current from the network admittance and generator dynamics. During
 a dropout it compares candidate torque sources using only the
 surviving terminals. After a fault or line opening it propagates the
-machine state through clearance so that continued oscillation competes
-with a new event. We evaluated the frozen estimator and refitted
-extremely randomized trees on the same 555 simulated IEEE 39-bus
-trajectories with eight PMUs. The 510 events span four physical
-families, missing and corrupted measurements, and simultaneous torque
-and PMU loss. By 1.5~s the estimator achieved macro-F1
-\SevenIntFOne{}, identified the class and all required sites for
-\SevenIntExact{} events, and issued \SevenIntExtras{} unmatched
-alarms. The trees achieved \SevenETFOne{}, \SevenETExact{} exact
-diagnoses, and \SevenETExtras{} unmatched alarms. In the 30 mixed
-events the estimator located both sites \SevenIntMixed{} times.
-Its four accuracy measures exceeded 0.96, but its alarm count
-exceeded the prespecified limit of seven.
-These results apply to a known topology, flagged dropouts and a
-specified local amplitude bias on a reduced plant.
+machine state through clearance. We tested seven classes on a
+reduced IEEE 39-bus plant with eight PMUs. In the first blind
+cohort the estimator issued 15 unmatched alarms, mostly on
+trajectories containing a fault. We revised the estimator to test
+whether the declared disturbances already explain the measured motion.
+A second blind cohort contained 510 events in 555 new streams.
+By 1.5~s both versions detected and correctly classified 508 events.
+The revision increased exact diagnoses from 496 to 503 and reduced
+unmatched alarms from four to three. It attained macro-F1 0.9958
+and located both sites in all 30 mixed events. Refitted extremely
+randomized trees gave 320 exact diagnoses, macro-F1 0.8102 and three
+unmatched alarms on the same streams. The revised estimator met the
+seven-alarm budget but missed the prespecified zero-alarm target.
+Both cohorts use the same known topology and operating point,
+flagged dropouts and a local amplitude-bias model.
 \end{abstract}
 
 \begin{keywords}
@@ -71,6 +71,7 @@ event detection and localization, measurement integrity, phasor measurement unit
 \input{sections/seven_method}
 \FloatBarrier
 \input{sections/seven_comparison}
+\input{sections/seven_confirmation}
 \input{sections/seven_recovery}
 \input{sections/seven_limits}
 \input{sections/article_final_conclusion}

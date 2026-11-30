@@ -12,12 +12,14 @@ affected sites within 1.5~s.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
-\caption{From an incomplete PMU stream to an event declaration. The
-left panel shows part of a simulated development record with a torque
-change and a PMU dropout. The observation flag identifies the missing
-terminal. The other terminals still carry information about the generator.
-The right panels show what evidence the monitor needs and which location
-or locations it must publish.}
+\caption{Two decisions on simulated development records. (A) PMU~19
+stops reporting while PMU~22 records a torque change. The marker gives
+the joint declaration time of the original integrated estimator.
+(B) A fault at bus~37 clears and a torque pulse follows at bus~31.
+Points show every seventh voltage-angle report at PMU~22. The curve
+fits the two declared interventions using observations through the
+dashed line, when a further fault was proposed. The oscillation is
+consistent with that history. (C) The sites required for each diagnosis.}
 \label{fig:problem-method}\end{figure*}
 
 The Bayesian graph estimator models both the physical state of the network and the

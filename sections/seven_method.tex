@@ -92,3 +92,78 @@ source decision at a fixed time. Candidate screening, fitted nuisance
 parameters and decisions about when to publish make the integrated
 monitor approximate. Its alarm count and joint location error are
 empirical properties measured on complete streams.
+
+\subsection{Does the Declared History Already Explain the Reports?}
+\label{sec:history-check}
+An additional alarm makes two testable predictions. A shunt or
+opening changes the electrical map at its onset. A new mechanical
+input changes the subsequent voltage and current trajectories. We
+use these predictions to check a proposed alarm at its publication
+time $k$. All fits below end at $k$.
+
+For the electrical check, write the complex terminal vector as
+$z_t=A_q e_t+\epsilon_t$, with $A_q$ obtained from
+\eqref{eq:seven-network}. Absorb the internal voltage magnitudes
+into $A_q$ so that $e_{g,t}=\exp(\mathrm{i}\delta_{g,t})$ for
+each of the ten machines. Let $W$ whiten the phasors using the
+working complex variances. Every physical source vector lies in the
+ball $\|e\|_2^2\leq 10$. Relaxing the individual magnitude
+constraints gives the smallest residual attainable in this larger set,
+\begin{align}
+ D_q(z)&=\min_{\|e\|_2^2\leq 10}\|Wz-WA_qe\|_2^2,\nonumber\\
+ \widehat e_\lambda
+  &=V\,\mathrm{diag}\!\left(\frac{\sigma_i}{\sigma_i^2+\lambda}\right)
+           U^*Wz .
+ \label{eq:recovery-source-profile}
+\end{align}
+Here $U\,\mathrm{diag}(\sigma_i)V^*$ is the reduced singular value
+decomposition of $G=WA_q$. Differentiating the squared residual
+plus $\lambda(\|e\|^2-10)$ with respect to the conjugate source
+vector gives $(G^*G+\lambda I)e=G^*Wz$. In the singular-vector
+basis this system decouples into the scalar factors in
+\eqref{eq:recovery-source-profile}. Use $\lambda=0$ if the minimum-norm
+least-squares solution lies in the ball. Otherwise the constraint is
+active and $\|\widehat e_\lambda\|_2^2=10$ has a unique positive
+root. This calculation gives a lower bound on the squared error of
+any ten-rotor state under $q$. The projection is related to matched
+subspace detection~\cite{scharf1994matched}.
+
+We compare the restored network with the proposed branch or shunt on
+the same reports, allowing several shunt strengths and onset reports.
+We suppress the proposal when the restored network fits and even the
+best tested alternative costs over $\log(1000)$ more in accumulated
+squared residual. If two assets have indistinguishable terminal
+subspaces, this check has little power to separate them.
+
+The second check asks whether the known interventions already explain
+the motion in Fig.~\ref{fig:problem-method}(B). We refit the inertia
+and damping multipliers, governor time constant and droop through
+\eqref{eq:seven-machine}. For a cleared fault we also fit its strength.
+If a torque or load was already declared, we estimate its amplitude,
+application and removal times. For one or two line openings, we infer
+the restoration time from consecutive phasors under the open and
+closed branch models. Each integration starts from the state at the
+end of the preceding interval.
+
+An incorrect first bus also gives the wrong initial condition for
+this reconstruction. On a first fault, we first project the eight-report
+voltage and current step onto the shunt responses of all 39 buses.
+We then fit the first four affected reports for the three best buses
+and the original source. Each fit integrates the swing equations,
+with continuous shunt strength and inertia. A source changes only when
+its residual passes the fit check and its profile log score exceeds both
+the original and the next-best rival by at least five. The decision
+waits for those four reports even if the first alarm arrived earlier.
+
+The errors are voltage log magnitude, voltage angle and seven oriented
+current angles, each divided by its working noise scale. We keep the
+existing history when every coordinate stays within a simultaneous
+Gaussian screening bound and the voltage residual energy over the
+most recent 45 reports passes a separate fit check. The latter prevents
+a long, well-fitted prefix from hiding a recent departure. If the
+history fails, a proposed torque after a fault can be compared across
+the ten machines at the same publication time. This is a conditional
+model check. The convex electrical fit in
+\eqref{eq:recovery-source-profile} has a global solution, while the
+nonlinear history fit and the resulting alarm sequence have no such
+optimality guarantee.

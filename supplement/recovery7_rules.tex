@@ -1,0 +1,51 @@
+\section*{Confirmation Rules for the Second Seven-Class Comparison}
+
+The first-fault location check uses four reports before and four
+reports beginning at the estimated onset. A quadratic time trend is
+projected out of the step estimate. At each of the 39 buses the bank
+assigns equal weight to 12 severity factors spanning 0.7 to 1.3 in
+each of the weak and standard shunt regimes. The three highest
+scoring buses and the incumbent location advance to a nonlinear
+fit on the first four affected reports. Each candidate uses the
+24 preceding reports as its reference. The fit profiles a
+continuous severity factor in $[0.7,1.3]$ and inertia multiplier in
+$[0.6,1.5]$. It evaluates voltage and current magnitudes and angles.
+The best source must pass the working residual test at 0.001 and
+gain five log-score units over both the runner-up and the incumbent
+to change the location.
+
+For subsequent electrical alarms the convex fit in the main text
+uses eight voltage and seven oriented current phasors. For a fixed
+site it evaluates six equally spaced shunt strengths between 0.65
+and 1.35 times the nominal value, with both strength regimes for
+faults. An opening uses the single branch-removal operator.
+Candidate onsets range from six reports before to five after the
+bank estimate, limited by the publication clock. At most four
+reports contribute at each onset. A shunt or line is vetoed only
+if the nominal fit is adequate at every tested onset and every
+alternative costs more by at least the specified log-score margin.
+The check abstains when availability is incomplete.
+
+The dynamic history fit covers one fault, one fault followed by a
+torque pulse or load, and one or two line openings. Beyond those
+histories this check passes the proposal through. Its residual
+vector $r$ contains eight voltage log magnitudes, eight voltage
+angles and seven current angles per report. A predicted terminal
+current below 0.02 in normalized units reduces that terminal's
+phase weight in proportion to its magnitude. The fit is accepted
+only if $\max_j |r_j|\leq\Phi^{-1}(1-0.001/(2\dim r))$ and the
+voltage energy over the most recent $n\leq45$ reports lies below
+the 0.999 quantile of $\chi^2_{16n}$. These working bounds check
+agreement with the simulated measurements. They do not control the
+false-alarm rate of the full adaptive procedure.
+
+For a mixed diagnosis the weighted decision may supersede a pending
+component at the same estimated onset. A conflicting generator
+proposal is suppressed only when the selected machine's log evidence
+exceeds that of the other machines combined by at least $\log(100)$.
+An earlier publication remains in the ledger. A prior torque can
+invalidate the quiet-reference assumption for a later dropout.
+In that situation the weighted reader requires corroboration from
+the physical reader before issuing a new joint alarm.
+
+\input{tables/generated/recovery7_confusion}

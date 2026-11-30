@@ -32,9 +32,8 @@ accounting for all six fault-location errors. Under the nominal
 governor it then called the same spurious load change at bus~4 on
 report 213 in the fault-only, fault--generator and fault--load streams.
 The genuine second events at bus~38 (generator) and bus~16 (load)
-went undetected in those latter two streams. This sequence suggests
-testing recovery predictions that retain uncertainty about the first
-fault site. The paired interval
+went undetected in those latter two streams. A wrong first site
+changes the predicted recovery in every subsequent report. The paired interval
 for the difference in extras was $-3$ to 25 alarms per cohort. The
 observed count, including each repeated alarm, is the quantity to
 which the budget applies.

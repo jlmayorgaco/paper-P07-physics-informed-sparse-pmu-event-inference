@@ -2,21 +2,23 @@
 \label{sec:conclusion}
 
 An availability flag tells the operator which PMU disappeared.
-The remaining terminals can also reveal which generator changed
-mechanical power. On the matched IEEE 39-bus simulations, the Bayesian
-graph estimator located the generator in all 30 intact controls
-and named both sites in 29 of their 30 masked counterparts.
-It yielded 498 exact diagnoses across 510 events within 1.5~s.
-The limiting error was the declaration of additional physical
-events after an initial disturbance. It issued 15 unmatched alarms
-against a budget of seven, including 12 on trajectories containing
-a fault. The most direct test of a better recovery model is whether
-it can reject those secondary explanations while preserving sensitivity
-to a genuine second input. That test requires new trajectories.
+The surviving voltage and current measurements also carry information
+about which generator changed mechanical power. On the second blind
+cohort, the revised estimator identified both sites in all 30 mixed
+events. With revised fault localization, integrity inference and
+history confirmation, joint class and location accuracy rose from
+496/510 to 503/510 while preserving 508/510 timely
+detections. Three unmatched declarations remained, the same number
+as for the trees. Two followed a correctly diagnosed torque pulse
+and PMU dropout. Predicting the motion through the instrument's return
+is therefore as important as identifying the initial loss. Extending
+this result to operating data requires independent measurements with
+uncertain operating points, timing errors and unflagged data loss.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{P07 manuscript repository}
 contains the event-level declaration ledger, per-class and per-block
 counts, confusion matrices, file hashes, and figure and table assets.
-Separate replication archives contain the frozen readers and weights,
-the blind raw PMU streams and a script to recount both score rows.
+The corresponding author can provide the replication archives with
+the frozen readers and weights, the blind raw PMU streams and a
+script that recounts the scores from the event-level decisions.

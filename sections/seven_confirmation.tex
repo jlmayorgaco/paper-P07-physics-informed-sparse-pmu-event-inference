@@ -1,0 +1,58 @@
+\section{Prospective Test of the Recovery Check}
+\label{sec:recovery7-confirmation}
+
+We froze the revised estimator after development and drew a new
+simulation seed. We retained the same PMUs, reserved catalog, event
+counts, governor regimes and 45-report deadline as in the first
+comparison. The random schedules sampled 15 of the 17 reserved
+assets. The new cohort contains 399,600 network reports (3.70~h),
+including 1.10~h in entirely quiet records. The previous estimator and the refitted trees ran again
+on these same new streams. All three prediction files were sealed
+before the blind labels were opened. The primary comparison asked
+whether the revision produced zero unmatched declarations while
+preserving or improving each of the previous estimator's four point
+estimates. We also retained the earlier benchmark of 0.96 on every
+measure and at most seven extras.
+
+Before the blind test, we checked whether history confirmation would
+silence a genuine third event. In four matched development pairs we
+supplied the two preceding interventions to the confirmation stage.
+One stream per pair contained a third load or torque pulse. Its
+partner continued with the same noise realization. At the same
+candidate time the check rejected all four control proposals and
+retained all four real ones. This experiment isolates confirmation
+given the first two diagnoses. It does not measure end-to-end
+three-event detection.
+
+\input{tables/generated/recovery7_primary}
+
+Both physics estimators detected 508 events and assigned the
+correct family to all 508 (Table~\ref{tab:recovery7-paired}).
+Confirmation increased exact diagnoses from 496 to 503, a paired
+gain of 1.37 percentage points (95\% block interval 0.20--2.75).
+The seven additional locations were two fault sites, three generator
+sites and the generator sites in two mixed diagnoses. The revised
+estimator located both components in all 30 mixed events and the
+affected PMU in all 60 isolated integrity events. The remaining
+location errors were five generator pulses at bus~35 assigned to
+bus~36. Both estimators also missed the same two load changes at
+bus~24 after fault clearance.
+
+The revised estimator issued three extra alarms across three blocks.
+The previous estimator issued four and the trees issued three.
+All three readers remained silent on the 165 quiet streams. The
+paired interval for the change relative to the previous estimator
+was $-3$ to 0 extras per cohort. All four revised performance measures
+exceeded 0.96 and the count was below seven. The requirement of
+zero extras was not met.
+
+The three errors identify two limits of the recovery model.
+After a fault followed by a load pulse, the fit placed load removal
+one report late. The voltage fit passed, but a terminal-current
+angle at removal failed the fit check, leaving a spurious torque
+alarm. The other two errors followed correct mixed diagnoses.
+One proposed a fault while the PMU was still missing and published
+after its return. The other proposed a new torque after reporting
+had resumed. The joint detector identifies the missing terminal
+and the first torque source, but the dynamic history check does
+not propagate that mixed history through instrument restoration.
