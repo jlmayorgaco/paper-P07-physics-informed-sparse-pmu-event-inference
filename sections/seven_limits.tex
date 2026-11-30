@@ -1,0 +1,42 @@
+\section{Scope of the Evidence}
+\label{sec:discussion}
+
+The primary test varies the physical source, instrument site, event
+timing, governor parameters and noise realization on a known IEEE
+39-bus network. The trajectories are new. The reserved source catalog
+also appeared in earlier physical-only experiments, so this is a test
+of new trajectories at sites held out of the current fit. The generator
+event is a finite torque pulse at a connected machine. A missing PMU
+has an explicit availability flag. Corruption is a local bias on
+available channels. Attributing a bias to an instrument identifies
+where the readings changed. Establishing intent or diagnosing an
+unknown cause would require further evidence. A device that holds its last value while incorrectly claiming
+to be available presents a different observation problem.
+
+The balanced schedule puts a single missing or biased instrument in
+each integrity episode. In mixed events the two onsets are separated
+by at most eight reports. Longer separations, simultaneous failures
+of multiple PMUs, clock errors and phase-only corruption would change
+the evidence available for distinguishing a bad report from a grid
+disturbance. In particular, a bias consistent with another admissible
+physical trajectory may be unidentifiable from the observed terminals.
+
+The physical bank is sensitive to both the model and the sensor noise.
+In the separate two-plant experiment, holding a missing PMU's last
+values left the earlier filter with
+\CThreeAuditFZeroOneDropoutShortTimely{}/48 and
+\CThreeAuditPTwoDropoutShortTimely{}/48 short-gap diagnoses on the two
+plants. Independent PMU noise could also prevent that filter from
+passing its startup test. These results make the distinction between
+a reported dropout and an undetected instrument error consequential.
+The 1.5-s limit throughout the seven-class comparison is measured in
+PMU timestamps. Processor latency for a deployed implementation
+requires a separate timing study.
+
+An archived competition record contains four missing-data episodes
+and three corruptions. An earlier integrity monitor located all seven.
+A different attributor matched the family and location of 12 guide
+labels after its design had already been checked against the record.
+That record provides context for the labels illustrated in
+Fig.~\ref{fig:reference-event-types}. An external test of the integrated
+estimator requires measurements that were unavailable during its design.

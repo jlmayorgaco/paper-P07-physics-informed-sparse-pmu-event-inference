@@ -1,24 +1,22 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-When a line recloses or a load returns, the rotor state at that instant
-provides a prediction for the next PMU reports. In the fixed-threshold
-reference-plant replay, resetting that state turned continued motion
-into repeated alarms. Carrying the state improved timely attribution on
-both plants. Keeping separate switch histories gave an additional
-short-gap coverage gain on the reference plant. On the second plant the
-gain was in unmatched alarms, with substantial source errors remaining.
-On the reduced plant, refitting the initial fault recovered a second
-torque pulse in two governor configurations with the same three
-unmatched alarms as the preceding filter. The noise and dropout
-experiments on the primary plants show that even a correct network
-model can lose a load signature when the assumed
-cross-PMU noise or the available measurements change.
+An availability flag tells the operator which PMU disappeared.
+The remaining terminals can also reveal which generator changed
+mechanical power. On the matched IEEE 39-bus simulations, the Bayesian
+graph estimator located the generator in all 30 intact controls
+and named both sites in 29 of their 30 masked counterparts.
+It yielded 498 exact diagnoses across 510 events within 1.5~s.
+The limiting error was the declaration of additional physical
+events after an initial disturbance. It issued 15 unmatched alarms
+against a budget of seven, including 12 on trajectories containing
+a fault. The most direct test of a better recovery model is whether
+it can reject those secondary explanations while preserving sensitivity
+to a genuine second input. That test requires new trajectories.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{P07 manuscript repository}
-contains the per-block counts, paired test summaries, and LaTeX sources
-for the comparison tables. The simulation
-code, frozen estimator implementations and raw PMU streams are maintained
-in a separate research archive. The reported experiments use simulated
-IEEE 39-bus records and a retrospective competition record.
+contains the event-level declaration ledger, per-class and per-block
+counts, confusion matrices, file hashes, and figure and table assets.
+Separate replication archives contain the frozen readers and weights,
+the blind raw PMU streams and a script to recount both score rows.

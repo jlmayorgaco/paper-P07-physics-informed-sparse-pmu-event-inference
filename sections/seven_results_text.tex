@@ -1,0 +1,40 @@
+\subsection{Accuracy and Unmatched Alarms}
+The integrated estimator detected 508 of 510 events within 1.5~s,
+assigned the correct class to 507, and located every required site
+for 498. ExtraTrees detected 375, classified 343 correctly and gave
+326 exact diagnoses (Table~\ref{tab:seven-primary}). The paired
+gain in exact diagnosis was 33.7 percentage points (95\% block
+interval 27.8--39.6). The macro-F1 gain was 0.179 (0.151--0.206).
+The integrated estimator exceeded 0.96 on all four point estimates.
+For exact diagnosis, the block interval was 94.1--100\%, extending
+below the target. Its 15 unmatched alarms exceeded the prespecified
+budget of seven. The trees issued six. Neither method alarmed in any
+of the 165 entirely quiet records.
+
+Both methods located all 30 missing instruments and all 30 corrupted
+instruments when there was no physical event
+(Table~\ref{tab:seven-families}). The paired generator controls
+isolate what the outage cost. With all terminals available, the
+integrated estimator located 30 of 30 generator pulses and the trees
+located 27. After applying a dropout to those same recordings, the
+integrated estimator located both sites in 29 cases and the trees in
+24. The missed joint diagnosis involved bus~35 and PMU~22 under the
+variable governor. The estimator identified PMU~22 as missing but
+published no joint diagnosis by the deadline. Figure~\ref{fig:seven-latency}
+shows when the two sites became available to the operator.
+
+All 15 extra declarations from the integrated estimator named a
+physical event. Twelve occurred on fault trajectories, two on mixed
+trajectories and one on a repeated line opening. Eight occurred in
+one block. Its initial fault occurred at bus~32. Across three matched
+arms and both governor settings the estimator assigned it to bus~10,
+accounting for all six fault-location errors. Under the nominal
+governor it then called the same spurious load change at bus~4 on
+report 213 in the fault-only, fault--generator and fault--load streams.
+The genuine second events at bus~38 (generator) and bus~16 (load)
+went undetected in those latter two streams. This sequence suggests
+testing recovery predictions that retain uncertainty about the first
+fault site. The paired interval
+for the difference in extras was $-3$ to 25 alarms per cohort. The
+observed count, including each repeated alarm, is the quantity to
+which the budget applies.

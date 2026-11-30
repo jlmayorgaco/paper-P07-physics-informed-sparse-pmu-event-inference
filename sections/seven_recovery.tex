@@ -1,0 +1,52 @@
+\section{What Does the Physical Recovery Model Contribute?}
+\label{sec:seven-recovery}
+
+After a line recloses, the admittance again has its pre-event value,
+but the rotor angles and speeds have changed. If $\Delta x_c$ is the
+state displacement at clearance $t_c$, the first-order departure
+from the quiet trajectory at the measured terminals is
+\[
+ d(t)=C_0\Phi_0(t,t_c)\Delta x_c .
+\]
+Here $\Phi_0$ propagates the restored dynamics and $C_0$ maps the
+state to the measured phasors. Suppose the reports have precision $W$
+and that a candidate new intervention adds a predicted signature $s$.
+Its log likelihood ratio against continued recovery, conditional on
+the two Gaussian forecasts with the same covariance, is
+\[
+ \ell_d(y)=s^\top W(y-d)-\tfrac12s^\top Ws .
+\]
+Resetting the physical state removes $d$ and shifts that log ratio by
+$s^\top Wd$. The sign matters. Recovery motion that projects onto a
+candidate's measured signature can look like a new event. Motion outside
+that direction leaves its score unchanged.
+
+We examined this mechanism with a separate two-family switched filter
+on load and line trajectories. A retrospective test held its decision
+thresholds and observations fixed. Carrying the state gave 108 timely
+exact diagnoses in 108 interventions and one extra alarm. Resetting
+the physical coordinates gave 75 and 166, respectively. Retaining
+separate histories located \CThreeFOneHistoryShortTimely{} of 144
+short-gap interventions on the reference plant and
+\CThreePTwoHistoryShortTimely{} of 144 on another plant with different
+machine dynamics. These experiments isolate the role of recovery under
+complete observations. They do not measure seven-class accuracy.
+
+In a previous four-family blind test on the reduced plant, refitting
+the initial fault recovered the second torque event at bus~35 in both
+governor settings of one block. The physical estimator located
+\PfNewExact{} of 420 events by 1.5~s, compared with \PfOldExact{} for
+its preceding topology filter. Both issued \PfNewExtra{} extra alarms.
+The difference between these two physical estimators was small on
+this cohort. The seven-class experiment adds the requirement that
+a torque source remain identifiable while one PMU is missing.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/generated/postfault_trace.pdf}
+\caption{Physical recovery in the earlier four-family test. The top
+panel shows the voltage-angle difference between PMUs 22 and 2 relative
+to its operating point. Subtracting a paired fault-only simulation
+reveals the second torque pulse (middle). Circles give the times at
+which the two physical filters published an exact diagnosis. The paired
+simulation is available for interpretation only.}
+\label{fig:postfault-trace}\end{figure}

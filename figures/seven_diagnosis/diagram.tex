@@ -1,0 +1,83 @@
+\documentclass[tikz,border=1mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\pgfplotsset{compat=1.18}
+\input{trace_labels}
+\definecolor{ink}{HTML}{162F3A}
+\definecolor{blue}{HTML}{006D75}
+\definecolor{orange}{HTML}{A34B16}
+\definecolor{sub}{HTML}{455B66}
+\definecolor{rulegray}{HTML}{C0CDD1}
+\definecolor{pale}{HTML}{EDF3F3}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
+  hd/.style={anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont},
+  tx/.style={anchor=west,font=\sffamily\fontsize{7.4}{8.6}\selectfont},
+  tinyinfo/.style={anchor=west,font=\sffamily\fontsize{6.8}{8}\selectfont,text=sub},
+  num/.style={anchor=west,font=\sffamily\bfseries\fontsize{8.1}{9.1}\selectfont,text=blue},
+  line/.style={draw=rulegray,line width=.45pt},
+  patharr/.style={draw=blue,line width=.75pt,-{Stealth[length=1.5mm]}}]
+\path[use as bounding box] (0,0) rectangle (178,99);
+\draw[line] (0,97)--(178,97);
+\node[num] at (0,92.5) {A};
+\node[hd] at (5,92.5) {What the instruments record};
+\node[num] at (86,92.5) {B};
+\node[hd] at (91,92.5) {How the estimator separates the causes};
+\draw[line] (82,96)--(82,40.5);
+\node[tinyinfo] at (0,87.5) {Development record\enspace$\cdot$\enspace torque pulse at bus~\FigGen};
+\node[tinyinfo] at (0,82.7) {Voltage-angle departure (deg)};
+\begin{axis}[at={(8mm,54mm)},anchor=south west,width=70mm,height=25mm,
+  scale only axis, xmin=-0.4,xmax=1.7,ymin=\FigYMin,ymax=\FigYMax,
+  axis x line=bottom,axis y line=left, axis line style={draw=sub,thin},
+  tick style={draw=sub,thin},tick align=outside,major tick length=1.2pt,
+  grid=major,grid style={gray!18,very thin},scaled y ticks=false,
+  tick label style={font=\sffamily\fontsize{6.3}{7}\selectfont,text=sub},
+  xtick={0,.5,1,1.5},xticklabels={0,0.5,1,1.5},
+  unbounded coords=jump]
+  \path[fill=orange!8] (axis cs:\FigGapStart,\FigYMin) rectangle (axis cs:\FigGapEnd,\FigYMax);
+  \draw[draw=ink!55,thin,dotted] (axis cs:0,\FigYMin)--(axis cs:0,\FigYMax);
+  \addplot[draw=blue,line width=.9pt] table[x=time,y=healthy,col sep=comma]{trace.csv};
+  \addplot[draw=orange,line width=.85pt,densely dashed] table[x=time,y=affected,col sep=comma]{trace.csv};
+  \addplot[only marks,mark=*,mark size=1.6pt,color=ink] coordinates {(\FigCall,\FigCallY)};
+  \node[anchor=south east,font=\sffamily\fontsize{6.2}{7}\selectfont,fill=white,inner sep=1pt] at (axis cs:\FigCall,\FigCallY) {declaration};
+\end{axis}
+\node[tinyinfo] at (16,46.7) {Time from torque onset (s)};
+\draw[draw=blue,line width=1pt] (0,41)--(5,41);
+\node[tinyinfo] at (6.5,41) {PMU \FigHealthy};
+\draw[draw=orange,densely dashed,line width=1pt] (28,41)--(33,41);
+\node[tinyinfo] at (34.5,41) {PMU \FigMissing\ (gap = no report)};
+\node[tx,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont,text=orange]
+ at (87,85.1) {Which PMU can be trusted?};
+\node[tx] at (87,79.8) {A missing flag identifies the silent terminal.};
+\node[tx] at (87,75.0) {Test a local magnitude shift against the other channels.};
+\draw[patharr] (89,71.6)--(89,65.3);
+\node[tinyinfo] at (92,68.3) {retain the terminal identity and the observed channels};
+\node[tx,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont,text=blue]
+ at (87,61.1) {Which grid change explains the surviving signals?};
+\node[tinyinfo] at (87,55.6) {Fault, line or load};
+\node[tinyinfo] at (136,55.6) {Generator torque};
+\node[tx] at (87,50.6) {$Y_q v=J u(\delta)$};
+\node[tx] at (136,50.6) {$2H_i\dot{\omega}_i=\Delta P_i$};
+\node[tx] at (87,44.6) {During loss, score each machine on surviving PMUs.};
+\draw[line] (0,36.2)--(178,36.2);
+\node[num] at (0,31.7) {C};
+\node[hd] at (5,31.7) {What a declaration must identify};
+\node[tinyinfo,anchor=east] at (178,31.7) {One publication\enspace$\cdot$\enspace45 reports from the first onset};
+\path[fill=pale] (0,22.8) rectangle (178,28.5);
+\foreach \a/\t in {2/{Physical evidence},69/{Measurement integrity},119/{Class and required site}}{
+  \node[tx,font=\sffamily\bfseries\fontsize{7.3}{8.5}\selectfont] at (\a,25.65) {\t};}
+\node[tx] at (2,19.1) {Fault / line / torque / load};
+\node[tx] at (69,19.1) {Available};
+\node[tx] at (119,19.1) {1--4 \quad Bus or branch};
+\node[tx] at (2,13.9) {No physical event};
+\node[tx] at (69,13.9) {Missing / corrupted};
+\node[tx] at (119,13.9) {5 / 7 \quad Affected PMU};
+\draw[line] (1.5,11.05)--(176.5,11.05);
+\node[tx,text=blue] at (2,8.3) {Generator torque pulse};
+\node[tx,text=orange] at (69,8.3) {Missing};
+\node[tx,font=\sffamily\bfseries\fontsize{7.4}{8.6}\selectfont] at (119,8.3) {6 \quad Generator bus and PMU};
+\node[tinyinfo] at (2,2.4) {In panel A, the monitor declared generator bus \FigGen\ and missing PMU \FigMissing\ together, \FigDelay\ s after the first missed report.};
+\end{tikzpicture}
+\end{document}

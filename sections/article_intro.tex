@@ -1,47 +1,42 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{A}{} load at bus~16 returns to its original setting.
-While the generators are still swinging, a phasor measurement unit (PMU)
-on a neighboring branch records another change in current. The change may
-follow from the load recovery alone. It may also reflect the opening of
-line 16--17 during that recovery. Can a monitor with eight PMUs distinguish
-these cases and, if the line opened, identify it before it recloses?
+\PARstart{A}{n} operator sees one phasor measurement unit (PMU) go silent
+while other instruments record a change in voltage angle. The generator
+whose mechanical power changed may be far from the PMU that stopped
+reporting. Naming the missing instrument alone leaves the grid
+event unexplained. Assigning the generator to the silent PMU's bus can
+send the operator to the wrong site. We ask whether eight PMUs on the
+IEEE 39-bus system can distinguish these explanations and name the
+affected sites within 1.5~s.
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.99\textwidth]{figures/generated/paper_method.pdf}
-\caption{Recovery-aware attribution. (a) Intervention B begins while the
-system is recovering from A. (b) Steps 1--3 predict and score each new
-PMU report from the state estimated at the proposed switch. Step~4 uses
-active and restored weights to publish the source and its restoration.
-(c) The separate source-resolution diagnostic compares two nominal
-responses at a supplied onset.}
+\includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
+\caption{From an incomplete PMU stream to an event declaration. The
+left panel shows part of a simulated development record with a torque
+change and a PMU dropout. The observation flag identifies the missing
+terminal. The other terminals still carry information about the generator.
+The right panels show what evidence the monitor needs and which location
+or locations it must publish.}
 \label{fig:problem-method}\end{figure*}
 
-A line opening changes the network admittance immediately. Reclosure restores
-that admittance, but the rotor angles and speeds still reflect the outage.
-We therefore treat recovery as a competing explanation for each new report.
-A bank of switched differential-algebraic equation (DAE) models predicts
-the next PMU report for continued recovery and for each candidate load
-change or line switch during recovery. Each candidate is
-weighted by how well its predicted reports match the observations.
-The monitor names a bus or line when that asset's active histories
-lead for six reports above threshold. Restored histories explain
-lingering motion and supply the evidence for closing the episode
-(Fig.~\ref{fig:problem-method}).
+The Bayesian graph estimator models both the physical state of the network and the
+condition of the measurements used to observe it. A line opening or a
+fault changes the relation between bus voltages and branch currents.
+A torque pulse changes rotor motion even though the network admittance
+is unchanged. A lost report instead removes an observation at one PMU.
+Evidence for either type of change can remain after the other begins.
+Figure~\ref{fig:problem-method} shows why a single diagnosis can require
+both a machine bus and an instrument identifier.
 
-Our first contribution is a source estimator for successive switches
-that can leave the network in the same topology but at different rotor
-angles and speeds. The filter assigns a probability to each retained
-history and combines histories when reporting a bus or line. Our second
-contribution is a paired test of which part of this memory matters. At
-each inferred restoration we retain the competing histories, merge them
-into one mean, or reset the physical state. The same PMU records and
-event times serve all three arms. We count correct diagnoses before the
-intervention ends and charge every unmatched alarm.
-
-The primary test covers nine load buses and nine lines on two simulated
-plants. Section~\ref{sec:four-family-comparison} asks a separate question
-on a reduced plant: can the monitor also distinguish a new fault or a
-generator torque pulse within 1.5~s? Measurement integrity is evaluated
-separately on an archived competition record.
+We test that distinction in a blind, continuous-stream comparison
+against refitted extremely randomized trees. Both methods receive the
+same raw reports. We score four physical event families, missing data,
+corrupted data, and generation coincident with data loss. The last
+case earns exact-location credit only when one declaration names both
+sites. Every unmatched alarm counts, including those after a real event.
+A separate set of controlled comparisons examines a second ambiguity:
+machine motion following clearance can resemble another intervention.
+These experiments explain the treatment of recovery in the physical
+estimator and show how its accuracy changes when the plant or the
+measurement noise changes.

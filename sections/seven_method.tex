@@ -1,0 +1,94 @@
+\section{Joint Diagnosis From the Available PMUs}
+\label{sec:seven-method}
+
+The Bayesian graph estimator (\texttt{MET\_BAYES\_GRAFO} in the
+software archive) estimates two quantities with different domains. The
+physical hypothesis $h$ specifies a network mode, a candidate asset
+and an onset. The observation condition $m$ indicates which PMU,
+if any, has stopped reporting or has supplied inconsistent readings.
+Under a pure dropout the physical state can continue on its preceding
+trajectory. Under a mixed event the same PMU can be missing while a
+new input acts on a generator. This factorization allows the affected
+instrument to be at a different bus from the disturbance.
+
+A conventional multiple-hypothesis filter already propagates candidate
+states and weights their predicted observations. The design choice here
+is what those predictions must explain. The recovery hypothesis starts
+from the state reached at clearance. During an instrument outage,
+competing generator hypotheses predict the same subset of surviving
+terminals, and the decision has separate coordinates for the machine
+and the PMU. A source inferred from quiet-versus-pulse evidence can
+therefore be published together with the observed instrument loss.
+
+\subsection{Mapping a Disturbance to the Surviving Terminals}
+Let $J$ map the internal generator sources $u(\delta)$ to network
+current injections, $Y_q$ denote the reduced plant's bus-admittance
+matrix including generator admittances, and $B_q$ map bus voltages to
+the oriented terminal currents. For a fixed network mode the
+electrical prediction follows directly from Kirchhoff's current law,
+\begin{equation}
+ v=Y_q^{-1}J u(\delta),\qquad i=B_q v .
+ \label{eq:seven-network}
+\end{equation}
+The terminal map and the operating-point references put the resulting
+phasors into the coordinates of the eight PMUs. For a shunt change
+$d$ at bus $b$ and unchanged machine angles, $Z=Y_q^{-1}$ gives the
+step seen at voltage terminals selected by $S$,
+\begin{equation}
+ \Delta v_{\mathrm{PMU}}
+    = -SZe_b\,\frac{d v_b}{1+dZ_{bb}} .
+ \label{eq:seven-step}
+\end{equation}
+The direction of this complex vector changes with the bus and the
+available terminals. An opening removes the full branch stamp,
+including its tap if applicable. A torque input leaves the stamp
+unchanged and alters the internal source angles via the machine and
+governor equations. In per-unit speed deviation $\omega_i$ these are
+\begin{align}
+ \dot\delta_i &= \omega_s\omega_i, \nonumber\\
+ 2H_i\dot\omega_i &= p_{m,i}-P_{e,i}(v,\delta)-D_i\omega_i+u_{T,i}, \nonumber\\
+ T_g\dot p_{m,i}&=P_i^0-p_{m,i}-(P_i^0/R)\omega_i .
+ \label{eq:seven-machine}
+\end{align}
+Here $H_i$ is inertia, $D_i$ damping, $R$ droop and $T_g$ the
+governor time constant. The eight voltage phasors and seven calibrated
+current angles therefore carry different information about the
+torque source as its response develops.
+
+\input{sections/seven_integrity_rule}
+
+\subsection{Testing a New Physical Cause Against Recovery}
+The physical bank carries the state reached during a fault or a
+line opening through clearance. At each decision time it compares
+the measurements with predictions for continued recovery and for a
+new intervention on that trajectory. It estimates the first fault's
+location and strength when these affect the predicted motion.
+At a candidate torque onset, inertia, damping and governor parameters
+can partly imitate a new input. The filter therefore also lets
+recovery alone refit its parameters through the proposed publication
+time. A second pulse must explain more than this refit.
+
+For example, let $r$ be a stack of whitened PMU discrepancies under
+continued recovery and $g_j$ the unit response to candidate $j$ over
+the same reports. Under the local Gaussian model, integrating over
+a positive amplitude $a$ uniformly distributed on $[0.7,1.3]$ gives
+\begin{equation}
+ B_j=\frac{1}{0.6}\int_{0.7}^{1.3}
+       \exp\!\left(a g_j^\top r-\tfrac12a^2g_j^\top g_j\right)\,da .
+ \label{eq:seven-bf}
+\end{equation}
+This is the marginal likelihood ratio for the specified linear
+response at fixed source and onset. The torque comparison also sums
+over candidate pulse durations and checks its preferred machine
+against nonlinear voltage and current predictions. The load comparison
+changes the shunt and checks whether the measured currents support
+the resulting voltage fit. The supplement gives the recovery likelihood,
+line-switch filter and post-fault confirmation rules.
+
+A maximum-posterior source minimizes conditional probability of
+misclassification when the candidate set and likelihood are specified
+and the loss for a wrong source is one. This result explains the
+source decision at a fixed time. Candidate screening, fitted nuisance
+parameters and decisions about when to publish make the integrated
+monitor approximate. Its alarm count and joint location error are
+empirical properties measured on complete streams.

@@ -34,7 +34,7 @@
 \begin{document}
 \history{}
 \doi{}
-\title{Supplementary Material for Recovery-Aware Physical Attribution of Load and Line Events From Sparse PMUs}
+\title{Supplementary Material for Distinguishing Grid Events From PMU Data Loss and Corruption With Sparse Phasor Measurements}
 \author{\uppercase{Jorge Luis Mayorga Taborda}\authorrefmark{1}, \uppercase{Yessica Africano Rodriguez}\authorrefmark{1}, \uppercase{Masoud Barati}\authorrefmark{2}, \uppercase{Payman Dehghanian}\authorrefmark{3}, AND \uppercase{David Felipe Celeita Rodr\'iguez}\authorrefmark{4}}
 \address[1]{Universidad de los Andes, Bogot\'a, Colombia}
 \address[2]{Department of Electrical and Computer Engineering, University of Pittsburgh, Pittsburgh, PA, USA}
@@ -42,22 +42,19 @@
 \address[4]{Faculty of Engineering, Universidad de La Sabana, Ch\'ia, Colombia}
 \markboth{Mayorga Taborda \headeretal, Supplementary Material}{Mayorga Taborda \headeretal, Supplementary Material}
 \hypersetup{
-  pdftitle={Supplementary Material for Recovery-Aware Physical Attribution of Load and Line Events From Sparse PMUs},
+  pdftitle={Supplementary Material for Distinguishing Grid Events From PMU Data Loss and Corruption With Sparse Phasor Measurements},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez}
 }
 
 \begin{abstract}
-This supplement gives the switched predictor, bounded load-severity
-update and PMU terminal map used for recovery-aware attribution. It
-specifies the common reporting clock used in the two primary studies and
-the source screen used in the earlier development tests. The tables report
-attribution, restoration errors, unmatched alarms and exposure in normal
-operation for each study. Further analyses examine source separation at a
-supplied onset, the effect of discarding recovery uncertainty, and
-sensitivity to the measurement model. A separate four-family simulation
-compares conditional recovery predictions and generator pulse durations.
-A prospective section describes
-an adaptive extension. Its numerical checks use a separate small model.
+This supplement gives the confusion matrices and replication details
+for the seven-class blind comparison. Separate experiments investigate
+the physical components of the estimator, including the switched
+predictor, bounded load-severity update and PMU terminal map. Their
+tables specify the measurement model, source separation, alarms,
+normal exposure and reporting horizon for each experiment. The
+competition record and the different simulated plants provide
+separate tests of the underlying components.
 \end{abstract}
 \begin{keywords}
 phasor measurement units, sequential diagnosis, physical state continuity,
@@ -66,6 +63,7 @@ conditional filtering, reproducibility.
 \titlepgskip=-21pt
 \PSevenMakePreprintTitle
 \raggedbottom
+\input{supplement/seven_blind}
 \appendices
 
 \input{supplement/implemented_filter_details}
@@ -96,12 +94,12 @@ conditional filtering, reproducibility.
 \paragraph{Exposure convention for the ablation alarm rate.}
 The ablation table reports extras per event-hour with the complete
 120-s event record, including startup, as denominator. Its continuous exposure is
-$18\times120=2160$ s. The main article's confirmatory alarm-rate figure
-instead uses monitored exposure after the 12-s startup. Under that
+$18\times120=2160$ s. The separate two-family recovery experiment
+uses monitored exposure after the 12-s startup. Under that
 convention the ablation exposure would be $18\times108=1944$ s and each
 reported rate difference and interval bound would be multiplied by
-$120/108$. Counts, event matches and the stored table are unchanged;
-these two rate conventions must not be compared without this conversion.
+$120/108$. Rate comparisons between those experiments require this
+conversion.
 
 \input{supplement/appendix_single_state}
 \input{supplement/development_streams}

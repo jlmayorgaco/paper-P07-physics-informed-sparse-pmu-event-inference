@@ -13,32 +13,30 @@ mask and the clock trains in panels 5 and 6 are illustrative. Class 8
 depicts the definition of an unknown event.}
 \label{fig:reference-event-types}\end{figure*}
 
-The monitor receives one report at $t_k=k/30$ seconds. It must detect a
-new intervention, identify its family and asset, and recognize restoration.
-Physical onset, alarm time and diagnosis time are distinct. The source and
-switch times are available only for scoring. The monitor estimates the
-initial operating point and noise scale from the first 300 reports, which
-are assumed to precede any intervention. Monitoring begins at 12~s.
+Every report has a timestamp $t_k=k/30$~s. The output for an event
+is a class, a publication time and a site or pair of sites.
+Classes 1--4 denote a bus fault, a line opening, a generator torque pulse
+and a load change. Class~5 names a missing PMU, and class~7 names an
+available PMU reporting corrupted values. Class~6 requires a torque
+pulse and a missing PMU in the same episode. In normal operation the
+desired output is silence. Class~8 in Fig.~\ref{fig:reference-event-types}
+is the competition's unknown category and lies outside this test.
 
-The main experiment tests load changes and line openings.
-Figure~\ref{fig:reference-event-types} shows both alongside the other
-competition classes. The supplement studies two further settings.
-On the competition record, a network-based estimator attributes four
-physical event families and an integrity check flags missing or corrupted
-observations. In a four-family simulation, we test whether the PMUs can
-distinguish a second intervention from recovery after the first.
+For a single-component event, the deadline is 45 reports after onset.
+For a mixed event it starts at the earlier of the two component onsets.
+The physical source can be remote from the missing PMU. A pair of separate
+component alarms does not constitute an exact mixed diagnosis. Each
+publication can match at most one scheduled event. A late or incomplete
+diagnosis loses credit and unmatched declarations count as extras.
 
 \subsection{Switched Network Model}
 
-A load intervention scales its active and reactive setpoints by $1+a$,
-with unknown fractional change $a$. Opening a line removes its branch
-primitive from the network equations. The catalog in
-Table~\ref{tab:source-catalog} excludes islanding openings.
-An intervention history $h=(e,c,\tau,\kappa,\mathcal I)$ records the
-family $e$, asset $c$, onset $\tau$ and restoration $\kappa$, with
-$\kappa=\infty$ for a sustained event. A load history also specifies the
-interval $\mathcal I$ containing $a$. A line history has no severity
-parameter.
+A shunt changes the bus admittance, a line opening removes a branch
+stamp, and a torque pulse adds mechanical input at one machine.
+The load model changes the shunt at the selected bus in proportion
+to its base complex demand. The line catalog excludes islanding
+openings. An intervention can end well before the resulting rotor
+oscillation has decayed.
 
 For network mode $q$, differential states $x$ include the machines and
 their controls, algebraic variables $z$ include the bus voltages, $u$
@@ -66,7 +64,7 @@ admittance can produce a different terminal current after reclosure.
 % PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/narrative_topology.pdf}
-\caption{IEEE 39-bus single-line diagram: 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage PMUs. Orange branches and load arrows identify the nine line and nine load candidates; gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
+\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage PMUs. Orange branches and load arrows mark the nine line and nine load candidates in the separate two-family recovery study. Gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
 \label{fig:narrative-topology}\end{figure}
 
 The eight PMUs measure voltage at the buses marked in
@@ -83,23 +81,10 @@ excluded because its phase convention is only partially verified.
 
 \input{tables/generated/main_terminal_map}
 
-Let $\zeta_k=H_q(x_k,z_k,u_k)$ collect the selected electrical phasors.
-Phase history and instrument-filter memory $\eta_k$ enter each report
-through
-\begin{align}
- \eta_k&=F_M(\eta_{k-1},\zeta_k;\theta_M),\nonumber\\
- y_k&=G_M(\eta_k,\zeta_k;\theta_M)+b+\varepsilon_k ,
- \label{eq:narrative-measurement}
-\end{align}
-where $\theta_M$ specifies the measurement convention, $b$ is the
-observation offset and $\varepsilon_k$ is instrument noise. Bus frequency
-and its rate of change are derived from the voltage phase history.
-The resulting vector has 47 coordinates per report,
-\[
- y_k=\big(|V_A|_{\mathcal P},\angle V_A{}_{\mathcal P},
- |I_A|_{\mathcal P},\angle I_A{}_{\mathcal P\setminus\{39\}},
- f_{\mathcal P},\dot f_{\mathcal P}\big)_k .
-\]
-The simulator exports balanced phase-A phasors and constructs the other
-two phases by fixed angle shifts. Phase A therefore supplies all the
-independent phasor information in these records.
+At each site the seven-class experiment exports log voltage magnitude
+relative to the operating point, voltage-angle deviation, terminal
+current magnitude, current-angle deviation, and a report-availability
+bit. In particular, a voltage of zero in a missing packet is a storage
+convention. The availability bit determines whether it can enter the
+observation model. A corrupted packet remains available. Its location
+must be inferred from discrepancies in the measurements.

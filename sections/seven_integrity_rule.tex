@@ -1,0 +1,81 @@
+\subsection{Inferring a Generator Source During PMU Loss}
+When PMU $p$ disappears, the terminal identity is known from its
+availability bit. The generator bus remains unknown. Let $M_p$
+select the voltage and terminal-current coordinates that remain
+after removing that instrument. For a candidate machine $g$,
+onset $s$ and inertia multiplier $h$, we integrate
+\eqref{eq:seven-machine} and evaluate \eqref{eq:seven-network} at
+the reporting instants. Let $g_{gsh}$ denote the unit pulse response
+through the current report in log voltage magnitude, voltage angle
+and oriented current angle. Only $M_p g_{gsh}$ enters the comparison.
+The same coordinates are omitted throughout this short test, even
+if the PMU resumes reporting before publication.
+The seven available voltage PMUs remain informative even if the
+missing terminal would have been closest to the true generator.
+
+For each onset we subtract a common pre-event reference from the
+observed reports and use the same coordinates and working scales
+for every machine. With $r$ the resulting vector and $d$ the scaled
+and masked response, the log likelihood ratio at pulse magnitude $a$
+is $a d^\top r-a^2 d^\top d/2$. Let $B_{gsh}$ be its exponential
+integrated over $a\sim\mathcal U[0.7,1.3]$. At report $k$ we use
+the admissible onsets $\mathcal S_k$ and three inertia multipliers
+$\mathcal H=\{0.8,1,1.2\}$ to obtain
+\begin{equation}
+ E_g(k)=\frac{\sum_{s\in\mathcal S_k}\sum_{h\in\mathcal H}B_{gsh}}
+  {10|\mathcal S_k|\,|\mathcal H|},\qquad
+ p_g(k)=\frac{E_g(k)}{1+\sum_{j=1}^{10}E_j(k)} .
+ \label{eq:seven-masked}
+\end{equation}
+The unit term in the denominator is the evidence for quiet operation.
+This expression gives equal prior mass to quiet operation and to all
+torque sources combined. The terminal working scales are 0.001 in
+log magnitude and 0.001 radians in angle. They specify a working
+Gaussian likelihood, so the source probabilities depend on that noise
+model. In particular, a reconstructed value contributes no additional
+independent evidence about the missing terminal.
+
+The loss of a terminal has a direct interpretation in this model.
+Take two generator hypotheses at fixed onset, amplitude and inertia.
+Let $\mu_g$ and $\mu_j$ be their predicted trajectories, and
+$R_o$ the covariance on observed coordinates. With equal priors
+and shared Gaussian noise, the minimum pairwise error probability is
+\begin{equation}
+ P_{e,gj}=\Phi\!\left(-\tfrac12
+   \left\|R_o^{-1/2}M_p(\mu_g-\mu_j)\right\|_2\right).
+ \label{eq:seven-separation}
+\end{equation}
+Here $\Phi$ is the standard normal distribution function. If the
+two predicted responses coincide after removing PMU $p$, their
+best possible decision at that horizon is a tie. Additional reports
+can separate them when their swing trajectories diverge at the
+surviving terminals. Equation~\eqref{eq:seven-separation} applies to
+that pair of fixed hypotheses. The operational test in
+\eqref{eq:seven-masked} also accounts for the uncertain onset and
+amplitude.
+
+The first 12 reports of a candidate pulse can already depart from
+quiet operation while two candidate buses still fit almost equally
+well. In development an immediate posterior decision confused two
+generator pairs. The primary mixed-event decision waits at least
+24 reports after loss and charges this wait to its publication time.
+Every three reports it tests candidate onsets with 12--36 observations
+against a 45-report pre-event reference. A bus is declared when its
+conditional mass reaches 0.99 and $\log E_g$ exceeds
+$\log(30\,\times\,86400/0.01)$. This fixed evidence cutoff was
+tested on development controls. Its numerical value does not give an
+operational false-alarm guarantee.
+For a proposed generator event the monitor waits until at least nine
+reports after its estimated onset before publishing. This allows a loss
+within the specified eight-report association interval to enter the
+decision. If the flag changes, a mixed declaration competes with the
+missing-only interpretation until the conditional test completes.
+The latter is released at the first three-report tick more than
+36 reports after the loss. All waits count toward the same deadline.
+In the development record in Fig.~\ref{fig:problem-method},
+PMU~19 stopped sending observations three reports
+before the pulse at bus~30. PMU~22 recorded the ensuing angle rise.
+The monitor used all retained terminals and named both sites 0.80~s
+after the first missing report.
+
+\input{sections/seven_observation_rule}
