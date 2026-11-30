@@ -1,5 +1,6 @@
-\section{Prospective Test of the Recovery Check}
+\section{Prospective Tests of Recovery After a Declaration}
 \label{sec:recovery7-confirmation}
+\subsection{Testing the Declared Physical History}
 
 We froze the revised estimator after development and drew a new
 simulation seed. We retained the same PMUs, reserved catalog, event
@@ -46,13 +47,68 @@ was $-3$ to 0 extras per cohort. All four revised performance measures
 exceeded 0.96 and the count was below seven. The requirement of
 zero extras was not met.
 
-The three errors identify two limits of the recovery model.
+The three errors identified two limits of the estimator tested in
+this cohort.
 After a fault followed by a load pulse, the fit placed load removal
 one report late. The voltage fit passed, but a terminal-current
 angle at removal failed the fit check, leaving a spurious torque
 alarm. The other two errors followed correct mixed diagnoses.
 One proposed a fault while the PMU was still missing and published
 after its return. The other proposed a new torque after reporting
-had resumed. The joint detector identifies the missing terminal
-and the first torque source, but the dynamic history check does
-not propagate that mixed history through instrument restoration.
+had resumed. In both cases the joint detector had already identified
+the missing terminal and the torque source. Its history check ended
+at that diagnosis. These records motivated the two changes described
+in Section~\ref{sec:return7-method} and were excluded from the new
+comparison.
+
+\subsection{Testing Load Removal and Instrument Restoration}
+\label{sec:return7-comparison}
+We froze both readers and the scoring code before drawing a new
+simulation seed. The two readers processed the same 555 records,
+including 165 entirely quiet records. All 510 scheduled events
+counted toward detection, class and exact diagnosis, including any
+event for which the estimator remained silent. The primary question
+was whether the revised estimator could reach zero unmatched alarms
+and preserve all four point estimates relative to its immediate
+predecessor on these new streams.
+
+The primary schedule ends after a fault and load, or after the joint
+torque and PMU loss. Silencing all subsequent proposals in such
+records would therefore escape a detection penalty. To test this
+failure mode, we specified another 12 blocks before the freeze. Each
+block contributed two pairs, one per history. One member of each
+pair contained only recovery. Its partner used the identical noise
+and initial history, then added a fault, line opening, torque pulse
+or load change. The paired measurements were identical until this
+intervention. Both frozen readers had to find it from the raw PMUs
+within the same 45 reports. We scored these 48 records separately.
+
+\input{tables/generated/return7_primary}
+
+Both readers identified the class of 508/510 events and gave 506
+exact diagnoses (Table~\ref{tab:return7-paired}). The missed events
+and the two incorrect locations were generator pulses. The revised
+reader identified both sites in all 30 mixed events. Its only changes
+to the alarm ledger were two withdrawals after correctly diagnosed
+torque pulses at bus~32. For the loss of PMU~6, the predecessor
+declared another torque pulse at bus~39. For the loss of PMU~5, it
+declared a fault at bus~4. The returning measurements were consistent
+with the original torque in both cases. There was no subsequent
+proposal after a fault and load on this draw. The load-removal change
+therefore accounts for neither withdrawal. Across the 15 blocks the
+paired 95\% interval was $[-5,0]$ for the change in unmatched alarms
+and $[0,0.0029]$ for the change in macro-F1. The two confirmation
+calls added 15.6 and 10.8 seconds of computation during parallel
+replay. Both calls took longer to compute than the 1.5-s
+measurement horizon.
+
+The additional intervention test gave a different absolute alarm
+count. On its 24 recovery controls the count fell from three to
+zero. When a new disturbance was injected, both readers located
+12/12 following a fault and load, and 11/12 following a mixed
+event. Both missed a second torque at bus~35 following a pulse at
+bus~32 with loss of PMU~5. Across the 24 intervention streams,
+unmatched alarms fell from eight to six. Five of the six followed
+histories containing a mixed event. Thus the change accounted for
+ordinary instrument restoration in these controls, while a genuine
+later disturbance could still produce redundant declarations.

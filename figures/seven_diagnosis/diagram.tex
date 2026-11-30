@@ -42,6 +42,12 @@
   \addplot[draw=orange,line width=.85pt,densely dashed] table[x=time,y=affected,col sep=comma]{trace.csv};
   \addplot[only marks,mark=*,mark size=1.6pt,color=ink] coordinates {(\FigCall,\FigCallY)};
   \node[anchor=south east,font=\sffamily\fontsize{6.2}{7}\selectfont,fill=white,inner sep=1pt] at (axis cs:\FigCall,\FigCallY) {declaration};
+  \addplot[only marks,mark=square*,mark size=1.5pt,color=orange]
+      table[x=time,y=affected,col sep=comma,
+            restrict x to domain=0.79999:0.80001]{trace.csv};
+  \draw[orange,thin] (axis cs:\FigGapEnd,0.53)--(axis cs:0.98,0.22);
+  \node[anchor=west,font=\sffamily\fontsize{6.2}{7}\selectfont,text=orange,
+        fill=white,inner sep=1pt] at (axis cs:0.98,0.22) {first report back};
 \end{axis}
 \node[tinyinfo] at (16,46.7) {Time from torque onset (s)};
 \draw[draw=blue,line width=1pt] (0,41)--(5,41);

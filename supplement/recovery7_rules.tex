@@ -49,3 +49,81 @@ In that situation the weighted reader requires corroboration from
 the physical reader before issuing a new joint alarm.
 
 \input{tables/generated/recovery7_confusion}
+
+\section*{Fitting the Load Removal Report}
+
+Suppose the monitor has already published a fault followed by a
+load change. Let $a$ be the published load-onset estimate and let $k$
+be the publication report of the next physical proposal. We enumerate
+$c=a+1,\ldots,k+1$. The last value leaves the load active throughout
+the observed prefix. For each candidate, the model switches from the
+faulted to the restored network at the fitted fault clearance,
+applies the load at $a$, and removes it at $c$. The state at the end
+of each segment initializes the next one.
+
+For fixed $c$ we use bounded nonlinear least squares to fit
+the inertia and damping multipliers, fault strength, governor time
+constant, droop and load amplitude. The starting point
+comes from the fault response before the load was applied. A
+preliminary residual calculation determines the order in which
+removal reports are tried. The search stops when one fitted history
+passes both the simultaneous coordinate check and the recent-voltage
+energy check. It reports that the known events suffice to explain
+the measurements through $k$. A failed fit leaves the proposed alarm
+in place. The resulting removal time is a witness that a physically
+feasible history exists. Several removal times may pass the same
+checks. All eight PMUs must be available for this
+post-fault load check.
+
+We tested this check on 12 pairs of new development trajectories.
+Each pair shared a fault, a finite load change and the same noise.
+Only one member had a subsequent generator pulse. With the preceding
+fault and load supplied, the check recovered the injected removal
+report in all 12 recovery controls and retained the proposed generator
+in all 12 interventions. Truncating every stream at publication gave
+the same 24 decisions as full-record replay. On the earlier blind
+record that motivated the change, the feasible fit removed the load
+at report 278 instead of 279 and accounted for the current at removal.
+This last record was available during development.
+
+\section*{Tracking a Torque Pulse Through PMU Restoration}
+
+After a joint declaration, the loss and return of the instrument
+change the observation rows at their actual reporting times. The
+machine equations continue to use the declared generator bus. At
+publication $k$ the estimator fits two histories on identical PMU
+coordinates. History $H_0$ contains only the first torque pulse.
+History $H_1$ also includes the physical change and site named by the
+new proposal. The state is continuous at application, removal and
+instrument restoration in both histories. A restored channel must
+supply at least one report before this confirmation can suppress an
+alarm.
+
+We rank candidate onset and duration pairs using a linear approximation
+in pulse amplitude, then integrate the nonlinear dynamics for the
+retained candidates and fit the parameters by bounded least squares
+with weak calibration penalties. The first torque onset is searched
+within six reports of its declared estimate. Pulse durations range
+from one to 60 reports, truncated at publication. If the first fits
+fail, we allow up to two further searches. Each search fixes the
+best fitted physical parameters, ranks the integer timing pairs
+again, and refits the parameters around the new minima. This allows
+the inferred time of removal to change when the inferred governor
+response changes. The reported data-fit cost is
+$S_h=\sum_{t\le k}\|r_t\|^2$, evaluated at those fitted parameters.
+The prior history must pass both residual checks on the available
+coordinates. We keep the later alarm if the prior history fails
+either check or if the tested alternative improves $S_0-S_1$ by
+at least $2\log(1000)$. This margin is a working likelihood-score
+threshold. Discrete screening and local fits mean that it does not
+give posterior odds for a second event.
+
+For development we supplied the confirmation stage with a correct
+joint diagnosis. Four simulated torque and dropout histories used
+first-pulse durations of 30, 37, 42 and 53 reports. For each history
+we compared recovery with a new fault and, in a second pair, with a
+new torque. The confirmation rejected the extra proposal in all
+eight recovery controls and retained it in all eight interventions.
+The eight pairs share four underlying histories. These counts
+condition on an available proposal and the correct preceding
+diagnosis.

@@ -3,15 +3,16 @@
 
 An availability flag tells the operator which PMU disappeared.
 The surviving voltage and current measurements also carry information
-about which generator changed mechanical power. On the second blind
-cohort, the revised estimator identified both sites in all 30 mixed
-events. With revised fault localization, integrity inference and
-history confirmation, joint class and location accuracy rose from
-496/510 to 503/510 while preserving 508/510 timely
-detections. Three unmatched declarations remained, the same number
-as for the trees. Two followed a correctly diagnosed torque pulse
-and PMU dropout. Predicting the motion through the instrument's return
-is therefore as important as identifying the initial loss. Extending
+about which generator changed mechanical power. Following that
+generator through PMU restoration eliminated two redundant alarms
+on the final seven-class cohort. Both readers located the disturbance
+and instrument in all 30 mixed cases. Across seven classes, 506 of
+510 events received the correct class and location within 1.5~s of
+measurement time. When we introduced another disturbance after the
+original history, both readers located 23 of 24. The revised reader
+still issued six unmatched alarms on those streams. Distinguishing a
+third physical change from the subsequent recovery remains an open
+problem, as does executing the nonlinear fits in real time. Extending
 this result to operating data requires independent measurements with
 uncertain operating points, timing errors and unflagged data loss.
 

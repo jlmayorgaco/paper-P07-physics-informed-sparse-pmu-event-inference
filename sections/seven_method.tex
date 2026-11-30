@@ -167,3 +167,39 @@ model check. The convex electrical fit in
 \eqref{eq:recovery-source-profile} has a global solution, while the
 nonlinear history fit and the resulting alarm sequence have no such
 optimality guarantee.
+
+\subsection{Load Removal and the First Reports From a Returning PMU}
+\label{sec:return7-method}
+Two changes can produce a sharp residual without a new disturbance.
+Removing a load changes the network admittance in a single report.
+Restoring a PMU changes which terminals the estimator can see. These
+changes enter different sides of the measurement equation. For an
+accepted history $\mathcal H$, let $c$ denote its unknown removal
+report, $\theta$ its physical parameters and $M_t$ the coordinates
+available at report $t$. The standardized residual is
+\begin{equation}
+ r_t(c,\theta)=W_t M_t\bigl[y_t-
+       \hat y_t(\mathcal H,c,\theta)\bigr].
+ \label{eq:return7-residual}
+\end{equation}
+Here $y_t$ contains voltage log magnitudes, voltage angles and
+calibrated branch-current angles. Angular differences wrap to
+the principal interval. $W_t$ scales each retained coordinate.
+The predicted phasors come from \eqref{eq:seven-network} and
+\eqref{eq:seven-machine}.
+
+After a fault and a declared load change, we let the load stamp
+disappear at a candidate report $c$ and propagate the rotor state
+across that change. For each tested $c$ the physical parameters
+can move with it. This matters when two adjacent removal times give
+similar voltage trajectories but different terminal currents. The
+load may also remain connected through the current report. After
+a joint torque and dropout declaration, the machine state continues
+to evolve while its source and the missing instrument retain their
+declared identities. The measurement operator $M_t$ omits the
+missing terminal during the gap and restores its rows on its first
+valid report. Both the surviving and returning terminals then
+constrain the same torque history. A later physical declaration
+is reconsidered using only reports through its original publication
+time. The numerical tests for the two histories are given in the
+supplement.

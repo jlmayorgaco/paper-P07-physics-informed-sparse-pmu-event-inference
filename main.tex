@@ -41,20 +41,21 @@ current from the network admittance and generator dynamics. During
 a dropout it compares candidate torque sources using only the
 surviving terminals. After a fault or line opening it propagates the
 machine state through clearance. We tested seven classes on a
-reduced IEEE 39-bus plant with eight PMUs. In the first blind
-cohort the estimator issued 15 unmatched alarms, mostly on
-trajectories containing a fault. We revised the estimator to test
-whether the declared disturbances already explain the measured motion.
-A second blind cohort contained 510 events in 555 new streams.
-By 1.5~s both versions detected and correctly classified 508 events.
-The revision increased exact diagnoses from 496 to 503 and reduced
-unmatched alarms from four to three. It attained macro-F1 0.9958
-and located both sites in all 30 mixed events. Refitted extremely
-randomized trees gave 320 exact diagnoses, macro-F1 0.8102 and three
-unmatched alarms on the same streams. The revised estimator met the
-seven-alarm budget but missed the prespecified zero-alarm target.
-Both cohorts use the same known topology and operating point,
-flagged dropouts and a local amplitude-bias model.
+  reduced IEEE 39-bus plant with eight PMUs. A recovery check fits
+  the time of load removal and follows a generator pulse through
+  instrument restoration. In a new blind comparison on 555 streams,
+  this check reduced unmatched alarms from two to zero. By 1.5~s of
+  measurement time both estimators had correctly classified 508 of
+  510 events and located 506, including both sites in all 30 mixed
+  events. Macro-F1 increased from 0.9976 to 0.9988. In a separate
+  paired test, both estimators located 23 of 24 disturbances introduced
+  after the initial history. The revised estimator issued six
+  unmatched alarms across those 24 streams. On an earlier blind
+  cohort, the preceding physics estimator gave 503 exact diagnoses
+  versus 320 for refitted extremely randomized trees. These tests
+  use a known topology and operating point, flagged dropouts and
+  local amplitude bias. The nonlinear confirmation exceeded the
+  wall-clock deadline in replay.
 \end{abstract}
 
 \begin{keywords}
