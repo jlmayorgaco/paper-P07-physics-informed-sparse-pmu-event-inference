@@ -139,8 +139,11 @@ We matched declarations by time alone and then checked class and
 location. A declaration returned after the deadline remained unmatched
 unless it qualified for a different event under the same temporal rule.
 
+\input{tables/generated/succ7_clock_table}
+
 In measurement time the two readers detected all 510 primary events
-and gave the same 508 exact diagnoses (macro-F1 0.9958). In both
+and gave the same 508 exact diagnoses (Table~\ref{tab:succ7-clock}).
+Macro-F1 was 0.9958 for each reader. In both
 governor settings of one block, a load at bus~16 was called a fault at
 bus~24. Each reader also declared one unmatched fault after a mixed
 event. In the paired challenge, the revised reader detected all 24
@@ -171,3 +174,17 @@ the measured onset-to-return times were 16.72 and 6.58~s. Earlier
 availability of the identifying measurements alone would not remove
 this cost. Measured on the same workstation, the preceding reader
 issued 73 unmatched declarations across these 48 streams.
+
+In the full seven-class replay, each reader processed the same 555
+streams on an Intel Core Ultra~9 185H. Four independent processes
+each used one logical CPU, with the readers tested in separate passes.
+The revision delivered 498 timely detections and 496 exact diagnoses
+among 510 events, compared with 357 timely detections and 357 exact
+diagnoses for the predecessor. Macro-F1 rose from 0.5744 to 0.9778.
+The paired 95\% block-bootstrap interval for the difference was
+$[0.3732,0.4290]$ on this workstation. The revised reader's 13
+unmatched alarms comprised nine correct torque calls and three correct
+load calls delivered late, plus one redundant fault call. No alarm
+was emitted on any of the 165 wholly quiet streams. The primary
+schedule tests all seven classes. Only the paired challenge requires
+another intervention after the full fault--load or mixed history.
