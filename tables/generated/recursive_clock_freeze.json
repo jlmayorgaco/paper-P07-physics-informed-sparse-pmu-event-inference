@@ -1,0 +1,74 @@
+{
+  "frozen_utc": "2026-11-30T23:36:51.502270+00:00",
+  "freeze_sha256": "022aa6f59dfe7ba0ee3af4b224e3d3117720884246ffdc1f4d9b068e0369c484",
+  "readers": {
+    "baseline": "1e9851e1961feffb6f2f57159629dbd0237c03c36423b554068672812e714515",
+    "revised": "33f361a8a5b4ec105d11556095fbb9acde18b3ff5ad82ed47668a809526bc927"
+  },
+  "revised_model_files": {
+    "src/fast7_model.py": "33f361a8a5b4ec105d11556095fbb9acde18b3ff5ad82ed47668a809526bc927",
+    "src/fast7_filter.py": "3262ef99b9433b7af6b95b5d547871b5f96c35e693d816a6dc63e72b6f6cbd15",
+    "src/fast7_second.py": "6812b934358a57af0e55bdfd7325b3ad8c29ed64c4726c36601ad0d9e19a2789"
+  },
+  "instrumented_inputs": 90,
+  "protocol_sha256": "09062a183e19e8de80d9942a83ec846009952fe0c03c0d385a505a030aa0ef0c",
+  "protocol": {
+    "schema": 1,
+    "title": "Paired revised-versus-previous Succ7 causal replay",
+    "readers": {
+      "previous": "src/succ7_estimator.py and frozen source closure",
+      "revised": "src/fast7_model.py and frozen source closure"
+    },
+    "panels": {
+      "primary": {
+        "records": 555,
+        "blocks": 15,
+        "event_slots": 510,
+        "quiet_records": 165
+      },
+      "challenge": {
+        "records": 48,
+        "blocks": 12,
+        "pairs": 24,
+        "later_interventions": 24
+      }
+    },
+    "clock": {
+      "rate_hz": 30,
+      "arrival": "report k arrives at k/30 seconds; report 0 at t=0",
+      "stream_span": "(N-1)/30 seconds; no fictitious final period",
+      "reader": "one estimator per stream; chronological raw prefixes; coalesce during compute; no report dropped",
+      "causality": "reader gets an owned copy of the available prefix; no memmap/base chain or truth/design object is reachable through model input",
+      "publication": "count alarms only after a completed call returns; immutable identities; finish all reports; never inspect a future sample",
+      "actual_publication": "unrounded wall-clock completion time of first call emitting each alarm"
+    },
+    "matching": "Official greedy event-first onset assignment; detected index 0..45 after truth onset and FLOAT publication in [detected/30, onset/30+1.5]. Code/source/PMU evaluated after matching.",
+    "acceptance_criteria": {
+      "primary_required": "On the same 555-record cohort, revised must be nondecreasing vs previous and individually at least 0.96 in detection fraction, seven-class macro-F1, family fraction, and joint exact-source fraction. For every class, revised family F1 and joint exact-source fraction must not be lower than previous.",
+      "challenge_required": "On the 24 intervention rows, revised must exactly identify all 24 later events; revised must have zero unmatched alarms across all 48 paired challenge rows. Previous-reader challenge results are reported as comparator diagnostics and do not gate revised.",
+      "optional_primary_strict_extension": "Separately report whether revised has zero total extras and zero quiet-record extras on primary; this stricter extension does not alter the required aggregate/per-class or challenge gates.",
+      "per_class_reporting": "For every reader and panel report per-class F1, detection/family/exact/joint numerators over event totals, and extras by predicted code."
+    },
+    "resources": {
+      "workers": 4,
+      "threads_per_worker": 1,
+      "passes": "readers run in isolated sequential passes on the same computer",
+      "affinity": "each process pinned to one available logical CPU, selected deterministically from frozen affinity",
+      "checkpoints": "atomic per-row ledger; resume only if reader, data, and protocol hashes match"
+    },
+    "blinding": "Freeze both complete reader closures, protocol, simulator/generators, clock adapter, scorer, and environment before the single primary seed draw and freeze-derived challenge seed. Give model workers only raw PMU data and row indexes. Seal both raw-only prediction ledgers before opening truth.",
+    "metrics": [
+      "per-call wall runtime",
+      "per-record wall time",
+      "effective report rate",
+      "max coalesced backlog",
+      "truth-onset-to-emission latency",
+      "paired events/detected/family/exact joint/macro-F1/extras using FLOAT emission wall time",
+      "unresolved/late ledger",
+      "worker CPU and sampled peak RSS"
+    ],
+    "limitation": "Batch-prefix replay is causal but may recompute history; it is not native streaming evidence."
+  },
+  "archive_sha256": "23240ac0dd486458a9c0099461d7af152176c269f7eedee657184816b3415cd2",
+  "seed_manifest_sha256": "f236a3397f4a90a8b4c2a0fe91fec67a219bb84ee6851b2d72017327ef2304e7"
+}
