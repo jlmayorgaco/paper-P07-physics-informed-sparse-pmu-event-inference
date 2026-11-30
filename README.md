@@ -2,6 +2,8 @@
 
 This repository contains the IEEE Access article, its supplement, the bibliography, and the assets needed to compile them. The default branch is `main`.
 
+The successive-event comparison replays two frozen physics estimators. The [primary event ledger](tables/generated/succ7_declarations.csv) covers seven classes on 555 trajectories. The [paired challenge ledger](tables/generated/succ7_challenge_declarations.csv) identifies the earlier events, later intervention and unmatched alarms for each reader. In these files, `baseline` denotes the preceding physics estimator and `candidate` the revision that tests for another mechanical input. The [measurement-time evidence](tables/generated/succ7_evidence.json) gives the freeze and stream hashes. The [timing breakdown](tables/generated/succ7_later_timing.csv) separates the evidence window, queue and processing time for the exact later diagnoses.
+
 The main comparison tests seven event classes using eight PMUs on the simulated IEEE 39-bus network. For simultaneous generator torque and PMU loss, one declaration must identify both the generator bus and the missing instrument within 1.5 seconds. The [blind results and confusion matrices](tables/generated/seven_class_evidence.json) and [paired block counts](tables/generated/seven_class_blocks.csv) accompany the tables in the article. [Figure 1](figures/generated/seven_diagnosis.pdf) includes a measured trace from a development simulation. Its [editable diagram](figures/seven_diagnosis/diagram.tex) and [source trace](figures/seven_diagnosis/trace.csv) are included. Run pdfLaTeX on `diagram.tex` from its own directory to rebuild the vector artwork.
 
 In the first cohort's `seven_class` files, `candidate` designates MET_BAYES_GRAFO and `baseline` designates the refitted ExtraTrees reference. The [declaration ledger](tables/generated/seven_class_declarations.csv) gives the class, bus or PMU, detection and publication report for every match, miss and unmatched alarm. A report is 1/30 s.
@@ -22,6 +24,6 @@ The [history-bank noise pilot](tables/generated/pmu_history_noise_counts.csv) gi
 
 In Overleaf, set the compiler to pdfLaTeX and the main document to `main.tex`. Select `supplement.tex` as the main document to compile the supplement. For a local build, run pdfLaTeX, BibTeX, and two more pdfLaTeX passes for each document.
 
-The fixed figures and their verification files follow the [protected figure instructions](docs/PROTECTED_FIGURES.md). Earlier repository contents remain available in Git history.
+The method overview has an [editable TikZ source](figures/method_overview/overview.tex) and a [standalone vector PDF](figures/generated/method_overview.pdf). Its lower panel uses the report indices from an opened development trajectory. The fixed figures and their verification files follow the [protected figure instructions](docs/PROTECTED_FIGURES.md). Earlier repository contents remain available in Git history.
 
 Use `src/` for local research code. Git ignores this directory, so its contents stay off Overleaf. Build the manuscript from the tracked LaTeX sources.

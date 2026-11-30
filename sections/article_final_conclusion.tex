@@ -1,20 +1,22 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-An availability flag tells the operator which PMU disappeared.
-The surviving voltage and current measurements also carry information
-about which generator changed mechanical power. Following that
-generator through PMU restoration eliminated two redundant alarms
-on the final seven-class cohort. Both readers located the disturbance
-and instrument in all 30 mixed cases. Across seven classes, 506 of
-510 events received the correct class and location within 1.5~s of
-measurement time. When we introduced another disturbance after the
-original history, both readers located 23 of 24. The revised reader
-still issued six unmatched alarms on those streams. Distinguishing a
-third physical change from the subsequent recovery remains an open
-problem, as does executing the nonlinear fits in real time. Extending
-this result to operating data requires independent measurements with
-uncertain operating points, timing errors and unflagged data loss.
+An availability flag identifies the silent PMU. The surviving voltage
+and current measurements can also identify the machine that changed
+mechanical power. The distinction matters twice: when the PMU drops
+out and when its return coincides with recovery from the first pulse.
+Comparing the removal of that pulse against a new input recovered an
+additional generator event in the prospective test. Both readers
+located 508 of 510 primary events in measurement time. The revised
+reader gave 23 exact diagnoses in 24 later interventions and emitted
+three unmatched alarms across the 48 paired streams. One was a false
+generator call in a recovery-only control. Both readers misclassified
+a load at bus~27 as a fault at bus~39. With elapsed time charged to the
+same deadline, just one of the 24 later diagnoses arrived in time.
+The nonlinear confirmation must be accelerated to make successive-event
+diagnosis operational at 1.5~s. Extending these results to operating data requires
+independent measurements with uncertain operating points, timing
+errors and unflagged data loss.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{P07 manuscript repository}

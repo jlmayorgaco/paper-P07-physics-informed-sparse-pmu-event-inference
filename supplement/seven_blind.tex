@@ -37,3 +37,26 @@ Joint location & 27.84 & 39.61 \\
 Unmatched alarms & -3.00 & 25.00 \\
 \bottomrule\end{tabular}\end{table}
 \FloatBarrier
+\subsection{Numerical Specification of the Second-Torque Test}
+The local generator comparison uses 14 reports before each trial onset.
+It stacks voltage log magnitude and angle at the eight PMUs and seven
+calibrated terminal-current angles. A channel must be available throughout
+the fit window. We use either all eight terminals or the seven that
+remain when the instrument named in the mixed declaration is unavailable.
+Voltage coordinates are scaled by $10^{-3}$ and current angles by their
+calibrated standard deviations. A centered difference with step
+$10^{-4}$ gives the 30 initial-state sensitivity columns. We augment
+these with degree-two channel trends and the first generator's step
+response. After normalizing the column lengths we retain left singular
+vectors with singular value greater than $10^{-8}$ times the largest.
+
+Amplitudes are expressed relative to a $0.1$~p.u. mechanical input.
+The removal amplitude ranges from 0 to 1.8, and the new positive
+amplitude from 0.4 to 1.65. At both 16 and 22 reports the same machine
+must win with a profile log likelihood improvement greater than 36.
+At 22 reports its advantage over the next machine must exceed $\log 30$.
+The squared residual divided by the number of retained observations
+minus the nuisance rank and two fitted amplitudes must be at most 1.65.
+The onset must maximize the score over five consecutive trial onsets
+centered at that report. These overlapping tests reuse measurements;
+their likelihood ratios are never multiplied.

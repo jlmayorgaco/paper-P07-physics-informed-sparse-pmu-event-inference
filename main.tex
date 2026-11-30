@@ -40,22 +40,21 @@ integrity monitor with an estimator that predicts voltage and branch
 current from the network admittance and generator dynamics. During
 a dropout it compares candidate torque sources using only the
 surviving terminals. After a fault or line opening it propagates the
-machine state through clearance. We tested seven classes on a
-  reduced IEEE 39-bus plant with eight PMUs. A recovery check fits
-  the time of load removal and follows a generator pulse through
-  instrument restoration. In a new blind comparison on 555 streams,
-  this check reduced unmatched alarms from two to zero. By 1.5~s of
-  measurement time both estimators had correctly classified 508 of
-  510 events and located 506, including both sites in all 30 mixed
-  events. Macro-F1 increased from 0.9976 to 0.9988. In a separate
-  paired test, both estimators located 23 of 24 disturbances introduced
-  after the initial history. The revised estimator issued six
-  unmatched alarms across those 24 streams. On an earlier blind
-  cohort, the preceding physics estimator gave 503 exact diagnoses
-  versus 320 for refitted extremely randomized trees. These tests
-  use a known topology and operating point, flagged dropouts and
-  local amplitude bias. The nonlinear confirmation exceeded the
-  wall-clock deadline in replay.
+machine state through clearance. To detect a second generator pulse,
+we compare a change in mechanical input at each machine with the
+removal of the first input. The two hypotheses share the same
+available PMUs and initial-state uncertainty. On a reduced IEEE
+39-bus plant with eight PMUs, a blind test covered seven physical,
+instrument and mixed classes. Within 1.5~s of measurement time the
+revised estimator detected all 510 events, classified and located
+508, and issued one unmatched alarm, equaling its predecessor
+(macro-F1 0.9958). In 24 additional pairs of recovery and intervention
+streams, the revision located 23 of 24 later disturbances and issued
+three unmatched alarms, compared with 22 and five for the predecessor.
+Only one of the 24 later diagnoses met the 1.5-s deadline when reports
+arrived at 30~Hz and computation counted toward publication. These
+simulations assume a known topology and operating
+point, flagged dropouts and local measurement bias.
 \end{abstract}
 
 \begin{keywords}

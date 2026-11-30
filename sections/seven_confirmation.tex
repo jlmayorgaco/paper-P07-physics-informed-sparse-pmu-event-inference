@@ -112,3 +112,62 @@ unmatched alarms fell from eight to six. Five of the six followed
 histories containing a mixed event. Thus the change accounted for
 ordinary instrument restoration in these controls, while a genuine
 later disturbance could still produce redundant declarations.
+
+\subsection{Prospective Test of Successive Events and Publication Delay}
+\label{sec:succ7-clock}
+We treated the missed pulse at bus~35 and the six unmatched alarms
+as development cases for the extension in \eqref{eq:succ7-profile}.
+We froze both readers, the simulation protocol and the timing driver
+before generating new measurements. Each reader received the same
+555 seven-class streams and the same 24 new pairs. The latter have
+six later interventions from each physical family. Each intervention
+has a recovery-only control with identical reports up to its onset.
+We scored the later intervention separately from the preceding
+diagnoses. An unmatched alarm anywhere in either member of a pair
+counts as an extra.
+
+Two deadlines answer different questions. Measurement time asks
+whether the necessary evidence is present within 45 reports.
+Elapsed time asks whether an operator would have received the
+diagnosis by then. For the latter test, report $k$ became available
+at $k/30$ seconds from the start of each stream. The reader could
+process only reports already available. Reports arriving during a
+calculation remained in the queue. The first returned declaration
+was final, and its delivery time included the wait for reports,
+processing and backlog. Model initialization preceded acquisition.
+We matched declarations by time alone and then checked class and
+location. A declaration returned after the deadline remained unmatched
+unless it qualified for a different event under the same temporal rule.
+
+In measurement time the two readers detected all 510 primary events
+and gave the same 508 exact diagnoses (macro-F1 0.9958). In both
+governor settings of one block, a load at bus~16 was called a fault at
+bus~24. Each reader also declared one unmatched fault after a mixed
+event. In the paired challenge, the revised reader detected all 24
+later events and located 23, compared with 23 detections and 22 exact
+diagnoses for the preceding reader. Both classified the load at
+bus~27 as a fault at bus~39. The revised reader recovered an additional
+torque pulse at bus~38 and located both later bus~35 pulses. Both
+readers gave 70 exact diagnoses for the 72 preceding events.
+
+Unmatched alarms fell from five to three across the 48 challenge
+streams. Two followed real interventions. The third was a torque
+declaration at bus~32 in a recovery-only control, produced by the new
+local test. Across the 12 paired blocks, the 95\% bootstrap interval
+for the change in extra alarms was $[-6,2]$ alarms. Thus the
+observed gain of one exact diagnosis came with fewer total alarms on
+this draw, but with an additional alarm in a previously quiet
+recovery control.
+
+The elapsed-time replay changed the operational conclusion. The revised
+reader delivered one exact later diagnosis within 1.5~s, a torque
+pulse at bus~38 delivered in 0.87~s. The preceding reader delivered
+none. Of the revised reader's 26 unmatched declarations, 22 had the
+correct class and site for a later intervention but missed its deadline.
+The two bus~35 pulses illustrate where the time went. Their decisions
+used 1.17 and 0.53~s of measurements, respectively. The calls that
+returned those decisions took another 15.51 and 5.97~s to execute;
+the measured onset-to-return times were 16.72 and 6.58~s. Earlier
+availability of the identifying measurements alone would not remove
+this cost. Measured on the same workstation, the preceding reader
+issued 73 unmatched declarations across these 48 streams.

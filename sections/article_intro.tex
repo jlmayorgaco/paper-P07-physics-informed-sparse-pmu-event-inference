@@ -30,7 +30,9 @@ A torque pulse changes rotor motion even though the network admittance
 is unchanged. A lost report instead removes an observation at one PMU.
 Evidence for either type of change can remain after the other begins.
 Figure~\ref{fig:problem-method} shows why a single diagnosis can require
-both a machine bus and an instrument identifier.
+both a machine bus and an instrument identifier. Figure~\ref{fig:method-overview}
+follows these two decisions from the arriving report to the operator's
+display, including the case in which a second machine changes power.
 
 We test that distinction in a blind, continuous-stream comparison
 against refitted extremely randomized trees. Both methods receive the

@@ -29,9 +29,12 @@ values left the earlier filter with
 plants. Independent PMU noise could also prevent that filter from
 passing its startup test. These results make the distinction between
 a reported dropout and an undetected instrument error consequential.
-The 1.5-s limit throughout the seven-class comparison is measured in
-PMU timestamps. Processor latency for a deployed implementation
-requires a separate timing study. Even a cohort with no alarms in
+The PMU-time scores charge the evidence window against the 1.5-s
+deadline. The elapsed-time comparison in
+Section~\ref{sec:succ7-clock} also charges the processing time of our
+implementation on the test workstation. Delays between instruments
+and a control center would consume part of the same budget.
+Even a cohort with no alarms in
 entirely quiet records gives little information about rare errors
 during recovery. Reporting unmatched alarms over the complete stream
 includes those errors in the false-alarm count.
