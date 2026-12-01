@@ -1,0 +1,163 @@
+{
+  "qualification": {
+    "study": "qualification",
+    "closure_sha256": "3a7002cdf537135120c5a0120c1f106fbe4903a5678901f082dbf4e5ddf4bf4b",
+    "methods": {
+      "trees": [
+        "seven_trees",
+        "build"
+      ],
+      "v1": [
+        "fast7_model",
+        "build"
+      ],
+      "v2": [
+        "bayes_v2.estimator",
+        "build"
+      ]
+    },
+    "blocks": 1,
+    "records": 18,
+    "events": 17,
+    "quiet_records": 5,
+    "hz": 30,
+    "deadline_s": 1.5,
+    "logical_cpus": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "metrics": "detection, correct family and joint correct site over all events; seven-class macro-F1 includes extras",
+    "success": "each metric >=0.96 and <=7 extras in each plant; no pooling",
+    "versions": {
+      "andes": "2.0.0",
+      "numba": "0.65.0",
+      "numpy": "2.3.5",
+      "psutil": "7.2.2",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "torch": "2.10.0"
+    },
+    "protocol_sha256": "513e20ce37399d30fab8f31dddeeaae5f8da99cbe6c5efa97554bb33ee9649bf",
+    "freeze_file_sha256": "707fd435143c7ab12faf0accb42d4f26995a2a124e7b9735d4c8706c308f2419",
+    "freeze_file_mtime_utc": "2026-12-01T15:47:13.707106+00:00",
+    "draw_file_sha256": "f54d38fcdb5c386ca7259d5d3fca01df26aa5c648fe190543d13fafafadc29eb",
+    "draw_file_mtime_utc": "2026-12-01T15:47:14.632563+00:00",
+    "conditions": {
+      "reduced": "fixed operating point; randomized droop and governor time constant",
+      "andes": "randomized equilibrium demand scaling from 0.94 to 1.06; native governor parameters fixed"
+    },
+    "reader_file_sha256": {
+      "estimator.py": "e01ab90f649dd5a5b805c1909e0eb9639b09e32a1d93cdf45d14cc2b3abc64d5",
+      "fast7_model.py": "33f361a8a5b4ec105d11556095fbb9acde18b3ff5ad82ed47668a809526bc927",
+      "seven_trees.py": "2658ca852e906bf6c5cf56fa2f2a5469b4086f33efe72f380a6ef5eaea6639b5"
+    },
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "deadline_origin": "scheduled onset; charge from onset to actual callback return",
+    "evidence_archive_sha256": "102a9cbc1e8312db20d71d90847336f11ba8ec0d1a9d00c2749a5dcc7478c02d",
+    "panels": {
+      "reduced": {
+        "sha256": {
+          "pmu.npy": "db4e19d916601faec552aa51cdaa2c0f9c42ba204aee81c85dcf1538650703a5",
+          "source_pmu.npy": "9b5df24b3e4dd1e025f81e09958d7a39778f347630e59f0e6c6e0c0bf8abf1b0",
+          "design.json": "6eb4aee909eae756c2a55559c4c5633cfb02cc65c68e739647469af27e17c722"
+        },
+        "predictions": {
+          "trees": "f7c5ba10d08b2238dc9cd3bc8c4d5c8284fb731886b8111e908e0e5fdee8573a",
+          "v1": "5c8805d62dd8c749854cce52a3e5e91d8cf1aebf2bd4eca8222ae9050cc4bc2c",
+          "v2": "2a99de9f6dcb6f249aed4817b99f2e6ab9ce19c3b6667f3919ac8f8bae083789"
+        }
+      },
+      "andes": {
+        "sha256": {
+          "pmu.npy": "fedf0d09fe7ed851602d1bf68bddaeac20df5d6fee134996f0a4e3f9b67d7402",
+          "source_pmu.npy": "bee1a2ba4922bd724f2a6f0eb02966c3db979dd8617faf5595bd28a516b11bbc",
+          "design.json": "f57656a7b08ca32db79a170b1ddf022688e978e18df9e5dcdd76759f27a14c0a"
+        },
+        "predictions": {
+          "trees": "57e8ad37ac84ed8e3b871cfbd5847c71cf731bd78349fb3d40239cf567db0053",
+          "v1": "1fe791f3cc8e8bfb6e13a152a40abfaf3b3999c89dded0548042ce25ce9c0aed",
+          "v2": "7859781a6efee4c330446261e126940c85409fe865eb69b09c20008642ea26aa"
+        }
+      }
+    }
+  },
+  "primary": {
+    "study": "primary",
+    "closure_sha256": "aeb554577e84fb14316ecb1889491a1d0dc910f4f75553ef4a3234d8620687f7",
+    "methods": {
+      "ekf_glr": [
+        "bayes_v2.baselines",
+        "build_ekf_glr"
+      ],
+      "imm": [
+        "bayes_v2.baselines",
+        "build_imm"
+      ],
+      "tcn": [
+        "bayes_v2.baselines",
+        "build_tcn"
+      ],
+      "trees": [
+        "seven_trees",
+        "build"
+      ],
+      "v1": [
+        "fast7_model",
+        "build"
+      ],
+      "v2": [
+        "bayes_v2.onset_identity",
+        "build"
+      ]
+    },
+    "blocks": 30,
+    "records": 555,
+    "events": 510,
+    "quiet_records": 165,
+    "hz": 30,
+    "deadline_s": 1.5,
+    "logical_cpus": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "metrics": "detection, correct family and joint correct site over all events; seven-class macro-F1 includes extras",
+    "success": "each metric >=0.96 and <=7 extras in each plant; no pooling",
+    "versions": {
+      "andes": "2.0.0",
+      "numba": "0.65.0",
+      "numpy": "2.3.5",
+      "psutil": "7.2.2",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "torch": "2.10.0"
+    },
+    "protocol_sha256": "513e20ce37399d30fab8f31dddeeaae5f8da99cbe6c5efa97554bb33ee9649bf",
+    "freeze_file_sha256": "b216b28293fb282c2a74a360d27b39f8b214b86ff125f025f051d27a4754062e",
+    "freeze_file_mtime_utc": "2026-12-01T16:11:18.037414+00:00",
+    "draw_file_sha256": "cb20dd08039c1528c92159f54d6f0ba8ad85b167c56b362d452f0aed0b7e0c6c",
+    "draw_file_mtime_utc": "2026-12-01T16:11:20.250619+00:00",
+    "conditions": {
+      "reduced": "fixed operating point; randomized droop and governor time constant",
+      "andes": "randomized equilibrium demand scaling from 0.94 to 1.06; native governor parameters fixed"
+    },
+    "reader_file_sha256": {
+      "causal_tcn.pt": "54c4082e45dd0d163b109bb67f2e59f13b30d01d09b6aec022e370ade0f485cc",
+      "cutoffs.json": "404d766a615797ae82e96126fffa42fb29c0ee1a7b15c12275124c23281b86a5",
+      "baselines.py": "fb04d65b644c101a0640167ebb4098724a5208e224cd9fe22ca8356090c1a120",
+      "estimator.py": "e01ab90f649dd5a5b805c1909e0eb9639b09e32a1d93cdf45d14cc2b3abc64d5",
+      "onset_identity.py": "44f4c091146a219aa36230975d0b73074051bd2202a19ff299e5d2ec495b4e10",
+      "fast7_model.py": "33f361a8a5b4ec105d11556095fbb9acde18b3ff5ad82ed47668a809526bc927",
+      "seven_trees.py": "2658ca852e906bf6c5cf56fa2f2a5469b4086f33efe72f380a6ef5eaea6639b5"
+    },
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "deadline_origin": "scheduled onset; charge from onset to actual callback return",
+    "analysis": "Report absolute metrics and paired v2 minus comparator differences with percentile intervals from 12000 within-plant block resamples (seed 8971), retaining the same blocks for both readers. Exploratory intervals are pointwise, not multiplicity adjusted. Preserve all misses and declarations.",
+    "secondary": "Report whether the candidate matches or exceeds ExtraTrees on each of the four accuracy metrics with no increase in unmatched declarations in each plant separately.",
+    "decision_identity": "Merge exact same site, class, instrument and inferred onset across publication times; retain distinct onsets.",
+    "parent_qualification": "3a7002cdf537135120c5a0120c1f106fbe4903a5678901f082dbf4e5ddf4bf4b"
+  }
+}

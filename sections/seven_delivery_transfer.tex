@@ -88,27 +88,8 @@ recovery with a different machine model.
 
 \subsection{Distinguishing an Electrical Step From a Missing Report}
 \label{sec:jump-arbitration}
-The conflicting first alarms suggested a direct check on the available
-voltage phasors. At a fixed rotor state, an opening or shunt produces
-an algebraic jump through \eqref{eq:seven-network}. A torque step
-changes rotor acceleration. For each candidate onset in a nine-report
-neighborhood, fit a common intercept, slope, curvature and change of
-curvature to the surviving log-magnitudes and angles. Let $d$ be the
-standardized step contrast after projecting out those four terms,
-and $s_a$ the predicted step for the proposed site and amplitude on
-the same scale. The local Gaussian likelihood ratio for that step is
-$\exp(s_a^\top d-\|s_a\|^2/2)$. We average the ratios over the
-available candidate onsets and amplitudes.
-
-During a dropout, a ratio above one releases the physical proposal.
-If a mixed diagnosis arrives for the same episode and the ratio favors
-a continuous voltage trajectory, the reader releases the mixed
-diagnosis alone. If the measurements remain ambiguous and no mixed
-diagnosis arrives, the reader releases the physical proposal by its
-35-report waiting limit, subject to processing delay. All comparisons
-use reports that have arrived by the decision time.
-
-We reran this revision on the 36 ANDES records that motivated it.
+We evaluated the step contrast in \eqref{eq:step-evidence} on the
+36 ANDES records that motivated it.
 The first matched diagnosis was now correct for all 36 mixed events.
 Sixteen of 24 second pulses still received timely, exact diagnoses.
 Unmatched declarations fell from 46 to ten, all torque calls.
@@ -124,6 +105,46 @@ family for 20 and the exact site for 19, with two unmatched line
 declarations. In both line-opening cases with an outage it also
 reported a mixed torque event. A step test can retain evidence of a
 real opening while another part of the reader mislabels its cause.
+
+\subsection{Seven Classes on Two Plants}
+\label{sec:seven-qualification}
+We froze the revised reader, the original recursive observer and
+ExtraTrees before drawing a new block on each plant.
+Each block contained 18 streams, 17 scheduled events and five
+wholly quiet records. Within a plant all three readers received the
+same reports. The two plants had independently drawn schedules.
+The reduced plant retained its operating point. On ANDES the
+equilibrium demand was drawn between 94\% and 106\% of its case
+value, with the case-file governor settings. The clock and the
+matching rule were the same as in Section~\ref{sec:recursive-clock-test}.
+
+\begin{table}[t]
+\centering\small
+\caption{First alarms delivered within 1.5~s in the seven-class
+qualification. Each plant has 17 event slots. Exact requires the
+right class and every affected site. Extras count all unmatched
+alarms. One block per plant gives no between-block uncertainty estimate.}
+\label{tab:seven-qualification}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Detected & Class & Exact & Macro-F1 & Extras\\\midrule
+\multicolumn{6}{l}{Reduced plant}\\
+Observer & 15 & 15 & 15 & 0.893 & 2\\
+Step arbitration & 15 & 15 & 15 & 0.845 & 6\\
+ExtraTrees & 13 & 13 & 9 & 0.867 & 0\\\midrule
+\multicolumn{6}{l}{Independent dynamic plant (ANDES)}\\
+Observer & 11 & 5 & 5 & 0.243 & 12\\
+Step arbitration & 12 & 7 & 7 & 0.522 & 11\\
+ExtraTrees & 11 & 9 & 5 & 0.683 & 6\\\bottomrule
+\end{tabular}
+\end{table}
+
+On ANDES the revised reader alarmed on all four faults and
+misclassified every one. Both load changes went undetected.
+It identified the lost instrument, corrupted instrument and mixed
+event correctly, with one instance of each. Every unmatched alarm
+in Table~\ref{tab:seven-qualification} occurred on a stream containing
+an event. On the reduced plant the extra alarms lowered macro-F1
+despite the same 15 exact diagnoses as the original observer.
 
 \subsection{How Much Does a Source Ranking Tell Us?}
 \label{sec:source-ranking}
@@ -170,6 +191,12 @@ with the onset supplied. The nine-site set contained the source for
 150/150 and 60/60, respectively. Nominal 95\% model-probability sets
 covered only 126/150 and 12/60. Their narrowness would give an
 operator unwarranted confidence, particularly after a change of plant.
+Refitting the same nuisance state using only current-angle observations
+located all 36 initial bus-32 pulses and 12/24 later pulses on ANDES.
+Using only the voltage phasors located 6/36 and 3/24. With both
+channel groups the model assigned every initial pulse to bus~36.
+Thus the voltage and current predictions do not support a common
+source and initial-state correction on that trajectory.
 
 \begin{figure}[t]
 \centering
@@ -199,5 +226,7 @@ transition matrix and applies the same learned score at each candidate
 bus or branch. At 22 reports, its first ten choices contained the
 correct site for 42/48 faults, 46/48 line openings and 16/24 load
 changes on the development cohort. All ten generator sites fit in the
-list by construction. These omissions rule out pruning the physical
-search to ten sites with this ranker.
+list by construction. Ranking the signed voltage step from the
+admittance model used only four post-onset reports. It retained
+48/48 faults, 48/48 openings and 17/24 load changes. Neither ranking
+justified discarding the remaining load sites.

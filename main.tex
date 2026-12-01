@@ -35,18 +35,16 @@
 }
 
 \begin{abstract}
-Eight phasor measurement units (PMUs) on a 39-bus network must detect an
-event, identify its class and locate the affected bus, branch or instrument.
-The seven classes include a torque disturbance at one bus while a PMU at
-another stops reporting. We map each proposed disturbance through the
-network admittance and machine dynamics to the surviving voltage and
-branch-current measurements. The estimated rotor state at clearance
-predicts recovery, against which we test a subsequent intervention.
-A recursive observer updates that state as reports arrive.
-We tested the estimators and an ExtraTrees comparator using the same
-30-Hz streams from eight PMUs on a reduced IEEE 39-bus system.
-The deadline was 1.5~s from onset to delivery, including computation.
-Across 510 simulated events in seven classes,
+Eight phasor measurement units (PMUs) on the IEEE 39-bus network must
+distinguish seven events and locate the affected buses, branches or
+instruments. One event combines a torque disturbance with loss of a PMU
+at another bus. For each candidate disturbance, a recursive observer
+predicts the surviving voltage and branch-current measurements from
+the network admittance and machine dynamics. Its estimated rotor state
+at clearance predicts the recovery against which the next disturbance
+is tested. All readers received the same 30-Hz streams and had 1.5~s
+from onset to deliver a diagnosis, including computation.
+Across 510 events on the reduced plant,
 the recursive observer detected \ClockRecDet{} and returned the correct
 class and location for \ClockRecExact{} (macro-F1 \ClockRecFScore{},
 \ClockRecPrimaryExtra{} unmatched alarms). ExtraTrees gave 289 exact
@@ -58,6 +56,9 @@ On an independently implemented plant, the frozen observer located
 It also issued conflicting physical and mixed diagnoses for the
 initial event in all 36 streams. ExtraTrees identified all 36 mixed
 events, issued no unmatched alarm and missed every later pulse.
+In a fresh seven-class block on that plant, an electrical-step test for
+competing diagnoses located 7/17 events with 11 unmatched alarms.
+ExtraTrees located 5/17 with six unmatched alarms.
 \end{abstract}
 
 \begin{keywords}

@@ -12,6 +12,23 @@ The primary question is whether eight PMUs can detect an event, name its class a
 | [Later-event challenge](../tables/generated/recursive_clock_evidence.json) | The observer delivered 19/24 exact later diagnoses. The full-history refit delivered none within the deadline. | Publish by elapsed time, including backlog and computation. |
 | [Independent torque trial](../tables/generated/andes_torque_evidence.json) | The observer localized 16/24 later events and gave conflicting declarations for all 36 initial mixed events. The forest identified all initial mixed events and missed all 24 later pulses. | Score the first temporally eligible declaration before examining its label. |
 
+## Prospective seven-class qualification
+
+Three frozen readers processed 18 new 24-second records on each plant. Within a plant, all readers saw the same 17 event slots, including successive events, and five wholly quiet records. Labels were opened after all six prediction filesets were sealed. Each panel comprises a single block, so these results supply counts but no estimate of between-block variation.
+
+| Plant and reader | Detected | Correct class | Exact class and sites | Macro-F1 | Extras |
+|---|---:|---:|---:|---:|---:|
+| Reduced, original observer | 15 | 15 | 15 | 0.8929 | 2 |
+| Reduced, electrical-step arbitration | 15 | 15 | 15 | 0.8452 | 6 |
+| Reduced, ExtraTrees | 13 | 13 | 9 | 0.8667 | 0 |
+| ANDES, original observer | 11 | 5 | 5 | 0.2428 | 12 |
+| ANDES, electrical-step arbitration | 12 | 7 | 7 | 0.5220 | 11 |
+| ANDES, ExtraTrees | 11 | 9 | 5 | 0.6833 | 6 |
+
+All three readers were silent on the five all-quiet records of each plant. The revised reader detected all four ANDES faults, misclassified all four, and missed both changes in demand. It correctly classified and localized the one instance of each instrument-related class. Neither plant met the joint numerical target. [Reduced plant scores](../tables/generated/v2_qualification_reduced_scores.json) · [ANDES scores](../tables/generated/v2_qualification_andes_scores.json) · [Reduced declarations](../tables/generated/v2_qualification_reduced_declarations.csv) · [ANDES declarations](../tables/generated/v2_qualification_andes_declarations.csv)
+
+The qualification revision identifies repeat calls by class, site, instrument and publication time. Independently, a previously opened development control identified two repeat calls with identical inferred onset and different publication times. Using the inferred onset in the identity removed those two extras, preserved the eight detections and four exact diagnoses in the line/control subset, and left 52/60 exact and ten extras on the historical ANDES triplets. This successor has a separate seal. The qualification scores above belong to the publication-time version.
+
 ## Response to the two reviews and the statistical assessment
 
 | Review item | Implementation and evidence | Remaining limitation |

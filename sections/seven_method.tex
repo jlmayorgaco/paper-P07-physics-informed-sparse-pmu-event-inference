@@ -408,3 +408,39 @@ five-onset peak test still applies. In the comparison that refits the
 history, the corresponding early cutoff is 36, the margin is $\log 30$,
 and the residual cutoff is 1.65. Reporting these choices matters when
 the two horizons favor different generators.
+
+\subsection{Resolving Competing Physical and Instrument Alarms}
+\label{sec:step-method}
+At fixed rotor angles, a shunt or opened branch can produce an
+instantaneous change in voltage through \eqref{eq:seven-network}.
+A shaft-torque step changes rotor acceleration. The revised observer
+uses this difference when a physical alarm and a PMU loss occur
+together. At a trial onset, let $v$ be the time indicator for reports
+at or after onset. The columns of $X$ are $1,t,t^2$ and
+$\max(t,0)^2$, with time measured from onset. They accommodate a
+continuous voltage trajectory with a change of curvature.
+Let $Q=I-XX^\dagger$ remove those terms. Stack the log-magnitudes
+and unwrapped voltage angles of the surviving terminals in the
+columns of $Y$. For a network-predicted step $b$ at these terminals,
+the projected Gaussian log likelihood ratio is
+\begin{equation}
+ d=\frac{Y^\top Qv}{\sigma\|Qv\|},\qquad
+ s=\frac{\|Qv\|}{\sigma}b,\qquad
+ \log B=s^\top d-\tfrac12 s^\top s .
+ \label{eq:step-evidence}
+\end{equation}
+Here the working noise is independent with $\sigma=0.001$ in
+log-magnitude and radians. Both fits use 12 pre-onset and four to ten
+received post-onset reports. The reader averages $B$ over modeled
+amplitudes and available onsets within four reports of the proposal.
+This average combines local contrasts from overlapping windows.
+The Gaussian likelihood ratio in \eqref{eq:step-evidence} applies
+to a fixed window and observation mask.
+
+If the average reaches one, the reader releases the physical proposal.
+If it falls below one and a mixed diagnosis is available for the
+same episode, the mixed diagnosis is released alone. Without a
+competing diagnosis the reader releases the unresolved physical
+proposal at 35 reports from its inferred onset, subject to processing
+delay. Thus an outage can delay a genuine switch diagnosis. Both
+outcomes enter the elapsed-time comparison.

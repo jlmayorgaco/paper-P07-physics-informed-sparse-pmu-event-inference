@@ -35,3 +35,5 @@ The method overview has an [editable TikZ source](figures/method_overview/overvi
 The [nine-panel results figure](figures/generated/seven_class_results.pdf) compares seven-class decisions, mixed-event localization and the time to deliver a second diagnosis. Its [plot sources and evidence](figures/results_summary/README.md) identify the cohort and scoring clock for each panel.
 
 Use `src/` for local research code. Git ignores this directory, so its contents stay off Overleaf. Build the manuscript from the tracked LaTeX sources.
+
+The [seven-class evidence register](docs/seven_class_review.md) identifies the estimator, plant, cohort and clock behind each result. The prospective seven-class qualification includes both the [independent ANDES panel](tables/generated/v2_qualification_andes_scores.json) and the [reduced-plant panel](tables/generated/v2_qualification_reduced_scores.json). The [experiment specification and seals](tables/generated/v2_prospective_protocol.json) distinguish the qualification reader from the subsequent six-reader comparison. The larger comparison uses separately drawn panels and reports each plant on its own.
