@@ -1,0 +1,35 @@
+{
+  "archive": "sgsma_2026_final_submission.zip",
+  "sha256": "e0bfc17e4c5ee9b595fa51fd94d736145c2f48755696c8d2eadcff00cb23a243",
+  "checked_members": {
+    "README.md": "6840fc15da19a1c1af782cb2c525694a8a85f4a3fde7c0ed2f27a26a696df609",
+    "MODEL.md": "228dbe7686eb395d306891a260d642611b43ab8a19e67d3e621d717c1b7298e7",
+    "src/models/hybrid_submission.py": "9cdc6d555b9deeac760a7fbe838fc1b7845bfd7e5409f3d196dca0c624c2e4f4",
+    "models/final_metrics.json": "7df785229f84f3a09093422d1640398e76a2f7cb622977cdf142d940ec6e8b5c",
+    "models_bus_agnostic/guidelines_metrics.json": "8127f15a10d4a927dce89592a797c024f7d39a62d75457e230ed0e45f1c47ef3",
+    "models/localizer/raw001_final_predictions.csv": "dfe76b407d6f1988614f6eca712a75e6743ed479379d5fce323470466d1e93e9",
+    "models/localizer/raw001_hybrid_predictions.csv": "dfe76b407d6f1988614f6eca712a75e6743ed479379d5fce323470466d1e93e9"
+  },
+  "results_source": "models/final_metrics.json, selected. Rounded values are printed in MODEL.md lines 136-139.",
+  "native_window_seconds": 30,
+  "sim_detector_accuracy": 0.9693333333333334,
+  "sim_classifier_accuracy": 0.9673333333333334,
+  "sim_classifier_macro_f1": 0.9597812293865824,
+  "sim_localizer_top1_exact": 0.8524451939291737,
+  "scope": "Documented metrics of the originally distributed system. Different input horizon, test trajectories and scoring task from the seven-class study. The seven-class ExtraTrees reference is separately trained.",
+  "documented_case_study_outputs": {
+    "selected_model_window_validation": 0.6666666666666666,
+    "guidelines_task3_window_ranker": {
+      "correct": 10,
+      "support": 12,
+      "accuracy": 0.8333333333333334
+    },
+    "archived_article_episode_replay": {
+      "correct": 7,
+      "support": 12,
+      "class_correct": 11,
+      "source": "tables/generated/allevents_raw.tex; guide-defined labels with separate composite and concurrent generator label"
+    },
+    "comparison": "Different evaluation artifacts for a previously examined record. No head-to-head comparison of these numbers or extrapolation to delivery within 1.5 s."
+  }
+}

@@ -1,78 +1,55 @@
 \section{Diagnosing a Second Event During Recovery}
 \label{sec:recovery7-confirmation}
-A later alarm can be spurious even when the first diagnosis was correct.
-We test how the estimated history handles rotor motion after clearance,
-load removal, the return of a PMU and the end of a torque pulse. We then compare how quickly
-the history refit and the recursive observer deliver a diagnosis.
-\subsection{Testing the Declared Physical History}
-
-We compared the network estimator, history confirmation and ExtraTrees
-on 555 new streams after fixing all three readers. The cohort covered
-3.70~h, including 1.10~h of quiet operation. Fifteen of the 17
-reserved assets occurred in this draw. In four additional development
-pairs we supplied two correct prior diagnoses to the confirmation
-stage. At the same proposed-alarm time it retained all four real
-third events and rejected all four recovery controls.
-
-\input{tables/generated/recovery7_primary}
-
-The network estimator and history confirmation each detected 508 events and assigned the
-correct family to all 508 (Table~\ref{tab:recovery7-paired}).
-Confirmation increased exact diagnoses from 496 to 503, a paired
-gain of 1.37 percentage points (95\% block interval 0.20--2.75).
-The seven additional locations were two fault sites, three generator
-sites and the generator sites in two mixed diagnoses. History confirmation
-located both components in all 30 mixed events and the
-affected PMU in all 60 isolated integrity events. The remaining
-location errors were five generator pulses at bus~35 assigned to
-bus~36. Both readers also missed the same two load changes at
-bus~24 after fault clearance.
-
-History confirmation issued three extra alarms across three blocks.
-The network estimator issued four and ExtraTrees issued three.
-All three readers remained silent on the 165 quiet streams. The
-paired interval for the change relative to the network estimator
-was $-3$ to 0 extras per cohort. All four history-confirmation performance measures
-exceeded 0.96 and the count was below seven. The requirement of
-zero extras was not met.
-
-One of the three extras followed a load removal estimated one report
-late. The terminal-current angle at removal failed the fit check and
-the reader issued a torque alarm. The other two followed correct
-mixed diagnoses. Returning PMU measurements were available to check
-the torque history when those proposals were published.
-
-\subsection{Testing Load Removal and Instrument Restoration}
+\subsection{History and Restoration on the PMU Clock}
 \label{sec:return7-comparison}
-We compared history confirmation with a fit that explicitly models
-load removal and PMU restoration, using 555 fresh records. In 24
-additional pairs, the measurements and noise were identical until
-one member received a further physical intervention. These pairs test
-whether suppressing a restoration alarm also silences a genuine event.
+Two reduced-plant experiments tested why a correct first diagnosis
+can be followed by a false alarm. Each used 555 fresh streams,
+510 event slots and 165 quiet records. The readers were fixed before
+each draw. Table~\ref{tab:recovery7-paired} scores the reports used
+for a decision. Later tests also charge the computation required to
+deliver that decision.
 
-\input{tables/generated/return7_primary}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{History and restoration comparisons on the PMU clock.
+Detection, correct class and exact diagnosis are counts out of 510
+in each cohort. The horizon is 45 reports after onset.
+Unmatched declarations reduce macro-F1.}
+\label{tab:recovery7-paired}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Detected & Class & Exact & Macro-F1 & Extras\\\midrule
+\multicolumn{6}{l}{Effect of checking the declared physical history}\\
+ExtraTrees & 399 & 348 & 320 & 0.8102 & 3\\
+Network estimator & 508 & 508 & 496 & 0.9952 & 4\\
+History confirmation & 508 & 508 & 503 & 0.9958 & 3\\\midrule
+\multicolumn{6}{l}{Effect of fitting load removal and PMU return}\\
+History confirmation & 508 & 508 & 506 & 0.9976 & 2\\
+Restoration fit & 508 & 508 & 506 & 0.9988 & 0\\\bottomrule
+\end{tabular}\end{table}
 
-History confirmation and the restoration fit identified the class of 508/510 events and gave 506
-exact diagnoses (Table~\ref{tab:return7-paired}). The missed events
-and the two incorrect locations were generator pulses. The restoration fit
-identified both sites in all 30 mixed events. Its only changes
-to the alarm ledger were two withdrawals after correctly diagnosed
-torque pulses at bus~32. For the loss of PMU~6, history confirmation
-declared another torque pulse at bus~39. For the loss of PMU~5, it
-declared a fault at bus~4. The returning measurements were consistent
-with the original torque in both cases. There was no subsequent
-proposal after a fault and load on this draw. The load-removal change
-therefore accounts for neither withdrawal. Across the 15 blocks the
-paired 95\% interval was $[-5,0]$ for the change in unmatched alarms
-and $[0,0.0029]$ for the change in macro-F1. The load-removal and
-PMU-restoration confirmation calls added 15.6 and 10.8 seconds of computation during parallel
-replay. The PMU-time scores do not include this computation.
+Checking the proposed event against the declared history corrected
+seven locations, a paired gain of 1.37 percentage points
+(95\% block interval 0.20--2.75). The remaining five location errors
+were torque pulses at bus~35 assigned to bus~36. Both estimators
+missed two changes in demand at bus~24 after fault clearance.
+Of the three remaining extras, one followed a load removal estimated
+one report late. Two followed the return of a PMU after a torque pulse.
 
-On 24 recovery controls, extras fell from three to zero. Both fits
-located 12/12 later interventions after a fault and load, and 11/12
-after a mixed event. Both missed a second torque at bus~35 after
-a bus-32 pulse and loss of PMU~5. Across the 24 intervention streams,
-unmatched declarations fell from eight to six.
+In the second cohort the restoration fit eliminated two alarms after
+correct diagnoses at generator bus~32. In one episode PMU~6 returned
+and the competing diagnosis was a torque pulse at bus~39. In the
+other PMU~5 returned and the competing diagnosis was a fault at
+bus~4. The returning measurements supported the original generator
+in both cases. There was no proposal following a fault and load
+change in this cohort, so it gives no estimate of the effect of
+modeling load removal. The paired 95\% interval for the change in
+extras was $[-5,0]$.
+
+We also tested 24 matched intervention and recovery-control pairs.
+Both fits located 12/12 later events after a fault and load and 11/12
+after a mixed event. Both missed the second torque pulse at bus~35
+after a bus-32 pulse and loss of PMU~5. Fitting restoration reduced
+extras from three to zero on the controls and from eight to six on
+the intervention streams.
 
 \subsection{Prospective Test of Successive Events and Publication Delay}
 \label{sec:succ7-clock}
