@@ -22,6 +22,7 @@
 \input{generated/modal_recovery}
 \input{generated/revision_20261104_macros}
 \input{generated/revision_baselines_macros}
+\input{tables/generated/recursive_clock_macros}
 
 \begin{document}
 \input{metadata}
@@ -34,28 +35,29 @@
 
 \begin{abstract}
 A generator can change mechanical power just as a phasor measurement
-unit (PMU) stops reporting. Identifying the silent instrument leaves
-the source of the grid disturbance unresolved. We combine a PMU
-integrity monitor with an estimator that predicts voltage and branch
-current from the network admittance and generator dynamics. During
-a dropout it compares candidate torque sources using only the
-surviving terminals. After a fault or line opening it propagates the
-machine state through clearance. To detect a second generator pulse,
-we compare a change in mechanical input at each machine with the
-removal of the first input. The two hypotheses share the same
-available PMUs and initial-state uncertainty. On a reduced IEEE
-39-bus plant with eight PMUs, a blind test covered seven physical,
-instrument and mixed classes. Within 1.5~s of measurement time the
-revised estimator detected all 510 events, classified and located
-508, and issued one unmatched alarm, equaling its predecessor
-(macro-F1 0.9958). In 24 additional pairs of recovery and intervention
-streams, the revision located 23 of 24 later disturbances and issued
-three unmatched alarms, compared with 22 and five for the predecessor.
-With reports arriving at 30~Hz and computation included, the revised
-reader located 496 of the 510 primary events on time (macro-F1 0.9778).
-Only one of the 24 later diagnoses met the same 1.5-s deadline. These
-simulations assume a known topology and operating
-point, flagged dropouts and local measurement bias.
+unit (PMU) stops reporting. The silent instrument and the source of
+the disturbance can be at different buses. We combine an instrument
+integrity monitor with predictions of voltage and branch current from
+the network admittance and generator dynamics. During a dropout,
+the surviving terminals distinguish candidate torque sources. After
+clearance, the estimator propagates the rotor state and compares
+removal of the first input with a second input at each machine.
+We test whether carrying this state between reports can deliver an
+exact diagnosis within 1.5~s of onset, including computation. Two frozen estimators
+received identical 30-Hz streams from eight PMUs on a reduced IEEE
+39-bus plant. On 510 events in seven classes, the recursive estimator
+detected \ClockRecDet{}, gave \ClockRecExact{} exact diagnoses and
+issued \ClockRecPrimaryExtra{} unmatched alarms (macro-F1 \ClockRecFScore{}).
+Refitting the history gave \ClockRefitExact{} exact diagnoses and
+\ClockRefitPrimaryExtra{} unmatched alarms (macro-F1 \ClockRefitFScore{}).
+In a separate challenge with 24 later disturbances and 24 paired recovery
+controls, the recursive estimator delivered \ClockRecLater{} exact
+later diagnoses within the deadline, compared with \ClockRefitLater{} for the
+history refit. Unmatched alarms fell from \ClockRefitExtra{} to
+\ClockRecExtra{}. Two missed generator pulses at bus~35 exposed a
+remaining ambiguity between the responses at buses 35 and 36. These tests
+assume a known network and operating point, flagged dropouts and local
+measurement bias.
 \end{abstract}
 
 \begin{keywords}

@@ -212,3 +212,44 @@ reference. H counts every later intervention. I shows the 23 with a correct
 diagnosis within 1.5~s of PMU observations.}
 \label{fig:seven-results-page}
 \end{figure*}
+
+\subsection{Can a Recursive Update Meet the Delivery Deadline?}
+\label{sec:recursive-clock-test}
+We froze the recursive observer in Section~\ref{sec:recursive-clock-method},
+its history-refit comparator and the clock before generating the next
+555 records and 24 intervention--control pairs. Both readers processed
+the same measurements in separate passes on the same workstation.
+We opened the labels after all four prediction files were sealed.
+The challenge required a timely, exact diagnosis for each later
+disturbance and zero unmatched declarations across both arms. In the
+seven-class panel we also compared family F1 and exact-site recall
+within each class.
+
+\input{tables/generated/recursive_clock_table}
+
+The recursive observer delivered \ClockRecLater{} of 24 later diagnoses
+on time, compared with \ClockRefitLater{} for the history refit
+(Table~\ref{tab:recursive-clock}). The paired 95\% block-bootstrap
+interval for the gain per 24 interventions was \ClockLaterDiffInterval{}.
+It located all six faults, all six line openings, four of six torque
+pulses and three of six load changes. The three remaining loads
+were detected promptly and classified as faults. Four unmatched alarms
+occurred in the recovery controls and four in the intervention streams.
+
+Both missed torque pulses occurred at bus~35. Following a joint event
+at generator 32 and PMU~5, the 16-report fit selected bus~35, but the
+22-report fit selected bus~36. The required agreement failed at the
+true onset, and the reader remained silent. Following a fault and a
+load change, it declared bus~36 at 1.61~s. A faster return of that
+decision would still leave the source incorrect.
+
+Across all seven classes, the recursive reader detected three more
+events and assigned the same number of correct classes as the refit.
+It delivered one fewer exact diagnosis and five more unmatched
+declarations. Macro-F1 changed from \ClockRefitFScore{} to
+\ClockRecFScore{} (paired 95\% block interval for the difference,
+\ClockFInterval{}). Fault and dropout localization improved. Exact
+diagnoses fell by one for torque, two for load and one for mixed
+events. All four aggregate measures exceeded 0.96, while the
+requirements of zero challenge extras and preservation of each
+class's performance failed on this draw.
