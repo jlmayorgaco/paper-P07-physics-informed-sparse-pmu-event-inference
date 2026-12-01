@@ -6,6 +6,7 @@
 \documentclass{ieeeaccess}
 
 \input{preamble}
+\renewcommand{\PSevenDraftFooter}{}
 \usepackage{placeins}
 \input{generated/c01_macros}
 \input{generated/recovery_comparison_macros}
@@ -34,30 +35,29 @@
 }
 
 \begin{abstract}
-A generator can change mechanical power just as a phasor measurement
-unit (PMU) stops reporting. The silent instrument and the source of
-the disturbance can be at different buses. We combine an instrument
-integrity monitor with predictions of voltage and branch current from
-the network admittance and generator dynamics. During a dropout,
-the surviving terminals distinguish candidate torque sources. After
-clearance, the estimator propagates the rotor state and compares
-removal of the first input with a second input at each machine.
-We test whether carrying this state between reports can deliver an
-exact diagnosis within 1.5~s of onset, including computation. Two frozen estimators
-received identical 30-Hz streams from eight PMUs on a reduced IEEE
-39-bus plant. On 510 events in seven classes, the recursive estimator
-detected \ClockRecDet{}, gave \ClockRecExact{} exact diagnoses and
-issued \ClockRecPrimaryExtra{} unmatched alarms (macro-F1 \ClockRecFScore{}).
-Refitting the history gave \ClockRefitExact{} exact diagnoses and
-\ClockRefitPrimaryExtra{} unmatched alarms (macro-F1 \ClockRefitFScore{}).
-In a separate challenge with 24 later disturbances and 24 paired recovery
-controls, the recursive estimator delivered \ClockRecLater{} exact
-later diagnoses within the deadline, compared with \ClockRefitLater{} for the
-history refit. Unmatched alarms fell from \ClockRefitExtra{} to
-\ClockRecExtra{}. Two missed generator pulses at bus~35 exposed a
-remaining ambiguity between the responses at buses 35 and 36. These tests
-assume a known network and operating point, flagged dropouts and local
-measurement bias.
+A phasor measurement unit (PMU) can stop reporting while a generator
+at another bus changes mechanical power. The missing reports identify
+the instrument. Locating the generator requires measurements from the
+terminals that remain. We estimate the physical disturbance and the
+instrument condition together using voltage and branch-current predictions
+from the network admittance and generator dynamics. After an event clears,
+the estimated rotor state provides a reference for deciding whether a new
+disturbance has begun. One estimator refits the event history to obtain
+this reference. A recursive observer updates the state as each report arrives.
+Both estimators received the same 30-Hz streams from eight PMUs on a
+reduced IEEE 39-bus system. The deadline was 1.5~s from onset to delivery,
+including computation. Across 510 simulated events in seven classes,
+the recursive observer detected \ClockRecDet{} and returned the correct
+class and location for \ClockRecExact{} (macro-F1 \ClockRecFScore{},
+\ClockRecPrimaryExtra{} unmatched alarms). The history refit gave
+\ClockRefitExact{} exact diagnoses (macro-F1 \ClockRefitFScore{},
+\ClockRefitPrimaryExtra{} unmatched alarms). In 24 pairs of otherwise
+identical streams, one member contained a further disturbance during
+recovery. The observer located \ClockRecLater{} of these disturbances
+on time and the refit located \ClockRefitLater{}. Across both members of
+all pairs they issued \ClockRecExtra{} and \ClockRefitExtra{} unmatched
+alarms, respectively. The tests assume known topology, flagged data loss
+and a bias confined to one reporting PMU.
 \end{abstract}
 
 \begin{keywords}
@@ -84,7 +84,12 @@ event detection and localization, measurement integrity, phasor measurement unit
 \bibliography{references}
 % Keep the author entries together at the end of the reference list.
 \begingroup
-\makeatletter\def\@IEEEBIOskipN{.75\baselineskip}\makeatother
+\makeatletter
+\def\@IEEEBIOskipN{.75\baselineskip}
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname
+  {\vskip \@IEEEBIOskipN plus 1fil minus 0\baselineskip}{\vskip\@IEEEBIOskipN}{}{}
+\patchcmd{\IEEEbiographynophoto}{\vskip 4\baselineskip plus 1fil minus 0\baselineskip}{\vskip\@IEEEBIOskipN}{}{}
+\makeatother
 \input{author_biographies}
 \endgroup
 \EOD

@@ -1,20 +1,19 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{A}{n} operator sees one phasor measurement unit (PMU) go silent
-while other instruments record a change in voltage angle. The generator
-whose mechanical power changed may be far from the PMU that stopped
-reporting. Naming the missing instrument alone leaves the grid
-event unexplained. Assigning the generator to the silent PMU's bus can
-send the operator to the wrong site. We ask whether eight PMUs on the
-IEEE 39-bus system can distinguish these explanations and name the
-affected sites within 1.5~s.
+\PARstart{W}{hen} a phasor measurement unit (PMU) stops reporting, a control
+center can identify the silent instrument from its status flag. The flag
+says little about the rest of the grid. In Fig.~\ref{fig:problem-method}(A),
+PMU~19 goes silent just before a torque pulse at generator bus~30.
+PMU~22 continues to record the voltage-angle response. A diagnosis of this
+episode needs two locations, and only the generator location has to be
+inferred from the remaining phasors.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
-\caption{Two decisions on simulated development records. (A) PMU~19
-stops reporting while PMU~22 records a torque change. The marker gives
-the joint declaration time of the original integrated estimator.
+\caption{Two simulated examples of event attribution, drawn outside the scored cohorts. (A) PMU~19
+stops reporting while PMU~22 measures the voltage-angle response to a torque
+pulse at bus~30. The circular marker gives the PMU timestamp of the joint diagnosis.
 The square marks the first report received from PMU~19 after the outage.
 (B) A fault at bus~37 clears and a torque pulse follows at bus~31.
 Points show every seventh voltage-angle report at PMU~22. The curve
@@ -23,25 +22,27 @@ dashed line, when a further fault was proposed. The oscillation is
 consistent with that history. (C) The sites required for each diagnosis.}
 \label{fig:problem-method}\end{figure*}
 
-The Bayesian graph estimator models both the physical state of the network and the
-condition of the measurements used to observe it. A line opening or a
-fault changes the relation between bus voltages and branch currents.
-A torque pulse changes rotor motion even though the network admittance
-is unchanged. A lost report instead removes an observation at one PMU.
-Evidence for either type of change can remain after the other begins.
-Figure~\ref{fig:problem-method} shows why a single diagnosis can require
-both a machine bus and an instrument identifier. Figure~\ref{fig:method-overview}
-follows these two decisions from the arriving report to the operator's
-display, including the case in which a second machine changes power.
+The same measurements pose a second problem after a fault clears. The
+network can return to its original configuration while the machines
+are still swinging. An estimator that compares each new report with
+the steady operating point can then declare another event during the
+recovery from the first. Figure~\ref{fig:problem-method}(B) shows a
+case in which a fresh fault appeared plausible until the observed
+voltages were compared with the motion predicted from the declared events.
 
-We test that distinction in a blind, continuous-stream comparison
-against refitted extremely randomized trees. Both methods receive the
-same raw reports. We score four physical event families, missing data,
-corrupted data, and generation coincident with data loss. The last
-case earns exact-location credit only when one declaration names both
-sites. Every unmatched alarm counts, including those after a real event.
-A separate set of controlled comparisons examines a second ambiguity:
-machine motion following clearance can resemble another intervention.
-These experiments explain the treatment of recovery in the physical
-estimator and show how its accuracy changes when the plant or the
-measurement noise changes.
+We use the network in two places. Its admittance maps a proposed bus
+or branch disturbance to the observed terminal voltages and currents.
+The swing and governor equations predict how that response evolves
+after the input ends. During a dropout, competing torque sources are
+compared at the same surviving terminals. During recovery, a new input
+must explain more of the measured motion than continuation or removal of
+the first input. Figure~\ref{fig:method-overview} shows how these tests
+produce a class and a location from successive reports.
+
+We evaluate seven event classes on the IEEE 39-bus system with eight
+PMUs. A comparison with extremely randomized trees \cite{geurts2006extremely}
+tests whether the physical model improves source identification at the
+same observation horizon. A separate experiment charges computation to
+the 1.5-s deadline and compares recursive state updates with a nonlinear
+refit of the history. In the successive-event test each intervention has a matched control so
+that declining to issue any further alarms cannot earn full credit.

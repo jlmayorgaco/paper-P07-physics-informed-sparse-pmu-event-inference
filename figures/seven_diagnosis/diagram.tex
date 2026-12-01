@@ -4,12 +4,12 @@
 \usetikzlibrary{arrows.meta,calc,patterns}
 \pgfplotsset{compat=1.18}
 \input{trace_labels}
-\definecolor{ink}{HTML}{162F3A}
-\definecolor{blue}{HTML}{006D75}
-\definecolor{orange}{HTML}{A34B16}
-\definecolor{sub}{HTML}{455B66}
-\definecolor{rulegray}{HTML}{C0CDD1}
-\definecolor{pale}{HTML}{EDF3F3}
+\definecolor{ink}{HTML}{222222}
+\definecolor{blue}{HTML}{17608B}
+\definecolor{orange}{HTML}{C26821}
+\definecolor{sub}{HTML}{5F5F5F}
+\definecolor{rulegray}{HTML}{D0D3D5}
+\definecolor{pale}{HTML}{F1F1F1}
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=1mm,
   every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
@@ -26,7 +26,7 @@
 \node[num] at (86,92.5) {B};
 \node[hd] at (91,92.5) {Motion after two physical interventions};
 \draw[line] (82,96)--(82,40.5);
-\node[tinyinfo] at (0,87.5) {Development record\enspace$\cdot$\enspace torque pulse at bus~\FigGen};
+\node[tinyinfo] at (0,87.5) {Simulated example\enspace$\cdot$\enspace torque pulse at bus~\FigGen};
 \node[tinyinfo] at (0,82.7) {Voltage-angle departure (deg)};
 \begin{axis}[at={(8mm,54mm)},anchor=south west,width=70mm,height=25mm,
   scale only axis, xmin=-0.4,xmax=1.7,ymin=\FigYMin,ymax=\FigYMax,
@@ -54,7 +54,7 @@
 \node[tinyinfo] at (6.5,41) {PMU \FigHealthy};
 \draw[draw=orange,densely dashed,line width=1pt] (28,41)--(33,41);
 \node[tinyinfo] at (34.5,41) {PMU \FigMissing\ (gap = no report)};
-\node[tinyinfo] at (86,87.5) {Development record\enspace$\cdot$\enspace fault at bus 37, torque at bus 31};
+\node[tinyinfo] at (86,87.5) {Simulated example\enspace$\cdot$\enspace fault at bus 37, torque at bus 31};
 \node[tinyinfo] at (86,82.7) {Voltage-angle departure at PMU 22 (deg)};
 \begin{axis}[at={(96mm,54mm)},anchor=south west,width=78mm,height=25mm,
   scale only axis,xmin=0,xmax=16.7,ymin=-18,ymax=2,

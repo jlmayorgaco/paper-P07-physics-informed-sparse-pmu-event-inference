@@ -1,52 +1,50 @@
-\section{What Does the Physical Recovery Model Contribute?}
+\section{Effect of Retaining the Rotor State at Clearance}
 \label{sec:seven-recovery}
 
-After a line recloses, the admittance again has its pre-event value,
-but the rotor angles and speeds have changed. If $\Delta x_c$ is the
-state displacement at clearance $t_c$, the first-order departure
-from the quiet trajectory at the measured terminals is
-\[
- d(t)=C_0\Phi_0(t,t_c)\Delta x_c .
-\]
-Here $\Phi_0$ propagates the restored dynamics and $C_0$ maps the
-state to the measured phasors. Suppose the reports have precision $W$
-and that a candidate new intervention adds a predicted signature $s$.
-Its log likelihood ratio against continued recovery, conditional on
-the two Gaussian forecasts with the same covariance, is
-\[
- \ell_d(y)=s^\top W(y-d)-\tfrac12s^\top Ws .
-\]
-Resetting the physical state removes $d$ and shifts that log ratio by
-$s^\top Wd$. The sign matters. Recovery motion that projects onto a
-candidate's measured signature can look like a new event. Motion outside
-that direction leaves its score unchanged.
+After a line recloses, its admittance returns to the pre-event value.
+The rotors retain the angles and speeds they reached during the outage.
+Let $\Delta x_c$ be the displacement from the quiet state at clearance
+$t_c$. To first order, the departure at the measured terminals is
+$d(t)=C_0(t)\Phi_0(t,t_c)\Delta x_c$, where $\Phi_0$ propagates the
+restored dynamics and $C_0$ maps the state to measured coordinates.
+Stack these departures over the observation window in $d$. Let $y$ be
+the corresponding measurements relative to the quiet trajectory and $s$
+the predicted change from a further intervention. With fixed $d$ and
+$s$ and common Gaussian covariance $\Sigma$, the log likelihood ratio
+between means $d+s$ and $d$ is
+\begin{align}
+ \ell_d(y)&=s^\top\Sigma^{-1}(y-d)-\tfrac12 s^\top\Sigma^{-1}s, \nonumber\\
+ \ell_0(y)-\ell_d(y)&=s^\top\Sigma^{-1}d .
+ \label{eq:clearance-score}
+\end{align}
+Resetting the state increases the score of a spurious event when
+the recovery projects positively onto its signature. If the two
+are orthogonal in the noise-weighted measurement space, the reset
+leaves this score unchanged.
 
-We examined this mechanism with a separate two-family switched filter
-on load and line trajectories. A retrospective test held its decision
-thresholds and observations fixed. Carrying the state gave 108 timely
-exact diagnoses in 108 interventions and one extra alarm. Resetting
-the physical coordinates gave 75 and 166, respectively. Retaining
-separate histories located \CThreeFOneHistoryShortTimely{} of 144
-short-gap interventions on the reference plant and
-\CThreePTwoHistoryShortTimely{} of 144 on another plant with different
-machine dynamics. These experiments isolate the role of recovery under
-complete observations. They do not measure seven-class accuracy.
+A separate two-family experiment isolated this effect on load and
+line trajectories. With the same observations and thresholds,
+carrying the state produced 108 exact diagnoses within the deadline
+in 108 interventions, with one extra alarm. Resetting it gave 75 exact
+diagnoses and 166 extras. Transfer across plants was harder. With
+separate recovery histories the filter located
+\CThreeFOneHistoryShortTimely{}/144 short-gap interventions on the
+reference plant and \CThreePTwoHistoryShortTimely{}/144 on a plant
+with different machine dynamics. Both tests used complete observations.
 
-In a previous four-family blind test on the reduced plant, refitting
-the initial fault recovered the second torque event at bus~35 in both
-governor settings of one block. The physical estimator located
-\PfNewExact{} of 420 events by 1.5~s, compared with \PfOldExact{} for
-its preceding topology filter. Both issued \PfNewExtra{} extra alarms.
-The difference between these two physical estimators was small on
-this cohort. The seven-class experiment adds the requirement that
-a torque source remain identifiable while one PMU is missing.
+A four-family blind test on the reduced plant isolated the effect of
+refitting the initial fault. The refit recovered a second torque pulse
+at bus~35 in both governor settings of one block. It located
+\PfNewExact{}/420 events within 1.5~s of PMU time, compared with
+\PfOldExact{}/420 for the topology filter. Both issued \PfNewExtra{}
+extra alarms. Figure~\ref{fig:postfault-trace} shows the signal behind
+one such comparison.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/postfault_trace.pdf}
-\caption{Physical recovery in the earlier four-family test. The top
-panel shows the voltage-angle difference between PMUs 22 and 2 relative
-to its operating point. Subtracting a paired fault-only simulation
-reveals the second torque pulse (middle). Circles give the times at
-which the two physical filters published an exact diagnosis. The paired
-simulation is available for interpretation only.}
+\caption{Voltage-angle difference between PMUs 22 and 2, relative to the
+operating point, during a fault followed by a torque pulse. The middle
+panel subtracts a paired fault-only simulation to show the contribution
+of the second input. Only the plotted comparison uses this control.
+Circles mark the PMU times at which the two filters gave an exact diagnosis.}
 \label{fig:postfault-trace}\end{figure}

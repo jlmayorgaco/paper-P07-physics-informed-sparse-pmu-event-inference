@@ -10,8 +10,9 @@ through the current report in log voltage magnitude, voltage angle
 and oriented current angle. Only $M_p g_{gsh}$ enters the comparison.
 The same coordinates are omitted throughout this short test, even
 if the PMU resumes reporting before publication.
-The seven available voltage PMUs remain informative even if the
-missing terminal would have been closest to the true generator.
+The complete vector has 23 coordinates. Losing one of the first seven
+PMUs leaves 20, and losing PMU~39 leaves 21 because its current angle
+was excluded at calibration.
 
 For each onset we subtract a common pre-event reference from the
 observed reports and use the same coordinates and working scales
@@ -57,8 +58,7 @@ amplitude.
 
 The first 12 reports of a candidate pulse can already depart from
 quiet operation while two candidate buses still fit almost equally
-well. In development an immediate posterior decision confused two
-generator pairs. The primary mixed-event decision waits at least
+well. The initial mixed-event test waits at least
 24 reports after loss and charges this wait to its publication time.
 Every three reports it tests candidate onsets with 12--36 observations
 against a 45-report pre-event reference. A bus is declared when its
@@ -74,7 +74,7 @@ decision. If the flag changes, a mixed declaration competes with the
 missing-only interpretation until the conditional test completes.
 The latter is released at the first three-report tick more than
 36 reports after the loss. All waits count toward the same deadline.
-In the revised estimator, each surviving current angle has its own
+In the history-confirmation and recursive estimators, each surviving current angle has its own
 calibrated scale (about 0.061--0.080~mrad). The predictor averages
 the evidence over inertia multipliers $\{0.6,0.8,1,1.2,1.5\}$ and
 governor time constants $\{0.35,0.5,0.8,1.05\}$~s, with unit damping
@@ -84,7 +84,7 @@ on training controls. An observed dropout starts the test once
 there are 60 preceding reports to establish the reference.
 The timestamp of a mixed declaration is the report at which the
 evidence is available.
-In the development record in Fig.~\ref{fig:problem-method},
+In the illustrative record in Fig.~\ref{fig:problem-method},
 PMU~19 stopped sending observations three reports
 before the pulse at bus~30. PMU~22 recorded the ensuing angle rise.
 The monitor used all retained terminals and named both sites 0.80~s

@@ -25,8 +25,8 @@ instrument error leaves unexplained. A grid event that moves the
 healthy voltage angles can give large values of both statistics.
 A local bias can give a large $T_p$ and a small $U_p$.
 
-The implemented bias has positive steps in both measured magnitudes.
-We require these signs, $T_p$ above the $1-10^{-4}/(8\cdot720)$
+The simulated bias starts with positive steps in both measured magnitudes.
+We require valid flags at every terminal in both reports, these two signs, $T_p$ above the $1-10^{-4}/(8\cdot720)$
 quantile of $\chi^2_2$, and $U_p$ below the 0.999 quantile of
 $\chi^2_{29}$. We subtract the fitted two-coordinate shift until an
 oppositely signed step passes the same tests. This leaves both
@@ -34,8 +34,8 @@ measured angles intact. The chi-square reference specifies the
 operating point. Its accuracy depends on the quiet covariance and
 on the adequacy of the local shift model.
 
-The physical recovery code expects a fixed-width report. When a PMU
-is absent, that code receives the conditional mean of the missing
+The trajectory refit expects a fixed-width input. During a dropout it
+receives the conditional mean of the missing
 coordinates. Let $o$ and $p$ index the observed and missing coordinates
 and let $K$ be the covariance of departures from a pre-event reference
 in intact quiet and generator training trajectories. The fill is
@@ -61,7 +61,7 @@ whiten the resulting phasor change with a covariance estimated on
 intact quiet and generator training records. Within four reports of
 the proposed onset, the measured change must exceed the 0.9999
 chi-square quantile for the retained dimension. Only windows already
-complete at publication enter this check. On a development test with
-a supplied onset and one terminal omitted, all 48 faults, 48 line
-openings and 24 load changes had sufficient step energy. The blind
-comparison below charges for finding the onset as well.
+complete at publication enter this check. With the onset supplied and
+one terminal omitted, 48/48 faults, 48/48 line openings and 24/24
+load changes passed this check in calibration. The blind comparisons
+also require the estimator to find the onset.

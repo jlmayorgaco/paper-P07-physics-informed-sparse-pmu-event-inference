@@ -4,7 +4,7 @@
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/event_taxonomy_grid.pdf}
 \caption{Representative signatures from the archived RAW0001 reference simulation
-of the SGSMA 2026 competition. Class 0 shows normal operation. Classes
+of SGSMA 2026 \cite{sgsma2026data}. Class 0 shows normal operation. Classes
 1--5 and 7 show recorded traces aligned to the event labels. In class 6
 an illustrative 0--30~s mask hides the response at PMU~2 to a generation
 event at 15~s. Orange shows available frequency or the Yes level, blue
@@ -20,14 +20,17 @@ and a load change. Class~5 names a missing PMU, and class~7 names an
 available PMU reporting corrupted values. Class~6 requires a torque
 pulse and a missing PMU in the same episode. In normal operation the
 desired output is silence. Class~8 in Fig.~\ref{fig:reference-event-types}
-is the competition's unknown category and lies outside this test.
+denotes an unknown event and lies outside the seven-class evaluation.
 
 For a single-component event, the deadline is 45 reports after onset.
 For a mixed event it starts at the earlier of the two component onsets.
 The physical source can be remote from the missing PMU. A pair of separate
 component alarms does not constitute an exact mixed diagnosis. Each
-publication can match at most one scheduled event. A late or incomplete
-diagnosis loses credit and unmatched declarations count as extras.
+publication can match at most one scheduled event. A timely match counts
+as a detection even if the class or site is wrong. Exact diagnosis also
+requires the correct class and every required site. Unmatched declarations
+count as extras. We distinguish the timestamp of the last PMU report used
+from the time the computation returns the decision to an operator.
 
 \subsection{Switched Network Model}
 
@@ -40,13 +43,14 @@ oscillation has decayed.
 
 For network mode $q$, differential states $x$ include the machines and
 their controls, algebraic variables $z$ include the bus voltages, $u$
-contains the load inputs, and $\theta$ denotes the plant parameters. They
+contains external inputs such as a torque pulse, and $\theta$ denotes the plant parameters. They
 satisfy
 \begin{equation}
  \dot x=f_q(x,z,u;\theta),\qquad 0=g_q(x,z,u;\theta).
  \label{eq:narrative-dae}
 \end{equation}
-At an admitted switch time $s\in\{\tau,\kappa\}$, the differential state
+At the modeled onset $\tau$ or clearance $\kappa$, write $s$ for the
+switch time. The differential state
 is continuous and the post-switch network determines $z(s^+)$,
 \begin{equation}
  x(s^+)=x(s^-),\quad
@@ -78,6 +82,7 @@ at bus~2 is paired with current at the bus~3 end of line~2--3
 (Table~\ref{tab:main-terminal-map}). The bus~5 current retains the
 provisional assignment to line~5--6. At bus~39 the current angle is
 excluded because its phase convention is only partially verified.
+Its current magnitude still enters the instrument-bias test.
 
 \input{tables/generated/main_terminal_map}
 

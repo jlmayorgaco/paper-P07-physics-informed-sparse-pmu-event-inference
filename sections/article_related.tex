@@ -1,46 +1,39 @@
-\subsection{Relation to Prior Work}
+\subsection{Related Work}
 \label{sec:narrative-related}
 
-Wang \emph{et al.} exploited the low rank of space--time PMU
-measurements for missing-data recovery, substitution detection and
-disturbance localization \cite{wang2015pmulowrank}. This established
-that the same measurements can inform both data quality and physical
-diagnosis. Here the source test uses the voltage and current responses
-predicted for a specific grid intervention on the available terminals.
-Liu \emph{et al.} condition imperfect measurements before classifying
-events in real PMU data from the Western Interconnection
-\cite{liu2023imperfectpmu}. Pandey \emph{et al.} address PMU data quality
-in a system for detecting, classifying and locating grid events
-\cite{pandey2020realtime}. A quality filter can restore usable inputs
-and a physical classifier can still identify a disturbance. Our
-comparison asks for an additional output. When a generator changes
-during a PMU outage, a timely declaration must locate the affected
-machine \emph{and} the missing PMU. A corruption flag likewise
-identifies an instrument that still appears available.
-Lopes \emph{et al.} used 11,205 records from the Brazilian interconnected
-system to study overlapping disturbance labels and evaluated their
-classifier during six months of operation \cite{lopes2025multilabel}.
-Their field experiment addresses the coexistence of physical event
-types. Our mixed-event test asks which physical source can still be
-located when part of the measurement system disappears.
+Sparse PMUs can locate an event when different candidate sources predict
+different changes at the measured terminals. Tate and Overbye used bus
+voltage angles to identify a line outage \cite{tate2008outage}.
+Rovatsos \emph{et al.} modeled the transient that follows the outage,
+and Yang \emph{et al.} tracked machine states with a particle filter
+\cite{rovatsos2017outage,yang2021particle}. Warner \emph{et al.}
+compared measured voltage and current trajectories against candidate
+faults \cite{warner2023highfidelity}. Azizi \emph{et al.} used the bus
+impedance matrix to locate a generator disconnection \cite{azizi2021log}.
+A finite torque pulse presents a different localization problem. The
+generator stays connected, and the first few reports reflect both the
+source of the input and the motion already present at onset.
 
-The network provides different signatures for different causes.
-Tate and Overbye relate observed phasor angles to candidate line
-openings \cite{tate2008outage}. Dynamic outage detectors incorporate
-transient observations or particle-filtered machine states
-\cite{rovatsos2017outage,yang2021particle}. Warner \emph{et al.} compare
-voltage and current trajectories for candidate faults
-\cite{warner2023highfidelity}. Azizi \emph{et al.} use a bus impedance
-matrix to identify lost generation \cite{azizi2021log}. Here the
-generator remains connected during a finite torque pulse, so both
-its source and its duration affect the first few PMU reports.
+Measurements at neighboring sites also carry information about an
+instrument that stops reporting. Wang \emph{et al.} used low-rank
+structure across PMUs for missing-data recovery, substitution detection
+and disturbance localization \cite{wang2015pmulowrank}. Liu \emph{et al.}
+classified events in imperfect Western Interconnection PMU records,
+and Pandey \emph{et al.} incorporated data-quality checks into grid
+event detection, classification and localization
+\cite{liu2023imperfectpmu,pandey2020realtime}. Overlapping labels also
+occur in field data. Lopes \emph{et al.} used 11,205 Brazilian system
+records and evaluated their classifier over six months of operation
+\cite{lopes2025multilabel}. We study a specific overlap in which an
+instrument failure removes some of the very observations needed to
+locate a generator. A mixed diagnosis must identify both sites.
 
-Innovations-based jump detection and multiple-hypothesis filtering
-provide the sequential estimation framework
-\cite{willsky1976glr,boers2005m3h}. Li and Wang predict and subtract
-an initial disturbance before classifying a second event with a
-spectral convolutional network \cite{liwang2019successive}.
-We compare continued recovery with a new physical intervention at a
-candidate bus or branch. The fit to the electrical observations and
-the availability of individual terminals determine the information
-available for identifying that source.
+The sequential test builds on innovations-based change detection and
+multiple-hypothesis filtering \cite{willsky1976glr,boers2005m3h}.
+Li and Wang predicted and subtracted the response to an initial
+disturbance before classifying the next event with a spectral
+convolutional network \cite{liwang2019successive}. Here recovery is
+itself a candidate explanation at the surviving terminals. A second
+input has to improve the fit relative to the motion predicted after
+the first input clears. This comparison makes it possible to test
+which part of a source signature remains distinguishable from recovery.

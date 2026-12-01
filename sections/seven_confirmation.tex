@@ -1,54 +1,54 @@
-\section{Prospective Tests of Recovery After a Declaration}
+\section{Diagnosing a Second Event During Recovery}
 \label{sec:recovery7-confirmation}
+A later alarm can be spurious even when the first diagnosis was correct.
+We test how the estimated history handles rotor motion after clearance,
+load removal, the return of a PMU and the end of a torque pulse. We then compare how quickly
+the history refit and the recursive observer deliver a diagnosis.
 \subsection{Testing the Declared Physical History}
 
-We froze the revised estimator after development and drew a new
-simulation seed. We retained the same PMUs, reserved catalog, event
-counts, governor regimes and 45-report deadline as in the first
-comparison. The random schedules sampled 15 of the 17 reserved
+To isolate the effect of checking a proposed event against recovery,
+we fixed the history-confirmation model before generating a new cohort.
+PMUs, candidate sites, event counts, governor regimes and the 45-report
+deadline were the same as in the ExtraTrees comparison. The random schedules sampled 15 of the 17 reserved
 assets. The new cohort contains 399,600 network reports (3.70~h),
-including 1.10~h in entirely quiet records. The previous estimator and the refitted trees ran again
+including 1.10~h in entirely quiet records. The network estimator and ExtraTrees ran again
 on these same new streams. All three prediction files were sealed
-before the blind labels were opened. The primary comparison asked
-whether the revision produced zero unmatched declarations while
-preserving or improving each of the previous estimator's four point
-estimates. We also retained the earlier benchmark of 0.96 on every
-measure and at most seven extras.
+before the blind labels were opened. We assessed whether confirmation could remove unmatched alarms while
+preserving detection, class accuracy, exact diagnosis and macro-F1.
 
 Before the blind test, we checked whether history confirmation would
 silence a genuine third event. In four matched development pairs we
 supplied the two preceding interventions to the confirmation stage.
 One stream per pair contained a third load or torque pulse. Its
 partner continued with the same noise realization. At the same
-candidate time the check rejected all four control proposals and
+proposed-alarm time the check rejected all four recovery-control proposals and
 retained all four real ones. This experiment isolates confirmation
 given the first two diagnoses. It does not measure end-to-end
 three-event detection.
 
 \input{tables/generated/recovery7_primary}
 
-Both physics estimators detected 508 events and assigned the
+The network estimator and history confirmation each detected 508 events and assigned the
 correct family to all 508 (Table~\ref{tab:recovery7-paired}).
 Confirmation increased exact diagnoses from 496 to 503, a paired
 gain of 1.37 percentage points (95\% block interval 0.20--2.75).
 The seven additional locations were two fault sites, three generator
-sites and the generator sites in two mixed diagnoses. The revised
-estimator located both components in all 30 mixed events and the
+sites and the generator sites in two mixed diagnoses. History confirmation
+located both components in all 30 mixed events and the
 affected PMU in all 60 isolated integrity events. The remaining
 location errors were five generator pulses at bus~35 assigned to
-bus~36. Both estimators also missed the same two load changes at
+bus~36. Both readers also missed the same two load changes at
 bus~24 after fault clearance.
 
-The revised estimator issued three extra alarms across three blocks.
-The previous estimator issued four and the trees issued three.
+History confirmation issued three extra alarms across three blocks.
+The network estimator issued four and ExtraTrees issued three.
 All three readers remained silent on the 165 quiet streams. The
-paired interval for the change relative to the previous estimator
-was $-3$ to 0 extras per cohort. All four revised performance measures
+paired interval for the change relative to the network estimator
+was $-3$ to 0 extras per cohort. All four history-confirmation performance measures
 exceeded 0.96 and the count was below seven. The requirement of
 zero extras was not met.
 
-The three errors identified two limits of the estimator tested in
-this cohort.
+Two mechanisms accounted for the three extra alarms.
 After a fault followed by a load pulse, the fit placed load removal
 one report late. The voltage fit passed, but a terminal-current
 angle at removal failed the fit check, leaving a spurious torque
@@ -63,14 +63,12 @@ comparison.
 
 \subsection{Testing Load Removal and Instrument Restoration}
 \label{sec:return7-comparison}
-We froze both readers and the scoring code before drawing a new
-simulation seed. The two readers processed the same 555 records,
-including 165 entirely quiet records. All 510 scheduled events
-counted toward detection, class and exact diagnosis, including any
-event for which the estimator remained silent. The primary question
-was whether the revised estimator could reach zero unmatched alarms
-and preserve all four point estimates relative to its immediate
-predecessor on these new streams.
+To test load removal and instrument restoration, we compared history
+confirmation with the restoration fit on 555 fresh records. We fixed
+both models before generating the records. The same 510 events and
+165 quiet streams were scored for both. The target was zero extras
+with at least the same detection, class accuracy, exact diagnosis and
+macro-F1 as history confirmation.
 
 The primary schedule ends after a fault and load, or after the joint
 torque and PMU loss. Silencing all subsequent proposals in such
@@ -85,22 +83,21 @@ within the same 45 reports. We scored these 48 records separately.
 
 \input{tables/generated/return7_primary}
 
-Both readers identified the class of 508/510 events and gave 506
+History confirmation and the restoration fit identified the class of 508/510 events and gave 506
 exact diagnoses (Table~\ref{tab:return7-paired}). The missed events
-and the two incorrect locations were generator pulses. The revised
-reader identified both sites in all 30 mixed events. Its only changes
+and the two incorrect locations were generator pulses. The restoration fit
+identified both sites in all 30 mixed events. Its only changes
 to the alarm ledger were two withdrawals after correctly diagnosed
-torque pulses at bus~32. For the loss of PMU~6, the predecessor
+torque pulses at bus~32. For the loss of PMU~6, history confirmation
 declared another torque pulse at bus~39. For the loss of PMU~5, it
 declared a fault at bus~4. The returning measurements were consistent
 with the original torque in both cases. There was no subsequent
 proposal after a fault and load on this draw. The load-removal change
 therefore accounts for neither withdrawal. Across the 15 blocks the
 paired 95\% interval was $[-5,0]$ for the change in unmatched alarms
-and $[0,0.0029]$ for the change in macro-F1. The two confirmation
-calls added 15.6 and 10.8 seconds of computation during parallel
-replay. Both calls took longer to compute than the 1.5-s
-measurement horizon.
+and $[0,0.0029]$ for the change in macro-F1. The load-removal and
+PMU-restoration confirmation calls added 15.6 and 10.8 seconds of computation during parallel
+replay. The PMU-time scores do not include this computation.
 
 The additional intervention test gave a different absolute alarm
 count. On its 24 recovery controls the count fell from three to
@@ -122,7 +119,7 @@ before generating new measurements. Each reader received the same
 555 seven-class streams and the same 24 new pairs. The latter have
 six later interventions from each physical family. Each intervention
 has a recovery-only control with identical reports up to its onset.
-We scored the later intervention separately from the preceding
+We scored the later intervention separately from the initial
 diagnoses. An unmatched alarm anywhere in either member of a pair
 counts as an extra.
 
@@ -146,26 +143,24 @@ and gave the same 508 exact diagnoses (Table~\ref{tab:succ7-clock}).
 Macro-F1 was 0.9958 for each reader. In both
 governor settings of one block, a load at bus~16 was called a fault at
 bus~24. Each reader also declared one unmatched fault after a mixed
-event. In the paired challenge, the revised reader detected all 24
+event. In the paired challenge, the history refit detected all 24
 later events and located 23, compared with 23 detections and 22 exact
-diagnoses for the preceding reader. Both classified the load at
-bus~27 as a fault at bus~39. The revised reader recovered an additional
+diagnoses for the restoration fit. Both classified the load at
+bus~27 as a fault at bus~39. The history refit recovered an additional
 torque pulse at bus~38 and located both later bus~35 pulses. Both
-readers gave 70 exact diagnoses for the 72 preceding events.
+readers gave 70 exact diagnoses for the 72 initial events.
 
 Unmatched alarms fell from five to three across the 48 challenge
 streams. Two followed real interventions. The third was a torque
-declaration at bus~32 in a recovery-only control, produced by the new
-local test. Across the 12 paired blocks, the 95\% bootstrap interval
+declaration at bus~32 in a recovery-only control, produced by the
+successive-event local test. Across the 12 paired blocks, the 95\% bootstrap interval
 for the change in extra alarms was $[-6,2]$ alarms. Thus the
 observed gain of one exact diagnosis came with fewer total alarms on
-this draw, but with an additional alarm in a previously quiet
-recovery control.
+this draw, but with an additional alarm in a recovery-only control.
 
-The elapsed-time replay changed the operational conclusion. The revised
-reader delivered one exact later diagnosis within 1.5~s, a torque
-pulse at bus~38 delivered in 0.87~s. The preceding reader delivered
-none. Of the revised reader's 26 unmatched declarations, 22 had the
+With processing time included, the history refit delivered one exact later diagnosis within 1.5~s, a torque
+pulse at bus~38 delivered in 0.87~s. The restoration fit delivered
+none. Of the history refit's 26 unmatched declarations, 22 had the
 correct class and site for a later intervention but missed its deadline.
 The two bus~35 pulses illustrate where the time went. Their decisions
 used 1.17 and 0.53~s of measurements, respectively. The calls that
@@ -173,27 +168,28 @@ returned those decisions took another 15.51 and 5.97~s to execute;
 the measured onset-to-return times were 16.72 and 6.58~s. Profiling
 the same two prefixes traced the delay to 106 and 103 nonlinear
 least-squares fits inside the history checks. The respective calls
-simulated 13,312 and 3,392 trajectories. Measured on the same workstation, the preceding reader
+simulated 13,312 and 3,392 trajectories. Measured on the same workstation, the restoration fit
 issued 73 unmatched declarations across these 48 streams.
 
 In the full seven-class replay, each reader processed the same 555
 streams on an Intel Core Ultra~9 185H. Four independent processes
 each used one logical CPU, with the readers tested in separate passes.
-The revision delivered 498 timely detections and 496 exact diagnoses
+The history refit delivered 498 timely detections and 496 exact diagnoses
 among 510 events, compared with 357 timely detections and 357 exact
-diagnoses for the predecessor. Macro-F1 rose from 0.5744 to 0.9778.
+diagnoses for the restoration fit. Macro-F1 rose from 0.5744 to 0.9778.
 The paired 95\% block-bootstrap interval for the difference was
-$[0.3732,0.4290]$ on this workstation. The revised reader's 13
+$[0.3732,0.4290]$ on this workstation. The history refit's 13
 unmatched alarms comprised nine correct torque calls and three correct
 load calls delivered late, plus one redundant fault call. No alarm
 was emitted on any of the 165 wholly quiet streams. The primary
 schedule tests all seven classes. Only the paired challenge requires
 another intervention after the full fault--load or mixed history.
 
-Figure~\ref{fig:seven-results-page} shows where an exact diagnosis
-was gained or lost. In the earlier comparison with ExtraTrees, both
-readers found the missing PMU in all 30 mixed events. Identifying the
-generator at the same time accounted for the difference between them.
+Figure~\ref{fig:seven-results-page}(D--F) shows the comparison in
+Table~\ref{tab:recovery7-paired}. History confirmation and ExtraTrees
+both found the missing PMU in all 30 mixed events. Their joint diagnoses
+differed at the generator: 30 correct sites for history confirmation
+and 22 for ExtraTrees.
 In the later-intervention challenge, the main loss occurred between
 the last identifying report and delivery of the diagnosis.
 
@@ -201,11 +197,11 @@ the last identifying report and delivery of the diagnosis.
 \centering
 \includegraphics[width=.995\textwidth]{figures/generated/seven_class_results.pdf}
 \caption{Seven-class diagnosis from eight PMUs on the simulated IEEE 39-bus network.
-A--C use elapsed time in the history-refit comparison. In A, rows are
+A--C use elapsed wall-clock time in the restoration-fit versus history-refit comparison. In A, rows are
 the true classes and blank cells are zero. B gives the fraction of
 all 510 events with the correct class and site delivered by each time. Late
-declarations count as unmatched in C. D--F compare an earlier physics estimator and refitted ExtraTrees
-on a separate blind cohort using PMU timestamps. Both issued three unmatched alarms.
+declarations count as unmatched in C. D--F compare history confirmation with ExtraTrees on the cohort in
+Table~\ref{tab:recovery7-paired}, using PMU timestamps. Both issued three unmatched alarms.
 Each symbol in F represents one simultaneous torque pulse and PMU loss.
 G pairs the one timely later diagnosis with a recovery-only simulation shown for
 reference. H counts every later intervention. I shows the 23 with a correct
@@ -213,30 +209,30 @@ diagnosis within 1.5~s of PMU observations.}
 \label{fig:seven-results-page}
 \end{figure*}
 
-\subsection{Can a Recursive Update Meet the Delivery Deadline?}
+\subsection{Recursive State Updates Under the Delivery Deadline}
 \label{sec:recursive-clock-test}
-We froze the recursive observer in Section~\ref{sec:recursive-clock-method},
-its history-refit comparator and the clock before generating the next
-555 records and 24 intervention--control pairs. Both readers processed
-the same measurements in separate passes on the same workstation.
-We opened the labels after all four prediction files were sealed.
+The final test used 555 fresh records and 24 additional intervention--control
+pairs generated after fixing both estimators and the timing protocol.
+The recursive observer of Section~\ref{sec:recursive-clock-method} and
+the history refit processed identical measurements in separate runs on
+the same workstation. Both prediction sets were closed before scoring.
 The challenge required a timely, exact diagnosis for each later
 disturbance and zero unmatched declarations across both arms. In the
 seven-class panel we also compared family F1 and exact-site recall
 within each class.
 
 \input{tables/generated/recursive_clock_table}
+\input{tables/generated/recursive_clock_classes}
 
 The recursive observer delivered \ClockRecLater{} of 24 later diagnoses
 on time, compared with \ClockRefitLater{} for the history refit
 (Table~\ref{tab:recursive-clock}). The paired 95\% block-bootstrap
 interval for the gain per 24 interventions was \ClockLaterDiffInterval{}.
-It located all six faults, all six line openings, four of six torque
-pulses and three of six load changes. The three remaining loads
-were detected promptly and classified as faults. Four unmatched alarms
+It detected \ClockRecLaterDetected{}/24 and located all six faults, all six line openings, four of six torque
+pulses and three of six load changes. All three misclassified loads were detected within the deadline and reported as faults. Four unmatched alarms
 occurred in the recovery controls and four in the intervention streams.
 
-Both missed torque pulses occurred at bus~35. Following a joint event
+Neither torque pulse at bus~35 received a timely exact diagnosis. Following a joint event
 at generator 32 and PMU~5, the 16-report fit selected bus~35, but the
 22-report fit selected bus~36. The required agreement failed at the
 true onset, and the reader remained silent. Following a fault and a
@@ -250,6 +246,8 @@ declarations. Macro-F1 changed from \ClockRefitFScore{} to
 \ClockRecFScore{} (paired 95\% block interval for the difference,
 \ClockFInterval{}). Fault and dropout localization improved. Exact
 diagnoses fell by one for torque, two for load and one for mixed
-events. All four aggregate measures exceeded 0.96, while the
-requirements of zero challenge extras and preservation of each
-class's performance failed on this draw.
+events. The mixed class had the lowest F1, 0.9508, despite 29/30
+exact diagnoses (Table~\ref{tab:recursive-clock-classes}). All four
+aggregate measures exceeded 0.96. The observer issued eight extras on
+the primary cohort against a budget of seven, and eight on the challenge
+against a target of zero.

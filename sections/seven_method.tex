@@ -7,15 +7,14 @@
 the instrument and grid tests use the same available terminals. At a dropout,
 the availability flag identifies the instrument. The remaining terminals
 provide the evidence about a physical source. A later proposal is checked
-against the state reached by the previously declared events. The lower
-panel shows one development trajectory. PMU~5 returns before the
+against the state reached by the events already declared. The lower
+panel shows a simulated trajectory outside the scored cohorts. PMU~5 returns before the
 first torque pulse ends. The dots mark the report at which each
 diagnosis is available in measurement time.}
 \label{fig:method-overview}\end{figure*}
 
-The Bayesian graph estimator (\texttt{MET\_BAYES\_GRAFO} in the
-software archive) follows the sequence in Fig.~\ref{fig:method-overview}.
-It estimates two quantities with different domains. The
+Figure~\ref{fig:method-overview} follows one report through the estimator.
+Two quantities determine what the instruments should observe. The
 physical hypothesis $h$ specifies a network mode, a candidate asset
 and an onset. The observation condition $m$ indicates which PMU,
 if any, has stopped reporting or has supplied inconsistent readings.
@@ -24,9 +23,8 @@ trajectory. Under a mixed event the same PMU can be missing while a
 new input acts on a generator. This factorization allows the affected
 instrument to be at a different bus from the disturbance.
 
-A conventional multiple-hypothesis filter already propagates candidate
-states and weights their predicted observations. The design choice here
-is what those predictions must explain. The recovery hypothesis starts
+As in a multiple-hypothesis filter, each candidate predicts a set of
+observations. Two choices govern the comparison here. The recovery hypothesis starts
 from the state reached at clearance. During an instrument outage,
 competing generator hypotheses predict the same subset of surviving
 terminals, and the decision has separate coordinates for the machine
@@ -44,9 +42,11 @@ electrical prediction follows directly from Kirchhoff's current law,
  \label{eq:seven-network}
 \end{equation}
 The terminal map and the operating-point references put the resulting
-phasors into the coordinates of the eight PMUs. For a shunt change
-$d$ at bus $b$ and unchanged machine angles, $Z=Y_q^{-1}$ gives the
-step seen at voltage terminals selected by $S$,
+phasors into the coordinates of the eight PMUs. A shunt of admittance
+$d$ adds the rank-one stamp $d e_b e_b^\top$ to $Y_q$, where $e_b$
+selects bus $b$. Write $Z=Y_q^{-1}$, $Z_{bb}=e_b^\top Ze_b$, and
+$v_b=e_b^\top v$ for the pre-switch voltage. At fixed rotor angles,
+solving the updated network gives the step at voltage terminals selected by $S$,
 \begin{equation}
  \Delta v_{\mathrm{PMU}}
     = -SZe_b\,\frac{d v_b}{1+dZ_{bb}} .
@@ -63,15 +63,51 @@ governor equations. In per-unit speed deviation $\omega_i$ these are
  T_g\dot p_{m,i}&=P_i^0-p_{m,i}-(P_i^0/R)\omega_i .
  \label{eq:seven-machine}
 \end{align}
-Here $H_i$ is inertia, $D_i$ damping, $R$ droop and $T_g$ the
-governor time constant. The eight voltage phasors and seven calibrated
+Here $\delta_i$ is the electrical rotor angle, $\omega_s=2\pi\,60$~rad/s
+is synchronous speed, $p_{m,i}$ and $P_{e,i}$ are the mechanical and
+electrical powers, and $P_i^0$ is the scheduled input. The external
+torque pulse is represented by the per-unit input $u_{T,i}$. The machine
+has inertia $H_i$, damping $D_i$, droop $R$ and governor time constant $T_g$.
+The eight voltage phasors and seven calibrated
 current angles therefore carry different information about the
 torque source as its response develops.
 
 \input{sections/seven_integrity_rule}
 
 \subsection{Testing a New Physical Cause Against Recovery}
-The physical bank carries the state reached during a fault or a
+The initial physical decision compares a bank of simulated signatures
+for the four grid-event families with continued operation. Let $r_k$ be
+the standardized 31-coordinate innovation and $s_{h,k}$ the signature
+at the current age of candidate $h$ (family, site and onset). With
+common Student-$t$ degrees of freedom $\nu$ and radial scale $v_k$,
+the increment to that candidate's log likelihood ratio is
+\begin{equation}
+ \Delta L_{h,k}=\frac{\nu+31}{2}
+  \log\frac{\nu v_k+\|r_k\|^2}
+                 {\nu v_k+\|r_k-s_{h,k}\|^2}.
+ \label{eq:physical-innovation}
+\end{equation}
+The estimator accumulates these increments from the candidate onset.
+Training trajectories supply the innovation scales and calibrate the
+odds of any event against quiet operation. Summing candidate weights
+over onset and template gives a probability for each family--site pair.
+This 31-coordinate bank uses the fixed-width input described above.
+The mixed-source decision uses only observed channels in
+\eqref{eq:seven-masked}.
+
+Every three reports the bank compares the cost of declaring a site now
+with the cost of waiting for three more reports. A false declaration
+costs 10, a wrong family 1, and a wrong site within the correct family
+0.5. A missed event costs 1 and a further interval of delay costs
+0.06 when an event is active. Immediate risk is the average of the
+declaration costs under the current probabilities. When the comparison
+requires a forecast, 96 simulated continuations from at most 192
+retained paths estimate the expected risk at the next decision.
+This is a one-interval decision for proposing a physical event.
+Instrument evidence and the checks below determine which proposals
+are released.
+
+The network estimator carries the state reached during a fault or a
 line opening through clearance. At each decision time it compares
 the measurements with predictions for continued recovery and for a
 new intervention on that trajectory. It estimates the first fault's
@@ -95,18 +131,18 @@ response at fixed source and onset. This post-fault torque comparison also sums
 over candidate pulse durations and checks its preferred machine
 against nonlinear voltage and current predictions. The load comparison
 changes the shunt and checks whether the measured currents support
-the resulting voltage fit. The supplement gives the recovery likelihood,
-line-switch filter and post-fault confirmation rules.
+the resulting voltage fit. The following history checks use those predicted
+currents to distinguish an additional input from clearance.
 
-A maximum-posterior source minimizes conditional probability of
-misclassification when the candidate set and likelihood are specified
-and the loss for a wrong source is one. This result explains the
-source decision at a fixed time. Candidate screening, fitted nuisance
-parameters and decisions about when to publish make the integrated
-monitor approximate. Its alarm count and joint location error are
-empirical properties measured on complete streams.
+At a fixed report, choosing the source with largest posterior mass in
+\eqref{eq:seven-masked} minimizes the conditional error probability under
+zero--one loss for the stated candidate set, priors and working likelihood.
+When a declaration can be delayed, its cost also depends on future
+measurements and the deadline. We evaluate that decision on complete streams.
+Neither the amplitude integral nor the fixed-time decision establishes
+optimal stopping for the monitor.
 
-\subsection{Does the Declared History Already Explain the Reports?}
+\subsection{Checking a Proposed Event Against the Declared History}
 \label{sec:history-check}
 An additional alarm makes two testable predictions. A shunt or
 opening changes the electrical map at its onset. A new mechanical
@@ -134,7 +170,8 @@ decomposition of $G=WA_q$. Differentiating the squared residual
 plus $\lambda(\|e\|^2-10)$ with respect to the conjugate source
 vector gives $(G^*G+\lambda I)e=G^*Wz$. In the singular-vector
 basis this system decouples into the scalar factors in
-\eqref{eq:recovery-source-profile}. Use $\lambda=0$ if the minimum-norm
+\eqref{eq:recovery-source-profile}. At zero singular values we use the pseudoinverse when $\lambda=0$. Use
+$\lambda=0$ if the minimum-norm
 least-squares solution lies in the ball. Otherwise the constraint is
 active and $\|\widehat e_\lambda\|_2^2=10$ has a unique positive
 root. This calculation gives a lower bound on the squared error of
@@ -213,8 +250,14 @@ declared identities. The measurement operator $M_t$ omits the
 missing terminal during the gap and restores its rows on its first
 valid report. Both the surviving and returning terminals then
 constrain the same torque history. These two checks use reports up to
-the original proposed publication time. The numerical tests are given in the
-supplement.
+the proposed publication report. For the mixed-history fit let $N$
+be the number of observed scalar residuals. At least 60 must be available.
+The largest absolute residual
+must be at most $-\Phi^{-1}(0.001/(2N))$. Over the last 45 reports
+(or all reports if fewer are available), the sum of squared observed
+voltage residuals must lie below the 0.999 quantile of $\chi^2_\nu$,
+where $\nu$ counts the terms in that sum. These are calibration choices
+for deciding whether the existing history explains the proposal.
 
 \subsection{Distinguishing a Second Torque Pulse From the End of the First}
 Ending a pulse at one generator and starting a pulse at another can
@@ -245,7 +288,8 @@ input at generator $j$ at report $t$. The improvement in fit is
 The first input may persist ($a=0$) or clear independently of the
 instrument return. The proposed second input remains active to the
 end of the window. For fixed $c,j,t$, the two amplitude estimates
-solve a bounded, two-variable least-squares problem. We check the
+solve a bounded, two-variable least-squares problem with $0\leq a\leq1.8$
+and $0.4\leq b\leq1.65$ in units of the response templates. We check the
 unconstrained solution and the four edges of the amplitude box.
 Under unit-variance independent Gaussian errors in the retained
 coordinates, $\ell_j$ is a profile log likelihood ratio. A second
@@ -283,7 +327,16 @@ estimated angles, speeds and mechanical powers of the ten machines
 from one report to the next. It starts from the operating point and
 propagates the state through \eqref{eq:seven-machine} under the
 accepted network mode. Write $x_k^-,P_k^-$ for the forecast and its
-covariance at report $k$. Let $r_k$ be the measured minus predicted
+covariance at report $k$. The dynamic state is $x=(\delta,\omega,p_m)$
+for the ten machines. Its initial standard deviations in the three state
+blocks are $0.0003$, $0.00006$ and $0.04$. With sampling interval
+$\Delta=1/30$~s and continuous-time state Jacobian $A$, the covariance
+forecast uses $F=I+\Delta A+(\Delta A)^2/2$ and
+$P_k^-=F P_{k-1} F^\top+Q$. The diagonal process covariance $Q$ has
+per-report standard deviations $0.000045$, $0.000013$ and $0.014$
+in the same blocks. The nominal governor has $T_g=0.5$~s and $R=0.05$.
+Before masking, the observer uses log magnitudes and angles of eight
+voltages, and magnitudes and angles of seven currents. Let $r_k$ be the measured minus predicted
 phasor coordinates at the available terminals, $H_k$ their Jacobian
 with respect to the machine state, and $R_k$ their noise covariance.
 The local quadratic update minimizes
@@ -293,20 +346,38 @@ The local quadratic update minimizes
  \qquad \|v\|^2_A=v^\top A v .
  \label{eq:recursive-correction}
 \end{equation}
-Its minimizer is $d=P_k^- H_k^\top (H_kP_k^-H_k^\top+R_k)^{-1}r_k$.
-We carry $x_k^-+d$ and its updated covariance into the next
-forecast. This least-squares result is conditional on the selected
-mode and its linearization.
+Setting the gradient with respect to $d$ to zero gives
+\begin{align}
+ K_k&=P_k^- H_k^\top(H_kP_k^-H_k^\top+R_k)^{-1},\nonumber\\
+ x_k&=x_k^-+K_k r_k,\qquad P_k=(I-K_kH_k)P_k^- .
+ \label{eq:seven-recursive-update}
+\end{align}
+These are the conditional mean and covariance under the local
+linear Gaussian model with the selected mode. Angular innovations
+use their principal values. Missing coordinates contribute no rows
+to $r_k$ or $H_k$.
 
-A large standardized innovation coincident with a phasor jump opens
-a comparison of network modes. The first report screens candidate
-sites using \eqref{eq:seven-network}. From a common pre-change state,
-we compare four reports under each shortlisted mode, including a
-return to the intact network. For a shunt we fit its strength at each
-candidate bus. Declaring a switch requires a lower weighted residual
-than continued recovery and a measured change consistent with the
-predicted phasor step. The fourth report pays for three intervals of
-observation. A mode judged to have cleared updates the state without
+A switch is considered when the squared normalized innovation exceeds
+the $\chi^2$ reference for the observed dimension at upper-tail
+probability $0.01/(30\cdot86400)$ and a step remains after removing a cubic trend. Its projected energy
+must exceed 60 and reach at least 98\% of the largest among five adjacent
+candidate onset reports.
+The first affected report ranks sites using \eqref{eq:seven-network}.
+We retain up to eight site--mode pairs and include the intact network.
+From a common pre-change state we forecast reports $k$ through $k+3$
+under each candidate. A shunt strength is fitted at each shortlisted bus.
+
+Let $Q_0$ and $Q_1$ be the four-report weighted residual costs for the
+continued mode and the proposed switch. The decision requires
+$Q_0-Q_1>70$ and $Q_1<0.65Q_0$. As a separate check, let $h$ be the
+predicted step and $z$ the observed phasor trajectory after applying
+the same trend removal, noise scales and availability mask. The
+directional score $h^\top z/\|h\|$ must exceed 5.8 and
+$2h^\top z-\|h\|^2$ must exceed 25. For a proposed fault, opening or load change,
+the latter score must also reach $2\log 3$ after omitting current angles, unless $Q_1<0.25Q_0$.
+A return to the intact network is exempt from this last check. These
+fixed cutoffs define the tested observer. The decision at $k+3$ costs
+three report intervals from the candidate onset. A mode judged to have cleared updates the state without
 raising a new onset alarm. Two contiguous pulses at the same bus and
 in the same mode can therefore be merged.
 
@@ -314,6 +385,12 @@ The observer runs from the first report. Once a fault, opening or
 mixed event has been identified, it supplies subsequent electrical
 changes. After a mixed declaration the torque test in
 \eqref{eq:succ7-profile} uses a rolling window of 42 reports, seeded
-with the last 18 available at that declaration. The PMU return and
-the decay of the first input can thus be tested without repeatedly
-integrating the entire record.
+with up to 18 reports already acquired at that declaration. The 16-
+and 22-report fits must select the same generator, with profile log
+ratios above 24 and 36, respectively. The longer fit must exceed the
+runner-up by 1.5 log units, have amplitude $b\geq0.55$, and leave
+residual energy per residual degree of freedom at most one. The
+five-onset peak test still applies. In the comparison that refits the
+history, the corresponding early cutoff is 36, the margin is $\log 30$,
+and the residual cutoff is 1.65. Reporting these choices matters when
+the two horizons favor different generators.

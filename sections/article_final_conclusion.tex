@@ -1,27 +1,27 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-An availability flag identifies the silent PMU. The surviving voltage
-and current measurements can also identify the machine that changed
-mechanical power. The distinction matters twice: when the PMU drops
-out and when its return coincides with recovery from the first pulse.
-Refitting the entire history could consume the deadline even when the
-measurements already identified the source. On fresh simulated streams,
-carrying the machine state between reports delivered \ClockRecLater{} of
-24 later diagnoses in 1.5~s, compared with \ClockRefitLater{} for the
-refit. It also reduced the challenge alarm count from \ClockRefitExtra{}
-to \ClockRecExtra{}. On the broader seven-class panel, its macro-F1
-fell from \ClockRefitFScore{} to \ClockRecFScore{} and it issued
-\ClockRecPrimaryExtra{} unmatched alarms. The remaining errors include
-load changes called faults and torque responses attributed to the
-wrong machine. Extending these results to operating data requires
-independent measurements with uncertain operating points, timing
-errors and unflagged data loss.
+An availability flag locates a missing PMU. The voltages and branch
+currents at the other terminals carry the evidence about a simultaneous
+grid event. At clearance the network can return to its original topology
+while the rotors are still moving. Keeping that motion in the reference
+trajectory changes which subsequent departures call for another alarm.
+
+With a 1.5-s deadline including computation, the recursive observer
+located \ClockRecLater{}/24 later interventions, compared with
+\ClockRefitLater{}/24 for the history refit. Across the interventions
+and their matched controls, unmatched alarms fell from \ClockRefitExtra{}
+to \ClockRecExtra{}. The tradeoff appeared in the broader seven-class
+test. There the refit gave \ClockRefitExact{}/510 exact diagnoses and
+\ClockRefitPrimaryExtra{} unmatched alarms. The recursive observer gave
+\ClockRecExact{}/510 and \ClockRecPrimaryExtra{}. Faster state updates
+made more second events actionable in time. Distinguishing nearby
+torque sources and separating load changes from faults remain the
+main obstacles on the successive-event test.
 
 \section*{Data and Code Availability}
-The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{P07 manuscript repository}
-contains the event-level declaration ledger, per-class and per-block
-counts, confusion matrices, file hashes, and figure and table assets.
-The corresponding author can provide the replication archives with
-the frozen readers and weights, the blind raw PMU streams and a
-script that recounts the scores from the event-level decisions.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}
+contains event-level declarations, per-class and per-block counts,
+confusion matrices, file hashes, and the data for the figures and
+tables. The frozen estimators, trained weights, simulated PMU streams
+and scoring scripts are available from the corresponding author on request.

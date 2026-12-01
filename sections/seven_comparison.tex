@@ -2,8 +2,13 @@
 \label{sec:seven-comparison}
 
 \subsection{Streams, Sites and Decision Rule}
-The first comparison tested the integrated estimator before the
-additional history checks in Section~\ref{sec:history-check}.
+We first compared the network estimator with ExtraTrees under a
+common observation horizon. We then tested the effect of confirming the
+declared history, estimating restoration, and checking for a second
+torque pulse. Each extension was evaluated on fresh trajectories.
+The final comparison between the history refit and the recursive
+observer charges computation and queued reports to the deadline
+(Section~\ref{sec:recursive-clock-test}).
 We generated 555 trajectories of 24~s each on the reduced IEEE
 39-bus plant. Each of 15 blocks shares an operating scenario and
 noise realization across its matched interventions. A block contains
@@ -26,13 +31,12 @@ $a\sim\mathcal U[0.7,1.3]$. Both angles and the availability bit
 retain their measured values. The affected instrument rotates across
 the eight PMUs with block and governor setting.
 
-The two readers receive identical raw reports, without intervention
-times, affected sites or a common trigger. We sealed both readers,
-the physical model, the tree weights and the scoring rule before
-drawing the blind seed. All physical test sites belong to a reserved
+Both estimators received identical reports. Each had to infer onset
+and site independently. We fixed the physical model, tree weights and
+scoring rule before drawing the test seed. All physical test sites belong to a reserved
 catalog excluded from the new training and development trajectories.
 The model knows the network and can simulate responses at those sites.
-We sealed both lists of declarations before scoring them.
+Predictions were recorded before the labels were opened.
 
 We match the earliest eligible alarm to each onset. Both the detection
 and the publication must fall between onset and 1.5~s later, inclusive.
@@ -47,8 +51,8 @@ declarations over all streams. We resample whole blocks in pairs
 12,000 times for percentile intervals.
 
 \subsection{ExtraTrees Reference}
-The reference retains the previously refitted ExtraTrees trigger, onset
-estimator, physical classifier and source rankers. To diagnose instrument
+The ExtraTrees comparator estimates onset, classifies the physical event
+and ranks candidate sources. To diagnose instrument
 events, we trained a four-way ExtraTrees classifier on a separate
 30-block cohort. Its outputs are missing PMU, corruption, mixed event,
 and background, which includes purely physical events.
@@ -64,11 +68,10 @@ integrity class in a 24-s record. The test schedule includes at
 most one such episode per record. A physical-source ranker compares the observations
 with simulated signatures for the network catalog and can return a bus
 or line absent from the new training trajectories. A mixed declaration
-requires the new integrity decision, a generator source from the
-original forest and a PMU identity from the instrument forest. The
+combines an integrity classification, a generator bus from the physical
+source ranker and a PMU identity from the instrument forest. The
 instrument votes are accumulated over the 1.5~s ending at the physical
-publication. Both
-families of predictors therefore have access to the full source catalog.
+publication. Both estimators had access to the same source catalog.
 
 \input{tables/generated/seven_class_primary}
 \input{tables/generated/seven_class_families}
@@ -77,7 +80,7 @@ families of predictors therefore have access to the full source catalog.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/seven_class_latency.pdf}
 \caption{Fraction of scheduled events with an exact joint declaration
-by each elapsed time. The lower panel isolates the 30 mixed events.
+within the indicated time from onset on the PMU clock. The lower panel isolates the 30 mixed events.
 Its clock starts with whichever occurred first, the change in torque
 or the missing report. The curves use the same one-to-one alarm
 matches as Table~\ref{tab:seven-primary}.}
