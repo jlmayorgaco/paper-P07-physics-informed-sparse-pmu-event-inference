@@ -21,6 +21,8 @@ available PMU reporting corrupted values. Class~6 requires a torque
 pulse and a missing PMU in the same episode. In normal operation the
 desired output is silence. Class~8 in Fig.~\ref{fig:reference-event-types}
 denotes an unknown event and lies outside the seven-class evaluation.
+Figure~\ref{fig:reference-event-types} illustrates the event definitions.
+The scored trajectories were generated separately from that reference record.
 
 For a single-component event, the deadline is 45 reports after onset.
 For a mixed event it starts at the earlier of the two component onsets.
@@ -79,9 +81,10 @@ Fig.~\ref{fig:narrative-topology},
 \end{equation}
 Current refers to a specific branch terminal. For example, the voltage
 at bus~2 is paired with current at the bus~3 end of line~2--3
-(Table~\ref{tab:main-terminal-map}). The bus~5 current retains the
-provisional assignment to line~5--6. At bus~39 the current angle is
-excluded because its phase convention is only partially verified.
+(Table~\ref{tab:main-terminal-map}). In both simulators, the bus~5 channel
+measures the bus~5 end of line~5--6. The original instrument wiring
+for that channel could not be verified from the reference data.
+The bus~39 phase convention also remains uncertain, so we omit that angle.
 Its current magnitude still enters the instrument-bias test.
 
 \input{tables/generated/main_terminal_map}

@@ -1,9 +1,12 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{W}{hen} a phasor measurement unit (PMU) stops reporting, a control
-center can identify the silent instrument from its status flag. The flag
-says little about the rest of the grid. In Fig.~\ref{fig:problem-method}(A),
+\PARstart{A}{t} a control center, reports from a few phasor measurement
+units (PMUs) must answer three questions. Has a disturbance begun?
+What changed? Which bus, branch or instrument was affected? A load can
+change at an uninstrumented bus, and a failed instrument can remove
+one of the few channels that distinguish two candidate sources.
+In Fig.~\ref{fig:problem-method}(A),
 PMU~19 goes silent just before a torque pulse at generator bus~30.
 PMU~22 continues to record the voltage-angle response. A diagnosis of this
 episode needs two locations, and only the generator location has to be

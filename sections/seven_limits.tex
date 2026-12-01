@@ -39,7 +39,19 @@ on field records with verified source labels remain open.
 The 165 quiet records in the seven-class replay contribute 1.10~h of
 exposure. Silence during that interval gives limited information about
 rare operational alarms. During recovery the recursive observer issued
-eight unmatched alarms across the 48 challenge records. For deployment,
+eight unmatched alarms across the 48 challenge records. Under a
+homogeneous Poisson model, zero alarms in 1.10~h still allows a rate
+of 2.72 alarms/h at the one-sided 95\% upper limit. A separate
+step detector illustrates the difficulty of calibrating against quiet
+operation alone. We applied a likelihood-ratio recursion over
+disjoint 16-report voltage windows, using a mean-run-length threshold
+of 337,500 windows. In two 50-h simulations with independent
+Gaussian voltage errors and locally quadratic background trajectories
+it gave zero alarms. On the 174 development records it detected only
+65/120 fault, line and load onsets within 45 reports and gave 254
+unmatched declarations. Recovery and event removal can also produce
+departures from this restricted null model.
+For deployment,
 quiet exposure and alarms during genuine disturbances both matter, as
 do instrument-to-control-center delays beyond the measured processing
 and queue times.

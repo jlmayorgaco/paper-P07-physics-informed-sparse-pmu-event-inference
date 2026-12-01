@@ -68,9 +68,16 @@ is synchronous speed, $p_{m,i}$ and $P_{e,i}$ are the mechanical and
 electrical powers, and $P_i^0$ is the scheduled input. The external
 torque pulse is represented by the per-unit input $u_{T,i}$. The machine
 has inertia $H_i$, damping $D_i$, droop $R$ and governor time constant $T_g$.
+In this reduced governor model the feedback gain is proportional to the
+scheduled per-unit power $P_i^0$ at that machine.
 The eight voltage phasors and seven calibrated
 current angles therefore carry different information about the
 torque source as its response develops.
+
+If a fault and a load change impose the same complex shunt at the
+same bus for the same interval, their trajectories from a common
+initial state coincide in this model. No terminal selection can
+separate those labels without an additional observation or assumption.
 
 \input{sections/seven_integrity_rule}
 
@@ -176,7 +183,11 @@ least-squares solution lies in the ball. Otherwise the constraint is
 active and $\|\widehat e_\lambda\|_2^2=10$ has a unique positive
 root. This calculation gives a lower bound on the squared error of
 any ten-rotor state under $q$. The projection is related to matched
-subspace detection~\cite{scharf1994matched}.
+subspace detection~\cite{scharf1994matched}. A large lower bound can
+exclude a topology. A small one can also arise from a vector in the
+relaxation that violates individual rotor-magnitude constraints. The
+relative residual test below is therefore a screening rule; it does
+not certify a feasible rotor trajectory.
 
 We compare the restored network with the proposed branch or shunt on
 the same reports, allowing several shunt strengths and onset reports.

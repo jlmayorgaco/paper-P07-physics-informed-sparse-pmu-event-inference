@@ -1,42 +1,4 @@
-\subsection{ExtraTrees Under the Same Delivery Deadline}
-\label{sec:forest-elapsed}
-We replayed the seven-class ExtraTrees comparator from
-Section~\ref{sec:seven-comparison} on the 555 stored PMU streams
-from Section~\ref{sec:recursive-clock-test}. The observer's original
-declarations and return times were retained. Reusing the streams pairs
-the two readers on every event and every quiet interval. This adds a
-delivery-time comparison on an existing cohort. The trained forest,
-the observer and their decision thresholds were fixed throughout.
-Both passes used the same 30-Hz arrival schedule and four workers on
-the same workstation, each pinned to one logical CPU. Reports arriving
-during a call became available together at the next call. The
-forest's fixed-length implementation repeats the last
-observed frame to fill its input and withholds predictions beyond the
-observed prefix. Its measured latency includes the cost of recomputing
-that prefix. Model loading precedes the first report for both readers.
-The timings describe these implementations on this workstation. The
-independent-plant replay below occupied other logical CPUs during
-part of the forest pass.
-
-\input{tables/generated/paired_delivery_table}
-
-The observer returned 502 timely exact diagnoses, compared with 289
-for ExtraTrees (Table~\ref{tab:paired-forest-delivery}). The paired
-gain was 41.8 percentage points (95\% block-bootstrap interval,
-36.1--48.8). Both readers identified all 30 isolated PMU losses and
-all 30 isolated biases at the correct terminal. On torque pulses the
-observer located 115/120 and the forest 34/120. On mixed events the
-two-site counts were 29/30 and 21/30. Of the forest's 156 unmatched
-event slots, 27 received a correct class and site after the deadline.
-Its other missed slots cannot be explained by late delivery of an
-otherwise correct declaration with an eligible detection timestamp.
-
-Neither reader issued a declaration on the 165 wholly quiet streams.
-Across all streams, the observer issued eight unmatched declarations
-and the forest 33. The paired interval for the difference of $-25$
-was $[-69,2]$ alarms per cohort. The observer exceeded 0.96 on all four
-performance measures but missed the seven-alarm budget by one.
-
+\section{Plant Transfer and Source Resolution}
 \subsection{Generator Buses 35 and 36 on an Independent Dynamic Plant}
 \label{sec:andes-transfer}
 To test whether the bus-35 errors transfer with the estimator, we
@@ -123,3 +85,119 @@ distribution function. For the weaker pulse, $d$ increased from 2.68 at
 at this operating point. The deployed decision also has to establish
 that a new pulse occurred, estimate its onset and compete against
 recovery with a different machine model.
+
+\subsection{Distinguishing an Electrical Step From a Missing Report}
+\label{sec:jump-arbitration}
+The conflicting first alarms suggested a direct check on the available
+voltage phasors. At a fixed rotor state, an opening or shunt produces
+an algebraic jump through \eqref{eq:seven-network}. A torque step
+changes rotor acceleration. For each candidate onset in a nine-report
+neighborhood, fit a common intercept, slope, curvature and change of
+curvature to the surviving log-magnitudes and angles. Let $d$ be the
+standardized step contrast after projecting out those four terms,
+and $s_a$ the predicted step for the proposed site and amplitude on
+the same scale. The local Gaussian likelihood ratio for that step is
+$\exp(s_a^\top d-\|s_a\|^2/2)$. We average the ratios over the
+available candidate onsets and amplitudes.
+
+During a dropout, a ratio above one releases the physical proposal.
+If a mixed diagnosis arrives for the same episode and the ratio favors
+a continuous voltage trajectory, the reader releases the mixed
+diagnosis alone. If the measurements remain ambiguous and no mixed
+diagnosis arrives, the reader releases the physical proposal by its
+35-report waiting limit, subject to processing delay. All comparisons
+use reports that have arrived by the decision time.
+
+We reran this revision on the 36 ANDES records that motivated it.
+The first matched diagnosis was now correct for all 36 mixed events.
+Sixteen of 24 second pulses still received timely, exact diagnoses.
+Unmatched declarations fell from 46 to ten, all torque calls.
+This is a development regression on previously examined episodes.
+It establishes the source of the conflicting decisions. New
+trajectories are needed to estimate the frequency of the error.
+In a separate development control we added a PMU outage to a real
+simulated switch at two sites in each of three families. Each case
+had an intact counterpart and two quiet controls with the same noise.
+Across the resulting 24 streams there were 24 scheduled physical or
+instrument onsets. The reader detected all 24, gave the correct
+family for 20 and the exact site for 19, with two unmatched line
+declarations. In both line-opening cases with an outage it also
+reported a mixed torque event. A step test can retain evidence of a
+real opening while another part of the reader mislabels its cause.
+
+\subsection{How Much Does a Source Ranking Tell Us?}
+\label{sec:source-ranking}
+We examined whether the reduced plant can identify a generator when the
+family and onset are already known. For each of the ten generator buses
+we applied a 0.1-p.u. torque step and stacked the predicted voltage
+log-magnitudes, voltage angles and seven terminal-current angles.
+We retained the terminals available throughout the window. Quiet training
+records supplied a first-order temporal whitening filter per coordinate
+and a common spatial innovation covariance. Let $W$ denote that whitening
+operator, $U$ the whitened sensitivities to the 30 initial machine
+states and channel offsets, and $P=I-UU^{\dagger}$. With whitened
+data $y$ and source response $g_j=P W\mu_j$, profiling the common
+initial-state perturbation gives the following evidence for site $j$:
+\begin{equation}
+ B_j=\frac{1}{5}\sum_{a\in\mathcal A}
+ \exp\!\left(a g_j^\top P y-\tfrac12 a^2\|g_j\|^2\right),
+ \quad \mathcal A=\{0.70,0.85,1,1.15,1.30\}.
+ \label{eq:local-source-evidence}
+\end{equation}
+The five amplitudes and ten sites have uniform priors in this diagnostic.
+Normalizing $B_j$ gives the site probabilities under the common Gaussian
+working model. For fixed amplitude one, $\|g_i-g_j\|$ measures the
+separation left after an initial-state adjustment. For buses 35 and 36
+at 22 reports it falls from 9.88 with all eight PMUs to 6.24 with
+PMU~5 absent. The companion data give all 45 pairs at four horizons
+with all instruments and with each instrument removed in turn.
+With both sources represented for 36 pairs in the archived
+reduced-plant data, the rank correlation between model distance
+and the observed equal-prior pair error was $-0.38$. Distance alone
+did not reliably order the difficult pairs.
+A covariance adjustment confined to directions orthogonal to every
+$g_j$ changes the absolute fit equally for all sites. It therefore
+cancels from their odds and cannot resolve a site ambiguity.
+
+We used two previously examined reduced-plant cohorts for calibration.
+For each of their 30 blocks we recorded the worst rank of a true
+generator at 22 reports. A 95\% split-conformal block rule takes
+the $\lceil0.95(30+1)\rceil$th ordered rank, here nine of ten sites.
+The rule covers a whole new block under exchangeability with the
+calibration blocks. On a third archived cohort, the top site was
+correct for 126/150 events. On ANDES it was correct for 11/60, even
+with the onset supplied. The nine-site set contained the source for
+150/150 and 60/60, respectively. Nominal 95\% model-probability sets
+covered only 126/150 and 12/60. Their narrowness would give an
+operator unwarranted confidence, particularly after a change of plant.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\columnwidth]{figures/generated/source_resolution.pdf}
+\caption{Source resolution on the reduced plant. (a) Distance after
+profiling the initial state, with a fixed 0.1-p.u. torque step.
+(b) Source ranking on 60 development torque or mixed events at known
+physical onset. Each level scales the same complex-gain error draw
+for each record. The horizontal axis gives the added first-order RMS
+error of the instrument phasors. The original measurement noise is
+present at all four levels.}
+\label{fig:source-resolution}
+\end{figure}
+
+Figure~\ref{fig:source-resolution} shows how much of that separation is
+usable in noisy measurements. On 60 development torque or mixed
+events, adding 0.1\% RMS phasor error reduced the number of correct
+first choices from 48 to 26. A separate sinusoidal clock error
+at 0.7~Hz with independent phases at the eight PMUs and 10~$\mu$s
+RMS time deviation reduced it to 16/60. These tests concern the
+source comparison at a supplied onset. They do not measure the
+end-to-end seven-class detector.
+
+We also tested a learned candidate ranking at known family and onset.
+It pools the PMU changes along powers of the admittance-weighted graph
+transition matrix and applies the same learned score at each candidate
+bus or branch. At 22 reports, its first ten choices contained the
+correct site for 42/48 faults, 46/48 line openings and 16/24 load
+changes on the development cohort. All ten generator sites fit in the
+list by construction. These omissions rule out pruning the physical
+search to ten sites with this ranker.

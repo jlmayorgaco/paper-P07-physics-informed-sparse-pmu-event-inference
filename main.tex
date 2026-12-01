@@ -28,22 +28,21 @@
 \begin{document}
 \input{metadata}
 \hypersetup{
-  pdftitle={Distinguishing Grid Events From PMU Data Loss and Corruption With Sparse Phasor Measurements},
+  pdftitle={Detection, Classification, and Localization of Seven Grid and Measurement Events With Sparse PMUs},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez},
   pdfsubject={Causal physical event attribution, recovery, and source resolution from sparse PMUs},
   pdfkeywords={change detection and isolation, differential-algebraic equations, event attribution, phasor measurement units, physics-informed inference}
 }
 
 \begin{abstract}
-A phasor measurement unit (PMU) can stop reporting while a generator
-at another bus changes mechanical power. The missing reports identify
-the instrument. Locating the generator requires measurements from the
-terminals that remain. We estimate the physical disturbance and the
-instrument condition together using voltage and branch-current predictions
-from the network admittance and generator dynamics. After an event clears,
-the estimated rotor state provides a reference for deciding whether a new
-disturbance has begun. One estimator refits the event history to obtain
-this reference. A recursive observer updates the state as each report arrives.
+Eight phasor measurement units (PMUs) on a 39-bus network must detect an
+event, identify its class and locate the affected bus, branch or instrument.
+The seven classes include a torque disturbance at one bus while a PMU at
+another stops reporting. We map each proposed disturbance through the
+network admittance and machine dynamics to the surviving voltage and
+branch-current measurements. The estimated rotor state at clearance
+predicts recovery, against which we test a subsequent intervention.
+A recursive observer updates that state as reports arrive.
 We tested the estimators and an ExtraTrees comparator using the same
 30-Hz streams from eight PMUs on a reduced IEEE 39-bus system.
 The deadline was 1.5~s from onset to delivery, including computation.

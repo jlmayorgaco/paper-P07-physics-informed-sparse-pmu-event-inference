@@ -1,32 +1,41 @@
-% Public-source biographies authorized by the user on 31 October 2026.
-% Evidence: docs/submission_successor_20261031/AUTHOR_PUBLIC_SOURCES.json.
-% Keep author order. Verified institutional portrait sources are documented in
-% figures/author_photos/PROVENANCE.md. Jorge supplied his own portrait.
+% Frame in inches. Individual offsets place the eyes at a common height.
+\newcommand{\AuthorPortrait}[4]{%
+  \begin{tikzpicture}[x=1in,y=1in]
+    \path[use as bounding box] (0,0) rectangle (1,1.25);
+    \clip (0,0) rectangle (1,1.25);
+    \node[overlay,anchor=north west,inner sep=0pt,outer sep=0pt] at (#2,#3)
+      {\includegraphics[width=#1in]{figures/author_photos/#4}};
+  \end{tikzpicture}}
+\newcommand{\YessicaPortrait}{%
+  \begin{tikzpicture}[x=1in,y=1in]
+    \path[fill=black!9] (0,0) rectangle (1,1.25);
+    \node[text=black!58,font=\sffamily\large] at (.5,.625) {YA};
+  \end{tikzpicture}}
 
 % J2/J3: self-entered ORCID education and Uniandes thesis; no degree-conferral
 % date, master's degree, or current university employment is asserted.
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/author_photos/jorge_mayorga_bw.png}}]{Jorge Luis Mayorga Taborda}
+\begin{IEEEbiography}[{\AuthorPortrait{1.48}{-.26}{1.39}{jorge_mayorga_bw.png}}]{Jorge Luis Mayorga Taborda}
 studied electronic engineering at Universidad de los Andes, Bogot\'a, Colombia. His academic work has addressed distributed control using population dynamics, including applications to urban traffic systems.
 \end{IEEEbiography}
 
 % Y3/Y4: Uniandes thesis and IEEE-deposited publication metadata.
 % No degree-conferral claim, current job title, or middle-name addition.
-\begin{IEEEbiographynophoto}{Yessica Africano Rodriguez}
+\begin{IEEEbiography}[{\YessicaPortrait}]{Yessica Africano Rodriguez}
 carried out undergraduate thesis work on photovoltaic integration at Universidad de los Andes, Bogot\'a, Colombia. Her published research includes co-simulation and stochastic assessment of photovoltaic hosting capacity in distribution systems.
-\end{IEEEbiographynophoto}
+\end{IEEEbiography}
 
 % M1/M3/M4: Pitt institutional profile. Rank intentionally omitted because
 % its contact card says Associate Professor while its narrative says assistant.
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/author_photos/masoud_barati_bw.png}}]{Masoud Barati}
+\begin{IEEEbiography}[{\AuthorPortrait{2.02}{-.46}{1.43}{masoud_barati_bw.png}}]{Masoud Barati}
 received the Ph.D. degree in electrical engineering from the Illinois Institute of Technology in 2013. He is with the Department of Electrical and Computer Engineering, University of Pittsburgh, Pittsburgh, PA, USA. His research includes mathematical modeling and optimization of electric power systems.
 \end{IEEEbiography}
 
 % P1/P2/P3: current GWU faculty page.
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/author_photos/payman_dehghanian_bw.png}}]{Payman Dehghanian}
+\begin{IEEEbiography}[{\AuthorPortrait{1.12}{-.05}{1.47}{payman_dehghanian_bw.png}}]{Payman Dehghanian}
 received the Ph.D. degree from Texas A\&M University in 2017. He is an Associate Professor with the Department of Electrical and Computer Engineering, The George Washington University, Washington, DC, USA. His research includes power-system reliability, resilience, and data-informed decision-making.
 \end{IEEEbiography}
 
 % D1/D2/D3: La Sabana institutional profiles; broad institutional degree wording.
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/author_photos/david_celeita_bw.png}}]{David Felipe Celeita Rodr\'iguez}
+\begin{IEEEbiography}[{\AuthorPortrait{2.10}{-.52}{1.28}{david_celeita_bw.png}}]{David Felipe Celeita Rodr\'iguez}
 received the Ph.D. degree in engineering from Universidad de los Andes, Bogot\'a, Colombia. He is an Associate Professor and Director of Outreach and Engagement with the Faculty of Engineering, Universidad de La Sabana, Ch\'ia, Colombia. His research includes power-system protection, fault location, and real-time simulation.
 \end{IEEEbiography}
