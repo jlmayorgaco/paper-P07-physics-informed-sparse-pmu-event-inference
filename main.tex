@@ -44,20 +44,21 @@ from the network admittance and generator dynamics. After an event clears,
 the estimated rotor state provides a reference for deciding whether a new
 disturbance has begun. One estimator refits the event history to obtain
 this reference. A recursive observer updates the state as each report arrives.
-Both estimators received the same 30-Hz streams from eight PMUs on a
-reduced IEEE 39-bus system. The deadline was 1.5~s from onset to delivery,
-including computation. Across 510 simulated events in seven classes,
+We tested the estimators and an ExtraTrees comparator using the same
+30-Hz streams from eight PMUs on a reduced IEEE 39-bus system.
+The deadline was 1.5~s from onset to delivery, including computation.
+Across 510 simulated events in seven classes,
 the recursive observer detected \ClockRecDet{} and returned the correct
 class and location for \ClockRecExact{} (macro-F1 \ClockRecFScore{},
-\ClockRecPrimaryExtra{} unmatched alarms). The history refit gave
-\ClockRefitExact{} exact diagnoses (macro-F1 \ClockRefitFScore{},
-\ClockRefitPrimaryExtra{} unmatched alarms). In 24 pairs of otherwise
-identical streams, one member contained a further disturbance during
-recovery. The observer located \ClockRecLater{} of these disturbances
-on time and the refit located \ClockRefitLater{}. Across both members of
-all pairs they issued \ClockRecExtra{} and \ClockRefitExtra{} unmatched
-alarms, respectively. The tests assume known topology, flagged data loss
-and a bias confined to one reporting PMU.
+\ClockRecPrimaryExtra{} unmatched alarms). ExtraTrees gave 289 exact
+diagnoses, a macro-F1 of 0.7453 and 33 unmatched alarms. In 24 matched intervention
+and recovery pairs, the observer located \ClockRecLater{} later
+disturbances on time and the history refit located \ClockRefitLater{}.
+On an independently implemented plant, the frozen observer located
+8/12 later torque pulses at each of two neighboring generators.
+It also issued conflicting physical and mixed diagnoses for the
+initial event in all 36 streams. ExtraTrees identified all 36 mixed
+events, issued no unmatched alarm and missed every later pulse.
 \end{abstract}
 
 \begin{keywords}
@@ -75,6 +76,7 @@ event detection and localization, measurement integrity, phasor measurement unit
 \FloatBarrier
 \input{sections/seven_comparison}
 \input{sections/seven_confirmation}
+\input{sections/seven_delivery_transfer}
 \input{sections/seven_recovery}
 \input{sections/seven_limits}
 \input{sections/article_final_conclusion}

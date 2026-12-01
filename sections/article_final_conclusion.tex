@@ -15,13 +15,21 @@ to \ClockRecExtra{}. The tradeoff appeared in the broader seven-class
 test. There the refit gave \ClockRefitExact{}/510 exact diagnoses and
 \ClockRefitPrimaryExtra{} unmatched alarms. The recursive observer gave
 \ClockRecExact{}/510 and \ClockRecPrimaryExtra{}. Faster state updates
-made more second events actionable in time. Distinguishing nearby
-torque sources and separating load changes from faults remain the
-main obstacles on the successive-event test.
+made more second events actionable in time.
+
+The independent plant exposed a further limitation. The observer gave
+the right two-site diagnosis within the deadline in every mixed
+episode, yet an incompatible physical alarm took the first match in
+all 36. Only 16 of the 24 subsequent torque pulses were located in
+time. ExtraTrees identified every initial mixed event without an
+unmatched alarm and missed all 24 subsequent pulses. The value of
+retaining physical history is clearest on the second event. Turning
+that evidence into a single timely diagnosis of each episode remains
+unresolved on the independent plant.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}
 contains event-level declarations, per-class and per-block counts,
-confusion matrices, file hashes, and the data for the figures and
-tables. The frozen estimators, trained weights, simulated PMU streams
+confusion matrices, file hashes, the independent-plant conditions
+and the data for the figures and tables. The frozen estimators, trained weights, simulated PMU streams
 and scoring scripts are available from the corresponding author on request.

@@ -5,11 +5,11 @@ The seven-class trials used fresh trajectories at buses and branches
 excluded from the corresponding training and calibration sets. Some
 of these assets had appeared in other experiments. The reduced plant,
 topology, PMU locations and operating point were shared across splits.
-The trials therefore establish performance for new trajectories on
+The seven-class estimates apply to new trajectories on
 that network. The drop from \CThreeFOneHistoryShortTimely{}/144 to
 \CThreePTwoHistoryShortTimely{}/144 short-gap diagnoses in the
-two-plant study shows why transfer of the seven-class estimator
-requires a separate test.
+two-family study and the 16/24 later torque diagnoses on ANDES
+show the sensitivity of source identification to the simulated plant.
 
 Instrument availability was known. At most one PMU failed per episode.
 In the mixed class its loss began within eight reports of the torque
@@ -24,20 +24,19 @@ and \CThreeAuditPTwoDropoutShortTimely{}/48 on the two plants.
 A timing or phase error matters particularly when it changes the small
 angular differences that separate two generator buses.
 
-Three empirical questions remain. First, the comparison with ExtraTrees
-uses a common PMU observation horizon. Comparing operator delivery
-requires replaying the forest and the recursive observer on the same
-streams, hardware and clock. Second, the two missed later pulses at
-bus~35 warrant paired tests that vary the source (bus~35 or 36),
-pulse strength and PMU return time independently. Such pairs would
-distinguish a lack of source information from a failure of the
-16- and 22-report agreement test. Third, a frozen seven-class estimator
-should be tested on an independently implemented plant or on measured
-events with verified source labels, allowing the operating point,
-current-terminal assignment, noise and synchronization to depart from
-calibration. The flagged single-PMU trial does not cover these conditions.
+On ANDES the weaker pulses gave fewer exact diagnoses, although the
+source-conditioned voltage means separated over the observation
+window. Both the operating point and the machine dynamics changed,
+so these trials cannot assign the misses to a particular threshold
+or model parameter. The declarations do expose a second failure
+that a better generator ranker alone would leave in place. During
+the initial PMU loss the physical and mixed decisions both published
+for the same episode. Jointly adjudicating those competing explanations
+before publication merits a test with unrelated, genuinely concurrent
+events as controls. Transfer of the other event classes and operation
+on field records with verified source labels remain open.
 
-The 165 quiet records in the final replay contribute 1.10~h of
+The 165 quiet records in the seven-class replay contribute 1.10~h of
 exposure. Silence during that interval gives limited information about
 rare operational alarms. During recovery the recursive observer issued
 eight unmatched alarms across the 48 challenge records. For deployment,

@@ -41,8 +41,9 @@ produce a class and a location from successive reports.
 
 We evaluate seven event classes on the IEEE 39-bus system with eight
 PMUs. A comparison with extremely randomized trees \cite{geurts2006extremely}
-tests whether the physical model improves source identification at the
-same observation horizon. A separate experiment charges computation to
-the 1.5-s deadline and compares recursive state updates with a nonlinear
-refit of the history. In the successive-event test each intervention has a matched control so
-that declining to issue any further alarms cannot earn full credit.
+tests source identification with the same PMU observations. We then
+measure what the trees, the recursive observer and a nonlinear history
+refit can deliver within 1.5~s of onset. Each later intervention has
+a recovery-only control. Finally, on a separately implemented dynamic
+plant, we apply the same torque pulse at two neighboring generator
+buses to test whether the observer can tell them apart.

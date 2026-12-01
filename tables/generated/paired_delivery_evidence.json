@@ -1,0 +1,519 @@
+{
+  "records": 555,
+  "blocks": 15,
+  "quiet_records": 165,
+  "rate_hz": 30,
+  "deadline_seconds": 1.5,
+  "raw_sha256": "203ce2833204c540d1c1782c59abdf9e830c3ada4c2f07044290f942f1450859",
+  "design_sha256": "d2bcb1c8ff6e7ce2a0463901b67e1c648bf568bb1c332657f281cac89e40e3bf",
+  "observer_freeze_sha256": "022aa6f59dfe7ba0ee3af4b224e3d3117720884246ffdc1f4d9b068e0369c484",
+  "forest_reader_sha256": "2658ca852e906bf6c5cf56fa2f2a5469b4086f33efe72f380a6ef5eaea6639b5",
+  "forest_bundle_sha256": "9d3d9d8a36b3f460993e6880f8ddb97ebe8ae9961d7fcbe249b55adc14bba0bc",
+  "forest_freeze_sha256": "63a4e1a572cd216c3b03562bb0109599f60c043524c729475b07ab905f641c78",
+  "clock_sha256": "a4f2599361d7c931657b0fa6e3cd34fa14b62fc748d6b1d8bdf6ba554211faae",
+  "scorer_sha256": "91e9a060da997c5e55655efb417665392aa75fda09b50fa1f86e04bddaabc3ae",
+  "export_sha256": "32b7b5e893510736b1fd8c03ae3d36cd4e25dab5a71d9ca4a731a430bcd69bd6",
+  "host": "Intel Core Ultra 9 185H",
+  "concurrency": 4,
+  "prediction_manifest_sha256": {
+    "observer": "b1e563d5810917484f61b43f55a698c225e42312ff0ad1941d9bad3350a54fad",
+    "ExtraTrees": "286bf25a89a930932147fd977a9b2cdfcb675f97aa1dcde275b3442a6a503c06"
+  },
+  "csv_sha256": "bdfe52a3543603b600b4da71ab3ae36e24c3d6ab9ac5e856796514dd28c549b8",
+  "paired_observer_minus_forest": {
+    "detection": {
+      "estimate": 0.3019607843137255,
+      "ci95": [
+        0.2431372549019608,
+        0.38235294117647056
+      ]
+    },
+    "family": {
+      "estimate": 0.3901960784313726,
+      "ci95": [
+        0.3294117647058824,
+        0.4647058823529412
+      ]
+    },
+    "joint": {
+      "estimate": 0.41764705882352937,
+      "ci95": [
+        0.36078431372549014,
+        0.4882352941176471
+      ]
+    },
+    "macro_f1": {
+      "estimate": 0.23699876331253222,
+      "ci95": [
+        0.17688252208113686,
+        0.3161507355274401
+      ]
+    },
+    "extras_per_cohort": {
+      "estimate": -25.0,
+      "ci95": [
+        -69.0,
+        2.0
+      ]
+    }
+  },
+  "timing": {
+    "observer": {
+      "missed_with_late_correct_declaration": 2,
+      "event_slots_with_candidate_within_one_report_of_deadline": 1
+    },
+    "ExtraTrees": {
+      "missed_with_late_correct_declaration": 27,
+      "event_slots_with_candidate_within_one_report_of_deadline": 13
+    }
+  },
+  "bootstrap": {
+    "unit": "paired block",
+    "repetitions": 12000,
+    "seed": 20261201
+  },
+  "scores": {
+    "observer": {
+      "events": 510,
+      "detected": 508,
+      "family": 505,
+      "exact_source": 502,
+      "joint": 502,
+      "preclearance": 446,
+      "extras": 8,
+      "quiet_extras": 0,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          120,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          120,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          118,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30
+        ]
+      ],
+      "macro_f1": 0.9823465327014292,
+      "rates": {
+        "detected": 0.996078431372549,
+        "family": 0.9901960784313726,
+        "exact_source": 0.984313725490196,
+        "joint": 0.984313725490196,
+        "preclearance": 0.8745098039215686
+      },
+      "by_family": {
+        "1": {
+          "events": 120,
+          "detected": 120,
+          "family": 120,
+          "exact_source": 120,
+          "joint": 120,
+          "preclearance": 112,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 0.9333333333333333
+          },
+          "family_f1": 0.9917355371900827
+        },
+        "2": {
+          "events": 120,
+          "detected": 120,
+          "family": 120,
+          "exact_source": 120,
+          "joint": 120,
+          "preclearance": 119,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 0.9916666666666667
+          },
+          "family_f1": 1.0
+        },
+        "3": {
+          "events": 120,
+          "detected": 118,
+          "family": 118,
+          "exact_source": 115,
+          "joint": 115,
+          "preclearance": 85,
+          "rates": {
+            "detected": 0.9833333333333333,
+            "family": 0.9833333333333333,
+            "exact_source": 0.9583333333333334,
+            "joint": 0.9583333333333334,
+            "preclearance": 0.7083333333333334
+          },
+          "family_f1": 0.9672131147540983
+        },
+        "4": {
+          "events": 60,
+          "detected": 60,
+          "family": 58,
+          "exact_source": 58,
+          "joint": 58,
+          "preclearance": 58,
+          "rates": {
+            "detected": 1.0,
+            "family": 0.9666666666666667,
+            "exact_source": 0.9666666666666667,
+            "joint": 0.9666666666666667,
+            "preclearance": 0.9666666666666667
+          },
+          "family_f1": 0.9830508474576272
+        },
+        "5": {
+          "events": 30,
+          "detected": 30,
+          "family": 30,
+          "exact_source": 30,
+          "joint": 30,
+          "preclearance": 13,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 0.43333333333333335
+          },
+          "family_f1": 0.9836065573770492
+        },
+        "6": {
+          "events": 30,
+          "detected": 30,
+          "family": 29,
+          "exact_source": 29,
+          "joint": 29,
+          "preclearance": 29,
+          "rates": {
+            "detected": 1.0,
+            "family": 0.9666666666666667,
+            "exact_source": 0.9666666666666667,
+            "joint": 0.9666666666666667,
+            "preclearance": 0.9666666666666667
+          },
+          "family_f1": 0.9508196721311475
+        },
+        "7": {
+          "events": 30,
+          "detected": 30,
+          "family": 30,
+          "exact_source": 30,
+          "joint": 30,
+          "preclearance": 30,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 1.0
+          },
+          "family_f1": 1.0
+        }
+      },
+      "latency_seconds_matched": {
+        "n": 508,
+        "median": 0.18073684992268646,
+        "p95": 1.3316096133979345,
+        "max": 1.4692962999455634
+      },
+      "unresolved_events": 2
+    },
+    "ExtraTrees": {
+      "events": 510,
+      "detected": 354,
+      "family": 306,
+      "exact_source": 289,
+      "joint": 289,
+      "preclearance": 138,
+      "extras": 33,
+      "quiet_extras": 0,
+      "confusion": [
+        [
+          0,
+          6,
+          9,
+          12,
+          3,
+          0,
+          3,
+          0
+        ],
+        [
+          6,
+          86,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0
+        ],
+        [
+          42,
+          0,
+          64,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          43,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30
+        ]
+      ],
+      "macro_f1": 0.745347769388897,
+      "rates": {
+        "detected": 0.6941176470588235,
+        "family": 0.6,
+        "exact_source": 0.5666666666666667,
+        "joint": 0.5666666666666667,
+        "preclearance": 0.27058823529411763
+      },
+      "by_family": {
+        "1": {
+          "events": 120,
+          "detected": 114,
+          "family": 86,
+          "exact_source": 83,
+          "joint": 83,
+          "preclearance": 0,
+          "rates": {
+            "detected": 0.95,
+            "family": 0.7166666666666667,
+            "exact_source": 0.6916666666666667,
+            "joint": 0.6916666666666667,
+            "preclearance": 0.0
+          },
+          "family_f1": 0.8113207547169812
+        },
+        "2": {
+          "events": 120,
+          "detected": 78,
+          "family": 64,
+          "exact_source": 63,
+          "joint": 63,
+          "preclearance": 21,
+          "rates": {
+            "detected": 0.65,
+            "family": 0.5333333333333333,
+            "exact_source": 0.525,
+            "joint": 0.525,
+            "preclearance": 0.175
+          },
+          "family_f1": 0.6632124352331606
+        },
+        "3": {
+          "events": 120,
+          "detected": 48,
+          "family": 43,
+          "exact_source": 34,
+          "joint": 34,
+          "preclearance": 15,
+          "rates": {
+            "detected": 0.4,
+            "family": 0.35833333333333334,
+            "exact_source": 0.2833333333333333,
+            "joint": 0.2833333333333333,
+            "preclearance": 0.125
+          },
+          "family_f1": 0.49142857142857144
+        },
+        "4": {
+          "events": 60,
+          "detected": 28,
+          "family": 28,
+          "exact_source": 28,
+          "joint": 28,
+          "preclearance": 22,
+          "rates": {
+            "detected": 0.4666666666666667,
+            "family": 0.4666666666666667,
+            "exact_source": 0.4666666666666667,
+            "joint": 0.4666666666666667,
+            "preclearance": 0.36666666666666664
+          },
+          "family_f1": 0.4057971014492754
+        },
+        "5": {
+          "events": 30,
+          "detected": 30,
+          "family": 30,
+          "exact_source": 30,
+          "joint": 30,
+          "preclearance": 30,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 1.0
+          },
+          "family_f1": 0.9836065573770492
+        },
+        "6": {
+          "events": 30,
+          "detected": 26,
+          "family": 25,
+          "exact_source": 21,
+          "joint": 21,
+          "preclearance": 20,
+          "rates": {
+            "detected": 0.8666666666666667,
+            "family": 0.8333333333333334,
+            "exact_source": 0.7,
+            "joint": 0.7,
+            "preclearance": 0.6666666666666666
+          },
+          "family_f1": 0.8620689655172413
+        },
+        "7": {
+          "events": 30,
+          "detected": 30,
+          "family": 30,
+          "exact_source": 30,
+          "joint": 30,
+          "preclearance": 30,
+          "rates": {
+            "detected": 1.0,
+            "family": 1.0,
+            "exact_source": 1.0,
+            "joint": 1.0,
+            "preclearance": 1.0
+          },
+          "family_f1": 1.0
+        }
+      },
+      "latency_seconds_matched": {
+        "n": 354,
+        "median": 1.3258976332222425,
+        "p95": 1.4306449015849891,
+        "max": 1.4915549334449079
+      },
+      "unresolved_events": 156
+    }
+  }
+}

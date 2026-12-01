@@ -132,8 +132,9 @@ process only reports already available. Reports arriving during a
 calculation remained in the queue. The first returned declaration
 was final, and its delivery time included the wait for reports,
 processing and backlog. Model initialization preceded acquisition.
-We matched declarations by time alone and then checked class and
-location. A declaration returned after the deadline remained unmatched
+Among eligible declarations we assigned the earliest detection report
+to the event, breaking ties by delivery time and then by ledger order.
+We then checked class and location. A declaration returned after the deadline remained unmatched
 unless it qualified for a different event under the same temporal rule.
 
 \input{tables/generated/succ7_clock_table}
@@ -211,7 +212,7 @@ diagnosis within 1.5~s of PMU observations.}
 
 \subsection{Recursive State Updates Under the Delivery Deadline}
 \label{sec:recursive-clock-test}
-The final test used 555 fresh records and 24 additional intervention--control
+The recursive observer and history refit were tested on 555 fresh records and 24 additional intervention--control
 pairs generated after fixing both estimators and the timing protocol.
 The recursive observer of Section~\ref{sec:recursive-clock-method} and
 the history refit processed identical measurements in separate runs on

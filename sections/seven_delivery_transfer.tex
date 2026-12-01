@@ -1,0 +1,125 @@
+\subsection{ExtraTrees Under the Same Delivery Deadline}
+\label{sec:forest-elapsed}
+We replayed the seven-class ExtraTrees comparator from
+Section~\ref{sec:seven-comparison} on the 555 stored PMU streams
+from Section~\ref{sec:recursive-clock-test}. The observer's original
+declarations and return times were retained. Reusing the streams pairs
+the two readers on every event and every quiet interval. This adds a
+delivery-time comparison on an existing cohort. The trained forest,
+the observer and their decision thresholds were fixed throughout.
+Both passes used the same 30-Hz arrival schedule and four workers on
+the same workstation, each pinned to one logical CPU. Reports arriving
+during a call became available together at the next call. The
+forest's fixed-length implementation repeats the last
+observed frame to fill its input and withholds predictions beyond the
+observed prefix. Its measured latency includes the cost of recomputing
+that prefix. Model loading precedes the first report for both readers.
+The timings describe these implementations on this workstation. The
+independent-plant replay below occupied other logical CPUs during
+part of the forest pass.
+
+\input{tables/generated/paired_delivery_table}
+
+The observer returned 502 timely exact diagnoses, compared with 289
+for ExtraTrees (Table~\ref{tab:paired-forest-delivery}). The paired
+gain was 41.8 percentage points (95\% block-bootstrap interval,
+36.1--48.8). Both readers identified all 30 isolated PMU losses and
+all 30 isolated biases at the correct terminal. On torque pulses the
+observer located 115/120 and the forest 34/120. On mixed events the
+two-site counts were 29/30 and 21/30. Of the forest's 156 unmatched
+event slots, 27 received a correct class and site after the deadline.
+Its other missed slots cannot be explained by late delivery of an
+otherwise correct declaration with an eligible detection timestamp.
+
+Neither reader issued a declaration on the 165 wholly quiet streams.
+Across all streams, the observer issued eight unmatched declarations
+and the forest 33. The paired interval for the difference of $-25$
+was $[-69,2]$ alarms per cohort. The observer exceeded 0.96 on all four
+performance measures but missed the seven-alarm budget by one.
+
+\subsection{Generator Buses 35 and 36 on an Independent Dynamic Plant}
+\label{sec:andes-transfer}
+To test whether the bus-35 errors transfer with the estimator, we
+generated new measurements with the IEEE 39-bus full dynamic case in
+ANDES~2.0.0 \cite{cui2021hybrid}. Its ten round-rotor machines,
+exciters, governors and stabilizers were simulated from the case's
+solved operating point with a 1/128-s integration step. The observer
+retained its original machine model, terminal mapping, noise
+parameters and thresholds. We sampled the simulated terminal voltages
+and branch currents at 30~Hz with the same measurement convention.
+Thus the plant changed while the instrument layout and reporting
+convention stayed fixed.
+
+At 6~s we applied a one-second shaft-torque pulse of 0.10~p.u. at
+bus~32 and stopped reports from PMU~5. Within each triplet the
+instrument returned either at 7.2~s or at 8~s. At 8~s one trajectory
+continued its recovery. The other two received a second one-second
+pulse of equal strength, one at bus~35 and one at bus~36. We crossed
+two amplitudes (0.08 and 0.12~p.u.) with the two return times and
+three noise draws per condition. The three arms shared their noise
+and had identical measured prefixes up to the second intervention.
+The 36 streams therefore represent 12 paired triplets at one operating
+point and five distinct noise-free grid trajectories. The frozen
+observer and forest received the same shuffled streams in separate
+passes on the same two logical CPUs. Neither received the labels.
+The first diagnosis remained part of the test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/generated/independent_torque_transfer.pdf}
+\caption{Torque attribution on the independent dynamic plant. (A) Change
+in voltage angle at PMU~22 relative to the recovery-only arm, for a
+0.08-p.u. second pulse with PMU~5 returning at onset. Subtracting the
+paired control isolates the response for display. The observer saw each
+stream separately. (B) Delivery of the physical and mixed calls for
+the initial bus-32 pulse and PMU~5 loss. Each mark gives the median
+over the three streams of a triplet, which share their initial reports.}
+\label{fig:andes-torque-transfer}
+\end{figure}
+
+The observer located 8/12 second pulses at bus~35 and 8/12 at bus~36.
+All 16 timely detections had the correct class and site. The other
+eight had no eligible declaration, even after allowing for a late
+delivery with a detection timestamp in the window. Exact diagnoses
+rose from 6/12 at the lower amplitude to 10/12 at the higher one.
+These denominators count repeated noise realizations in the stated
+conditions. They do not estimate performance across operating points.
+
+The first event exposed a different error. On all 36 streams the
+observer delivered the correct mixed label, bus~32 and PMU~5 within
+1.5~s. It also reported a fault at bus~7 (33 streams) or a load change
+at bus~27 (three). On 33 streams the physical call had an earlier
+detection timestamp. On three, both calls carried the same detection
+and delivery times and the physical call was listed first. The matching
+rule assigned the physical call to all 36 events
+(Fig.~\ref{fig:andes-torque-transfer}B). The correct joint
+declaration then counted as an extra. Thus 52/60 scheduled events
+had a timely alarm, but only 16/60 had the correct class and site
+on the matched alarm. Of 46 unmatched declarations, 36 were those
+joint calls and ten were additional torque calls. The 12 recovery-only
+arms accounted for 13 of the 46 extras. Crediting the best label
+after seeing both would conceal the conflicting diagnoses delivered
+to the operator.
+
+ExtraTrees correctly identified the initial mixed event and both sites
+on all 36 streams and issued zero unmatched alarms. It gave no alarm
+for any of the 24 second pulses. The onsets were 60 reports apart;
+its physical trigger has a 72-report refractory interval after an
+accepted candidate. Thus the observer recovered later interventions
+that the forest missed, while the forest gave more exact diagnoses
+over the full histories (36/60 versus 16/60).
+
+Are the two machines distinguishable in these measurements? As a
+diagnostic, assume the onset, strength, initial history and the two
+candidate plant responses are known. Let $\mu_j$ stack the eight
+noise-free voltage angles for source $j$. Their simulated measurement
+errors are independent with standard deviation $\sigma=0.001$~rad.
+With equal source priors, the minimum error for a forced choice
+between these two means is $\Phi(-d/2)$, where
+$d=\|\mu_{35}-\mu_{36}\|_2/\sigma$ and $\Phi$ is the standard normal
+distribution function. For the weaker pulse, $d$ increased from 2.68 at
+16 reports to 5.07 at 22 reports, reducing the ideal error from
+9.0\% to 0.57\%. Voltage angles therefore contain source information
+at this operating point. The deployed decision also has to establish
+that a new pulse occurred, estimate its onset and compete against
+recovery with a different machine model.
