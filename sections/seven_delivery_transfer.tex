@@ -115,7 +115,11 @@ wholly quiet records. Within a plant all three readers received the
 same reports. The two plants had independently drawn schedules.
 The reduced plant retained its operating point. On ANDES the
 equilibrium demand was drawn between 94\% and 106\% of its case
-value, with the case-file governor settings. The clock and the
+value, with the case-file governor settings. Every ANDES fault used
+the same impedance, $0.01+j0.10$~p.u. Its shunt admittance is
+$0.99-j9.90$~p.u. The reduced observer's fault model adds a
+conductance. The ANDES load change acts on constant active and reactive
+power, while the observer changes an equivalent shunt. The clock and the
 matching rule were the same as in Section~\ref{sec:recursive-clock-test}.
 
 \begin{table}[t]
@@ -230,3 +234,21 @@ list by construction. Ranking the signed voltage step from the
 admittance model used only four post-onset reports. It retained
 48/48 faults, 48/48 openings and 17/24 load changes. Neither ranking
 justified discarding the remaining load sites.
+
+We then estimated the complex shunt injection from the voltage step.
+At fixed rotor angles
+the step at a reporting terminal is proportional to one column of the
+network inverse. Let $c_b$ be the observed part of that column and $y$
+the measured complex step, both scaled by the working noise.
+For a proposed bus $b$, least squares gives the complex injection
+$\hat\alpha_b=c_b^*y/(c_b^*c_b)$. We selected the site minimizing
+$\|y-c_b\hat\alpha_b\|^2$ and compared that choice with the
+fixed-admittance likelihood on the same four post-onset voltage
+reports, supplying the true onset and family to both.
+On 12 new ANDES development faults and 12 load steps at two operating
+points, estimating the injection increased the first-choice counts
+from two to four faults and from four to six loads. On the reduced
+development plant it lowered them from 38 to 30 of 48 faults and from
+eight to four of 24 loads. The alarm reader retains its calibrated
+admittances. An unrestricted complex injection also makes the fault
+and load models at the same bus coincide for this step comparison.
