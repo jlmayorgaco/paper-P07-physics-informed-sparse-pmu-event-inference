@@ -170,9 +170,10 @@ correct class and site for a later intervention but missed its deadline.
 The two bus~35 pulses illustrate where the time went. Their decisions
 used 1.17 and 0.53~s of measurements, respectively. The calls that
 returned those decisions took another 15.51 and 5.97~s to execute;
-the measured onset-to-return times were 16.72 and 6.58~s. Earlier
-availability of the identifying measurements alone would not remove
-this cost. Measured on the same workstation, the preceding reader
+the measured onset-to-return times were 16.72 and 6.58~s. Profiling
+the same two prefixes traced the delay to 106 and 103 nonlinear
+least-squares fits inside the history checks. The respective calls
+simulated 13,312 and 3,392 trajectories. Measured on the same workstation, the preceding reader
 issued 73 unmatched declarations across these 48 streams.
 
 In the full seven-class replay, each reader processed the same 555
@@ -200,7 +201,8 @@ the last identifying report and delivery of the diagnosis.
 \centering
 \includegraphics[width=.995\textwidth]{figures/generated/seven_class_results.pdf}
 \caption{Seven-class diagnosis from eight PMUs on the simulated IEEE 39-bus network.
-A--C use elapsed time. Blank cells in A are zero. B gives the fraction of
+A--C use elapsed time in the history-refit comparison. In A, rows are
+the true classes and blank cells are zero. B gives the fraction of
 all 510 events with the correct class and site delivered by each time. Late
 declarations count as unmatched in C. D--F compare an earlier physics estimator and refitted ExtraTrees
 on a separate blind cohort using PMU timestamps. Both issued three unmatched alarms.

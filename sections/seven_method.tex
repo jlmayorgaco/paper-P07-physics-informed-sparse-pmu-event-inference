@@ -3,7 +3,8 @@
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/method_overview.pdf}
-\caption{Decision sequence for the seven event classes. At a dropout,
+\caption{Decision sequence for the seven event classes. At each report
+the instrument and grid tests use the same available terminals. At a dropout,
 the availability flag identifies the instrument. The remaining terminals
 provide the evidence about a physical source. A later proposal is checked
 against the state reached by the previously declared events. The lower
@@ -273,3 +274,46 @@ the unforced trajectory fits and no tested input improves the forecast
 sufficiently. This comparison waits until 24 report intervals after
 the proposed onset. It can delay a real declaration as well as remove
 a duplicate.
+
+\subsection{Carrying the State Between Reports}
+\label{sec:recursive-clock-method}
+Refitting the past trajectory can consume the time available to
+announce a new event. A recursive implementation instead carries the
+estimated angles, speeds and mechanical powers of the ten machines
+from one report to the next. It starts from the operating point and
+propagates the state through \eqref{eq:seven-machine} under the
+accepted network mode. Write $x_k^-,P_k^-$ for the forecast and its
+covariance at report $k$. Let $r_k$ be the measured minus predicted
+phasor coordinates at the available terminals, $H_k$ their Jacobian
+with respect to the machine state, and $R_k$ their noise covariance.
+The local quadratic update minimizes
+\begin{equation}
+ \|d\|^2_{(P_k^-)^{-1}}+
+ \|r_k-H_k d\|^2_{R_k^{-1}},
+ \qquad \|v\|^2_A=v^\top A v .
+ \label{eq:recursive-correction}
+\end{equation}
+Its minimizer is $d=P_k^- H_k^\top (H_kP_k^-H_k^\top+R_k)^{-1}r_k$.
+We carry $x_k^-+d$ and its updated covariance into the next
+forecast. This least-squares result is conditional on the selected
+mode and its linearization.
+
+A large standardized innovation coincident with a phasor jump opens
+a comparison of network modes. The first report screens candidate
+sites using \eqref{eq:seven-network}. From a common pre-change state,
+we compare four reports under each shortlisted mode, including a
+return to the intact network. For a shunt we fit its strength at each
+candidate bus. Declaring a switch requires a lower weighted residual
+than continued recovery and a measured change consistent with the
+predicted phasor step. The fourth report pays for three intervals of
+observation. A mode judged to have cleared updates the state without
+raising a new onset alarm. Two contiguous pulses at the same bus and
+in the same mode can therefore be merged.
+
+The observer runs from the first report. Once a fault, opening or
+mixed event has been identified, it supplies subsequent electrical
+changes. After a mixed declaration the torque test in
+\eqref{eq:succ7-profile} uses a rolling window of 42 reports, seeded
+with the last 18 available at that declaration. The PMU return and
+the decay of the first input can thus be tested without repeatedly
+integrating the entire record.

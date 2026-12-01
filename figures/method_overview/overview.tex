@@ -1,77 +1,70 @@
-\documentclass[tikz,border=1mm]{standalone}
+\documentclass[tikz,border=1.6mm]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath}
+\usepackage{amsmath}
 \usetikzlibrary{arrows.meta}
-\definecolor{ink}{HTML}{15323C}
-\definecolor{sea}{HTML}{006D75}
-\definecolor{amber}{HTML}{945018}
-\definecolor{pale}{HTML}{EDF5F4}
-\definecolor{sand}{HTML}{FAF1E7}
-\definecolor{grayline}{HTML}{A3B3B6}
+\input{../inference_artwork}
 \input{example_reports}
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=west,inner sep=0pt,outer sep=0pt,text=ink},
- title/.style={font=\sffamily\bfseries\fontsize{9}{10.5}\selectfont},
- steplabel/.style={font=\sffamily\bfseries\fontsize{7.7}{9}\selectfont},
- body/.style={font=\sffamily\fontsize{7.4}{9.4}\selectfont,align=left},
- tinytext/.style={font=\sffamily\fontsize{6.8}{8.2}\selectfont},
- flow/.style={-{Stealth[length=1.6mm]},line width=.55pt,draw=ink},
- memory/.style={-{Stealth[length=1.6mm]},line width=.55pt,draw=sea,densely dashed}]
-\path[use as bounding box] (0,-44) rectangle (178,83);
-\draw[grayline] (0,82)--(178,82);
-\node[title] at (0,77.5) {From a PMU report to a grid diagnosis};
-\node[tinytext,anchor=east] at (178,77.5) {Eight PMUs\quad$\cdot$\quad 30 reports/s};
-% Each numbered heading identifies an operation. The two evidence paths share the same data.
-\fill[pale] (0,30) rectangle (33,67);
-\node[steplabel,text=sea] at (2,62) {1\quad Read report};
-\node[body] at (2,52) {Voltage phasors\\Terminal currents\\Availability flags};
-\node[tinytext] at (2,36.2) {Record time $t_k$.};
-\draw[flow] (33,49)--(36,49)--(36,60)--(39.5,60);
-\draw[flow] (36,49)--(36,35)--(39.5,35);
-\fill[sand] (40,51) rectangle (90,70);
-\node[steplabel,text=amber] at (42,66) {2a\quad Check the instrument};
-\node[body] at (42,57.5) {Read loss flags. Test local bias\\against the other terminals.};
-\fill[pale] (40,24) rectangle (90,46);
-\node[steplabel,text=sea] at (42,42) {2b\quad Predict grid motion};
-\node[body] at (42,32.8) {Predict $V,I$ for faults, openings,\\torque and load changes using\\the network and swing equations.};
-\draw[flow] (90,60)--(93,60)--(93,50)--(96.5,50);
-\draw[draw=ink,line width=.55pt] (90,35)--(93,35)--(93,50);
-\draw[rounded corners=1mm,grayline] (97,30) rectangle (140,66);
-\node[steplabel] at (99,61) {3\quad Compare histories};
-\node[body] at (99,48) {Can earlier events explain\\the observed terminals?\\Does a new event fit?};
-\node[tinytext] at (99,34.5) {Use the same available reports.};
-\draw[flow] (140,49)--(145,49);
-\node[steplabel] at (147,61) {4\quad Decide};
-\node[body] at (147,48) {Continue monitoring,\\or publish a class,\\time and location.};
-\draw[memory] (160,39)--(160,18)--(65,18)--(65,23.5);
-\node[tinytext,text=sea,fill=white,inner sep=1.1pt,anchor=center] at (109,18)
- {Carry the state and accepted events forward};
-\draw[grayline] (0,12)--(178,12);
-\node[body] at (0,6.5) {\textbf{Physical event}\quad bus or line};
-\node[body] at (57,6.5) {\textbf{Instrument event}\quad PMU};
-\node[body] at (112,6.5) {\textbf{Torque + loss}\quad generator bus and PMU};
-\draw[grayline] (0,0)--(178,0);
-\node[title] at (0,-5.5) {Reading one sequence};
-\node[tinytext,anchor=east] at (178,-5.5) {Development simulation\quad$\cdot$\quad time from the first torque onset};
-\node[body] at (0,-14) {Grid inputs};
-\node[body] at (0,-21.3) {PMU~5};
-\node[body] at (0,-28.6) {Declarations};
-\begin{scope}[xshift=38mm,x=45mm]
-  \foreach \t in {0,1,2,3} {
-    \draw[grayline!60,line width=.35pt] (\t,-11)--(\t,-32);
-    \node[tinytext,anchor=north] at (\t,-33) {\t\,s};}
-  \fill[sea!18] (0,-16.5) rectangle ({(\firstOff-\firstOn)/30},-11.5);
-  \fill[sea!18] ({(\nextOn-\firstOn)/30},-16.5) rectangle ({(\nextOff-\firstOn)/30},-11.5);
-  \node[tinytext,anchor=center] at ({(\firstOff-\firstOn)/60},-14) {Torque at bus~32};
-  \node[tinytext,anchor=center] at ({((\nextOn+\nextOff)/2-\firstOn)/30},-14) {Torque at bus~35};
-  \draw[sea,line width=.9pt] (0,-21.3)--({(\maskOn-\firstOn)/30},-21.3)
-        ({(\maskOff-\firstOn)/30},-21.3)--(3,-21.3);
-  \fill[sand] ({(\maskOn-\firstOn)/30},-23.8) rectangle ({(\maskOff-\firstOn)/30},-18.8);
-  \node[tinytext,anchor=center,text=amber] at ({((\maskOn+\maskOff)/2-\firstOn)/30},-21.3) {no report};
-  \foreach \t/\txt in {\jointPub/{Bus 32 + PMU 5},\torquePub/{Bus 35}} {
-    \fill[ink] ({(\t-\firstOn)/30},-28.6) circle[radius=.72mm];
-    \node[tinytext,anchor=west,inner xsep=1.6mm] at ({(\t-\firstOn)/30},-28.6) {\txt};}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={anchor=west,inner sep=0pt,outer sep=0pt,text=figInk},
+  heading/.style={font=\figSection}, stage/.style={font=\figPanel},
+  body/.style={font=\figText,align=left}, note/.style={font=\figSmall,text=figGray},
+  flow/.style={-{Stealth[length=1.4mm,width=1.15mm]},draw=figGray,line width=.52pt},
+  feed/.style={-{Stealth[length=1.4mm,width=1.15mm]},draw=figBlue,line width=.6pt,dash pattern=on 3pt off 1.8pt}]
+\path[use as bounding box] (0,-36.5) rectangle (178,65);
+\node[heading] at (0,62.3) {From a PMU report to a grid diagnosis};
+\node[note,anchor=east] at (178,62.3) {Eight PMUs at 30 reports/s};
+\draw[figRule,line width=.4pt] (0,58.8)--(178,58.8);
+% Left-to-right flow. Two parallel tests share the same incoming report.
+\node[stage] at (0,47.6) {1\enspace Read report};
+\node[body,anchor=north west] at (0,43.8) {Voltage phasors\\Terminal currents\\Availability flags};
+\node[note] at (0,29.1) {Report time $t_k$};
+\draw[figGray,line width=.52pt] (28.8,39.4)--(32,39.4);
+\draw[flow] (32,39.4)--(32,47.1)--(35.8,47.1);
+\draw[flow] (32,39.4)--(32,27.7)--(35.8,27.7);
+\draw[figCopper,line width=1pt] (37,41.2)--(37,52.8);
+\node[stage] at (39.3,50.7) {2a\enspace Check the instrument};
+\node[body,anchor=north west] at (39.3,47.4) {Read loss flags. Test local bias\\against the other terminals.};
+\draw[figBlue,line width=1pt] (37,20.1)--(37,33.5);
+\node[stage] at (39.3,31.4) {2b\enspace Predict grid motion};
+\node[body,anchor=north west] at (39.3,28.1) {Predict $V$ and $I$ for faults, openings,\\torque and load changes with the\\network and swing equations.};
+\draw[figGray,line width=.52pt] (86.8,47.1)--(90.3,47.1)--(90.3,27.7)--(86.8,27.7);
+\draw[flow] (90.3,39.4)--(94.6,39.4);
+\node[stage] at (96.3,47.6) {3\enspace Compare histories};
+\node[body,anchor=north west] at (96.3,43.8) {Do the earlier events explain\\the available measurements?\\Does a new event fit better?};
+\draw[flow] (136.8,39.4)--(142,39.4);
+\node[stage] at (144,47.6) {4\enspace Decide};
+\node[body,anchor=north west] at (144,43.8) {Continue monitoring,\\or publish the class,\\time and location.};
+\draw[feed] (160.2,30.8)--(160.2,14.2)--(62.2,14.2)--(62.2,18.7);
+\node[note,anchor=center,fill=white,inner xsep=1.8mm] at (110.8,14.2) {Carry the state and accepted events forward};
+\draw[figRule,line width=.35pt] (0,10.4)--(178,10.4);
+\node[body] at (0,6.5) {\textbf{Physical event}\enspace bus or line};
+\node[body] at (56.2,6.5) {\textbf{Instrument event}\enspace PMU};
+\node[body] at (110.8,6.5) {\textbf{Torque + loss}\enspace generator bus and PMU};
+\draw[figRule,line width=.35pt] (0,2.5)--(178,2.5);
+\node[heading] at (0,-3.6) {A second pulse after PMU 5 returns};
+\node[note,anchor=east] at (178,-3.6) {Development simulation};
+\node[body] at (0,-11.3) {Grid inputs};
+\node[body] at (0,-18.2) {PMU 5};
+\node[body] at (0,-25.1) {Declarations};
+\begin{scope}[xshift=34mm,x=46.5mm]
+  \foreach \t in {0,1,2,3}{
+    \draw[figRule!62,line width=.3pt] (\t,-8.5)--(\t,-27.3);
+    \draw[figGray,line width=.4pt] (\t,-28.3)--(\t,-29);
+    \node[note,anchor=north] at (\t,-29.7) {\t};}
+  \draw[figGray,line width=.4pt] (0,-28.3)--(3,-28.3);
+  \foreach \a/\b/\bus in {\firstOn/\firstOff/32,\nextOn/\nextOff/35}{
+    \fill[figWash] ({(\a-\firstOn)/30},-13.7) rectangle ({(\b-\firstOn)/30},-8.9);
+    \draw[figBlue,line width=.72pt] ({(\a-\firstOn)/30},-9.7)--({(\a-\firstOn)/30},-8.9)--({(\b-\firstOn)/30},-8.9)--({(\b-\firstOn)/30},-9.7);
+    \node[font=\figSmall,anchor=center] at ({((\a+\b)/2-\firstOn)/30},-11.5) {Torque at bus \bus};}
+  \draw[figGray,line width=.75pt] (0,-18.2)--({(\maskOn-\firstOn)/30},-18.2)
+    ({(\maskOff-\firstOn)/30},-18.2)--(3,-18.2);
+  \draw[figCopper,line width=.48pt,dashed] ({(\maskOn-\firstOn)/30},-18.2)--({(\maskOff-\firstOn)/30},-18.2);
+  \node[font=\figSmall,fill=white,inner xsep=1mm,anchor=center] at ({((\maskOn+\maskOff)/2-\firstOn)/30},-18.2) {no report};
+  \foreach \t/\txt in {\jointPub/{Bus 32 + PMU 5},\torquePub/{Bus 35}}{
+    \fill[figInk] ({(\t-\firstOn)/30},-25.1) circle[radius=.75mm];
+    \node[font=\figSmall,inner xsep=1.8mm] at ({(\t-\firstOn)/30},-25.1) {\txt};}
+  \node[note,anchor=center] at (1.5,-35.3) {Time from first torque onset (s)};
 \end{scope}
-\node[tinytext] at (0,-41.2) {The PMU resumes reporting before the first pulse ends. The second pulse changes the mechanical input at a different bus.};
 \end{tikzpicture}
 \end{document}
