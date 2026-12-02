@@ -21,9 +21,23 @@ python cli/andes7.py setup
 python cli/andes7.py prepare
 ```
 
-The fitted controls ship with the repository. To fit a separate copy, use `python cli/andes7.py train`. A prospective run uses `freeze` before the seed draw, then `generate`, `replay --method physics`, `replay --method trees`, `replay --method cnnf` and `score`. With `--weights PATH`, specify the same fitted directory at every stage. Runtime files, simulated panels and timing checkpoints stay under the ignored `output/` directory. [Study guide](docs/andes7_study.md) · [Installation](docs/reproducibility_runtime.md) · [Scoring protocol](reproducibility/andes7_protocol.json)
+The fitted controls ship with the repository. To fit a separate copy, use `python cli/andes7.py train`. A prospective run uses `freeze` before the seed draw, then `generate`. Run `python cli/replay_bounded.py` to measure and score all three readers with bounded worker memory. With `--weights PATH`, specify the same fitted directory at every stage. Runtime files, simulated panels and timing checkpoints stay under the ignored `output/` directory. [Study guide](docs/andes7_study.md) · [Installation](docs/reproducibility_runtime.md) · [Scoring protocol](reproducibility/andes7_protocol.json)
 
-## Seven-class results on the nominal ANDES plant
+## Prospective seven-class comparison
+
+The frozen readers received 555 streams at 30 Hz across 30 independent operating blocks, with 510 scheduled events and 165 wholly quiet streams. The deadline was 1.5 s from physical onset to measured publication. Exact diagnosis requires the correct class and every affected site. All three readers fell short of the four 0.96 targets and the limit of seven extra declarations.
+
+| Reader | Detected / 510 | Correct family / 510 | Exact / 510 | Macro-F1 | Extras |
+|---|---:|---:|---:|---:|---:|
+| MET_BAYES_GRAFO | 441 | 424 | 413 | 0.794 | 100 |
+| ExtraTrees refitted on ANDES | 98 | 98 | 98 | 0.135 | 11 |
+| Adapted Li–Wang CNN-F with the tree trigger | 99 | 97 | 97 | 0.138 | 10 |
+
+The observer located 236/240 faults and line openings, and 40/90 second torque pulses. All 100 unmatched observer declarations occurred on streams containing events; 56 declared torque. Both learned readers missed every line opening and every torque-only event. Their shared trigger and the small physical training set limit what this comparison establishes about spectral classifiers. [Scores, confusion matrices and paired intervals](reproducibility/andes7/results.json) · [Clocked predictions](reproducibility/andes7/clocked-alarms.zip) · [PMU recordings and article PDF](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/andes7-results-v1)
+
+Run `python reproducibility/verify_results.py` to recount the four accuracy metrics and unmatched declarations without installing the simulation or ML libraries. The [physical validation](reproducibility/torque_validation/README.md) gives the eight paired shaft-input contrasts. The [study guide](docs/andes7_study.md) documents a memory-related worker restart and its sensitivity analysis.
+
+## Earlier seven-class cohort on the nominal ANDES plant
 
 The plant-matched version of MET_BAYES_GRAFO, the earlier recursive observer and a frozen seven-class ExtraTrees reader processed the same 555 records in 30 new operating blocks. Each reader received eight PMUs at 30 reports/s. The 1.5 s deadline includes processing and queueing. Exact diagnosis requires the family and every affected site. The 75 unmatched declarations from the plant-matched observer all occurred on streams containing an event. [Protocol](tables/generated/v3_andes_protocol.json) · [Scores and paired intervals](tables/generated/v3_andes_results.json) · [Event ledger](tables/generated/v3_andes_events.csv)
 

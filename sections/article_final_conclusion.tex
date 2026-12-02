@@ -9,20 +9,22 @@ readers located 89 of 120 later interventions within 1.5~s.
 ExtraTrees located two. The physical readers' advantage on later
 events fell to 9/120 versus 4/120 on the independent plant.
 
-Using native terminal responses resolved the fault--opening confusion
-on a fresh ANDES panel. The plant-matched observer identified the exact
-site in 239/240 such events. It also located 46/90 second torque
-pulses, compared with five for the original observer and four for
-ExtraTrees. Free rotor motion remained a source of ambiguous
-declarations. The 75 unmatched alarms all occurred on event-bearing
-streams. Quiet records alone would have concealed that limitation.
+The plant-matched observer located 239/240 faults and line openings on
+one blinded ANDES panel and 236/240 on a second. On the latter it located
+40/90 second torque pulses. It also issued 56 unmatched torque declarations,
+28 after the final event ended. Both learned readers detected fewer
+events and issued fewer unmatched alarms. The observer stayed silent
+on every wholly quiet stream, yet exceeded the alarm budget during
+disturbed operation. Distinguishing a fresh mechanical input from
+post-clearance motion remains the main limitation.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}
-contains event-level declarations, per-class and per-block counts,
-confusion matrices, file hashes, the independent-plant conditions
-and the data for the figures and tables. The frozen estimators, trained weights, simulated PMU streams
-and scoring scripts are available from the corresponding author on request.
+provides the ANDES development trajectories, event generator, fitted
+comparison models, scoring code and event-level results. Its
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/andes7-replication-v1}{versioned runtime}
+contains the observer's response banks and instrument mapping. The
+installation guide gives commands for regeneration and elapsed-time replay.
 
 \section*{Acknowledgment}
 OpenAI Codex assisted with manuscript editing, research software and the

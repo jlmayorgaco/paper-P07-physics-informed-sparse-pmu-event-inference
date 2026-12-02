@@ -74,44 +74,67 @@ were delivered after the last scheduled event had ended.
 Neither plant met the four 0.96 accuracy targets and seven-extra
 budget. The intervals resample the 30 blocks within each plant.
 
-\subsection{Prospective Test With the Native ANDES Response Model}
+\subsection{Native ANDES Responses and Shaft Input}
 \label{sec:native-andes-test}
-We froze the plant-matched observer of Section~\ref{sec:native-reader},
-the original recursive observer and the same trained forest before
-drawing 30 new ANDES blocks. The event counts, operating-point range,
-PMU layout and delivery deadline were the same as above. All three
-readers saw identical streams. The plant-matched observer had access
-to the nominal ANDES equations and fault impedance when its catalogue
-was built. This tests prediction on fresh trajectories of a known plant.
-One opening (line 19--20) lacked a converged nominal response over
-the four-report window and was absent from that catalogue.
+On an earlier 30-block nominal-ANDES panel the plant-matched observer
+located 447/510 events (macro-F1 0.882, 75 extras). The original observer
+and forest each located 183/510, with 242 and 181 extras. Native responses
+resolved 120/120 faults and 119/120 openings. One line, 19--20, lacked a
+converged four-report catalogue response. Of 90 second torque pulses,
+the observer located 27/60 after a fault and 19/30 after an opening.
+
+To isolate the shaft input, we paired a cleared bus-32 fault or a 16--17
+opening with and without a subsequent 0.10-p.u. pulse at bus 32, 35,
+36 or 38. With no second input, rotor speed still differed from baseline
+by 0.00105 and 0.000625~p.u. RMS after the fault and opening, respectively.
+Removing the common phase left PMU-angle departures of 0.0465 and
+0.0245~rad. In the eight pairs the governor-subtracted input difference
+was zero before onset and averaged 0.100~p.u. during the pulse.
+The corresponding RMS angle differences were 0.0135--0.0165~rad at this
+operating point. The RAW0001 replay represents generation as a power
+injection and provides no measured shaft torque for external validation.
+
+\subsection{Comparison With Readers Trained on ANDES}
+The two learned readers used the same 44 ANDES development trajectories:
+22 for fitting and 22 from separate operating conditions for calibration.
+Instrument overlays produced 62 fitting and 70 calibration streams;
+all views of each trajectory stayed together. We refitted ExtraTrees
+on causal PMU windows. The second reader used the same trigger and
+instrument decisions, then classified a 30-report physical window with
+an adaptation of Li and Wang's spectral CNN-F~\cite{liwang2019successive}.
+When an earlier trigger was available it predicted and subtracted the
+earlier response before computing the spectrum. Both readers ranked
+physical sites with the native ANDES catalogue. The CNN had 40 physical
+training windows, including three openings and three torque pulses.
+
+We froze these two readers and the plant-matched observer before drawing
+30 new operating blocks. Each reader received the same 555 streams at
+30~Hz. The reserved physical sites were part of the network model;
+their labeled trajectories were withheld from both supervised splits. We scored the
+first eligible declaration for each event using its measured delivery
+time, with misses in the denominator and unmatched declarations in the
+seven-class macro-F1.
 
 \begin{table}[t]\centering\small
-\caption{New ANDES panel. Counts use all 510 scheduled events. Exact
-requires the class and every affected site. Extras count all unmatched
-declarations across 555 streams. The deadline was 1.5~s from onset to delivery.}
-\label{tab:native-andes}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Reader & Detected & Class & Exact & Macro-F1 & Extras\\\midrule
-Plant-matched & 470 & 455 & 447 & 0.882 & 75\\
-Original observer & 380 & 238 & 183 & 0.512 & 242\\
-ExtraTrees & 369 & 318 & 183 & 0.683 & 181\\
-\bottomrule\end{tabular}
+\caption{Independent nominal-ANDES comparison with ANDES-trained
+controls at a 1.5-s delivery deadline. Detection, family and exact site use all 510 scheduled events.
+Extras are unmatched declarations across 555 streams.}
+\label{tab:andes-refitted}
+\input{tables/generated/andes7_clocked_comparison}
 \end{table}
 
-The plant-matched observer classified every fault and opening correctly
-and located 120/120 faults and 119/120 openings. The original observer
-called 95 faults openings and 29 openings faults. Across all seven
-classes the gain in exact diagnosis over ExtraTrees was 51.8 percentage
-points (paired 95\% block interval 47.5--55.7), as shown in
-Table~\ref{tab:native-andes}.
+The observer located 413/510 events, including 236/240 faults and openings.
+It gained 61.8 percentage points in exact diagnosis over the refitted
+forest (paired 95\% block interval 57.6--65.7), while issuing 89 more
+unmatched declarations (Table~\ref{tab:andes-refitted}). It located 29/60
+second torques after a fault and 11/30 after an opening. Of 100 unmatched
+alarms, 56 declared torque and 28 of those arrived after the last event
+ended. Neither learned pipeline detected an opening or a torque pulse.
+No reader raised an alarm in the 165 wholly quiet streams.
+None met the four accuracy targets and the seven-alarm budget.
 
-Shaft torque accounted for 36 of the 40 missed events. None of these
-36 had a late unmatched declaration with a detection timestamp inside
-the allowed window. When torque followed a fault the observer located 27/60 second pulses, versus
-19/30 after an opening. It issued 49 unmatched torque declarations,
-compared with 152 for the original observer and 28 for ExtraTrees.
-After the last event had ended those counts were 19, 124 and 26,
-respectively. All three readers remained silent on the 165 wholly quiet
-streams. The plant-matched observer exceeded the seven-extra budget
-and fell below 0.96 on each of the four accuracy measures.
+Memory growth required a worker restart after 102 completed observer
+streams. Their recorded outputs were retained. Subsequent workers exited
+after four streams, between timing intervals; both learned readers used
+this arrangement throughout. Counting all alarms on the four potentially
+interrupted streams as late gave 412/510 exact and 102 extras.

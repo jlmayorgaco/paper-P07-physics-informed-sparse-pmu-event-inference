@@ -1,39 +1,24 @@
 \section{Limits of Source Identification and Transfer}
 \label{sec:discussion}
 
-The reserved buses and branches were excluded from the corresponding
-labeled training sets. The reduced-plant splits share topology, PMU
-placement and operating point. On the alternative plant, short-gap
-exact diagnoses in the two-family study fell from
-\CThreeFOneHistoryShortTimely{}/144 to \CThreePTwoHistoryShortTimely{}/144.
-Changing both the operating point and machine dynamics prevents us
-from assigning that loss to a single parameter.
+The reduced-plant splits reserve labeled assets while sharing topology,
+instrument layout and operating point. Changing both machine dynamics
+and operating point on a second plant confounds their effects on
+short-gap diagnoses (Section~\ref{sec:seven-recovery}).
 
-At most one PMU failed at a time. Its availability flag identified
-the instrument, and in a mixed event the loss began within eight
-reports of torque onset. The corruption changed both magnitudes and
-preserved both angles. These observations locate a simulated bias.
-They do not identify its cause. A stuck value with a valid flag or
-a clock offset requires a different measurement model. Holding a
-missing report reduced timely diagnoses in the two-family filter
-to \CThreeAuditFZeroOneDropoutShortTimely{}/48 and
-\CThreeAuditPTwoDropoutShortTimely{}/48 on the two plants.
+At most one PMU failed. Mixed events paired a flagged loss within eight
+reports of torque onset; simulated bias changed both magnitudes while
+preserving both angles. A stuck value with a valid flag or a clock error
+requires a different observation model. Holding missing reports reduced
+timely two-family diagnoses to \CThreeAuditFZeroOneDropoutShortTimely{}/48
+and \CThreeAuditPTwoDropoutShortTimely{}/48 on the two plants.
+In the reduced observer's ANDES transfer test, arbitration located 24/30
+mixed events and 15/30 isolated losses, versus 20/30 and 26/30 with the
+original observer.
 
-On the 30-block ANDES panel, the revised reader located 24/30 mixed
-events and 15/30 isolated losses. The original observer located
-20/30 and 26/30, respectively. Joint adjudication improved the mixed
-count but offered little protection against errors elsewhere in the
-same streams. Field records with verified sources would test how
-often these errors occur in operation.
-
-Zero extras in 1.10~h of wholly quiet records permits a one-sided
-95\% upper rate of 2.72/h under a homogeneous Poisson model.
-Calibration against a restricted quiet model can also miss false
-alarms during recovery. A separate likelihood-ratio detector used
-disjoint 16-report voltage windows and a mean-run-length threshold
-of 337,500 windows. It remained silent in two 50-h simulations with
-independent Gaussian errors and locally quadratic backgrounds. On
-174 development records it detected 65/120 electrical steps and
-issued 254 unmatched alarms. The delivery measurements include
-processing and queueing. Instrument-to-control-center transport
-would add further delay.
+With zero extras in 1.10~h of quiet operation, the one-sided 95\%
+Poisson upper rate is 2.72/h. Disturbed operation requires its own
+test: a separate likelihood detector remained silent over two 50-h
+Gaussian simulations yet issued 254 unmatched alarms and detected
+65/120 steps on development trajectories. Measured delivery includes
+computation and queueing; field transport would add delay.

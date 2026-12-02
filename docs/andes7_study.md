@@ -23,14 +23,15 @@ python -m pip install -r reproducibility/requirements.txt
 python cli/andes7.py setup
 python cli/andes7.py prepare
 python cli/andes7.py freeze
-python cli/andes7.py run
+python cli/andes7.py generate
+python cli/replay_bounded.py
 ```
 
-`run` draws a new seed, generates the test cohort, measures each reader against a live 30 Hz clock and scores after all three prediction sets are sealed. To perform the steps separately, use `generate`, `replay --method physics`, `replay --method trees`, `replay --method cnnf` and `score`. All stages use the same `--run-dir`. To refit the learned models in an independent run directory, execute `prepare` and then `train`. Pass the resulting `refit` directory as `--weights` to `freeze` and the remaining stages. Each worker uses one physical stream at a time on its assigned logical CPU. Replicating measured latency requires comparable hardware and CPU availability.
+`generate` obtains the evaluation seed and produces the test cohort. The bounded replay measures each reader against a live 30 Hz clock and scores after all three prediction sets are sealed. To perform the steps separately, use `generate`, `replay --method physics`, `replay --method trees`, `replay --method cnnf` and `score`. All stages use the same `--run-dir`. To refit the learned models in an independent run directory, execute `prepare` and then `train`. Pass the resulting `refit` directory as `--weights` to `freeze` and the remaining stages. Each worker uses one physical stream at a time on its assigned logical CPU. Replicating measured latency requires comparable hardware and CPU availability.
 
 The input seal records the hashes of the PMU matrix and ground truth. Each prediction ledger identifies the input and the frozen implementation. The scoring code verifies all three ledgers before opening the event labels. Accuracy denominators include misses; unmatched reports enter macro-F1 and the extra-alarm count. A reader meets the target only if all four metrics reach 0.96 and the full panel has at most seven unmatched declarations.
 
-On Windows, if generation stops with a directory rename error after writing a block seal, allow the original process to exit. Run `python reproducibility/resume_checkpoints.py output/andes7_comparison`, followed by `python cli/andes7.py run`. The recovery command reads the staging arrays into memory, verifies their checksums and the original seed, and resumes the same draw. Completed clocked records can also be resumed from their checksums. [Clean-checkout verification](andes7_replication_check.md)
+On Windows, if generation stops with a directory rename error after writing a block seal, allow the original process to exit. Run `python reproducibility/resume_checkpoints.py output/andes7_comparison`, followed by `python cli/andes7.py generate` and `python cli/replay_bounded.py`. The recovery command reads the staging arrays into memory, verifies their checksums and the original seed, and resumes the same draw. Completed clocked records can also be resumed from their checksums. [Clean-checkout verification](andes7_replication_check.md)
 
 ### Recreate the published draw
 
@@ -40,7 +41,8 @@ Start in a new run directory with the published software versions and weights. T
 python cli/andes7.py prepare --run-dir output/replication
 python cli/andes7.py freeze --run-dir output/replication
 python -c "from pathlib import Path; r=Path('output/replication'); p=Path('reproducibility/andes7'); assert (r/'freeze.json').read_bytes()==(p/'freeze.json').read_bytes(); (r/'draw.json').open('xb').write((p/'draw.json').read_bytes())"
-python cli/andes7.py run --run-dir output/replication
+python cli/andes7.py generate --run-dir output/replication
+python cli/replay_bounded.py --run-dir output/replication
 ```
 
 ### Worker lifetime in the measured comparison
