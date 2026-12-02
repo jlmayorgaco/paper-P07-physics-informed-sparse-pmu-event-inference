@@ -2,6 +2,40 @@
 
 This repository contains the IEEE Access article, its supplement, the bibliography, and the assets needed to compile them. The default branch is `main`.
 
+## Seven-class results on the nominal ANDES plant
+
+The plant-matched version of MET_BAYES_GRAFO, the earlier recursive observer and a frozen seven-class ExtraTrees reader processed the same 555 records in 30 new operating blocks. Each reader received eight PMUs at 30 reports/s. The 1.5 s deadline includes processing and queueing. Exact diagnosis requires the family and every affected site. The 75 unmatched declarations from the plant-matched observer all occurred on streams containing an event. [Protocol](tables/generated/v3_andes_protocol.json) · [Scores and paired intervals](tables/generated/v3_andes_results.json) · [Event ledger](tables/generated/v3_andes_events.csv)
+
+| Frozen reader | Detected / 510 | Correct family / 510 | Exact / 510 | Macro-F1 | Extras |
+|---|---:|---:|---:|---:|---:|
+| Plant-matched MET_BAYES_GRAFO | 470 | 455 | 447 | 0.882 | 75 |
+| Earlier recursive observer | 380 | 238 | 183 | 0.512 | 242 |
+| Seven-class ExtraTrees | 369 | 318 | 183 | 0.683 | 181 |
+
+### Data, calibration and trained models
+
+| Asset | What was verified | Where to find it |
+|---|---|---|
+| RAW0001 competition simulation | Eight original CSVs with 161,379 reports each. All eight match the recorded SHA-256 digests. This record has already informed calibration and retrospective analyses. | `data/raw0001/` in the scientific project `sgsma_pmu_feature_detector`. [CSV digests](generated/event_taxonomy_grid_20261113/PROVENANCE.json) |
+| Historical RAW0001 replay | SIM0001-R5C.2 was checked against five local event windows. The recovered replay uses an equivalent active/reactive-power pulse for its generation episode. Current angles and fault ROCOF have documented discrepancies. | `experiments/raw0001_digital_twin_replay/outputs/08_reports/FINAL_SCIENTIFIC_REPORT.md` in the same scientific project |
+| Seven-class generator and test set | ANDES 2.0.0 integrates the IEEE-39 dynamics. The generator schedules physical interventions and applies instrument loss or corruption at the observation layer. It uses the B01 terminal mapping and stochastic model. The sealed input array has shape 555 × 720 × 8 × 5 with 510 scheduled events and 165 quiet records. | Scientific replication package, `src/bayes_v2/plants.py` and `src/bayes_v3/study.py`. [Conditions, freeze and scoring rule](tables/generated/v3_andes_protocol.json) |
+| Seven-class ExtraTrees | The integrity classifier used 24 fitting blocks (9,811 windows) and six calibration blocks (2,465 windows). The blind 30-block panel was drawn separately. The forest also uses a previously fitted four-family physical reader and a source ranker. | `output/seven_trees_dev/fit_manifest.json` and `trees.joblib` in the scientific workspace. [Training and scoring description](sections/seven_comparison.tex) |
+| Original competition submission | Its archived `models/final_metrics.json` reports simulated classification macro-F1 0.95978 and exact localization 0.85245. Those scores use the submission's own evaluation. The seven-class forest above is a separate baseline. | `competition_original.zip`, SHA-256 `e0bfc17e4c5ee9b595fa51fd94d736145c2f48755696c8d2eadcff00cb23a243` |
+
+### Which comparisons share a test set?
+
+- The three readers in the table above share the final ANDES panel. The candidate uses nominal ANDES equations and the nominal fault impedance. The forest retains its earlier training. A forest trained with the same ANDES development data would isolate the effect of access to this plant.
+- Kalman–GLR, IMM–GLR and a temporal CNN ran alongside the earlier observers and ExtraTrees on a different seven-class panel. [Six-reader table for both plants](tables/generated/v2_primary_table.tex)
+- Adaptations of Li and Wang's CNN-F and MultiRocket-Hydra classified the family of a second event after a shared trigger in a four-family experiment. The recovery bank classified 106/120, CNN-F 28/120 and MultiRocket-Hydra 50/120. This endpoint excludes the task of generating the trigger and differs from the seven-class end-to-end diagnosis. [Task and counts](tables/generated/restoration_comparison.tex)
+
+### Replication files
+
+The article repository distributes protocols, declarations and scores. The corresponding author holds two research archives under `experiments/BAYES_GRAFO_V3_20261202/` on the scientific NAS. `bayes_v3_primary_release.zip` contains code, weights, declarations and scoring files (SHA-256 `4026a0596cf80f7fd03d09b737712c1e817cece68353887617de8d40794cc15e`). `release_inputs_and_timing.zip` contains simulated inputs, design and timing records (SHA-256 `7a4cb2529f01fb2d560222e0a8b3da3084487437930746d7d7672940c21f9d2f`). Regenerating streams also uses the external IEEE-39 case, terminal mapping and stochastic-model files named in the freeze.
+
+As a generator check, the first archived trajectory (bus-32 fault, block 0) was integrated again from its recorded conditions and seeds. All 720 eight-PMU reports matched the stored float32 array byte for byte (row SHA-256 `109c4d023b4afce95fb2751fe541951537e6a679be66a0e8e5a91da33074d40e`). This checks deterministic reproduction of that simulation. Physical agreement with RAW0001 is assessed separately in the five-window replay.
+
+## Earlier experiments and manuscript assets
+
 The [seven-class review register](docs/seven_class_review.md) connects the technical reviews to specific tests, code assumptions and remaining limitations. The [independent-plant arbitration regression](tables/generated/v2_andes_arbitration_regression.json), [source uncertainty calibration](tables/generated/v2_source_validation.json), [pairwise generator geometry](tables/generated/v2_generator_geometry.csv) and [instrument error sweep](tables/generated/v2_instrument_stress.csv) distinguish retrospective development results from the frozen, seven-class estimates below.
 
 The recursive observer and the full-history refit were frozen before a new paired test at 30 Hz. At a 1.5 s elapsed-time deadline, the recursive observer delivered 19 of 24 exact later diagnoses against 0 for the refit, with 8 versus 25 unmatched alarms across the 48 challenge streams. On the separate seven-class panel its macro-F1 was 0.9823 versus 0.9917, with 8 versus 3 unmatched alarms. The [protocol and freeze](tables/generated/recursive_clock_freeze.json), [event-level declarations](tables/generated/recursive_clock_declarations.csv), [class counts and paired intervals](tables/generated/recursive_clock_evidence.json), [later-event timing](tables/generated/recursive_clock_later_timing.csv), [bus 35 diagnostic](tables/generated/recursive_bus35_diagnostic.json) and [replication archive hashes](tables/generated/recursive_clock_archives.json) identify this comparison. The [development profile](tables/generated/succ7_bus35_profile.json) covers the two earlier bus 35 calls used to investigate refit cost.
