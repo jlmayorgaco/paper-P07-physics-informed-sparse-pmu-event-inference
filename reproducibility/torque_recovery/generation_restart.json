@@ -4,5 +4,22 @@
   "change": "Explicit Python cyclic-object collection after each ANDES solver task; no stimulus, seed, model or deadline changes.",
   "completed_blocks": 11,
   "failed_run_log_sha256": "a1a70b4b4ab8834c5bb8626dcb95bf77dcd34a982c351f29df5a775e6a26640b",
-  "wrapper_sha256": "10054a115556c6619431df0e62ab5804e88c73d6e569f79ff9d484358a35a22b"
+  "wrapper_sha256": "10054a115556c6619431df0e62ab5804e88c73d6e569f79ff9d484358a35a22b",
+  "later_restarts": [
+    {
+      "completed_blocks": 18,
+      "reason": "Windows refused promotion of a checksum-sealed block directory; the existing recovery helper promoted it."
+    },
+    {
+      "completed_blocks": 23,
+      "reason": "Recycling a bulk-queued process pool left no child processes; replace it with one outstanding task per lane and a fresh child per solve."
+    },
+    {
+      "completed_blocks": 25,
+      "reason": "Restart between completed blocks to enforce the user-requested wait for the concurrent census before any reader timing."
+    }
+  ],
+  "generation_workers_after_last_restart": 2,
+  "reader_workers": 4,
+  "final_wrapper_sha256": "81fba23277188fbbd609c6335794211acd1638bb7506243b2c09c30c4f53ae05"
 }
