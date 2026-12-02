@@ -12,7 +12,7 @@ def export(run, destination):
     results = (run / "scores/results.json").read_bytes()
     summary = json.loads(results)
     members = {"design.json": (run / "blind/design.json").read_bytes()}
-    for name in ("physics", "trees", "cnnf"):
+    for name in summary["readers"]:
         folder = run / "predictions" / name
         seal = json.loads((folder / "seal.json").read_text(encoding="utf8"))
         lines = []

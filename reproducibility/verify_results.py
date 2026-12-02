@@ -60,7 +60,7 @@ def verify(archive, published):
         if len(truth) != 555 or sum(len(r["truth"]) for r in truth) != 510:
             raise ValueError("Unexpected exposure")
         points = {}
-        for method in ("physics", "trees", "cnnf"):
+        for method in report["readers"]:
             rows = [json.loads(v) for v in z.read(f"{method}.jsonl").splitlines()]
             metrics, confusion = recount(truth, rows)
             expected = report["readers"][method]
