@@ -48,3 +48,11 @@ python reproducibility/calibrate_torque.py --rescan --output output/torque_fit -
 ```
 
 The paired prospective test freezes source files, fitted arrays and development inputs before the random evaluation draw. It uses the same 555 streams for both readers, including 165 wholly quiet records, 510 events and 30 operating blocks. Each reader uses four CPU lanes and a 30 Hz elapsed clock, with worker retirement between every two complete records. Source estimation, waiting and processing count toward the 1.5-second deadline. Every unmatched declaration counts toward the seven-extra budget. [Protocol](../reproducibility/torque_recovery_protocol.json)
+
+Generation exhausted memory after 11 complete blocks. The study resumed from those checkpoints using an explicit cyclic-object collection after each ANDES solver task. The wrapper calls the same frozen simulation and replay functions and preserves the draw. Both reader outputs are sealed before scoring. [Restart receipt](../reproducibility/torque_recovery/generation_restart.json)
+
+```shell
+python cli/torque_recovery.py prepare
+python cli/torque_recovery.py freeze
+python reproducibility/resume_torque_run.py
+```
