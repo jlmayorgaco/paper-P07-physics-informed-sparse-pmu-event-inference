@@ -31,3 +31,18 @@ python cli/andes7.py run
 The input seal records the hashes of the PMU matrix and ground truth. Each prediction ledger identifies the input and the frozen implementation. The scoring code verifies all three ledgers before opening the event labels. Accuracy denominators include misses; unmatched reports enter macro-F1 and the extra-alarm count. A reader meets the target only if all four metrics reach 0.96 and the full panel has at most seven unmatched declarations.
 
 On Windows, if generation stops with a directory rename error after writing a block seal, allow the original process to exit. Run `python reproducibility/resume_checkpoints.py output/andes7_comparison`, followed by `python cli/andes7.py run`. The recovery command reads the staging arrays into memory, verifies their checksums and the original seed, and resumes the same draw. Completed clocked records can also be resumed from their checksums. [Clean-checkout verification](andes7_replication_check.md)
+
+### Recreate the published draw
+
+Start in a new run directory with the published software versions and weights. The commands below rebuild the development data, freeze the readers, and verify that the freeze is byte-identical to the public commitment. Then they install the recorded draw and generate the same simulated trajectories. A new elapsed-time replay can produce different delivery times on other hardware or under a different system load.
+
+```shell
+python cli/andes7.py prepare --run-dir output/replication
+python cli/andes7.py freeze --run-dir output/replication
+python -c "from pathlib import Path; r=Path('output/replication'); p=Path('reproducibility/andes7'); assert (r/'freeze.json').read_bytes()==(p/'freeze.json').read_bytes(); (r/'draw.json').open('xb').write((p/'draw.json').read_bytes())"
+python cli/andes7.py run --run-dir output/replication
+```
+
+### Worker lifetime in the measured comparison
+
+Windows reported 648,252 KiB of free virtual memory after the first 102 observer trajectories. We stopped its workers, retained every complete prediction by checksum and resumed the same cohort with `python cli/replay_bounded.py --run-dir output/andes7_comparison`. This entry point calls the frozen replay function with the same PMU inputs, reader, logical CPU assignment and 30 Hz clock. It retires a worker after four complete trajectories, outside the measurement clock. ExtraTrees and the CNN-F pipeline used these bounded workers throughout. The [restart receipt](../reproducibility/andes7/replay_restart.json) lists the original 102 row checksums and the next record assigned to each CPU lane. Run `python reproducibility/restart_sensitivity.py` on the released ledgers to verify that the 102 rows were preserved and recount the observer treating every alarm on the four potentially interrupted streams as late.

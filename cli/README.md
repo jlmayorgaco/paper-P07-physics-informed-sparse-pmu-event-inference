@@ -1,0 +1,16 @@
+# Command line
+
+Run `python cli/andes7.py --help` from the repository root. Use the same `--run-dir` and fitted weights for all stages of one study.
+
+| Stage | Output |
+|---|---|
+| `setup` | Authenticated simulation dependencies and native response banks |
+| `prepare` | ANDES development arrays and parent-disjoint fitting and calibration schedules |
+| `train` | Refitted ExtraTrees and CNN-F models in the run directory's `refit/`; optional when using the published weights |
+| `freeze` | Checksums of the models, runtime, protocol and development data |
+| `generate` | A saved draw, simulated PMU measurements, event schedules and their checksums |
+| `replay --method physics`, `trees` or `cnnf` | One prediction file per input stream and a seal for that reader |
+| `score` | Event-level assignments, confusion matrices, point estimates and paired block intervals |
+| `run` | Generation, all three timed replays, then scoring |
+
+For a custom fit, pass `--weights PATH_TO_REFIT` from the freeze onward. The [study guide](../docs/andes7_study.md) contains full command sequences and hardware details.
