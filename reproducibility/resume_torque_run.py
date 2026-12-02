@@ -51,6 +51,7 @@ def collected_solver(task):
 def wait_for_census():
     import psutil
 
+    quiet_since = None
     while True:
         active = []
         for process in psutil.process_iter(["pid", "name", "cmdline"]):
@@ -62,7 +63,12 @@ def wait_for_census():
             except (psutil.AccessDenied, psutil.NoSuchProcess):
                 continue
         if not active:
-            return
+            if quiet_since is None:
+                quiet_since = time.monotonic()
+            if time.monotonic() - quiet_since >= 60:
+                return
+        else:
+            quiet_since = None
         print(f"Waiting for the other calculation before timing readers: {active}", flush=True)
         time.sleep(30)
 
