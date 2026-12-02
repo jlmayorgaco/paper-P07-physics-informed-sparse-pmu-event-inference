@@ -1,58 +1,39 @@
 \section{Limits of Source Identification and Transfer}
 \label{sec:discussion}
 
-The seven-class trials used fresh trajectories at buses and branches
-excluded from the corresponding training and calibration sets. Some
-of these assets had appeared in other experiments. The reduced plant,
-topology, PMU locations and operating point were shared across splits.
-The seven-class estimates apply to new trajectories on
-that network. The drop from \CThreeFOneHistoryShortTimely{}/144 to
-\CThreePTwoHistoryShortTimely{}/144 short-gap diagnoses in the
-two-family study and the 16/24 later torque diagnoses on ANDES
-show the sensitivity of source identification to the simulated plant.
+The reserved buses and branches were excluded from the corresponding
+labeled training sets. The reduced-plant splits share topology, PMU
+placement and operating point. On the alternative plant, short-gap
+exact diagnoses in the two-family study fell from
+\CThreeFOneHistoryShortTimely{}/144 to \CThreePTwoHistoryShortTimely{}/144.
+Changing both the operating point and machine dynamics prevents us
+from assigning that loss to a single parameter.
 
-Instrument availability was known. At most one PMU failed per episode.
-In the mixed class its loss began within eight reports of the torque
-onset. The corruption model changed both magnitudes at one reporting
-instrument and left its angles intact. A correct bias diagnosis
-locates the affected instrument. The same readings can have several
-causes and give no evidence of intent. A stuck instrument with a valid flag, a phase-only
-error or a clock offset would require different observation hypotheses.
-Holding the last report from a missing PMU reduced the two-family
-filter's timely diagnoses to \CThreeAuditFZeroOneDropoutShortTimely{}/48
-and \CThreeAuditPTwoDropoutShortTimely{}/48 on the two plants.
-A timing or phase error matters particularly when it changes the small
-angular differences that separate two generator buses.
+At most one PMU failed at a time. Its availability flag identified
+the instrument, and in a mixed event the loss began within eight
+reports of torque onset. The corruption changed both magnitudes and
+preserved both angles. These observations locate a simulated bias.
+They do not identify its cause. A stuck value with a valid flag or
+a clock offset requires a different measurement model. Holding a
+missing report reduced timely diagnoses in the two-family filter
+to \CThreeAuditFZeroOneDropoutShortTimely{}/48 and
+\CThreeAuditPTwoDropoutShortTimely{}/48 on the two plants.
 
-On ANDES the weaker pulses gave fewer exact diagnoses, although the
-source-conditioned voltage means separated over the observation
-window. Both the operating point and the machine dynamics changed,
-so these trials cannot assign the misses to a particular threshold
-or model parameter. The declarations do expose a second failure
-that a better generator ranker alone would leave in place. During
-the initial PMU loss the physical and mixed decisions both published
-for the same episode. Jointly adjudicating those competing explanations
-before publication resolved these conflicts in development.
-In the independent seven-class block it still misclassified all four
-faults. Field records with independently verified source labels would
-test how often such errors occur in operation.
+On the 30-block ANDES panel, the revised reader located 24/30 mixed
+events and 15/30 isolated losses. The original observer located
+20/30 and 26/30, respectively. Joint adjudication improved the mixed
+count but offered little protection against errors elsewhere in the
+same streams. Field records with verified sources would test how
+often these errors occur in operation.
 
-The 165 quiet records in the seven-class replay contribute 1.10~h of
-exposure. Silence during that interval gives limited information about
-rare operational alarms. During recovery the recursive observer issued
-eight unmatched alarms across the 48 challenge records. Under a
-homogeneous Poisson model, zero alarms in 1.10~h still allows a rate
-of 2.72 alarms/h at the one-sided 95\% upper limit. A separate
-step detector illustrates the difficulty of calibrating against quiet
-operation alone. We applied a likelihood-ratio recursion over
-disjoint 16-report voltage windows, using a mean-run-length threshold
-of 337,500 windows. In two 50-h simulations with independent
-Gaussian voltage errors and locally quadratic background trajectories
-it gave zero alarms. On the 174 development records it detected only
-65/120 fault, line and load onsets within 45 reports and gave 254
-unmatched declarations. Recovery and event removal can also produce
-departures from this restricted null model.
-For deployment,
-quiet exposure and alarms during genuine disturbances both matter, as
-do instrument-to-control-center delays beyond the measured processing
-and queue times.
+Zero extras in 1.10~h of wholly quiet records permits a one-sided
+95\% upper rate of 2.72/h under a homogeneous Poisson model.
+Calibration against a restricted quiet model can also miss false
+alarms during recovery. A separate likelihood-ratio detector used
+disjoint 16-report voltage windows and a mean-run-length threshold
+of 337,500 windows. It remained silent in two 50-h simulations with
+independent Gaussian errors and locally quadratic backgrounds. On
+174 development records it detected 65/120 electrical steps and
+issued 254 unmatched alarms. The delivery measurements include
+processing and queueing. Instrument-to-control-center transport
+would add further delay.

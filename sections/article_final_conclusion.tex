@@ -1,34 +1,23 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-An availability flag locates a missing PMU. The voltages and branch
-currents at the other terminals carry the evidence about a simultaneous
-grid event. At clearance the network can return to its original topology
-while the rotors are still moving. Keeping that motion in the reference
-trajectory changes which subsequent departures call for another alarm.
+When a PMU disappears, its identity follows from the reporting flag.
+The harder inference is whether a physical disturbance occurred at
+another site. At clearance, recovery of the machine state gives a
+reference for that decision. On the reduced plant the two recursive
+readers located 89 of 120 later interventions within 1.5~s.
+ExtraTrees located two. The physical readers' advantage on later
+events fell to 9/120 versus 4/120 on the independent plant.
 
-With a 1.5-s deadline including computation, the recursive observer
-located \ClockRecLater{}/24 later interventions, compared with
-\ClockRefitLater{}/24 for the history refit. Across the interventions
-and their matched controls, unmatched alarms fell from \ClockRefitExtra{}
-to \ClockRecExtra{}. The tradeoff appeared in the broader seven-class
-test. There the refit gave \ClockRefitExact{}/510 exact diagnoses and
-\ClockRefitPrimaryExtra{} unmatched alarms. The recursive observer gave
-\ClockRecExact{}/510 and \ClockRecPrimaryExtra{}. Faster state updates
-made more second events actionable in time.
-
-The independent plant exposed a further limitation. The observer gave
-the right two-site diagnosis within the deadline in every mixed
-episode, yet an incompatible physical alarm took the first match in
-all 36. Only 16 of the 24 subsequent torque pulses were located in
-time. ExtraTrees identified every initial mixed event without an
-unmatched alarm and missed all 24 subsequent pulses. The value of
-retaining physical history is clearest on the second event. Turning
-that evidence into a single timely diagnosis of each episode remains
-unresolved on the independent plant. In a new seven-class block,
-checking for an electrical step improved exact diagnoses from 5/17
-to 7/17. Eleven unmatched alarms remained, compared with six for
-ExtraTrees.
+An electrical-step test resolved competing diagnoses in the
+development torque experiment. In the 30-block test it added
+unmatched alarms on both plants and reduced the number of exact
+diagnoses on ANDES from 211 to 204. The revised reader labeled 95
+faults as line openings and delivered 132 unmatched torque alarms
+after the last scheduled event on their respective records. These
+results support carrying the physical state
+through recovery and identify the limits of transferring the fitted
+network and machine responses to a second plant.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}

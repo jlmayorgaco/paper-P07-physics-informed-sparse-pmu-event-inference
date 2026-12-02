@@ -35,30 +35,28 @@
 }
 
 \begin{abstract}
-Eight phasor measurement units (PMUs) on the IEEE 39-bus network must
-distinguish seven events and locate the affected buses, branches or
-instruments. One event combines a torque disturbance with loss of a PMU
-at another bus. For each candidate disturbance, a recursive observer
-predicts the surviving voltage and branch-current measurements from
-the network admittance and machine dynamics. Its estimated rotor state
-at clearance predicts the recovery against which the next disturbance
-is tested. All readers received the same 30-Hz streams and had 1.5~s
-from onset to deliver a diagnosis, including computation.
-Across 510 events on the reduced plant,
-the recursive observer detected \ClockRecDet{} and returned the correct
-class and location for \ClockRecExact{} (macro-F1 \ClockRecFScore{},
-\ClockRecPrimaryExtra{} unmatched alarms). ExtraTrees gave 289 exact
-diagnoses, a macro-F1 of 0.7453 and 33 unmatched alarms. In 24 matched intervention
-and recovery pairs, the observer located \ClockRecLater{} later
-disturbances on time and the history refit located \ClockRefitLater{}.
-On an independently implemented plant, the frozen observer located
-8/12 later torque pulses at each of two neighboring generators.
-It also issued conflicting physical and mixed diagnoses for the
-initial event in all 36 streams. ExtraTrees identified all 36 mixed
-events, issued no unmatched alarm and missed every later pulse.
-In a fresh seven-class block on that plant, an electrical-step test for
-competing diagnoses located 7/17 events with 11 unmatched alarms.
-ExtraTrees located 5/17 with six unmatched alarms.
+When a disturbance occurs during recovery from an earlier event,
+sparse phasor measurements reflect both the new input and the motion
+already present. A lost instrument can also remove the measurements
+that distinguish two source buses. We use network admittance and
+machine dynamics to predict the voltage and branch current at the
+surviving terminals. A recursive observer carries the estimated rotor
+state through clearance. A projected voltage-step test resolves
+competing physical and instrument diagnoses. We evaluated seven
+classes, including simultaneous generator disturbance and PMU loss,
+using eight phasor measurement units on an IEEE 39-bus network.
+Six frozen readers processed independently generated reduced-plant
+and ANDES panels, each with 510 events and 165 quiet records.
+The deadline was 1.5~s from onset to delivery. On the reduced plant
+the revised observer located 477/510 events (macro-F1 0.912,
+55 unmatched alarms), compared with 291 for ExtraTrees
+(0.820, 11 unmatched). It located 89/120 second interventions,
+compared with two for ExtraTrees. On ANDES the observer located
+204/510 (0.539, 254 unmatched), compared with 189
+(0.699, 162 unmatched) for ExtraTrees. It called 95/120 faults
+line openings. Physical history helped separate successive events
+on the reduced plant. The change of plant exposed errors in family
+attribution and frequent alarms during recovery.
 \end{abstract}
 
 \begin{keywords}

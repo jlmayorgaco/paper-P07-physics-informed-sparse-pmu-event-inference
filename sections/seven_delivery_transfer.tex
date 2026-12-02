@@ -106,49 +106,17 @@ declarations. In both line-opening cases with an outage it also
 reported a mixed torque event. A step test can retain evidence of a
 real opening while another part of the reader mislabels its cause.
 
-\subsection{Seven Classes on Two Plants}
-\label{sec:seven-qualification}
-We froze the revised reader, the original recursive observer and
-ExtraTrees before drawing a new block on each plant.
-Each block contained 18 streams, 17 scheduled events and five
-wholly quiet records. Within a plant all three readers received the
-same reports. The two plants had independently drawn schedules.
-The reduced plant retained its operating point. On ANDES the
-equilibrium demand was drawn between 94\% and 106\% of its case
-value, with the case-file governor settings. Every ANDES fault used
-the same impedance, $0.01+j0.10$~p.u. Its shunt admittance is
-$0.99-j9.90$~p.u. The reduced observer's fault model adds a
-conductance. The ANDES load change acts on constant active and reactive
-power, while the observer changes an equivalent shunt. The clock and the
-matching rule were the same as in Section~\ref{sec:recursive-clock-test}.
-
-\begin{table}[t]
-\centering\small
-\caption{First alarms delivered within 1.5~s in the seven-class
-qualification. Each plant has 17 event slots. Exact requires the
-right class and every affected site. Extras count all unmatched
-alarms. One block per plant gives no between-block uncertainty estimate.}
-\label{tab:seven-qualification}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Reader & Detected & Class & Exact & Macro-F1 & Extras\\\midrule
-\multicolumn{6}{l}{Reduced plant}\\
-Observer & 15 & 15 & 15 & 0.893 & 2\\
-Step arbitration & 15 & 15 & 15 & 0.845 & 6\\
-ExtraTrees & 13 & 13 & 9 & 0.867 & 0\\\midrule
-\multicolumn{6}{l}{Independent dynamic plant (ANDES)}\\
-Observer & 11 & 5 & 5 & 0.243 & 12\\
-Step arbitration & 12 & 7 & 7 & 0.522 & 11\\
-ExtraTrees & 11 & 9 & 5 & 0.683 & 6\\\bottomrule
-\end{tabular}
-\end{table}
-
-On ANDES the revised reader alarmed on all four faults and
-misclassified every one. Both load changes went undetected.
-It identified the lost instrument, corrupted instrument and mixed
-event correctly, with one instance of each. Every unmatched alarm
-in Table~\ref{tab:seven-qualification} occurred on a stream containing
-an event. On the reduced plant the extra alarms lowered macro-F1
-despite the same 15 exact diagnoses as the original observer.
+A prospective qualification preceded the 30-block test. The
+three frozen readers processed one new block per plant, with
+17 events and five quiet records. On the reduced plant both physical
+readers gave 15 exact diagnoses. The revised reader issued six extras,
+the original observer two, and ExtraTrees none with nine exact.
+On ANDES the revised reader gave seven exact with eleven extras,
+the original observer five with twelve, and ExtraTrees five with six.
+In this qualification, repeated proposals were identified by publication
+time. The primary test in Section~\ref{sec:primary-two-plant} used
+inferred onset, which had eliminated two repeated line declarations
+in a separate development control.
 
 \subsection{How Much Does a Source Ranking Tell Us?}
 \label{sec:source-ranking}

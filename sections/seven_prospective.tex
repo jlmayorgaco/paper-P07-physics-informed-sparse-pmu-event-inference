@@ -1,0 +1,75 @@
+\subsection{Thirty-Block Test on Each Plant}
+\label{sec:primary-two-plant}
+We froze six readers before drawing separate panels for the reduced
+IEEE 39-bus plant and the full dynamic model in ANDES
+\cite{cui2021hybrid}. Each panel comprised 30 blocks, 555 streams
+and 510 events. Each block contained four faults, four openings,
+four torque pulses, two load changes and one event of each
+instrument-related class. Four interventions per block followed an
+earlier event. The 165 quiet streams supplied 1.10~h of quiet
+exposure per plant. The test sites were excluded from the labeled
+trajectories used for the seven-class fits. Generator buses 32 and
+35 had also been studied in separate transfer experiments.
+
+The reduced plant varied governor time constant and droop at a fixed
+operating point. ANDES used its native machine and governor parameters
+and drew equilibrium demand between 94\% and 106\% of the case value.
+Faults lasted 8--54 reports and openings, torque pulses and load
+changes lasted 25--64. An ANDES fault had impedance $0.01+j0.10$~p.u.,
+whereas the reduced observer models a real shunt conductance. ANDES
+varied constant active and reactive demand for a load step.
+The observer models that step as an admittance change.
+
+The revised reader checks competing physical and instrument diagnoses
+using \eqref{eq:step-evidence}. Before publication it suppresses a
+repeat proposal with the same class, sites and inferred onset.
+The original recursive observer and the fitted forest provided
+references. We added three comparators. A Kalman innovation filter
+linearized the swing and network equations at the operating point and
+maximized a Student likelihood ratio over intervention signatures.
+An interacting multiple-model (IMM) filter used the same decision
+rule with three transition rates and mixed their state means and
+covariances \cite{blom1988imm}. Both included instrument modes.
+A temporal convolutional classifier used the available measurements
+and a learned graph-based source ranking. We fitted it on 24 training
+blocks and chose its operating threshold on six separate training
+blocks under a seven-extra budget. Each reader processed the same
+time-ordered reports in its own four-worker pass. We sealed all
+twelve passes before matching the first eligible alarm to each event.
+The 1.5-s deadline includes processing and queueing.
+
+\input{tables/generated/v2_primary_table}
+
+On the reduced plant, step arbitration and the recursive observer each
+gave 477 exact diagnoses, compared with 291 for ExtraTrees
+(Table~\ref{tab:primary-seven-two-plant}). The paired gain over
+ExtraTrees was 36.5 percentage points (95\% block interval
+32.9--40.2). Both physical readers located 89/120 second
+interventions. ExtraTrees located two. Arbitration raised the
+number of unmatched declarations from 40 to 55 relative to the
+recursive observer, without a gain in total exact diagnoses.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.92\textwidth]{figures/generated/primary_plant_confusion.pdf}
+\caption{First seven-class declarations from the revised observer on
+the two 30-block panels. Cells give counts. Shading gives the fraction
+of each row. Miss denotes a scheduled event with no timely match.
+The extra row counts all unmatched declarations by reported class.
+Lost and bias denote a missing PMU and a reporting PMU with corrupted
+magnitudes, respectively. Mixed requires a torque pulse and a lost
+PMU. Site errors among correctly classified events appear in the
+exact counts in Table~\ref{tab:primary-seven-two-plant}.}
+\label{fig:primary-plant-confusion}\end{figure*}
+
+On ANDES, arbitration gave 204/510 exact diagnoses, the original
+observer 211 and ExtraTrees 189. The revised reader's paired gain in
+exact diagnoses over the forest was 2.9 percentage points (95\%
+interval $-0.6$ to 6.7). Macro-F1 fell by 0.160 relative to the
+forest (95\% interval $-0.199$ to $-0.114$). Of 120 faults, the
+revised reader called 95 line openings and correctly located none
+(Fig.~\ref{fig:primary-plant-confusion}). It located nine of the
+120 later interventions. All 254 extra declarations occurred on
+event-bearing streams. Of these, 165 were torque alarms and 181
+were delivered after the last scheduled event had ended.
+Neither plant met the four 0.96 accuracy targets and seven-extra
+budget. The intervals resample the 30 blocks within each plant.

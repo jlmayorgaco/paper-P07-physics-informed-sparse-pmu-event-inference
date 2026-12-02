@@ -46,7 +46,9 @@ We evaluate seven event classes on the IEEE 39-bus system with eight
 PMUs. A comparison with extremely randomized trees \cite{geurts2006extremely}
 tests source identification with the same PMU observations. We then
 measure what the trees, the recursive observer and a nonlinear history
-refit can deliver within 1.5~s of onset. Each later intervention has
-a recovery-only control. Finally, on a separately implemented dynamic
-plant, we apply the same torque pulse at two neighboring generator
-buses to test whether the observer can tell them apart.
+refit can deliver within 1.5~s of onset. A separate challenge pairs
+each later intervention with a recovery-only control. On a separately implemented dynamic
+plant, we test the seven classes against the same forest, two
+state-space comparators and a temporal convolutional classifier.
+Paired torque pulses at two neighboring generators isolate how much
+source information survives a change of plant.

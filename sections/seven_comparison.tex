@@ -1,14 +1,13 @@
 \section{Seven-Class Detection and Localization}
 \label{sec:seven-comparison}
+\input{sections/seven_prospective}
 
-\subsection{Streams, Sites and Decision Rule}
-We first compared the network estimator with ExtraTrees under a
-common observation horizon. We then tested the effect of confirming the
-declared history, estimating restoration, and checking for a second
-torque pulse. Each extension was evaluated on fresh trajectories.
-The comparison between the history refit and the recursive
-observer charges computation and queued reports to the deadline
-(Section~\ref{sec:recursive-clock-test}).
+\subsection{Reduced-Plant Experiments With Matched Recovery Controls}
+Separate reduced-plant cohorts tested the effect of confirming a
+declared history, estimating restoration and checking for a second
+torque pulse. The following design pairs two governor settings
+within each of 15 blocks. Section~\ref{sec:recursive-clock-test}
+reports the corresponding elapsed-time replay.
 The physical search included 39 fault buses, 35 non-islanding line
 openings, ten generator buses and 18 load buses. A mixed diagnosis
 combines one of the ten generators with one of eight PMUs.

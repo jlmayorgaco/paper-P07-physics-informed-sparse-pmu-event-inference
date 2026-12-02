@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\small
+\caption{Seven-class diagnoses delivered within 1.5~s, including processing and queueing. Each plant supplied 30 blocks with 555 streams, 510 scheduled events and 165 quiet records. Exact requires the class and every affected site. Macro-F1 includes unmatched declarations.}
+\label{tab:primary-seven-two-plant}
+\begin{tabular}{@{}lrrrrr@{\qquad}rrrrr@{}}\toprule
+ & \multicolumn{5}{c}{Reduced plant} & \multicolumn{5}{c}{ANDES}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Reader & Detected & Class & Exact & Macro-F1 & Extras & Detected & Class & Exact & Macro-F1 & Extras\\\midrule
+Step arbitration & 485 & 480 & 477 & 0.9118 & 55 & 381 & 260 & 204 & 0.5388 & 254\\
+Recursive observer & 485 & 480 & 477 & 0.9379 & 40 & 396 & 268 & 211 & 0.5841 & 238\\
+ExtraTrees & 372 & 360 & 291 & 0.8205 & 11 & 368 & 316 & 189 & 0.6990 & 162\\
+Kalman--GLR & 412 & 394 & 392 & 0.7178 & 245 & 439 & 240 & 192 & 0.3319 & 574\\
+IMM--GLR & 382 & 370 & 350 & 0.6971 & 210 & 240 & 168 & 104 & 0.3709 & 440\\
+Temporal CNN & 232 & 214 & 45 & 0.3913 & 172 & 294 & 173 & 25 & 0.1441 & 849\\
+\bottomrule\end{tabular}\end{table*}
