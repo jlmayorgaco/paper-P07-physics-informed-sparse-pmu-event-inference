@@ -1,0 +1,24 @@
+{
+  "study": "Seven-class ANDES comparison with operating-point-disjoint development",
+  "design": "Prospective, paired, nominal IEEE-39 plant, frozen before the independent evaluation seed is drawn",
+  "readers": {
+    "physics": "Frozen plant-matched MET_BAYES_GRAFO v3",
+    "trees": "ExtraTrees refitted on ANDES development with native physical source ranking",
+    "cnnf": "Li and Wang spectral CNN-F adaptation for physical family classification after a causal alarm, with the tree comparator's trigger and measurement-integrity front end and the common native source ranker. The clock includes waiting for its post-onset window."
+  },
+  "development": "All three have access to the nominal network and ANDES development. Learned controls fit the archived nonreserved sequence and shunt parents and their availability/bias views. Fitting and calibration use separate operating conditions and parents. Physical weights remain frozen at the published v3 values.",
+  "interpretation": "The seven-class CNN-F arm is a composite pipeline. Credit for triggering, isolating damaged instruments and physical localization belongs to the documented adapters. A silent standalone development operating point is excluded from the primary comparison.",
+  "exposure": {"operating_blocks": 30, "records": 555, "scheduled_events": 510, "quiet_records": 165, "reports_per_record": 720, "hz": 30},
+  "classes": ["bus fault", "line opening", "generator torque", "load change", "lost PMU", "torque and lost PMU", "biased PMU"],
+  "test_assets": "Use the historical reserved physical pools. Their identities appear in the forward catalogue. Synthetic sites are reserved from supervised class/source labels in the common development splits.",
+  "solver_workers": 4,
+  "reader_logical_cpus": [0, 2, 4, 6],
+  "timing_host": "Intel Core Ultra 9 185H, 16 cores, 22 logical processors, 31.5 GiB addressable RAM, Windows 11 build 26300, Python 3.13.14. Four simultaneous independent streams, each affined to its specified logical CPU, identical allocation for each reader.",
+  "clock": "Model load precedes the first arrival. Each reader runs in a separate pass on the same cores, one stream per worker. The 30 Hz wall clock releases strictly received prefixes. Time spent computing and waiting in queue counts against the deadline.",
+  "matching": "Greedy time-only assignment in true onset order. Eligible detections occur at reports onset through onset+45. Actual publication must occur between detection time and onset+1.5 s inclusive. Choose earliest detection, then delivery. Unmatched publications are extras.",
+  "primary_success": {"detection_min": 0.96, "seven_class_macro_f1_min": 0.96, "correct_family_min": 0.96, "joint_exact_min": 0.96, "extras_max": 7},
+  "endpoints": "Accuracy fractions use all 510 scheduled events; joint exact requires the class and all affected assets. Seven-class macro-F1 includes confusion, misses and unmatched declarations. All unmatched declarations on quiet and event-bearing streams count.",
+  "uncertainty": {"analysis": "paired percentile bootstrap by operating block", "replicates": 12000, "seed": 380523},
+  "integrity": "Hash sources, runtime, model weights and development inputs before issuing the evaluation draw. Seal all prediction records for all three methods before scoring. A failed numerical solve retains its physical schedule and seeds.",
+  "scope": "The independent validation of shaft input and recovery is simulation evidence. RAW0001 supplies no independently measured shaft-torque ground truth."
+}

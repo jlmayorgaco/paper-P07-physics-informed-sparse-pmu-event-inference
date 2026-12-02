@@ -1,4 +1,22 @@
 *.pdf -diff
+cli/*.py text eol=lf
+data/*.py text eol=lf
+models/**/*.py text eol=lf
+models/*.py text eol=lf
+simulators/**/*.py text eol=lf
+simulators/*.py text eol=lf
+reproducibility/*.py text eol=lf
+reproducibility/andes7_protocol.json text eol=lf
+reproducibility/physics_sources.json text eol=lf
+models/physics/** -text -whitespace
+simulators/ieee39/** -text -whitespace
+models/weights/** -text whitespace=cr-at-eol
+reproducibility/torque_validation/** -text whitespace=cr-at-eol
+reproducibility/andes7/** -text whitespace=cr-at-eol
+*.npz binary
+*.joblib binary
+*.pt binary
+*.zip binary
 experiments/adaptive_innovation_20261113/** -text whitespace=cr-at-eol
 generated/event_taxonomy_grid_20261113/** -text whitespace=cr-at-eol
 generated/frozen/recovery_c02_20261105/*.json -text whitespace=cr-at-eol
