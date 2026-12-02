@@ -1,0 +1,50 @@
+# Conditional recovery and torque evidence
+
+The candidate replaces the torque reader inside MET_BAYES_GRAFO. It observes the same PMU voltages, branch currents and availability flags as the current reader. An observation window has 24 reports before a candidate onset and 24 after it. Both the onset and the source are inferred from the received data.
+
+## Recovery conditioned on the past
+
+After unwrapping angles and scaling channels, subtract a linear trend fitted to the 24 past reports. Let the resulting past and future be $p$ and $y$. The recovery model is
+
+$$p=B_p z+\epsilon_p,\qquad y=B_f z+a h_s+\epsilon_f,$$
+
+with $z\sim\mathcal N(0,I)$ and unit Gaussian measurement errors. The columns of $B$ include 20 modes of the native machine/network impulse responses and 32 modes of empirical discrepancy. Their variances are fitted to 1,620 recovery windows from 22 physical training parents. The covariance is restricted to the terminals available throughout the window.
+
+Conditioning on the past gives
+
+$$P_z=(I+B_p^TB_p)^{-1},\qquad \hat z=P_z B_p^T p,$$
+$$r=y-B_f\hat z,\qquad S=I+B_fP_zB_f^T.$$
+
+The observation law therefore predicts continued motion before considering a fresh input. Woodbury inversion reduces the matrix solves to the 52 latent coefficients. All required matrices are prepared before the first report. The online evaluation uses matrix products.
+
+## A physical input and competing electrical changes
+
+The generator signature $h_s$ comes from a native ANDES shaft-input simulation at source $s$. Put $q=h_s^TS^{-1}r$ and $v=h_s^TS^{-1}h_s$. With a unit half-normal prior on positive input amplitude, its conditional log evidence relative to recovery is
+
+$$\ell_s^+=\frac{q^2}{2(1+v)}-\frac12\log(1+v)+\log2+\log\Phi\left(\frac{q}{\sqrt{1+v}}\right).$$
+
+The negative-input expression reverses the argument of $\Phi$. A negative winner updates the internal decision history and emits no new generation event. Native load-change responses supply a signed Gaussian alternative, averaged over load sites. Positive torque evidence is compared with a mixture of this alternative and continued recovery. This competition helps reject a load removal interpreted as generator input.
+
+The implementation also profiles a common residual variance, floored at one, and compares onset offsets from −8 to +12 reports at a two-report spacing. These approximations produce an empirical likelihood score. They provide no global optimality or guaranteed sequential false-alarm bound. A declaration requires a local evidence peak over three evaluated onsets and uses the existing sparse-PMU integrity arbitration.
+
+## Development and selection
+
+The development split retains all augmented views with their physical parent. Fitting uses 22 parents and calibration uses 22 different parents. The covariance uses training windows whose support contains no scheduled transition. The threshold scan uses the physical, unaugmented records. It considers 11 fixed evidence thresholds and retains at least the current reader's two detected calibration pulses. Among feasible thresholds it minimizes calibration extras, then maximizes exact source counts and selects the smaller threshold. The selected threshold is 160.
+
+| Torque-only development result | Current train | Candidate train | Current calibration | Candidate calibration |
+|---|---:|---:|---:|---:|
+| Scheduled pulses | 3 | 3 | 4 | 4 |
+| Detected | 2 | 2 | 2 | 2 |
+| Exact source | 1 | 1 | 1 | 2 |
+| Extra declarations | 1 | 0 | 1 | 0 |
+
+The development search also tested unconditional recovery covariance, channel subsets and polynomial detrending. Their results informed selection. These development counts have PMU-time matching, exclude augmented integrity records and precede the prospective seven-class elapsed-time comparison. Four calibration pulses cannot establish population-level sensitivity.
+
+To reconstruct the final fit, run the following commands after runtime setup and common development preparation.
+
+```shell
+python models/fit_conditional_torque.py
+python reproducibility/calibrate_torque.py --rescan --output output/torque_fit --select
+```
+
+The paired prospective test freezes source files, fitted arrays and development inputs before the random evaluation draw. It uses the same 555 streams for both readers, including 165 wholly quiet records, 510 events and 30 operating blocks. Each reader uses four CPU lanes and a 30 Hz elapsed clock, with worker retirement between every two complete records. Source estimation, waiting and processing count toward the 1.5-second deadline. Every unmatched declaration counts toward the seven-extra budget. [Protocol](../reproducibility/torque_recovery_protocol.json)
