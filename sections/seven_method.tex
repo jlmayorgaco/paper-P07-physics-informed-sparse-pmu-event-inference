@@ -444,3 +444,38 @@ competing diagnosis the reader releases the unresolved physical
 proposal at 35 reports from its inferred onset, subject to processing
 delay. Thus an outage can delay a genuine switch diagnosis. Both
 outcomes enter the elapsed-time comparison.
+
+\subsection{Using the Plant Model to Distinguish a Fault From an Opening}
+\label{sec:native-reader}
+A bus fault diverts current through a shunt. Opening a line removes
+its terminal current and redistributes flow through the other branches.
+For the plant-matched observer we solved both interventions on the
+nominal ANDES network and predicted what the eight PMUs would measure.
+The catalogue also includes load steps. We align each response with
+seven pre-onset and four post-onset reports, omit unavailable channels
+and remove a quadratic trend. Let $y$ and $s_j$ be the scaled
+measurement window and the predicted response at asset $j$.
+If $P$ removes the nuisance components, the improvement in squared
+residual for a bounded amplitude $a\in A_j$ is
+\begin{equation}
+ G_j=\max_{a\in A_j}
+ \bigl[2a(Ps_j)^\top Py-a^2\lVert Ps_j\rVert^2\bigr].
+ \label{eq:native-profile}
+\end{equation}
+An observed loss of branch current with a disturbance at another live
+terminal supports an opening. For an active branch, the observer also
+fits the two quadratures of the reclosure response, since the terminal
+voltages can drift in phase while the branch is open. A supported
+return updates the branch state without declaring another onset.
+
+For shaft torque the window contains 12 pre-onset and 24 post-onset
+reports. Here $P$ removes a local linear trend and the dominant
+free responses obtained by shifting the nominal machines' impulse
+responses in time. After an electrical event the basis also includes
+measured recovery windows from six development faults. The observer
+compares positive and negative inputs at all ten generator buses.
+A positive, time-localized peak supports a new pulse. A coincident
+dropout identifies the missing PMU in a mixed diagnosis. Equation~\eqref{eq:native-profile}
+gives the least-squares optimum for a fixed window, mask, basis and
+template. The channel scales and decision thresholds were fixed in
+development. Their calibration provides no global false-alarm guarantee.

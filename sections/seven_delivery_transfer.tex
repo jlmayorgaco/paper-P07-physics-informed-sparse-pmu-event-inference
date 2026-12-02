@@ -1,30 +1,26 @@
 \section{Plant Transfer and Source Resolution}
 \subsection{Generator Buses 35 and 36 on an Independent Dynamic Plant}
 \label{sec:andes-transfer}
-To test whether the bus-35 errors transfer with the estimator, we
-generated new measurements with the IEEE 39-bus full dynamic case in
-ANDES~2.0.0 \cite{cui2021hybrid}. Its ten round-rotor machines,
-exciters, governors and stabilizers were simulated from the case's
-solved operating point with a 1/128-s integration step. The observer
-retained its original machine model, terminal mapping, noise
-parameters and thresholds. We sampled the simulated terminal voltages
-and branch currents at 30~Hz with the same measurement convention.
-Thus the plant changed while the instrument layout and reporting
-convention stayed fixed.
+To test transfer of the bus-35 errors, we generated measurements with
+the IEEE 39-bus full dynamic case in ANDES~2.0.0 \cite{cui2021hybrid}.
+Its ten round-rotor machines, exciters, governors, and stabilizers ran
+from the solved operating point at a 1/128-s integration step. The
+observer retained its original machine model, terminal mapping, noise
+parameters, and thresholds; terminal voltages and branch currents were
+sampled at 30~Hz with the same convention. Thus the plant changed, but
+the instrument layout and reporting convention did not.
 
-At 6~s we applied a one-second shaft-torque pulse of 0.10~p.u. at
-bus~32 and stopped reports from PMU~5. Within each triplet the
-instrument returned either at 7.2~s or at 8~s. At 8~s one trajectory
-continued its recovery. The other two received a second one-second
-pulse of equal strength, one at bus~35 and one at bus~36. We crossed
-two amplitudes (0.08 and 0.12~p.u.) with the two return times and
-three noise draws per condition. The three arms shared their noise
-and had identical measured prefixes up to the second intervention.
-The 36 streams therefore represent 12 paired triplets at one operating
-point and five distinct noise-free grid trajectories. The frozen
-observer and forest received the same shuffled streams in separate
-passes on the same two logical CPUs. Neither received the labels.
-The first diagnosis remained part of the test.
+At 6~s, a one-second 0.10-p.u. shaft-torque pulse was applied at bus~32
+and PMU~5 reports were withheld. Within each triplet, the PMU returned
+at 7.2 or 8~s. At 8~s, one arm continued recovery; the other two
+received a second one-second pulse at bus~35 or 36. The design crossed
+two amplitudes (0.08, 0.12~p.u.), two return times, and three noise
+draws per condition. Triplet arms shared noise and identical measured
+prefixes through the second intervention: 36 streams comprise 12
+paired triplets, one operating point, and five noise-free grid
+trajectories. Frozen observer and forest processed the same shuffled
+streams in separate passes on two logical CPUs, without labels; the
+initial diagnosis remained in scope.
 
 \begin{figure}[t]
 \centering
@@ -39,136 +35,114 @@ over the three streams of a triplet, which share their initial reports.}
 \label{fig:andes-torque-transfer}
 \end{figure}
 
-The observer located 8/12 second pulses at bus~35 and 8/12 at bus~36.
-All 16 timely detections had the correct class and site. The other
-eight had no eligible declaration, even after allowing for a late
-delivery with a detection timestamp in the window. Exact diagnoses
-rose from 6/12 at the lower amplitude to 10/12 at the higher one.
-These denominators count repeated noise realizations in the stated
-conditions. They do not estimate performance across operating points.
+The observer located 8/12 second pulses at each bus; all 16 timely
+detections had the correct class and site. The other eight had no
+eligible declaration, including after allowing late delivery when the
+detection timestamp fell in-window. Exact diagnoses rose from 6/12 at
+the lower to 10/12 at the higher amplitude. These denominators count
+repeated noise realizations within the stated conditions, not distinct
+operating points.
 
-The first event exposed a different error. On all 36 streams the
-observer delivered the correct mixed label, bus~32 and PMU~5 within
-1.5~s. It also reported a fault at bus~7 (33 streams) or a load change
-at bus~27 (three). On 33 streams the physical call had an earlier
-detection timestamp. On three, both calls carried the same detection
-and delivery times and the physical call was listed first. The matching
-rule assigned the physical call to all 36 events
-(Fig.~\ref{fig:andes-torque-transfer}B). The correct joint
-declaration then counted as an extra. Thus 52/60 scheduled events
-had a timely alarm, but only 16/60 had the correct class and site
-on the matched alarm. Of 46 unmatched declarations, 36 were those
-joint calls and ten were additional torque calls. The 12 recovery-only
-arms accounted for 13 of the 46 extras. Crediting the best label
-after seeing both would conceal the conflicting diagnoses delivered
-to the operator.
+For the initial event, all 36 streams received the correct mixed label
+(bus~32, PMU~5) within 1.5~s, plus a bus~7 fault call (33) or bus~27
+load call (three). The physical call had an earlier detection time in
+33 streams; in three, both calls tied on detection and delivery, with
+the physical call listed first. Matching therefore assigned all 36
+events to the physical calls (Fig.~\ref{fig:andes-torque-transfer}B),
+leaving the correct joint calls as extras. Across 60 scheduled events,
+52 had a timely alarm but only 16/60 had the correct class and site on
+the matched alarm. Of 46 unmatched declarations, 36 were joint calls
+and ten were additional torque calls; 12 recovery-only arms produced
+13 extras. Selecting the best of two labels would hide the conflict
+delivered to the operator.
 
 ExtraTrees correctly identified the initial mixed event and both sites
-on all 36 streams and issued zero unmatched alarms. It gave no alarm
-for any of the 24 second pulses. The onsets were 60 reports apart;
-its physical trigger has a 72-report refractory interval after an
-accepted candidate. Thus the observer recovered later interventions
-that the forest missed, while the forest gave more exact diagnoses
-over the full histories (36/60 versus 16/60).
+on all 36 streams with zero unmatched alarms, but missed all 24 second
+pulses: their onsets were 60 reports apart, within its 72-report
+post-trigger refractory interval. The observer recovered those later
+interventions, while ExtraTrees gave more exact diagnoses over full
+histories (36/60 versus 16/60).
 
-Are the two machines distinguishable in these measurements? As a
-diagnostic, assume the onset, strength, initial history and the two
-candidate plant responses are known. Let $\mu_j$ stack the eight
-noise-free voltage angles for source $j$. Their simulated measurement
-errors are independent with standard deviation $\sigma=0.001$~rad.
-With equal source priors, the minimum error for a forced choice
-between these two means is $\Phi(-d/2)$, where
-$d=\|\mu_{35}-\mu_{36}\|_2/\sigma$ and $\Phi$ is the standard normal
-distribution function. For the weaker pulse, $d$ increased from 2.68 at
-16 reports to 5.07 at 22 reports, reducing the ideal error from
-9.0\% to 0.57\%. Voltage angles therefore contain source information
-at this operating point. The deployed decision also has to establish
-that a new pulse occurred, estimate its onset and compete against
-recovery with a different machine model.
+To assess distinguishability, assume known onset, strength, history,
+and candidate responses. Let $\mu_j$ stack the eight noise-free voltage
+angles for source $j$, with independent simulated errors of
+$\sigma=0.001$~rad. Under equal priors, minimum forced-choice error is
+$\Phi(-d/2)$, with $d=\|\mu_{35}-\mu_{36}\|_2/\sigma$ and $\Phi$ the
+standard normal CDF. For the weaker pulse, $d$ rose from 2.68 at 16
+reports to 5.07 at 22, lowering ideal error from 9.0\% to 0.57\%.
+Voltage angles thus contain source information at this operating point,
+but the deployed reader must also detect the pulse, estimate onset, and
+distinguish it from recovery under another machine model.
 
 \subsection{Distinguishing an Electrical Step From a Missing Report}
 \label{sec:jump-arbitration}
-We evaluated the step contrast in \eqref{eq:step-evidence} on the
-36 ANDES records that motivated it.
-The first matched diagnosis was now correct for all 36 mixed events.
-Sixteen of 24 second pulses still received timely, exact diagnoses.
-Unmatched declarations fell from 46 to ten, all torque calls.
-This is a development regression on previously examined episodes.
-It establishes the source of the conflicting decisions. New
-trajectories are needed to estimate the frequency of the error.
-In a separate development control we added a PMU outage to a real
-simulated switch at two sites in each of three families. Each case
-had an intact counterpart and two quiet controls with the same noise.
-Across the resulting 24 streams there were 24 scheduled physical or
-instrument onsets. The reader detected all 24, gave the correct
-family for 20 and the exact site for 19, with two unmatched line
-declarations. In both line-opening cases with an outage it also
-reported a mixed torque event. A step test can retain evidence of a
-real opening while another part of the reader mislabels its cause.
+On the same 36 previously examined ANDES streams, the step contrast
+corrected all initial mixed diagnoses; 16/24 second pulses remained
+timely and exact. Extras fell from 46 to ten, all torque calls. This
+development regression identifies the conflict mechanism, not its
+frequency; new trajectories are needed for that. In a separate control,
+PMU outages were added to real simulated switches at two sites in each
+of three families, with an intact counterpart and two same-noise quiet
+controls per case. The 24 streams had 24 scheduled physical or
+instrument onsets: all were detected, 20 had the correct family and 19
+the exact site, with two unmatched line declarations. Both outaged
+line-opening cases also produced a mixed torque call, showing that a
+step test can detect an opening while another stage mislabels its cause.
 
-A prospective qualification preceded the 30-block test. The
-three frozen readers processed one new block per plant, with
-17 events and five quiet records. On the reduced plant both physical
-readers gave 15 exact diagnoses. The revised reader issued six extras,
-the original observer two, and ExtraTrees none with nine exact.
-On ANDES the revised reader gave seven exact with eleven extras,
-the original observer five with twelve, and ExtraTrees five with six.
-In this qualification, repeated proposals were identified by publication
-time. The primary test in Section~\ref{sec:primary-two-plant} used
-inferred onset, which had eliminated two repeated line declarations
-in a separate development control.
+Before the 30-block test, qualification used one new block per plant
+(17 events, five quiet records). On the reduced plant, both physical
+readers gave 15 exact diagnoses; revised/original readers issued 6/2
+extras, while ExtraTrees gave nine exact and no extras. On ANDES, the
+revised/original readers gave 7/5 exact with 11/12 extras; ExtraTrees
+gave five exact and six extras. Qualification deduplicated repeated
+proposals by publication time. The primary test
+(Section~\ref{sec:primary-two-plant}) used inferred onset, which had
+removed two repeated line declarations in a separate development
+control.
 
 \subsection{How Much Does a Source Ranking Tell Us?}
 \label{sec:source-ranking}
-We examined whether the reduced plant can identify a generator when the
-family and onset are already known. For each of the ten generator buses
-we applied a 0.1-p.u. torque step and stacked the predicted voltage
-log-magnitudes, voltage angles and seven terminal-current angles.
-We retained the terminals available throughout the window. Quiet training
+We tested source ranking with family and onset known on the reduced
+plant. A 0.1-p.u. torque step was simulated at each generator bus;
+predicted voltage log-magnitudes, angles, and seven terminal-current
+angles were stacked over always-available terminals. Quiet training
 records supplied a first-order temporal whitening filter per coordinate
-and a common spatial innovation covariance. Let $W$ denote that whitening
-operator, $U$ the whitened sensitivities to the 30 initial machine
-states and channel offsets, and $P=I-UU^{\dagger}$. With whitened
-data $y$ and source response $g_j=P W\mu_j$, profiling the common
-initial-state perturbation gives the following evidence for site $j$:
+and common spatial innovation covariance. Let $W$ be this whitening,
+$U$ the whitened sensitivities to 30 initial machine states and channel
+offsets, $P=I-UU^{\dagger}$, and $g_j=PW\mu_j$. Profiling the common
+initial-state perturbation gives site evidence:
 \begin{equation}
  B_j=\frac{1}{5}\sum_{a\in\mathcal A}
  \exp\!\left(a g_j^\top P y-\tfrac12 a^2\|g_j\|^2\right),
  \quad \mathcal A=\{0.70,0.85,1,1.15,1.30\}.
  \label{eq:local-source-evidence}
 \end{equation}
-The five amplitudes and ten sites have uniform priors in this diagnostic.
-Normalizing $B_j$ gives the site probabilities under the common Gaussian
-working model. For fixed amplitude one, $\|g_i-g_j\|$ measures the
-separation left after an initial-state adjustment. For buses 35 and 36
-at 22 reports it falls from 9.88 with all eight PMUs to 6.24 with
-PMU~5 absent. The companion data give all 45 pairs at four horizons
-with all instruments and with each instrument removed in turn.
-With both sources represented for 36 pairs in the archived
-reduced-plant data, the rank correlation between model distance
-and the observed equal-prior pair error was $-0.38$. Distance alone
-did not reliably order the difficult pairs.
-A covariance adjustment confined to directions orthogonal to every
-$g_j$ changes the absolute fit equally for all sites. It therefore
-cancels from their odds and cannot resolve a site ambiguity.
+The diagnostic assigns uniform priors to five amplitudes and ten sites;
+normalizing $B_j$ gives probabilities under a common Gaussian working
+model. At unit amplitude, $\|g_i-g_j\|$ measures separation after
+initial-state adjustment. For buses 35/36 at 22 reports, it fell from
+9.88 with all PMUs to 6.24 without PMU~5. Companion data cover all 45
+pairs at four horizons, with all instruments and each removed in turn.
+For 36 pairs represented by both sources in archived reduced-plant
+data, distance and observed equal-prior pair error had rank correlation
+$-0.38$; distance did not reliably order difficult pairs. Covariance
+adjustments orthogonal to every $g_j$ change all site fits equally and
+cancel from their odds, so cannot resolve site ambiguity.
 
-We used two previously examined reduced-plant cohorts for calibration.
-For each of their 30 blocks we recorded the worst rank of a true
-generator at 22 reports. A 95\% split-conformal block rule takes
-the $\lceil0.95(30+1)\rceil$th ordered rank, here nine of ten sites.
-The rule covers a whole new block under exchangeability with the
-calibration blocks. On a third archived cohort, the top site was
-correct for 126/150 events. On ANDES it was correct for 11/60, even
-with the onset supplied. The nine-site set contained the source for
-150/150 and 60/60, respectively. Nominal 95\% model-probability sets
-covered only 126/150 and 12/60. Their narrowness would give an
-operator unwarranted confidence, particularly after a change of plant.
-Refitting the same nuisance state using only current-angle observations
-located all 36 initial bus-32 pulses and 12/24 later pulses on ANDES.
-Using only the voltage phasors located 6/36 and 3/24. With both
-channel groups the model assigned every initial pulse to bus~36.
-Thus the voltage and current predictions do not support a common
-source and initial-state correction on that trajectory.
+Two previously examined reduced-plant cohorts calibrated a block rule:
+for each of 30 blocks, record the worst true-generator rank at 22
+reports. The 95\% split-conformal quantile $\lceil0.95(30+1)\rceil$
+is rank nine of ten and covers a new block under exchangeability. On a
+third archived cohort, the top site was correct for 126/150 events; on
+ANDES, 11/60 even with onset supplied. The nine-site set covered
+150/150 and 60/60, respectively, while nominal 95\% model-probability
+sets covered only 126/150 and 12/60. Their narrowness risks unwarranted
+confidence after plant transfer. Refitting the same nuisance state to
+current angles alone located 36/36 initial bus-32 pulses and 12/24
+later ANDES pulses; voltage phasors alone located 6/36 and 3/24. Using
+both groups assigned every initial pulse to bus~36, indicating
+inconsistent voltage/current source and initial-state corrections on
+this trajectory.
 
 \begin{figure}[t]
 \centering
@@ -183,40 +157,32 @@ present at all four levels.}
 \label{fig:source-resolution}
 \end{figure}
 
-Figure~\ref{fig:source-resolution} shows how much of that separation is
-usable in noisy measurements. On 60 development torque or mixed
-events, adding 0.1\% RMS phasor error reduced the number of correct
-first choices from 48 to 26. A separate sinusoidal clock error
-at 0.7~Hz with independent phases at the eight PMUs and 10~$\mu$s
-RMS time deviation reduced it to 16/60. These tests concern the
-source comparison at a supplied onset. They do not measure the
-end-to-end seven-class detector.
+Figure~\ref{fig:source-resolution} shows measurement-error effects on
+this supplied-onset source comparison, not end-to-end seven-class
+detection. Among 60 development torque or mixed events, added 0.1\%
+RMS phasor error reduced correct first choices from 48 to 26; a
+separate 0.7-Hz sinusoidal clock error, with independent PMU phases and
+10~$\mu$s RMS timing deviation, reduced them to 16/60.
 
-We also tested a learned candidate ranking at known family and onset.
-It pools the PMU changes along powers of the admittance-weighted graph
-transition matrix and applies the same learned score at each candidate
-bus or branch. At 22 reports, its first ten choices contained the
-correct site for 42/48 faults, 46/48 line openings and 16/24 load
-changes on the development cohort. All ten generator sites fit in the
-list by construction. Ranking the signed voltage step from the
-admittance model used only four post-onset reports. It retained
-48/48 faults, 48/48 openings and 17/24 load changes. Neither ranking
-justified discarding the remaining load sites.
+We also tested learned ranking at known family and onset. It pools PMU
+changes along powers of the admittance-weighted graph transition
+matrix, scoring each candidate bus or branch. At 22 reports, its top
+ten contained the correct site for 42/48 faults, 46/48 openings, and
+16/24 loads; all ten generator sites fit by construction. A signed
+admittance-model voltage-step ranking used four post-onset reports and
+retained 48/48 faults, 48/48 openings, and 17/24 loads. Neither ranking
+justified pruning the remaining load sites.
 
-We then estimated the complex shunt injection from the voltage step.
-At fixed rotor angles
-the step at a reporting terminal is proportional to one column of the
-network inverse. Let $c_b$ be the observed part of that column and $y$
-the measured complex step, both scaled by the working noise.
-For a proposed bus $b$, least squares gives the complex injection
-$\hat\alpha_b=c_b^*y/(c_b^*c_b)$. We selected the site minimizing
-$\|y-c_b\hat\alpha_b\|^2$ and compared that choice with the
-fixed-admittance likelihood on the same four post-onset voltage
-reports, supplying the true onset and family to both.
-On 12 new ANDES development faults and 12 load steps at two operating
-points, estimating the injection increased the first-choice counts
-from two to four faults and from four to six loads. On the reduced
-development plant it lowered them from 38 to 30 of 48 faults and from
-eight to four of 24 loads. The alarm reader retains its calibrated
-admittances. An unrestricted complex injection also makes the fault
-and load models at the same bus coincide for this step comparison.
+Finally, we estimated complex shunt injection from the voltage step.
+At fixed rotor angles, a reporting-terminal step is proportional to a
+column of the network inverse. For bus $b$, observed column $c_b$ and
+noise-scaled complex step $y$ give $\hat\alpha_b=c_b^*y/(c_b^*c_b)$;
+we chose the site minimizing $\|y-c_b\hat\alpha_b\|^2$. We compared
+this with fixed-admittance likelihood on the same four post-onset
+voltage reports, supplying true onset and family to both. On 12 ANDES
+development faults and 12 loads at two operating points, estimating
+injection raised first choices from 2 to 4 faults and 4 to 6 loads. On
+the reduced plant it lowered counts from 38/48 to 30/48 faults and
+8/24 to 4/24 loads. The alarm reader retains calibrated admittances;
+unrestricted complex injection also makes same-bus fault and load
+models coincide in this step comparison.

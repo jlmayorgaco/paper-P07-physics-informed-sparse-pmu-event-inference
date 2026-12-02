@@ -3,120 +3,96 @@
 \input{sections/seven_prospective}
 
 \subsection{Reduced-Plant Experiments With Matched Recovery Controls}
-Separate reduced-plant cohorts tested the effect of confirming a
-declared history, estimating restoration and checking for a second
-torque pulse. The following design pairs two governor settings
-within each of 15 blocks. Section~\ref{sec:recursive-clock-test}
-reports the corresponding elapsed-time replay.
-The physical search included 39 fault buses, 35 non-islanding line
-openings, ten generator buses and 18 load buses. A mixed diagnosis
-combines one of the ten generators with one of eight PMUs.
-We generated 555 trajectories of 24~s each on the reduced IEEE
-39-bus plant. Each of 15 blocks shares an operating scenario and
-noise realization across its matched interventions. A block contains
-both the nominal governor and a governor with a time constant drawn
-from $[0.35,1.05]$~s and droop from $[0.035,0.085]$. The physical
-arms include isolated disturbances and a second intervention after
-a fault or line opening. The blind cohort contains 510 events and
-165 completely quiet streams. Those quiet streams account for
-1.10 hours of simulated time. The topology, PMU placement and
-operating point are common to all splits.
-Faults lasted 5--12 reports and line openings 25--53. A generator
-pulse added $0.1a$ p.u. to the mechanical input for 6--9 or 29--59
-reports. A load change added $0.1a$ times the base complex demand
-for 29--59 reports, with $a$ drawn uniformly from $[0.72,1.28]$.
-The ordinary fault shunt has conductance $4a/|V_b^0|^2$ p.u.;
-at a loaded bus a separate weak-fault arm uses the magnitude of the
-load increment to set the conductance. All faults clear without
-tripping a branch. Independent Gaussian errors have standard deviation
-0.001 in log voltage magnitude and 0.001~rad in voltage angle.
-Current errors combine a shared vector autoregression with local
-first-order components fitted to the reference channels.
+Separate cohorts on the reduced IEEE~39-bus plant tested history
+confirmation, restoration estimation, and second-pulse checks; the
+paired elapsed-time replay is in Section~\ref{sec:recursive-clock-test}.
+The design uses 15 blocks pairing nominal and altered governors under
+shared operating/noise scenarios (time
+constant $[0.35,1.05]$~s; droop $[0.035,0.085]$). The 555 trajectories
+last 24~s; physical arms cover 39 fault buses, 35 non-islanding
+openings, ten generators, and 18 loads, including isolated events and
+second interventions after faults/openings. A mixed event joins one of
+ten generators with one of eight PMUs. The blind cohort contains 510
+events and 165 quiet streams (1.10 simulated hours). Topology, PMU
+placement, and operating point are shared across splits.
 
-For the mixed arm we copied the isolated generator trajectory,
-including its noise realization, and removed one PMU's reports.
-The dropout began between four reports before and eight reports
-after torque onset and lasted 20--60 reports. The paired trajectories
-are identical at every surviving terminal. For a corrupt instrument
-we added $0.015a$ to log voltage magnitude and $25a$ amperes to
-current magnitude over the same range of durations, with
-$a\sim\mathcal U[0.7,1.3]$. Both angles and the availability bit
-retain their measured values. The affected instrument rotates across
-the eight PMUs with block and governor setting.
+Faults lasted 5--12 reports, openings 25--53. Generator pulses added
+$0.1a$~p.u. for 6--9 or 29--59 reports; load changes added $0.1a$ times
+base complex demand for 29--59 reports, with $a\sim\mathcal U[0.72,1.28]$.
+The ordinary fault shunt conductance was $4a/|V_b^0|^2$~p.u.; a
+separate weak-fault arm at loaded buses set conductance from load-step
+magnitude. Faults cleared without branch trips. Independent Gaussian
+errors had standard deviation 0.001 in log voltage magnitude and
+0.001~rad in voltage angle. Current errors combined shared vector
+autoregression and local first-order components fitted to reference
+channels.
 
-Both estimators received identical reports. Each had to infer onset
-and site independently. We fixed the physical model, tree weights and
-scoring rule before drawing the test seed. All physical test sites belong to a reserved
-catalog excluded from the new training and development trajectories.
-The model knows the network and can simulate responses at those sites.
-Predictions were recorded before the labels were opened.
+Mixed arms copied each isolated generator trajectory and noise draw,
+then removed one PMU; outage onset ranged from four reports before to
+eight after torque onset, lasting 20--60 reports. Surviving terminals
+were identical. Corruption added $0.015a$ to log voltage magnitude and
+$25a$ amperes to current magnitude for the same durations, with
+$a\sim\mathcal U[0.7,1.3]$; angles and availability were unchanged.
+The affected PMU rotated with block and governor setting.
 
-We match the earliest eligible alarm to each onset. Both the detection
-and the publication must fall between onset and 1.5~s later, inclusive.
-Detection credits any matched alarm. Class accuracy requires the event
-label as well. Exact diagnosis additionally requires the correct bus,
-line or PMU and, for a mixed event, both sites. All three fractions
-use all 510 events as denominator. Macro-F1 averages the seven event
-F1 scores. Misses reduce recall and unmatched declarations enter their
-reported class as false positives. Our prespecified success criterion
-is 0.96 on each of the four measures and at most seven unmatched
-declarations over all streams. We resample whole blocks in pairs
-12,000 times for percentile intervals.
+Both estimators received identical reports and inferred onset/site.
+Before the test seed, we fixed the physical model, tree weights, and
+scoring rule. Physical test sites were reserved from new training and
+development, but included in the model's network-response catalog.
+Predictions were recorded before labels were opened.
+
+We match the earliest alarm with detection and publication both within
+1.5~s of onset, inclusive. Detection credits any match; class accuracy
+also requires the event label, and exact diagnosis requires the bus,
+line, or PMU (both sites for mixed events). Each fraction uses all 510
+events. Macro-F1 averages seven event F1 scores; misses reduce recall
+and unmatched calls count as false positives. Prespecified success is
+at least 0.96 on all four measures and at most seven extras over all
+streams. Paired percentile intervals resample whole blocks 12,000 times.
 
 \subsection{ExtraTrees Reference}
-The ExtraTrees comparator estimates onset, classifies the physical event
-and ranks candidate sources. To diagnose instrument
-events, we trained a four-way ExtraTrees classifier on a separate
-30-block cohort. Its outputs are missing PMU, corruption, mixed event,
-and background, which includes purely physical events.
-Twenty-four blocks supplied 9,811 training windows and six supplied
-2,465 calibration windows. At three-report intervals, this classifier
-summarizes the most recent 45 reports and the preceding 30 reports
-at each terminal. The inputs include changes in voltage and current,
-within-window dispersion, changes between the two halves of the window,
-and availability. The integrity forest has 400 trees and the instrument
-forest has 300. The calibration windows set the integrity threshold
-to 0.375. The reference admits the first qualifying alarm of each
-integrity class in a 24-s record. The test schedule includes at
-most one such episode per record. A physical-source ranker compares the observations
-with simulated signatures for the network catalog and can return a bus
-or line absent from the new training trajectories. A mixed declaration
-combines an integrity classification, a generator bus from the physical
-source ranker and a PMU identity from the instrument forest. The
-instrument votes are accumulated over the 1.5~s ending at the physical
-publication. Both estimators had access to the same source catalog.
+ExtraTrees estimates onset, classifies physical events, and ranks
+sources. A four-way integrity forest (missing PMU, corruption, mixed,
+or background including physical-only events) was trained on a separate
+30-block cohort: 24 blocks supplied 9,811 training windows and six
+2,465 calibration windows. Every three reports it summarizes the last
+45 and preceding 30 reports per terminal using voltage/current changes,
+within-window dispersion, half-window changes, and availability. The
+integrity and instrument forests have 400 and 300 trees; calibration
+sets the integrity threshold to 0.375. The reference admits the first
+qualifying alarm per integrity class per 24-s record, with at most one
+such episode scheduled per test record. A physical ranker compares
+measurements with simulated network-catalog signatures and can return
+sites absent from new training. Mixed calls combine integrity class,
+generator rank, and instrument-forest PMU identity; instrument votes
+accumulate over the 1.5~s before physical publication. Both estimators
+share the source catalog.
 
 \subsection{ExtraTrees Under the Same Delivery Deadline}
 \label{sec:forest-elapsed}
-We evaluated ExtraTrees on the same 555 stored PMU streams
-from Section~\ref{sec:recursive-clock-test}. The observer's original
-declarations and return times were retained. Reusing the streams pairs
-the two readers on every event and every quiet interval. This adds a
-delivery-time comparison on an existing cohort. The trained forest,
-the observer and their decision thresholds were fixed throughout.
-Both passes used the same 30-Hz arrival schedule and four workers on
-the same workstation, each pinned to one logical CPU. Reports arriving
-during a call became available together at the next call. The
-forest's fixed-length implementation repeats the last
-observed frame to fill its input and withholds predictions beyond the
-observed prefix. Its measured latency includes the cost of recomputing
-that prefix. Model loading precedes the first report for both readers.
-The timings describe these implementations on this workstation. The
-independent-plant replay below occupied other logical CPUs during
-part of the forest pass.
+ExtraTrees was evaluated on the same 555 stored streams as
+Section~\ref{sec:recursive-clock-test}, preserving observer declarations
+and return times to pair every event and quiet interval. This adds
+delivery timing on that cohort. Readers and thresholds stayed fixed;
+separate passes used the same 30-Hz schedule and four workers pinned to
+one logical CPU each. Arrivals during a call queued until the next call.
+To fill fixed-length inputs, the forest repeats the last observed frame
+but withholds predictions beyond the prefix, and its latency includes
+recomputing that prefix. Model loading precedes reports. Timings are for
+these implementations on this workstation; the independent-plant replay
+used other logical CPUs during part of the forest pass.
 
 \input{tables/generated/paired_delivery_table}
 
-The observer returned 502 timely exact diagnoses, compared with 289
-for ExtraTrees (Table~\ref{tab:paired-forest-delivery}). The paired
-gain was 41.8 percentage points (95\% block-bootstrap interval,
-36.1--48.8). Both readers identified all 30 isolated PMU losses and
-all 30 isolated biases at the correct terminal. On torque pulses the
-observer located 115/120 and the forest 34/120. On mixed events the
-two-site counts were 29/30 and 21/30. Of the forest's 156 unmatched
-event slots, 27 received a correct class and site after the deadline.
-Its other missed slots cannot be explained by late delivery of an
-otherwise correct declaration with an eligible detection timestamp.
+The observer returned 502 timely exact diagnoses versus 289 for
+ExtraTrees (Table~\ref{tab:paired-forest-delivery}), a paired gain of
+41.8 percentage points (95\% block-bootstrap interval 36.1--48.8).
+Both located all 30 isolated losses and all 30 isolated biases at the
+correct PMU. For torque, counts were 115/120 versus 34/120; for mixed
+events, two-site counts were 29/30 versus 21/30. Of the forest's 156
+unmatched event slots, 27 had correct class/site after deadline. Its
+other misses were not late otherwise-correct declarations with eligible
+detection timestamps.
 
 Neither reader issued a declaration on the 165 wholly quiet streams.
 Across all streams, the observer issued eight unmatched declarations
