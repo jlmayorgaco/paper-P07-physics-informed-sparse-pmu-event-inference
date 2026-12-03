@@ -1,0 +1,96 @@
+\subsubsection{From the Network Response to the Executed Score}
+The response-bank routes implement local inverse problems. On a window,
+let $y_o$ stack the available coordinates, $D_s$ contain their stated
+channel scales, and $\mathsf T$ contain the temporal nuisance terms.
+The electrical route uses seven pre-onset and four post-onset reports
+with a quadratic trend. The torque route uses twelve pre-onset and
+24 post-onset reports with a linear trend and the free-motion basis $U$.
+With $U$ empty for the
+electrical route, define
+\begin{align}
+ K_o&=(I-UU^\top)(P_{\mathsf T}\otimes I)D_s^{-1},\nonumber\\
+ r&=K_oy_o,\qquad s_h=K_o\mu_h,\nonumber\\
+ P_{\mathsf T}&=I-\mathsf T(\mathsf T^\top\mathsf T)^{-1}\mathsf T^\top.
+ \label{eq:executed-coordinates}
+\end{align}
+Here $\mu_h$ is a native response at the candidate asset and onset.
+The selected channels are fixed over that window, and the recovery
+columns are orthonormal in the detrended coordinates. Minimizing over
+the nuisance coefficients leaves a scalar constrained least-squares
+problem for the response scale:
+\begin{align}
+ \widehat a_h&\in\argmin_{a\in\mathcal A_h}\|r-a s_h\|_2^2,\nonumber\\
+ \mathcal G_h&=2\widehat a_hs_h^\top r-\widehat a_h^2s_h^\top s_h,\qquad
+ \widehat h\in\argmax_h \mathcal G_h .
+ \label{eq:executed-profile}
+\end{align}
+For a positive interval $[a_-,a_+]$, the solution is
+$\widehat a_h=\operatorname{clip}(s_h^\top r/\|s_h\|^2,a_-,a_+)$.
+The torque route compares both signs. For a fixed window, observation
+map and candidate bank, these are the minimizing amplitude and source
+of the stated constrained quadratic loss. Publication additionally
+requires the temporal and physical checks below.
+
+Electrical proposals use $\mathcal G_{\widehat h}$ and its explained-energy
+fraction. Torque proposals use the variance-normalized gain
+\begin{equation}
+ Z_{\widehat h}=\mathcal G_{\widehat h}/\widehat\sigma^2,\qquad
+ \widehat\sigma^2=\max\{0.30,
+ (\|r\|^2-\mathcal G_{\widehat h})/d_{\rm eff}\},
+ \label{eq:executed-variance}
+\end{equation}
+where $d_{\rm eff}=(L-2)n_o-\operatorname{rank}(U)-1$ and $n_o$ is
+the number of selected channel coordinates. For $Z_{\widehat h}>45$,
+the reader also fits the same response bank at shifted onsets
+$\{-8,-6,-4,-2,2,4,\ldots,16\}$ reports. If the largest shifted
+profile gain exceeds $1.03\,\mathcal G_{\widehat h}$, it sets the
+candidate score to zero. The normalized profile gain is therefore an
+intermediate score subject to this onset-confusion veto. The publication
+thresholds and local peak rule are calibrated decisions, separate from
+the marginal posterior in \eqref{eq:atlas-joint-posterior}.
+
+\subsubsection{Event and Instrument State Updates}
+Algorithm~\ref{alg:executed-observer} specifies the online composition.
+The line test also uses the zero terminal current implied by an open
+branch. Reclosure has an additional two-coefficient fit: with the open
+and quadrature templates in $H=[s_h,q_h]$, it computes
+\begin{align}
+ c&=(H^\top H+10^{-7}I)^{-1}H^\top r,\nonumber\\
+ \mathcal G_{\rm recl}&=c^\top H^\top r-2\log n .
+ \label{eq:executed-reclosure}
+\end{align}
+Here $n=\dim r$. This reclosure candidate is considered only when its open-template
+coefficient is negative, $\|c\|_2\leq4$, and its penalized gain exceeds
+the best scalar-fit score; it is not the scalar profile in
+\eqref{eq:executed-profile}. Accepted clearances remove the corresponding
+active input or branch mode while retaining its history. A negative torque
+transition can end an active pulse at the same generator. The joint
+diagnosis stores the physical source and failed PMU as separate coordinates.
+
+\begin{algorithm}[t]
+\caption{Seven-class observer on received PMU prefixes}
+\label{alg:executed-observer}
+\begin{algorithmic}[1]
+\State Initialize active electrical modes, pulse history and alarm ledger.
+\For{each received report}
+\State Select available channels and apply the terminal conventions.
+\State Obtain electrical-step and torque proposals from their native response banks.
+\State In parallel, obtain trajectory-level physical and instrument-integrity proposals.
+\State Publish accepted electrical proposals and update active network modes.
+\State Score torque proposals by \eqref{eq:executed-variance}, apply the
+       onset-confusion veto and local peak rule, then update pulse history.
+\State Adjudicate parallel proposals against accepted transitions; defer
+       unresolved candidates and publish resolved physical or integrity calls.
+\State Associate a torque proposal with a concurrent PMU loss; retain both
+       locations for a mixed event.
+\State Release an unassociated PMU loss after its association window.
+\State Publish accepted onsets once; keep all announcements for scoring.
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+These updates explain how the physical response enters the measured
+algorithm. The finite-horizon posterior provides a reference for
+retaining state uncertainty, while \eqref{eq:executed-profile} and
+\eqref{eq:executed-variance} identify the optimization and score
+actually used for the published seven-class comparison.

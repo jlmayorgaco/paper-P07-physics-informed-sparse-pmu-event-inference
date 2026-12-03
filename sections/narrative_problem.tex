@@ -38,9 +38,13 @@ from the time the computation returns the decision to an operator.
 
 A shunt changes the bus admittance, a line opening removes a branch
 stamp, and a torque pulse adds mechanical input at one machine.
-The load model changes the shunt at the selected bus in proportion
-to its base complex demand. The line catalog excludes islanding
-openings. An intervention can end well before the resulting rotor
+In the native ANDES plant, a load event changes the specified active
+and reactive powers in proportion to their base demand. The nominal
+dynamic load is constant power; the fixed-admittance representation
+used for the closed-form network identities is a separate classical
+model. Line candidates use the response horizons supported by the
+native catalogue. A complete scored record requires a solved trajectory
+over the observation interval. An intervention can end well before the resulting rotor
 oscillation has decayed.
 
 For network mode $q$, differential states $x$ include the machines and
@@ -70,10 +74,10 @@ admittance can produce a different terminal current after reclosure.
 % PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/narrative_topology.pdf}
-\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage PMUs. Orange branches and load arrows mark the nine line and nine load candidates in the separate two-family recovery study. Gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
+\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage channels. Orange branches and load arrows mark the nine line and nine load candidates in the separate two-family recovery study. Gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
 \label{fig:narrative-topology}\end{figure}
 
-The eight PMUs measure voltage at the buses marked in
+The eight voltage channels sample the buses marked in
 Fig.~\ref{fig:narrative-topology},
 \begin{equation}
  \mathcal P=\{2,5,6,10,19,22,29,39\}.
@@ -84,7 +88,11 @@ at bus~2 is paired with current at the bus~3 end of line~2--3
 (Table~\ref{tab:main-terminal-map}). In both simulators, the bus~5 channel
 measures the bus~5 end of line~5--6. The original instrument wiring
 for that channel could not be verified from the reference data.
-The bus~39 phase convention also remains uncertain, so we omit that angle.
+The current paired with voltage at bus~10 likewise uses the bus~11
+terminal. These are eight paired phasor streams with a specified
+observation operator; the experiment does not establish eight colocated
+voltage/current instruments. The physical source fit excludes the
+bus~39 current angle because its producer convention remains uncertain.
 Its current magnitude still enters the instrument-bias test.
 
 \input{tables/generated/main_terminal_map}
@@ -98,3 +106,17 @@ observation model. A corrupted packet remains available. Its location
 must be inferred from discrepancies in the measurements.
 Voltage angles are stored in radians and current-angle deviations in
 degrees; each inference route converts or scales them explicitly.
+Before measurement noise is added, the normalization is
+\begin{align}
+ y^V_j&=\big(\log|V_j/V_j^0|,\arg(V_j/V_j^0)\big),\nonumber\\
+ y^I_j&=\big(|c_j I_{e_j}|+\mu_j,
+             \arg[(c_j I_{e_j})/(c_j I_{e_j}^0)]\big).
+ \label{eq:normalized-observations}
+\end{align}
+Here $e_j$ specifies the branch and terminal, $c_j$ is its fixed
+complex instrument gain, and $\mu_j$ is the archived current center.
+Fixed polarity and phase offsets cancel from the current-angle ratio;
+the normalized records therefore cannot verify those calibration
+constants. Absolute-phasor consistency tests require their reference
+phasors as additional calibration information. The synthetic study
+fixes the terminal map rather than inferring the producer wiring.

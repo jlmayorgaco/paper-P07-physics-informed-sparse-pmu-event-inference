@@ -1,0 +1,19 @@
+% Audit artifact generated from output/reproducibility/runtime/data/andes_reference/terminal_mapping.csv
+% Source SHA-256: 74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be
+% Not included in main.tex. Polarity/gain/bias are operator metadata, not field-verified CT calibration.
+\begin{table}[t]
+\centering\small
+\caption{Voltage sample locations and assumed current terminals in the synthetic measurement operator. The map does not establish physical PMU placement or producer identity.}
+\label{tab:measurement-terminals-audit}
+\begin{tabular}{@{}rrrrrrrl@{}}\toprule
+Voltage bus & Branch & Current bus & Side & Sign & Gain & Bias ($^\circ$) & Map status \\\midrule
+2 & 2--3 & 3 & dst & +1 & 0.9581 & $-1.173$ & Historical hypothesis \\
+5 & 5--6 & 5 & src & +1 & 1.0361 & $+0.312$ & Archived alternative; CT unverified \\
+6 & 6--7 & 6 & src & +1 & 1.0077 & $+1.495$ & Historical hypothesis \\
+10 & 10--11 & 11 & dst & $-1$ & 1.0041 & $+2.224$ & Historical hypothesis \\
+19 & 16--19 & 19 & dst & +1 & 1.0384 & $+0.481$ & Historical hypothesis \\
+22 & 21--22 & 22 & dst & +1 & 1.0189 & $+0.094$ & Historical hypothesis \\
+29 & 28--29 & 29 & dst & $-1$ & 1.0316 & $-6.170$ & Historical hypothesis \\
+39 & 1--39 & 39 & dst & $-1$ & 0.9298 & $+30.053$ & Partial current-phase validation \\
+\bottomrule\end{tabular}
+\end{table}

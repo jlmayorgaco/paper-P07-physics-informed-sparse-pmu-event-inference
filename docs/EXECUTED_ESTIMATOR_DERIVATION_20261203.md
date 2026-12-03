@@ -1,0 +1,115 @@
+# Matemática del estimador ejecutado y puente a un estimador conjunto
+
+**Estado.** Nota técnica propuesta, no incorporada al artículo. Se reconstruye el lector sellado `bayes_v3.NetworkObserver` y se contrasta con `sections/atlas_method.tex`, `models/linear_mhe.py` y `models/atlas_core.py`. Las identidades de `atlas_core.py` y las comprobaciones del solver lineal son álgebra de referencia, no evaluación de siete clases. Las rutas de siete clases y sus cifras pertenecen al lector response-bank; el MHE no las produjo.
+
+## 1. Notación y transformaciones comunes
+
+En un prefijo de informes `raw[t,j,:]`, cada PMU aporta magnitud y ángulo de voltaje, magnitud y ángulo de corriente, y disponibilidad. Las ocho ubicaciones son buses `{2,5,6,10,19,22,29,39}`. Para una máscara de canales `M`, los ángulos se desenvuelven temporalmente, y las magnitudes/ángulos se dividen por escalas declaradas en cada ruta. Se eliminan las filas no observadas antes de formar productos o covarianzas: algebraicamente se usa `y_M` y `R_MM`, no se rellenan valores ausentes con ceros. PMU 39, fase de corriente, se excluye explícitamente en los operadores de torque; la fase de la corriente terminal abierta se excluye por plantilla en FaultLine.
+
+Los siguientes proyectores son filtros deterministas de tendencia, no operadores de blanqueo estadístico. En el observador eléctrico, sobre 11 muestras (`PRE=7`, `POST=4`), `P_e=I-Q_2 Q_2^T`, donde `Q_2` abarca polinomios de grado 0, 1 y 2 en el tiempo relativo al cambio. En TorqueInnovation, sobre 36 muestras (`LEFT=12`, `RIGHT=24`), `P_t=I-Q_1 Q_1^T`, con tendencia constante y lineal. Al restringir coordenadas, la operación correcta es formar la matriz/vecindad de datos observados y el subbloque correspondiente; aplicar el proyector temporal a cada serie completa equivale a multiplicar por `P⊗I_channels` antes de aplanar.
+
+## 2. Intervención eléctrica: ajuste de amplitud perfilada
+
+Para cada final de ventana se construyen residuos `r=P_e y_M` y cada firma catalogada `h_i=P_e s_i`, con dos alineamientos temporales. Los códigos evaluados son falta (1), apertura (2) y cambio de carga (4), desde respuestas nativas. La fase de corriente de PMU 39 se enmascara. Se exige al menos tres PMU con todos los informes disponibles, energía `E=rᵀr≥125`, y un pretest de discontinuidad. El pretest usa cuatro informes alrededor del cambio, diferencia de extrapolación local, normaliza por escalas, y exige máximo absoluto ≥5; luego se evalúa el ajuste completo.
+
+Para cada firma, `c_i=h_iᵀr`, `n_i=h_iᵀh_i`. El objetivo de mínimos cuadrados perfilado es
+
+`L_i(a)=||r-a h_i||² = E - 2 a c_i + a² n_i`, sujeto a `a∈[l_i,u_i]`.
+
+Su minimizador es `a*_i=clip(c_i/n_i,l_i,u_i)`; la mejora sobre el nulo es `G_i=E-L_i(a*)=2a*c_i-(a*)²n_i`. Para carga los límites son `[0.40,2.05]`; para falta/apertura `[0.62,1.48]`. Esas cotas representan tolerancia operativa seleccionada, no un posterior de amplitud. El mejor par firma/alineamiento maximiza `G`. No se estima una varianza de ruido en esta ruta: escalas y umbrales son calibración/heurística. Se acepta si `G≥115` y `G/E≥0.66`.
+
+La máquina conserva modos eléctricos activos por `(código, activo)`. Prueba la reversión al ajustar `-h` con amplitud limitada `[0.20,3]`. Para apertura ya activa también ajusta dos cuadraturas de la misma respuesta (cambio de fase del ramal), con mínimos cuadrados bidimensionales, regularización numérica `10⁻⁷ I`, amplitudes limitadas por `c₀<0`, `||c||≤4`, y penalidad `2 log(N_observado)`. Esa penalidad es un término práctico de complejidad, no el determinante de una evidencia integrada. Un detector especializado de interruptor precede el catálogo: exige que el módulo de corriente caiga por debajo de `3·SCALE_I` después de abrir (o antes al cerrar), que antes superara `10·SCALE_I`, y que otro terminal vivo presente una desviación de voltaje/corriente; estos umbrales detectan el patrón de rama, no resuelven un problema probabilístico común.
+
+### Falta frente a apertura
+
+FaultLine recibe una propuesta 1/2 y compara 12 muestras pre y cuatro post alrededor del onset, usando la media/circular media pre. Para cada plantilla válida y máscara común calcula residuo escalado por canal y `MSE=Σe²/n`. No ajusta amplitud libre: la amplitud/fase son las ya codificadas en la respuesta nativa. La puntuación por plantilla es `ll_i=−n_i MSE_i/2`. El score familiar es `logsumexp(ll_i)−log(N_familia)`, es decir, promedio uniforme de las verosimilitudes de las plantillas (en la implementación `n_i` es el conteo de escalares de la máscara de esa plantilla). Gana el score familiar mayor; empate favorece la familia propuesta y después el código menor. No hay prioridad familiar aprendida. Una prueba separada busca reversión de una apertura publicada, con coseno ≥0.65, razón de normas entre 0.25 y 2.0 y canales de voltaje/corriente magnitud; esta salida es una comprobación de restauración, no el mismo marginal.
+
+## 3. Torque: innovación ortogonal al movimiento libre
+
+La ruta que `NetworkObserver` usa en el lector primario es `TorqueInnovation`. En ventana de 36 muestras, transforma `y` con escalas `SD`, desenvuelve ángulos y proyecta `P_t`. Selecciona PMU presentes durante toda la ventana (mínimo cuatro), usando su máscara antes de formar firmas. Si hay un cambio eléctrico dentro del soporte, se reinicia la secuencia de scores. Fuera de ese caso, el modelo sustrae un subespacio `U` de movimientos libres observable: se construye a partir de primeras diferencias de respuestas de impulso de torque y, tras transición eléctrica, además de ventanas de recuperación de desarrollo. Un SVD retiene hasta 20 modos (o 40 tras transición) con umbral singular relativo `0.002`; las firmas candidatas se hacen ortogonales: `h=(I−UᵀU)y_step` en convención fila (equiv. `h=y_step−(y_step Uᵀ)U`). Esto es una proyección dura, equivalente al límite de varianza infinita sobre esas direcciones, no una estimación finita del estado.
+
+Para observación aplanada `z=P_t(y/SD)_M`, código de generador `j`, onset-alineamiento `d`, firma ortogonal `h_jd`, `c=hᵀz`, `n=hᵀh`, se ajusta magnitud con signo sin distinguir inicialmente la hipótesis: `a=clip(|c|/n,0.45,1.65)`. La ganancia es `g=2a|c|−a²n`, igual a la reducción de suma de cuadrados al ajustar `sign(c) a h`, bajo esa cota. La varianza residual se perfila como `s²=max(0.30,(E−g)/max(1,(L−2)n_ch−rank(U)−1))`, donde `E=max(0,||z||²−||Uz||²)`. El score de ranking es `g/s²`; amplitud negativa se informa como posible terminación de pulso activo, no como nuevo evento. No se integra amplitud, varianza, onset ni fuente: ranking y decisión no son evidencia Bayes.
+
+Se revisan onset cada dos informes, exigiendo tres scores (izquierdo, pico, derecho) y que `g_pico≥max(g_izq,g_der,τ)`, `g_pico/E≥0.06` y separación mínima siete informes. `τ=75` sin transición anterior y `τ=280` si hubo transición eléctrica antes del onset. Una familia de ventanas alternativas con onset desplazado en −8…+16 por pasos de dos descarta la detección si su máxima ganancia supera `1.03 g`. Estas reglas son selección temporal, umbral y veto calibrados; el pico de tres ventanas no es una razón de verosimilitudes secuencial calibrada.
+
+## 4. Ruta condicional alternativa, no fuente de las métricas primarias
+
+`models/conditional_torque.py` define una ruta de desarrollo distinta que reemplaza `TorqueInnovation` en `RecoveryObserver`; sus resultados prospectivos están documentados separadamente y no son las métricas del lector primario. En ventanas 24+24 ajusta tendencia lineal a las 24 observaciones pasadas y resta esa extrapolación de ambas mitades. La covarianza latente de recuperación es `z~N(0,I)` con modos ajustados en desarrollo. Si `B_p,B_f` son sus bloques pre y post, la ley gaussiana ideal daría `P_z=(I+B_pᵀB_p)⁻¹`, `ẑ=P_zB_pᵀp`, `r=y−B_f ẑ`, `S=I+B_fP_zB_fᵀ`. La implementación usa Woodbury en el espacio latente.
+
+Para firma de torque `h`, `q=hᵀS⁻¹r`, `v=hᵀS⁻¹h`. Bajo amplitud positiva half-normal de escala 1, su evidencia escalar relativa al nulo sería
+
+`ℓ⁺=q²/[2(1+v)]−0.5 log(1+v)+log 2+log Φ(q/√(1+v))`,
+
+y para signo negativo se cambia `q` por `−q`. El programa calcula esa forma, pero también perfila una varianza común `s²=max(1,(E−max_j q_j²/v_j)/(24 n_ch))`, y normaliza `q,v` por ella; prueba offsets de onset. El rival de cambios de carga se aproxima por `logaddexp(0, logmeanexp_j ℓ_load,j)`. Se resta el mismo rival tanto de scores de torque positivo como negativo. El ganador de fuente/offset se toma por `max(ℓ⁺,ℓ⁻)`; solo se devuelve una amplitud posterior efectiva si gana offset cero. La aceptación usa umbral guardado, pico local de tres onsets cada dos informes y separación de ocho informes; los torques negativos actualizan el bookkeeping sin publicar evento.
+
+Por tanto, aun esta ruta no implementa una evidencia Bayesiana global: la varianza empírica es reestimada con el mismo residuo y su incertidumbre no se integra; candidatos y offsets se maximizan; el rival de carga es una mezcla simplificada; y la ley gaussiana depende del modelo de tendencia/recuperación. Llamar `log_bayes_factor` al campo describe la forma local usada, no valida calibración posterior o tasa secuencial de falsas alarmas.
+
+## 5. Arbitraje causal de clases y eventos mixtos en el lector primario
+
+En cada nuevo prefijo, `NetworkObserver` actualiza sucesivamente catálogo eléctrico, operadores torque, y estimador heredado `FastSuccessorEstimator` para códigos no eléctricos. La disponibilidad detecta flancos de caída PMU y registra pares `(tiempo, sitio)` aún no adjudicados. Una alarma de torque cercana (±10 informes) a un flanco único se etiqueta como clase mixta (código 6) y recibe el sitio PMU; se conserva como una sola alarma publicada. Si tras 34 informes no llega propuesta de torque coincidente, se publica pérdida PMU pura (código 5). Propuestas de códigos 3/5/6 del legado no se vuelven a arbitrar. Para propuestas eléctricas 1/2, FaultLine usa únicamente el prefijo hasta el instante publicado; propuestas dentro del soporte de transición eléctrica ya registrada se resuelven sin publicar duplicado. Una detección semejante a restauración actualiza el modo y no publica onset. La deduplicación y el ledger preservan anuncios de forma uno-a-uno para evaluación.
+
+Esta composición no maximiza una función conjunta `p(h,m|y)`: cada subdetector usa una estadística, ventana, máscara, escala, calibración y latencia distintas, y los gates condicionan el acceso a etapas posteriores. No debe atribuirse al estimador de referencia ni presentarse como posterior normalizado sobre siete clases. Se evita así el doble anuncio por arbitraje/identidad, pero no se obtiene independencia estadística entre decisiones que reutilizan los mismos informes.
+
+## 6. Efectos matemáticos concretos y límites causales
+
+1. **Tendencia estimada con datos ruidosos.** Si `d=y_post−A y_pre`, entonces incluso con ruido temporal blanco `ε~N(0,σ²I)`, `Cov(d)=σ²(I+AAᵀ)` y los residuos entre canales/tiempos pueden correlacionarse si `A`/máscaras mezclan observaciones. Tratar después `d` como ruido unidad independiente infravalora varianza en direcciones de extrapolación. La ruta condicional integra el latente entrenado pero no toda esa covarianza inducida por tendencia. La ruta TorqueInnovation tampoco asigna covarianza a la proyección dura. Es un mecanismo plausible de umbral excesivo/variación de score, no evidencia aislada de que explique los extras observados.
+2. **Doble uso por ventanas solapadas.** Los onsets evaluados cada dos muestras usan ventanas de 36 o 48 informes y por tanto scores vecinos comparten casi todos los datos. El gate de máximo local no suma formalmente log-verosimilitudes repetidas, pero la interpretación de cada score/pico como evidencia independiente o de tasa secuencial sería inválida. El umbral de calibración de trayectoria sí absorbe empíricamente parte de la dependencia en ese dominio; no da garantía fuera de dominio.
+3. **Selección por máximo.** Maximizar sobre fuentes, offsets, códigos y luego aplicar umbral infla el nulo frente a una prueba de hipótesis única. El término `2 log N` aparece solo en un ajuste particular de dos cuadraturas al recierre, no corrige globalmente este efecto.
+4. **La agregación FaultLine no es evidencia marginal normalizada.** Sus `ll_i=−n_i MSE_i/2` omiten constantes de normalización y determinantes de covarianza. Además, al enmascarar fase de corriente abierta, el número de escalares puede cambiar entre plantillas de rama; sumar scores con distinta dimensión/espacio observado no equivale a una comparación de densidades del mismo dato. El promedio uniforme por sitio evita que el simple conteo de plantillas favorezca automáticamente una familia, pero no corrige esa incompatibilidad ni la incertidumbre de plantilla.
+5. **Alineación/causalidad.** La clasificación FaultLine accede a cuatro informes posteriores al onset, pero espera hasta que están en el prefijo publicado y recorta por `published`; es causal online con latencia explícita. Scores de train o revisiones retrospectivas no deben describirse como decisión inmediata.
+6. **Coste real.** Los bancos y SVD se precalculan fuera de la ventana temporizada. En operación, la evaluación eléctrica para `N_e` firmas y `d` escalares cuesta `O(N_e d)` por ventana (más actualización de estado/cache); cada familia FaultLine cuesta `O(N_f d)` en publicación eléctrica. Torque cuesta `O(N_g d + r d)` para productos de firmas y proyección de rango `r≤40`; estos son productos densos precalculados. La selección de máscara/cache y unwrap es lineal en informes/canales. Son costes algebraicos, no medición de latencia. Linear MHE de horizonte `T≤45`, estado `n≤30` y amplitud `k` tiene filtro/smoother denso del orden `O(T(n+k)^3)` y memoria `O(T(n+k)^2)` en su implementación general, sin integración no lineal DAE.
+
+## 7. Algoritmo online reproducible del lector response-bank
+
+1. Validar prefijo `T×8×5`, conservar identidad y último informe; reiniciar el estado si el prefijo no extiende el recibido anteriormente. Actualizar catálogos a transiciones con cada ventana nueva.
+2. Para cada nuevo fin de ventana, enmascarar PMU no observadas **antes** de restringir covarianzas, proyectar tendencias y aplanar. Primero ejecutar el pretest eléctrico; si pasa, calcular `E,c,n`, amplitud acotada y ganancia para todos los offsets/plantillas; comparar con modo activo para clear/reclose; aplicar `G`, fracción explicada, consistencia de terminal y gates de estado.
+3. Cuando se publica código 1/2, truncar estrictamente a `published`, extraer ventana 12+4, enmascarar coordenadas de fase no válidas, puntuar por plantilla y agregar uniformemente por sitio/familia con `logsumexp`; verificar restauración contra historial publicado.
+4. Para torque, exigir cuatro PMU estables en ventana; elegir operador precomputado por máscara/transición; rechazar ventana con transición sin resolver; aplicar escalas, unwrap, proyección de tendencia, subespacio nuisance y firmas; calcular LS de amplitud absoluta, varianza perfilada, veto de onset competidor; actualizar buffer de tres scores y gates de separación/umbral. Emitir pulso positivo y cerrar estado en el caso negativo.
+5. Registrar las caídas de disponibilidad. Si un evento de torque único está a ±10 informes, etiquetar mixto con el sitio PMU; de otro modo esperar 34 informes y adjudicar pérdida pura. Deduplicar por identidad causal y publicar una vez.
+6. Retener eventos y switches como estado interno. No reinterpretar un clear como nuevo onset ni un recierre como duplicado; toda decisión debe llevar tiempos de onset y publicación diferentes cuando los datos posteriores sean necesarios.
+
+Para reproducir una corrida se requieren los bancos nativos, escalas, máscaras, parámetros fijos, thresholds, fuente runtime autenticada y orden de actualización anteriores. `atlas_core.parity_project` es ejemplo correcto de máscara antes del Cholesky/blanqueo de covarianza; una máscara después de blanquear una covarianza densa no produce la distribución marginal observada correcta.
+
+## 8. Estimador conjunto propuesto: evidencia predictiva con recuperación finita
+
+Una mejora coherente, aún no ejecutada, conserva señales observables y sustituye puertas independientes por una sola comparación predictiva entre hipótesis. Sea `H` una hipótesis que especifica evento físico, asset, onset y clear; `M` disponibilidad/PMU sesgada; `A_k` historia aceptada antes de ventana `k`. En cada paso, tomar un prefijo de prevención `P` anterior al candidato para actualizar el posterior de estado libre `x_k` sin reutilizar los informes del bloque de evidencia. Propagar la dinámica del modo activo y obtener `x_k|A_k ~ N(μ_k,P_k)` (o aproximación local declarada). La predicción específica de hipótesis sobre un bloque nuevo en tiempos `1…L` es
+
+`y = μ_H + O_H ξ + G_H α + C_M β + ε`,
+
+con `ξ~N(0,P_k)` como incertidumbre de estado libre/recuperación, amplitud física `α` con prior propio (truncado si el signo lo exige), sesgo instrumental `β` con prior, y covarianza de ruido `R`. El modelo debe incluir explícitamente el operador de detrend `D` si se conserva: propagar medias y covarianzas como `Dμ`, `DΣDᵀ`; preferentemente evitar detrending ad hoc y modelar el estado lento. Para cada tiempo/máscara, seleccionar observaciones crudas y construir `R_MM`, `O_M`, `G_M`, `C_M` **antes** de Cholesky/blanqueo. Si hay coordenadas ausentes, integrar solo la marginal observada.
+
+Para latentes gaussianos no truncados, marginalizar exactamente: `μ̃=Dμ_H`, `Σ_H=R_M+D O_H P_k O_Hᵀ Dᵀ + D G_H Λ_H G_Hᵀ Dᵀ + D C_M Ω_M C_Mᵀ Dᵀ`, y
+
+`log p(y_M|H,A_k)=−½[(y_M−μ̃)ᵀΣ_H⁻¹(y_M−μ̃)+log|Σ_H|+n_M log(2π)]`.
+
+Para signo positivo con amplitud truncada, integrar la normal truncada (analíticamente para escalar con covarianza gaussiana, o cuadratura 1D); no sustituir por amplitud LS ni una cola half-normal incompatible con límite físico. Las clases se comparan mediante `log π(H,M)+log p(y_M|H,M,A_k)` y normalización `logsumexp` sobre todas las hipótesis mutuamente excluyentes, con un modelo quieto/no-evento. Marginalizar activos/asset si ese es el objetivo; si el producto requiere identidad MAP, reportar también la incertidumbre. La prevención y la evidencia deben particionar la secuencia; para una llegada online, mantener posterior filtrado sin consumir dos veces un mismo informe. Ventanas solapadas se usan para proponer candidatos, pero el estado/probabilidades se actualizan con likelihood incremental de datos nuevos.
+
+### Alternativas que deben competir explícitamente
+
+- Ningún evento nuevo / continuación de recuperación bajo la historia aceptada.
+- Un nuevo torque positivo/negativo en cada generador, y evento de carga positiva/negativa.
+- Falta, apertura, cambio de carga, clear/reclose del activo abierto, con sus cambios de rama/máscara de fase.
+- Pérdida PMU `j` como hipótesis de mecanismo de observación (retira filas tras el onset, con prior de disponibilidad); sesgo PMU `j` como `C_M β` (coordenadas afectadas pero PMU aún disponible).
+- Hipótesis mixtas físicas + pérdida/bias PMU dentro de una ventana, siempre que el diseño de clases permita esa combinación; no forzar una adjudicación serial por coincidencia temporal.
+
+El onset se puede enumerar sobre el pequeño conjunto generado por el detector rápido, pero luego la evidencia se agrega con prior de tiempo o se normaliza sobre offsets; seleccionar máximo sin corrección no es marginal. Competencia input-end exige que “continuación de input activo”, “retiro de input”, “clear eléctrico” y “nuevo input” sean hipótesis distintas, no que todo pulso negativo se omita. La terminación de torque debe mantener el torque anterior en dinámica, parametrizar su fin y comparar el likelihood del bloque con continuado/terminado/nuevo. Así los segundos torques permanecen candidatas si su evidencia incremental excede la recuperación condicional.
+
+### Optimalidad, calibración y trabajo faltante
+
+Condicional a modelos lineales gaussianos, covarianzas SPD, hipótesis fijas y priors propios, la media MAP/LS es única y la integral anterior es la evidencia normalizada exacta. Para no linealidad, estado DAE, amplitud truncada multivariada o parámetros aprendidos, se necesita inferencia/linearización e integración aproximadas cuya precisión debe comprobarse. No está ejecutado: filtro causal que conserve posterior entre ventanas; integración joint de electricidad/mecánica/estado e incertidumbre de topología; priors de mecanismo y amplitud aprendidos/fijados sin leakage; actualización incremental sin solapar datos; modelado de medición faltante y sesgo como hipótesis; posterior de clear y duración de torque; normalización de onset/asset/código; prueba en cohorte congelada, latencia y calibración por bloques. Ninguna de estas piezas obtiene resultados por el mero hecho de estar derivada aquí.
+
+## 9. Cambio matemático mínimo que probaría reducir extras sin perder segundos torques
+
+La modificación mínima es reemplazar la proyección dura `P_U` de TorqueInnovation por una covarianza predictiva **finita y condicionada a la historia anterior al onset**, preservando todas las coordenadas de torque: `Σ_0=R+O P_arr Oᵀ`, con `P_arr` estimada únicamente de informes previos a la preventana; puntuar `h` mediante evidencia predictiva (o GLS con `Σ_0⁻¹`) y comparar contra la continuación de torque activo. Estimar amplitud incremental de segundo pulso condicionada en el pulso aceptado, sin borrar el torque anterior ni descartar la transición solo por estar en el soporte. Esto puede recuperar firmas que la proyección de nuisance elimina y filtrar extras que ya explicaba recuperación mediante el costo de complejidad `log|Σ_1|/|Σ_0|`.
+
+El cambio no garantiza mejora: si `P_arr` está inflado, puede mantener extras; si queda pequeño, puede perder pulsos. Para no eliminar segundos torques, imponer un prior de amplitud incremental con masa positiva y reportar separado el posterior de amplitud/onset, en vez de subir globalmente el umbral o hacer una proyección más agresiva. Es una propuesta falsable: comparar en desarrollo bloqueado la tasa de extra y sensibilidad a segundos torques, luego congelar antes de evaluar; no modificar lector, pesos, simulación ni resultado de este manuscrito en esta nota.
+
+## Fuentes de código examinadas
+
+- `sections/atlas_method.tex`: definición MHE y evidencia de referencia, y aviso de que la aproximación response-bank es la implementada.
+- `models/physics/electrical.py`, `fault_line.py`, `torque_innovation.py`: rutas físicas ejecutadas y reglas de perfilado/gating.
+- `models/conditional_torque.py`: ruta alternativa de recuperación condicional.
+- `models/linear_mhe.py`: solver gaussiano lineal, horizonte máximo 45, sin dinámica no lineal ni lector de siete clases.
+- `models/atlas_core.py`: proyección de paridad, marginalización de llegada y evidencia gaussiana escalar.
+- `reproducibility/physics_sources.json`: correspondencia hash/ruta de los módulos de runtime autenticados.
+- `docs/conditional_torque.md`: evaluación separada de la ruta condicional; sus números no son del lector response-bank primario.

@@ -362,11 +362,11 @@ def _native_source(raw, onset, code):
     if _NATIVE_OBSERVER is None: _NATIVE_OBSERVER=ElectricalObserver()
     observer=_NATIVE_OBSERVER
     left=max(0,int(onset)-PRE); right=int(onset)+POST
-    if right>len(raw) or left!=int(onset)-PRE: return ""
+    if right>len(raw) or left!=int(onset)-PRE: return "",float("-inf")
     w=np.asarray(raw[left:right],np.float64)
     mask=np.repeat(np.all(w[:,:,4]>.5,axis=0)[:,None],4,axis=1); mask[-1,3]=False
     ids=np.flatnonzero((observer.codes==int(code)) & (mask[:,0].sum()>=3))
-    if not len(ids): return ""
+    if not len(ids): return "",float("-inf")
     y=coordinates(w); obs=(PROJECT@y[:,mask]).ravel()
     sig,_=observer._catalog(mask); sig=sig[ids]
     norm=np.einsum("ij,ij->i",sig,sig); dot=sig@obs

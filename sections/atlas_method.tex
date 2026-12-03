@@ -19,15 +19,18 @@ on the measurement clock, not measured computation times.}
 
 \subsection{Electrical and Machine Equations}
 Let $J$ connect the ten internal generator sources to the buses,
-$Y_q$ be the bus-admittance matrix including generator admittances,
-and $B_q$ map bus voltages to oriented branch currents. Kirchhoff's law
-gives
-\begin{equation}
- v=Y_q^{-1}J u(\delta),\qquad i=B_qv .
+$Y_q^{\rm g}$ include network and generator admittances, and $B_q$
+map bus voltages to oriented branch currents. Kirchhoff's law gives
+\begin{align}
+ Y_q^{\rm g}v&=J u(\delta)-i_L(v,s_L),\qquad i=B_qv,\nonumber\\
+ i_{L,b}^{\rm PQ}&=\overline{s_{L,b}/v_b} .
  \label{eq:seven-network}
-\end{equation}
-A fault adds a complex shunt $y_f e_be_b^\top$. At fixed internal
-sources, Sherman--Morrison gives
+\end{align}
+The second line describes the native constant-power load. For the
+classical fixed-admittance model, $i_L=Y_Lv$; defining
+$Y_q=Y_q^{\rm g}+Y_L$ gives $v=Y_q^{-1}Ju(\delta)$.
+A fault adds a complex shunt $y_f e_be_b^\top$. With fixed load
+admittance and internal sources, Sherman--Morrison gives
 \begin{equation}
  \Delta v_{\mathcal P}=-S_vZe_b\frac{y_f v_b}{1+y_fZ_{bb}},
  \quad Z=Y_q^{-1} .
@@ -113,7 +116,8 @@ iteration. The full ANDES machine and controller dynamics are supplied
 by the native response bank.
 
 \subsection{Separating Electrical Consistency From Source Motion}
-At a fixed mode let $z=C_qY_q^{-1}JI_s=A_qI_s$ contain the
+For calibrated absolute phasors in the classical fixed-admittance mode, let
+$z=C_qY_q^{-1}JI_s=A_qI_s$ contain the
 available complex voltage and current phasors. With observation
 selector $M_k$ and noise whitening $W_k$, set
 $\widetilde A_k=W_kM_kA_q$ and
@@ -230,22 +234,30 @@ Electrical jump, parity and dynamics share the same reports, so joint
 evidence must account for their cross-covariance.
 
 \subsection{Evaluated Online Approximation}
-The measured implementation uses native response catalogues and
-recursive history checks to approximate these comparisons. A short
-electrical window ranks a shunt, opening or load change. Branch-current
-loss and an independent live terminal support an opening. A supported
-reclosure updates the branch mode without announcing a new onset.
-A torque window compares signed generator responses after removing
-trend and a fitted free-motion basis. Availability identifies the lost
-PMU; a coincident physical proposal supplies the generator coordinate.
-The instrument-bias route tests inconsistent magnitudes at an otherwise
-reporting PMU. Every announcement is retained for one-to-one scoring.
+The evaluated observer combines native electrical and
+torque response banks with a parallel trajectory-level physical and
+instrument-integrity proposal channel. It adjudicates candidates against
+the accepted transition history before publication. A short electrical
+window ranks a shunt, opening or load change. Branch-current loss and an
+independent live terminal support an opening; a supported reclosure updates
+the branch mode without announcing a new onset. A torque window compares
+signed generator responses after removing trend and a fitted free-motion
+basis. The normalized profile gain is screened against shifted-onset
+templates when it exceeds 45; a shifted gain greater than 1.03 times the
+candidate gain vetoes that candidate. The trajectory-level channel also
+proposes physical and instrument-integrity calls for chronological
+adjudication. Availability identifies the lost PMU; a coincident physical
+proposal supplies the generator coordinate. Every announcement is retained
+for one-to-one scoring.
 
 The parameter register specifies the calibrated gates and their
 available selection provenance. The implemented projection corresponds
 to the large-variance limit in \eqref{eq:atlas-information-loss}; the
-conditional-covariance ablation tests a finite empirical prior.
-All reported seven-class metrics belong to this response-bank observer.
+conditional-covariance ablation tests a finite empirical prior. All
+reported seven-class metrics belong to this composed observer,
+including its parallel proposal and adjudication path.
 The full nonlinear moving-horizon problem supplies the reference
 formulation and remains to be integrated and evaluated as a combined
 streaming solver.
+
+\input{sections/executed_observer}

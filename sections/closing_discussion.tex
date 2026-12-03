@@ -37,9 +37,11 @@ separate assessment after plant transfer.
 The finite prior in \eqref{eq:atlas-marginal} offers a specific way to
 retain directions lost in hard projection. The conditional ablation
 shows the associated tradeoff: fewer alarms accompanied lower torque
-sensitivity. Its implication is structural. The state prior should
-follow the accepted physical history, topology and input removal,
-because generic motion modes can absorb genuine inputs. If an unknown
+sensitivity. Both the state mean and its uncertainty must follow the
+accepted physical history, topology and input removal. A covariance
+for typical free motion does not supply the trajectory-specific state
+reached after a fault. That state must be estimated from the received
+phasors, while generic motion modes can absorb genuine inputs. If an unknown
 input and model discrepancy enter the same equation additively,
 observations identify their sum unless further restrictions separate them.
 
@@ -68,11 +70,13 @@ not a validated substitute for every generation event. RAW0001 has
 already informed calibration and retrospective work, so a further
 replay cannot be called an untouched final test.
 
-The synthetic experiment uses verified wiring. The original reference
-has uncertain wiring at PMU~5 and current phase at PMU~39; the latter
-phase is excluded. Applying the method to that record requires terminal
-calibration or an explicit uncertainty model, since the observation
-map determines the physical meaning of each phasor.
+The synthetic experiment fixes a known observation operator. Its
+current assignments are calibration hypotheses, with remote terminals
+for two voltage streams; they do not verify the wiring of eight
+colocated devices. The physical source fit excludes the bus~39 current
+phase. Applying the observer to the producer record requires terminal
+and baseline-phasor calibration, since these determine the physical
+meaning of each channel.
 
 Catalogue growth, candidate-window cost and queueing govern scale.
 The present evaluation covers one network. The linear reference
