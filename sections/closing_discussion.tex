@@ -1,12 +1,15 @@
-\section{Scope, Identifiability and Remaining Validation}
+\section{Discussion}
 \label{sec:discussion}
 
-The supported positive result is conditional: native electrical
-responses distinguish and locate nearly all faults and openings on
-the nominal ANDES panel, while the full seven-class reader remains
-limited by torque attribution and repeated alarms. No tested reader
-achieves the joint 0.96 accuracy targets and seven-alarm budget. The
-method is not established as a robust operational solution.
+The results separate two estimation tasks that are often combined in
+a single event score. Electrical changes are strongly localized by
+their terminal response: the observer identifies 236/240 faults and
+openings on the nominal ANDES panel. A second torque pulse requires
+distinguishing forced motion from the recovery already in progress.
+The projection analysis explains why this distinction is harder even
+when the candidate source is represented in the network model.
+Together, these findings support joint treatment of event history,
+state uncertainty and instrument availability.
 
 \subsection{Source Information and Model Uncertainty}
 For two fixed Gaussian hypotheses with shared observed covariance,
@@ -26,21 +29,21 @@ their finite-horizon dynamics.
 
 Earlier profiled distances had rank correlation $-0.38$ with pair
 errors, and a calibrated source set retained nine of ten generators.
-Those diagnostics do not establish useful predictive localization
-or precise uncertainty after plant transfer. An atlas must be checked
-against all recorded confusions and control pairs, with block-level
-uncertainty, before it is used to prune candidates.
+These are exploratory diagnostics of source resolution. Using an atlas
+to prune candidates requires checking it against all recorded
+confusions and control pairs, with block-level uncertainty and a
+separate assessment after plant transfer.
 
-The finite prior in \eqref{eq:atlas-marginal} is one way to retain
-directions lost in hard projection. Its failed conditional ablation
-shows that a more elaborate covariance does not automatically improve
-diagnosis. A prior should depend on the accepted physical history,
-topology and input removal; generic motion modes can absorb genuine
-inputs. If an unknown input and model discrepancy enter the same
-equation additively, observations identify their sum unless further
-restrictions separate them.
+The finite prior in \eqref{eq:atlas-marginal} offers a specific way to
+retain directions lost in hard projection. The conditional ablation
+shows the associated tradeoff: fewer alarms accompanied lower torque
+sensitivity. Its implication is structural. The state prior should
+follow the accepted physical history, topology and input removal,
+because generic motion modes can absorb genuine inputs. If an unknown
+input and model discrepancy enter the same equation additively,
+observations identify their sum unless further restrictions separate them.
 
-\subsection{Tests Not Established by the Current Evidence}
+\subsection{Operating Conditions and Validation Scope}
 The primary result varies demand, not inertia, exciter/governor
 parameters or load law. Controlled parameter-mismatch sweeps, ZIP
 loads, a full seven-class 0.1\%/1\% TVE study and representative PMU
@@ -65,14 +68,14 @@ not a validated substitute for every generation event. RAW0001 has
 already informed calibration and retrospective work, so a further
 replay cannot be called an untouched final test.
 
-The verified wiring of the synthetic experiment is distinguished from
-uncertain original-reference wiring at PMU~5 and phase at PMU~39.
-The latter phase is excluded. In deployment these conventions require
-calibration or an explicit uncertainty model. Neither algebraic
-parity nor more training repairs an incorrect terminal map.
+The synthetic experiment uses verified wiring. The original reference
+has uncertain wiring at PMU~5 and current phase at PMU~39; the latter
+phase is excluded. Applying the method to that record requires terminal
+calibration or an explicit uncertainty model, since the observation
+map determines the physical meaning of each phasor.
 
 Catalogue growth, candidate-window cost and queueing govern scale.
-One-system tests do not establish transfer to larger networks. The
-linear reference smoother exploits sparse temporal structure, but
-its algebraic verification does not establish the runtime of a
-full nonlinear seven-class moving-horizon solver.
+The present evaluation covers one network. The linear reference
+smoother exploits sparse temporal structure; larger catalogues and
+the full nonlinear seven-class solver require their own elapsed-time
+and memory measurements.

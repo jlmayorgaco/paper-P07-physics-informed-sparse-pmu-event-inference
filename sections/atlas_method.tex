@@ -1,13 +1,12 @@
 \section{Recovery-Aware Joint Event Estimation}
 \label{sec:seven-method}
 
-The principal implementation is the native-response network observer,
-denoted MET\_BAYES\_GRAFO in the released software. It estimates a
-physical intervention and an instrument condition from the same PMU
-prefix. Earlier signature, history-refit and recursive readers are
-historical comparison readers, documented in the supplementary validation.
-We first define the physical inverse problem, then distinguish its
-exact identities from the approximations used online.
+The network observer estimates a physical intervention and an
+instrument condition from the same PMU prefix. Its graph model maps
+each candidate asset to measured terminals, and its dynamic model
+propagates the accepted history through application and clearance.
+We first derive the inverse problem and its reference estimator, then
+specify the response-bank approximation evaluated online.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/method_overview.pdf}
@@ -37,10 +36,9 @@ sources, Sherman--Morrison gives
 An opening removes the complete branch stamp, including its tap.
 The selected implementation uses native ANDES responses for the
 complex fault impedance $z_f=0.01+\mathrm{i}0.10$~p.u., with $y_f=z_f^{-1}$.
-It does not use
-the real-conductance fault catalogue in the reduced-model transfer
-control. Neither sources nor rotor states are assumed known exactly
-at a switch; they retain the uncertainty inferred from earlier reports.
+The reduced-model transfer control uses a separate real-conductance
+catalogue. At a switch, internal sources and rotor states retain the
+uncertainty inferred from earlier reports.
 
 For the classical fixed-emf representation, write
 $\mathsf M=2\operatorname{diag}(H_i)$ and
@@ -55,8 +53,8 @@ Here $\omega_s=2\pi60$~rad/s and powers use the 100-MVA system
 base after machine-base conversion, including the corresponding
 inertia and damping coefficients. The reduced governor intentionally
 uses $(\mathsf K_R)_{ii}=P_i^0/R_d$; its gain scales with dispatch.
-The ANDES response bank uses its native machine and control equations,
-rather than claiming that this reduced governor is exact for that plant.
+The ANDES response bank instead follows its native machine and
+control equations.
 
 \subsection{An Exact Secant for the Classical Network}
 Let $\mathcal E_i$ be fixed internal voltage magnitudes and let
@@ -108,12 +106,13 @@ Between switches their exact classical-model increment obeys
  \mathsf B=\begin{bmatrix}0\\\mathsf M^{-1}\\0\end{bmatrix}.
  \label{eq:atlas-increment}
 \end{align}
-This identity avoids a Taylor truncation in the electrical power term.
-It still depends on both trajectories. Evaluating an unknown trajectory
-requires iteration; the identity supplies neither a global optimizer
-nor an exact reduced representation of the full ANDES dynamics.
+The identity expresses the electrical power increment without Taylor
+truncation within the classical fixed-emf model. Because the secant
+depends on both trajectories, evaluating an unknown trajectory requires
+iteration. The full ANDES machine and controller dynamics are supplied
+by the native response bank.
 
-\subsection{What Can Be Eliminated Without a Rotor Model?}
+\subsection{Separating Electrical Consistency From Source Motion}
 At a fixed mode let $z=C_qY_q^{-1}JI_s=A_qI_s$ contain the
 available complex voltage and current phasors. With observation
 selector $M_k$ and noise whitening $W_k$, set
@@ -136,14 +135,15 @@ The right factor is invertible and does not change its column space.
 
 Consequently $\Pi_kW_kM_kz$ removes changes produced solely by
 the internal sources, including recovery, under that network model.
-It also removes their mechanical-input component. Parity is therefore
-an electrical-consistency view, not a torque detector. The lemma
-does not make individual source columns invariant and does not
-establish that two generators are dynamically indistinguishable.
-It assumes the correct network, load law and terminal calibration.
-The unverified current phase at PMU~39 is omitted; a magnitude is not
-replaced with an invented complex phasor. For polar observations the
-corresponding real measurement map and covariance are used.
+The mechanical-input response lies in that same source space.
+Electrical changes can therefore be tested in parity coordinates,
+while torque attribution uses the retained source coordinates and
+their dynamics. The lemma preserves the aggregate source space;
+individual columns and finite-horizon source distinguishability still
+depend on the model. It assumes the specified network, load law and
+terminal calibration. The observation map excludes the unverified
+current phase at PMU~39. Polar observations use the corresponding
+real measurement map and covariance.
 
 \subsection{Joint Estimation on a Received Window}
 Let $h$ specify family, asset, application and removal times, and
@@ -169,16 +169,16 @@ coordinates have no residual rows. Clearance restores the electrical
 mode while retaining the state. A new input competes with continued
 recovery and removal of an already active input.
 
-Equation~\eqref{eq:atlas-mhe} is a finite-horizon MAP reference problem,
-not a claim that every tested reader solves its nonlinear DAE program.
-For linear Gaussian dynamics it is a Kalman smoothing problem
+Equation~\eqref{eq:atlas-mhe} defines the finite-horizon MAP reference
+problem. For linear Gaussian dynamics it is a Kalman smoothing problem
 \cite{rao2003constrained}. Its normal equations have a unique solution
 under positive-definite priors and noise covariances. The released
 linear reference solver handles changing masks and an uncertain
 constant input amplitude. Numerical checks compare its trajectory,
 covariances and normalized evidence with an independently assembled
-batch Gaussian model. These checks verify the estimator algebra;
-they are not additional seven-class test events.
+batch Gaussian model. These are algebraic verification checks,
+separate from the streaming event evaluation in
+Section~\ref{sec:seven-comparison}.
 
 Source probabilities require marginal evidence, rather than comparing
 minimum residuals of models with different dimensions. In local
@@ -189,9 +189,9 @@ $\mathcal U=(x_a,w_{a:k-1},\eta,\beta)$. Then
  \pi(h,m)\int\exp[-\mathcal J_{h,m}(\mathcal U)]\,d\mathcal U .
  \label{eq:atlas-joint-posterior}
 \end{equation}
-This expression defines the reference posterior. Profile scores and
-empirically gated outputs used by the measured approximation are
-identified separately; they are not exact evaluations of this integral.
+This expression defines the reference posterior. The measured
+implementation approximates source comparison with response scores
+and calibrated gates, as specified below.
 
 For a local response model $r=O\Delta x_a+G_h\alpha+\epsilon$,
 $\Delta x_a\sim\mathcal N(0,P_a)$ and
@@ -204,9 +204,12 @@ $\alpha\sim\mathcal N(0,\Lambda_h)$, integrating both variables gives
  \label{eq:atlas-marginal}
 \end{align}
 Positive or bounded amplitudes require integration over their stated
-support instead. MAP source selection minimizes zero--one conditional
-error for the supplied posterior. Neither this property nor the
-nonlinear MAP reference establishes globally optimal stopping.
+support instead. Under unit loss for an incorrect joint label,
+choosing the largest marginal posterior minimizes conditional
+classification error. This decision property is distinct from the
+conditional state MAP solution and from choosing when to stop:
+the 1.5-s delivery rule is evaluated separately. Global optimization
+of the nonlinear reference problem is not assumed.
 The relation between parity, state priors and likelihood-ratio tests
 is established prior work \cite{tornqvist2008parity}.
 
@@ -222,12 +225,11 @@ input signature $s_h$ is
 Thus a hard projection is the limit of an uninformative recovery prior.
 It can suppress a genuine input that resembles free motion. A finite
 prior can retain that direction, but an overconfident prior can instead
-increase false alarms. The prior must be calibrated, not chosen to
-recover a particular test event. The three views---electrical jump,
-parity and dynamics---use the same reports and cannot be multiplied
-as independent scores without a joint covariance model.
+increase false alarms. The prior is calibrated on development data.
+Electrical jump, parity and dynamics share the same reports, so joint
+evidence must account for their cross-covariance.
 
-\subsection{Evaluated Online Approximation and Its Scope}
+\subsection{Evaluated Online Approximation}
 The measured implementation uses native response catalogues and
 recursive history checks to approximate these comparisons. A short
 electrical window ranks a shunt, opening or load change. Branch-current
@@ -239,12 +241,11 @@ PMU; a coincident physical proposal supplies the generator coordinate.
 The instrument-bias route tests inconsistent magnitudes at an otherwise
 reporting PMU. Every announcement is retained for one-to-one scoring.
 
-This approximation contains calibrated gates. The parameter register
-lists their values and the provenance that can be recovered; it does
-not replace a sensitivity experiment. Its projection corresponds to
-the large-variance limit in \eqref{eq:atlas-information-loss}. A
-separately tested conditional-covariance variant uses a finite empirical
-prior. It is an ablation, not a second recommended method.
-The full nonlinear moving-horizon reference and the new algebraic
-identities have not been evaluated as a combined streaming reader.
-Their numerical verification must not be read as a performance claim.
+The parameter register specifies the calibrated gates and their
+available selection provenance. The implemented projection corresponds
+to the large-variance limit in \eqref{eq:atlas-information-loss}; the
+conditional-covariance ablation tests a finite empirical prior.
+All reported seven-class metrics belong to this response-bank observer.
+The full nonlinear moving-horizon problem supplies the reference
+formulation and remains to be integrated and evaluated as a combined
+streaming solver.

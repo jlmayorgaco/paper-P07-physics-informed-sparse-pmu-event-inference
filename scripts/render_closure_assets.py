@@ -119,7 +119,7 @@ def main():
 
     rows = list(csv.DictReader((ROOT / "tables/review_parameters.csv").open(encoding="utf-8-sig")))
     selected = [r for r in rows if r["parameter"] in {"Electrical window", "Electrical channel scales", "Electrical event energy floor", "Electrical amplitude box", "Electrical score gate", "Fault-line window", "Fault-line scales", "Torque innovation window", "Torque subspace ranks", "Torque amplitude box", "Torque event selection", "Delayed standalone PMU-loss report"}]
-    lines = [r"\begin{table*}[t]\centering\small", r"\caption{Principal settings of the evaluated native-response observer. The complete versioned register lists all 40 recovered settings, code locations and available selection provenance. These values specify the tested approximation; a threshold-sensitivity experiment has not been completed.}", r"\label{tab:principal-parameters}", r"\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}\toprule", r"Setting & Executed value\\\midrule"]
+    lines = [r"\begin{table*}[t]\centering\small", r"\caption{Principal settings of the evaluated native-response observer. The complete versioned register gives all 40 recovered settings, their code locations and available selection provenance.}", r"\label{tab:principal-parameters}", r"\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}\toprule", r"Setting & Executed value\\\midrule"]
     lines += [esc(r["parameter"])+" & "+esc(r["value"].replace("3.5646149188476555", "3.565"))+r"\\" for r in selected]
     lines += [r"\bottomrule\end{tabularx}\end{table*}"]
     (TABLES / "principal_parameters.tex").write_text("\n".join(lines)+"\n")

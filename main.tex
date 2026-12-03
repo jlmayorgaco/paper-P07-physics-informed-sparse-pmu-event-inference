@@ -36,27 +36,30 @@
 }
 
 \begin{abstract}
-A grid disturbance can coincide with loss of a phasor measurement
-unit or occur while the machines recover from an earlier event.
+Sparse phasor measurements must distinguish a new grid disturbance
+from recovery after an earlier event, even when an instrument fails.
 We formulate detection, classification and localization of seven
-physical and measurement event classes as a joint inverse problem
-using eight PMUs on the IEEE 39-bus system. Network equations separate
-electrical consistency from changes in internal sources. An exact
-classical-model secant describes finite-angle power increments, and
-a moving-horizon formulation retains the arrival state's uncertainty
-through event clearance. Its linear Gaussian solution is verified as
-a separate reference; streaming results use the existing response-bank observer.
-In a common 30-block nominal-ANDES test, the observer locates 236 of
-240 faults and line openings, but 413 of all 510 events, with macro-F1
-0.794 and 100 unmatched declarations at a 1.5-s delivery deadline.
-A ledger audit exposes frequent alarms during post-event recovery.
-Frozen-template analysis shows that the recovery projection retains
-only 1.55 percent of one difficult generator's detrended response
-energy. A separately tested finite-covariance variant reduces alarms
-but loses sensitivity. The results identify useful electrical
-structure and a specific recovery-estimation limitation; robust
-seven-class operation under measurement and plant mismatch remains
-unestablished.
+physical and measurement event classes as joint inference over event
+history, network state and instrument condition. Using eight PMUs on
+the IEEE 39-bus system, network equations separate electrical
+consistency from internal-source motion. An exact classical-model
+secant relates finite-angle power increments to the graph, and a
+moving-horizon formulation carries state uncertainty through event
+clearance. The reference estimator has an exact linear Gaussian
+solution; the evaluated online observer approximates the inference
+with native dynamic responses and calibrated history checks.
+On 510 events in 30 nominal-ANDES operating blocks, it delivers 413
+exact diagnoses within 1.5~s, compared with 98 and 97 for matched
+minimal-data ExtraTrees and spectral-CNN controls. The paired exact
+diagnosis gain over ExtraTrees is 61.8 percentage points, with a 95\%
+block-bootstrap interval of 57.6--65.7 points. The observer locates
+236 of 240 faults and openings; its overall macro-F1 is 0.794, with
+100 unmatched declarations and none on 165 wholly quiet streams.
+Recovery analysis links the remaining difficulty to source ambiguity
+and signal suppression: projection retains 1.55\% of one difficult
+generator's detrended response energy. These results establish the value of
+network-constrained attribution on the nominal plant and quantify the
+recovery information that a joint state-and-input estimator must retain.
 \end{abstract}
 
 \begin{keywords}

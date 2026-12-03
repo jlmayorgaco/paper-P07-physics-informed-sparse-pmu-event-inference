@@ -45,12 +45,11 @@ input has to improve the fit relative to continuation or removal of
 the first input. A multiple-hypothesis filter can represent these
 alternatives. Our contribution lies in specifying the competing
 physical histories and testing which part of each generator's response
-remains distinguishable in the available phasors.
-We do not establish an inherent limitation of multiple-hypothesis
-filtering. A general filter could include the same histories. The
-comparisons test whether the specified recovery, switching and
-instrument models improve diagnosis within a fixed observation and
-delivery budget.
+remains distinguishable in the available phasors. This places the
+observer within multiple-hypothesis filtering, with a physical
+specification of the recovery, switching and instrument alternatives.
+The comparisons assess those model choices under a fixed observation
+and delivery budget.
 
 Chevalier \emph{et al.} infer the source of a forced oscillation under
 uncertain generator parameters \cite{chevalier2018forced}. Here a finite
@@ -74,6 +73,6 @@ and Gao detect and correct spoofed PMU data using state-estimation
 residuals \cite{chauhan2021spoofing}. Commercial-PMU experiments by
 Kim \emph{et al.} show that time manipulation can cause holdover or
 invalid data, and that stealthy phase manipulation has additional
-conditions \cite{kim2025spoofing}. Our available-but-biased magnitude
-class does not cover those timing mechanisms. It must not be presented
-as a general spoofing detector.
+conditions \cite{kim2025spoofing}. The corruption class evaluated here
+models an available instrument with biased magnitudes. Timing attacks
+require a separate observation and threat model.

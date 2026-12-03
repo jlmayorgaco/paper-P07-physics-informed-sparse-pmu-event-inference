@@ -39,25 +39,36 @@ must explain more of the measured motion than continuation or removal of
 the first input. Figure~\ref{fig:method-overview} shows how these tests
 produce a class and a location from successive reports.
 
-We study one recovery-aware network observer for the seven classes.
+We develop a recovery-aware network observer for all seven classes.
 Its central decision is whether a new physical input explains the
 received phasors better than the state reached by the accepted history,
-while accounting for an unavailable or biased instrument. The native
-ANDES-response implementation is the principal evaluated reader.
-Earlier readers are historical comparison readers, not alternative recommendations.
+while jointly identifying an unavailable or biased instrument. This
+formulation makes clearance a state transition: the input or topology
+can return to normal while the estimated machine motion continues.
+The principal evaluated implementation uses native ANDES responses,
+with model-based response banks and decision settings fitted on
+development data.
 
-The paper contributes a joint physical/instrument inverse formulation,
-exact classical-network identities that separate electrical consistency
-from machine motion, and an evaluation that counts every delivered
-alarm under a common deadline. The secant identity and finite-window
-estimation model explain both the useful physical structure and the
-information lost by the implemented recovery projection. They do not
-establish global optimality of the online approximation.
+The contributions are:
+\begin{enumerate}
+\item A joint physical and instrument formulation that represents the
+event family, affected asset, instrument condition and accepted history
+on the available PMU channels. A mixed event therefore has both a
+physical location and an instrument location.
+\item A derivation connecting Kirchhoff's law, an exact finite-angle
+secant for the classical network and finite-horizon Bayesian estimation.
+The derivation distinguishes electrical-consistency information from
+machine motion and gives an explicit solution in the linear Gaussian case.
+\item A common-clock evaluation on 510 events that measures all three
+diagnosis tasks, paired differences and every unmatched alarm. The
+observer locates 236/240 faults and openings, and the recovery analysis
+quantifies how the implemented projection suppresses torque information.
+\end{enumerate}
 
 Section~\ref{sec:narrative-problem} defines the seven-class task.
 Section~\ref{sec:seven-method} derives the estimator and identifies
 the measured approximation. Section~\ref{sec:seven-comparison}
 reports the common-cohort comparison and recovery exposure.
 Section~\ref{sec:discussion} states the measurement and transfer
-limits. Detailed earlier readers and cohorts are retained in the
-supplementary validation rather than mixed with the primary result.
+limits. Supplementary validation documents the earlier implementations
+and their separate cohorts.

@@ -1,22 +1,26 @@
 \section{Conclusion}
 \label{sec:conclusion}
-Sparse-PMU diagnosis benefits from separating the affected physical
-asset from the instrument condition and retaining the state reached
-at clearance. The network equations provide an electrical-consistency
-subspace, while the machine dynamics distinguish inputs that remain
-in the source-response subspace. A finite-horizon formulation makes
-the role of the arrival-state prior explicit. Its secant identity is
-exact for the stated classical model; its linear Gaussian estimator
-has an exact conditional solution.
+We formulated seven-class sparse-PMU diagnosis as joint inference
+over physical events, instrument condition and the state carried
+through clearance. Kirchhoff's law supplies an electrical-consistency
+subspace, and machine dynamics describe the source motion that remains
+within it. The finite-angle secant and finite-horizon formulation make
+the physical coupling and arrival-state uncertainty explicit, with an
+exact reference solution for linear Gaussian dynamics.
 
-The native-response implementation locates 236/240 faults and
-openings on the primary nominal-ANDES panel, but 413/510 events
-overall with 100 unmatched declarations. Recovery projection removes
-much of the torque-template energy, and a finite-covariance ablation
-trades fewer alarms for lower sensitivity. These results support the
-physical decomposition and identify a specific estimation problem;
-they do not establish robust seven-class performance under field
-measurement error or plant mismatch.
+On the nominal-ANDES panel, the response-bank observer delivers
+413/510 exact diagnoses at 1.5~s, including 236/240 faults and openings.
+Its exact-diagnosis gain over the fitted ExtraTrees control is 61.8
+percentage points. The 100 unmatched declarations and sensitivity of
+successive torque attribution delimit this operating point. Controlled
+plant-mismatch tests, measurement-error trials and stronger learned
+controls remain necessary for operational and broader superiority claims.
+
+The main design implication is that clearance must preserve both the
+estimated motion and its uncertainty. Removing all recovery can remove
+the very input being sought. The released equations, response banks and
+alarm ledgers provide a reproducible basis for estimating that motion
+and testing event attribution under a common delivery deadline.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{public repository}

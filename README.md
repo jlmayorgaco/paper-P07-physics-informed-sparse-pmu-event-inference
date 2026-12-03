@@ -6,7 +6,7 @@ The focused article uses one principal native-response observer and one common-c
 
 The [atlas core and moving-horizon reference](docs/atlas_core_verification.md) have 13 algebraic/numerical tests. They do **not** establish a new seven-class streaming result. Run `python -m pytest tests/test_atlas_core.py tests/test_linear_mhe.py -q`. The [recovery-exposure audit](docs/recovery_exposure.md) reconstructs unmatched declarations per hour from published ledgers without simulation or retraining.
 
-The [technical and statistical review](docs/IEEE_REVIEW_20261203.md) distinguishes the evaluated readers, comparison limits and remaining experiments. Figure 5 retains the verified 55 reduced-plant and 254 ANDES-transfer extra declarations. Recount published block metrics with `python scripts/audit_primary_statistics.py`; validate the figure with `python scripts/render_primary_confusion.py --check`. These commands audit existing evidence without simulation or training.
+The [technical and statistical review](docs/IEEE_REVIEW_20261203.md) distinguishes the evaluated readers, comparison limits and remaining experiments. Figure 5 in the main article shows the primary native-ANDES comparison. Supplementary validation retains the earlier reduced-plant and ANDES-transfer comparison, including its 55 and 254 extra declarations. Recount those historical block metrics with `python scripts/audit_primary_statistics.py`; validate their figure with `python scripts/render_primary_confusion.py --check`. These commands audit existing evidence without simulation or training. The [writing revision](docs/WRITING_REVISION_20261203.md) records how the article presents the supported contributions and results.
 
 ## Project guide
 
@@ -28,6 +28,18 @@ python cli/andes7.py prepare
 ```
 
 The fitted controls ship with the repository. To fit a separate copy, use `python cli/andes7.py train`. A prospective run uses `freeze` before the seed draw, then `generate`. Run `python cli/replay_bounded.py` to measure and score all three readers with bounded worker memory. With `--weights PATH`, specify the same fitted directory at every stage. Runtime files, simulated panels and timing checkpoints stay under the ignored `output/` directory. [Study guide](docs/andes7_study.md) · [Installation](docs/reproducibility_runtime.md) · [Scoring protocol](reproducibility/andes7_protocol.json)
+
+## Primary seven-class comparison
+
+The principal native-response observer and both learned controls received the same 555 streams in 30 nominal-ANDES operating blocks. The deadline is 1.5 s of elapsed delivery time. All accuracy counts use the same 510 events; every unmatched declaration is scored separately. Both learned controls use the small development set documented in the article.
+
+| Reader | Detected / 510 | Correct family / 510 | Exact / 510 | Macro-F1 | Extras |
+|---|---:|---:|---:|---:|---:|
+| MET_BAYES_GRAFO | 441 | 424 | 413 | 0.794 | 100 |
+| ExtraTrees | 98 | 98 | 98 | 0.135 | 11 |
+| Adapted CNN-F | 99 | 97 | 97 | 0.138 | 10 |
+
+The observer locates 236/240 faults and line openings. Its paired exact-diagnosis gain over the fitted ExtraTrees control is 61.8 percentage points (95% block-bootstrap interval 57.6–65.7). All three readers remain silent on the 165 wholly quiet streams. The observer's unmatched declarations and successive torque errors remain part of its reported operating point. [Scores and paired intervals](reproducibility/andes7/results.json) · [Clocked declarations](reproducibility/andes7/clocked-alarms.zip)
 
 ## Paired test of conditional recovery
 
