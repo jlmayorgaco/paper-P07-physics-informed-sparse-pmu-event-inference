@@ -83,16 +83,14 @@ resolved 120/120 faults and 119/120 openings. One line, 19--20, lacked a
 converged four-report catalogue response. Of 90 second torque pulses,
 the observer located 27/60 after a fault and 19/30 after an opening.
 
-To isolate the shaft input, we paired a cleared bus-32 fault or a 16--17
-opening with and without a subsequent 0.10-p.u. pulse at bus 32, 35,
-36 or 38. With no second input, rotor speed still differed from baseline
-by 0.00105 and 0.000625~p.u. RMS after the fault and opening, respectively.
-Removing the common phase left PMU-angle departures of 0.0465 and
-0.0245~rad. In the eight pairs the governor-subtracted input difference
-was zero before onset and averaged 0.100~p.u. during the pulse.
-The corresponding RMS angle differences were 0.0135--0.0165~rad at this
-operating point. The RAW0001 replay represents generation as a power
-injection and provides no measured shaft torque for external validation.
+Eight paired ANDES contrasts isolated a 0.10-p.u. shaft input after
+a bus-32 fault or a 16--17 opening, at generators 32, 35, 36 and 38.
+With no second input, rotor-speed RMS departures were 0.00105 and
+0.000625~p.u.; common-phase-removed PMU-angle departures were 0.0465
+and 0.0245~rad. Governor-subtracted input differences averaged
+0.100~p.u. during the pulse, producing angle contrasts of
+0.0135--0.0165~rad at this operating point. RAW0001 substitutes a power
+injection for generation and provides no measured shaft-torque truth.
 
 \subsection{Comparison With Readers Trained on ANDES}
 The two learned readers used the same 44 ANDES development trajectories:
@@ -138,3 +136,15 @@ streams. Their recorded outputs were retained. Subsequent workers exited
 after four streams, between timing intervals; both learned readers used
 this arrangement throughout. Counting all alarms on the four potentially
 interrupted streams as late gave 412/510 exact and 102 extras.
+
+A conditional-recovery ablation inferred a Gaussian motion state from
+24 past reports and compared the next 24 with native torque and signed
+load responses. Training used 22 parents; threshold selection used four
+physical calibration pulses. On a separately frozen 30-block panel,
+detection fell from 469/510 to 451/510, correct class from 452/510 to
+433/510, exact diagnosis from 434/510 to 414/510, and macro-F1 from 0.886
+to 0.879. Extras fell from 63 to 34. The paired exact-diagnosis difference
+was $-3.92$ percentage points (95\% interval $[-6.27,-1.37]$).
+Exact second torques fell from 46/90 to 41/90; seven mixed-event sites
+also became incorrect. Publication-report timing recovered one exact
+diagnosis. Conditioning rejected genuine inputs as well as recovery alarms.

@@ -1,5 +1,18 @@
 # Conditional recovery and torque evidence
 
+The prospective test reduced unmatched declarations from 63 to 34, while exact diagnoses fell from 434/510 to 414/510. The conditional reader did not meet the requested accuracy or alarm budget. [Scores and paired intervals](../reproducibility/torque_recovery/results.json)
+
+| Frozen reader | Detection | Macro-F1 | Correct family | Joint exact | Extras |
+|---|---:|---:|---:|---:|---:|
+| Current | 91.96% | 0.8858 | 88.63% | 85.10% | 63 |
+| Conditional recovery | 88.43% | 0.8792 | 84.90% | 81.18% | 34 |
+
+Of 90 second torque pulses, the current reader located 46 and the conditional reader 41. Their fault/opening breakdown was 26/60 and 20/30 for the current reader, compared with 24/60 and 17/30 for the conditional reader. Exact isolated-torque diagnoses fell from 19/30 to 11/30, and mixed-event exact diagnoses from 25/30 to 18/30. The other five classes had identical exact counts. All wholly quiet streams were silent for both readers.
+
+The reduction was concentrated in unmatched torque declarations, from 45 to 17. Of these, 18 and three, respectively, arrived after the final event ended. The paired 95% block interval for the change in total extras was −41 to −17. Exact diagnosis fell by 3.92 percentage points, with interval −6.27 to −1.37. The macro-F1 difference was −0.0067, with interval −0.0163 to 0.0031.
+
+A posthoc recount using the model's publication-report timestamp instead of measured elapsed publication recovered one conditional diagnosis, giving 415/510. The current reader stayed at 434/510. Most of the deficit therefore persisted when computation delay was removed from that recount. This analysis uses the recorded predictions and does not retrain or change either reader. [Diagnostic results](../reproducibility/torque_recovery/posthoc.json)
+
 The candidate replaces the torque reader inside MET_BAYES_GRAFO. It observes the same PMU voltages, branch currents and availability flags as the current reader. An observation window has 24 reports before a candidate onset and 24 after it. Both the onset and the source are inferred from the received data.
 
 ## Recovery conditioned on the past

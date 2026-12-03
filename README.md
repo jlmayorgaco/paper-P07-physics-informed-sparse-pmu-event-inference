@@ -23,7 +23,20 @@ python cli/andes7.py prepare
 
 The fitted controls ship with the repository. To fit a separate copy, use `python cli/andes7.py train`. A prospective run uses `freeze` before the seed draw, then `generate`. Run `python cli/replay_bounded.py` to measure and score all three readers with bounded worker memory. With `--weights PATH`, specify the same fitted directory at every stage. Runtime files, simulated panels and timing checkpoints stay under the ignored `output/` directory. [Study guide](docs/andes7_study.md) · [Installation](docs/reproducibility_runtime.md) · [Scoring protocol](reproducibility/andes7_protocol.json)
 
-## Prospective seven-class comparison
+## Paired test of conditional recovery
+
+The current and conditional-recovery versions were frozen before a new 30-block draw. Both received the same 555 streams, with 510 events, at 30 Hz and a 1.5 s onset-to-delivery deadline. The comparison missed the four 0.96 targets and the seven-extra budget.
+
+| Reader | Detected / 510 | Correct family / 510 | Exact / 510 | Macro-F1 | Extras |
+|---|---:|---:|---:|---:|---:|
+| MET_BAYES_GRAFO_ACTUAL | 469 | 452 | 434 | 0.886 | 63 |
+| MET_BAYES_GRAFO_RECUPERACION | 451 | 433 | 414 | 0.879 | 34 |
+
+Exact second torque pulses fell from 46/90 to 41/90. Unmatched torque declarations fell from 45 to 17, including a reduction from 18 to three after the final event ended. The conditional model traded sensitivity and source accuracy for fewer alarms. The calibration had four physical torque pulses. [Method and analysis](docs/conditional_torque.md) · [Scores and paired intervals](reproducibility/torque_recovery/results.json) · [Clocked declarations](reproducibility/torque_recovery/clocked-alarms.zip) · [Dataset and PDF](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/torque-recovery-v1)
+
+Recount with `python reproducibility/verify_results.py --archive reproducibility/torque_recovery/clocked-alarms.zip --results reproducibility/torque_recovery/results.json`. Simulation restarts preserved the same draw and completed block checksums. Both timed passes ran after the concurrent census finished, as requested.
+
+## Earlier prospective seven-class comparison
 
 The frozen readers received 555 streams at 30 Hz across 30 independent operating blocks, with 510 scheduled events and 165 wholly quiet streams. The deadline was 1.5 s from physical onset to measured publication. Exact diagnosis requires the correct class and every affected site. All three readers fell short of the four 0.96 targets and the limit of seven extra declarations.
 

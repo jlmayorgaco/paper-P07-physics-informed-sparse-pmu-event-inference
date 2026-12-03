@@ -1,0 +1,420 @@
+{
+  "analysis": "posthoc clock counterfactual; no primary score/prediction mutation, no threshold or model retuning",
+  "data_seal_sha256": "b44e09ed49722cb2e4acd8b790b4a206d7a5e7d613d508be79033d7620c0806a",
+  "deadline_s": 1.5,
+  "primary_result_sha256": "b8671270ccb77cfa43c3b889566fcd6c757e18d877d66307f57d4fb1e292ede9",
+  "rate_hz": 30.0,
+  "readers": {
+    "candidate": {
+      "posthoc_pmu_clock": {
+        "by_class": {
+          "1": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 120
+          },
+          "2": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 113
+          },
+          "3": {
+            "detected": 68,
+            "events": 120,
+            "family": 56,
+            "joint": 53
+          },
+          "4": {
+            "detected": 55,
+            "events": 60,
+            "family": 54,
+            "joint": 52
+          },
+          "5": {
+            "detected": 30,
+            "events": 30,
+            "family": 30,
+            "joint": 30
+          },
+          "6": {
+            "detected": 30,
+            "events": 30,
+            "family": 25,
+            "joint": 18
+          },
+          "7": {
+            "detected": 29,
+            "events": 30,
+            "family": 29,
+            "joint": 29
+          }
+        },
+        "counts": {
+          "detected": 452,
+          "events": 510,
+          "extras": 33,
+          "family": 434,
+          "joint": 415,
+          "quiet_extras": 0
+        },
+        "extras_by_code": {
+          "2": 6,
+          "3": 16,
+          "4": 6,
+          "6": 5
+        },
+        "extras_by_recovery": {
+          "all_extras": 33,
+          "class3_extras": 16,
+          "class3_extras_after_any_physical_clearance": 6,
+          "class3_extras_after_last_event_end": 1,
+          "class3_extras_on_quiet": 0,
+          "criterion": "Wall-clock delivery after a scheduled class 1, 2, or 4 clearance in the same stream. Temporal association alone does not establish causation.",
+          "quiet_extras": 0
+        },
+        "point_metrics": {
+          "detection": 0.8862745098039215,
+          "extras": 33.0,
+          "family": 0.8509803921568627,
+          "joint": 0.8137254901960784,
+          "macro_f1": 0.880633856729121
+        }
+      },
+      "posthoc_pmu_clock_postclearance_torque": {
+        "after_fault": {
+          "actual_class3": 26,
+          "actual_class3_exact_source": 24,
+          "actual_matched_any": 26,
+          "actual_only": 0,
+          "events": 60,
+          "missed_under_both_clocks": 34,
+          "pmu_clock_class3": 26,
+          "pmu_clock_class3_exact_source": 24,
+          "pmu_clock_matched_any": 26,
+          "rescued_by_pmu_clock": 0
+        },
+        "after_opening": {
+          "actual_class3": 18,
+          "actual_class3_exact_source": 17,
+          "actual_matched_any": 18,
+          "actual_only": 0,
+          "events": 30,
+          "missed_under_both_clocks": 11,
+          "pmu_clock_class3": 19,
+          "pmu_clock_class3_exact_source": 18,
+          "pmu_clock_matched_any": 19,
+          "rescued_by_pmu_clock": 1
+        }
+      },
+      "prediction_seal_sha256": "04bbb71d9b6670201b5358681aca6ebcfc9be7c8f029ae1f2381d4e332822d29",
+      "primary": {
+        "by_class": {
+          "1": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 120
+          },
+          "2": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 113
+          },
+          "3": {
+            "detected": 67,
+            "events": 120,
+            "family": 55,
+            "joint": 52
+          },
+          "4": {
+            "detected": 55,
+            "events": 60,
+            "family": 54,
+            "joint": 52
+          },
+          "5": {
+            "detected": 30,
+            "events": 30,
+            "family": 30,
+            "joint": 30
+          },
+          "6": {
+            "detected": 30,
+            "events": 30,
+            "family": 25,
+            "joint": 18
+          },
+          "7": {
+            "detected": 29,
+            "events": 30,
+            "family": 29,
+            "joint": 29
+          }
+        },
+        "counts": {
+          "detected": 451,
+          "events": 510,
+          "extras": 34,
+          "family": 433,
+          "joint": 414,
+          "quiet_extras": 0
+        },
+        "extras_by_code": {
+          "2": 6,
+          "3": 17,
+          "4": 6,
+          "6": 5
+        },
+        "extras_by_recovery": {
+          "all_extras": 34,
+          "class3_extras": 17,
+          "class3_extras_after_any_physical_clearance": 7,
+          "class3_extras_after_last_event_end": 3,
+          "class3_extras_on_quiet": 0,
+          "criterion": "Wall-clock delivery after a scheduled class 1, 2, or 4 clearance in the same stream. Temporal association alone does not establish causation.",
+          "quiet_extras": 0
+        },
+        "point_metrics": {
+          "detection": 0.884313725490196,
+          "extras": 34.0,
+          "family": 0.8490196078431372,
+          "joint": 0.8117647058823529,
+          "macro_f1": 0.8791534718290469
+        }
+      },
+      "primary_extras_after_final_event_end": 3,
+      "primary_extras_by_family": {
+        "2": 6,
+        "3": 17,
+        "4": 6,
+        "6": 5
+      },
+      "primary_postclearance_torque": {
+        "after_fault": {
+          "events": 60,
+          "matched_any_alarm": 26,
+          "matched_class3": 26,
+          "matched_class3_and_source": 24,
+          "matched_exact_source": 24
+        },
+        "after_opening": {
+          "events": 30,
+          "matched_any_alarm": 18,
+          "matched_class3": 18,
+          "matched_class3_and_source": 17,
+          "matched_exact_source": 17
+        }
+      },
+      "score_ledger_sha256": "910bd65e8e10b39c68dc853e91c78f36ed0626ebc226ec74468503bf440f09aa"
+    },
+    "current": {
+      "posthoc_pmu_clock": {
+        "by_class": {
+          "1": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 120
+          },
+          "2": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 113
+          },
+          "3": {
+            "detected": 85,
+            "events": 120,
+            "family": 74,
+            "joint": 65
+          },
+          "4": {
+            "detected": 55,
+            "events": 60,
+            "family": 54,
+            "joint": 52
+          },
+          "5": {
+            "detected": 30,
+            "events": 30,
+            "family": 30,
+            "joint": 30
+          },
+          "6": {
+            "detected": 30,
+            "events": 30,
+            "family": 25,
+            "joint": 25
+          },
+          "7": {
+            "detected": 29,
+            "events": 30,
+            "family": 29,
+            "joint": 29
+          }
+        },
+        "counts": {
+          "detected": 469,
+          "events": 510,
+          "extras": 63,
+          "family": 452,
+          "joint": 434,
+          "quiet_extras": 0
+        },
+        "extras_by_code": {
+          "2": 6,
+          "3": 45,
+          "4": 7,
+          "6": 5
+        },
+        "extras_by_recovery": {
+          "all_extras": 63,
+          "class3_extras": 45,
+          "class3_extras_after_any_physical_clearance": 28,
+          "class3_extras_after_last_event_end": 15,
+          "class3_extras_on_quiet": 0,
+          "criterion": "Wall-clock delivery after a scheduled class 1, 2, or 4 clearance in the same stream. Temporal association alone does not establish causation.",
+          "quiet_extras": 0
+        },
+        "point_metrics": {
+          "detection": 0.9196078431372549,
+          "extras": 63.0,
+          "family": 0.8862745098039215,
+          "joint": 0.8509803921568627,
+          "macro_f1": 0.885827540420214
+        }
+      },
+      "posthoc_pmu_clock_postclearance_torque": {
+        "after_fault": {
+          "actual_class3": 34,
+          "actual_class3_exact_source": 26,
+          "actual_matched_any": 34,
+          "actual_only": 0,
+          "events": 60,
+          "missed_under_both_clocks": 26,
+          "pmu_clock_class3": 34,
+          "pmu_clock_class3_exact_source": 26,
+          "pmu_clock_matched_any": 34,
+          "rescued_by_pmu_clock": 0
+        },
+        "after_opening": {
+          "actual_class3": 21,
+          "actual_class3_exact_source": 20,
+          "actual_matched_any": 21,
+          "actual_only": 0,
+          "events": 30,
+          "missed_under_both_clocks": 9,
+          "pmu_clock_class3": 21,
+          "pmu_clock_class3_exact_source": 20,
+          "pmu_clock_matched_any": 21,
+          "rescued_by_pmu_clock": 0
+        }
+      },
+      "prediction_seal_sha256": "4a3379d5765ff049c7ca98690321f0a969234fda77854d08aa22dfeecc216c97",
+      "primary": {
+        "by_class": {
+          "1": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 120
+          },
+          "2": {
+            "detected": 120,
+            "events": 120,
+            "family": 120,
+            "joint": 113
+          },
+          "3": {
+            "detected": 85,
+            "events": 120,
+            "family": 74,
+            "joint": 65
+          },
+          "4": {
+            "detected": 55,
+            "events": 60,
+            "family": 54,
+            "joint": 52
+          },
+          "5": {
+            "detected": 30,
+            "events": 30,
+            "family": 30,
+            "joint": 30
+          },
+          "6": {
+            "detected": 30,
+            "events": 30,
+            "family": 25,
+            "joint": 25
+          },
+          "7": {
+            "detected": 29,
+            "events": 30,
+            "family": 29,
+            "joint": 29
+          }
+        },
+        "counts": {
+          "detected": 469,
+          "events": 510,
+          "extras": 63,
+          "family": 452,
+          "joint": 434,
+          "quiet_extras": 0
+        },
+        "extras_by_code": {
+          "2": 6,
+          "3": 45,
+          "4": 7,
+          "6": 5
+        },
+        "extras_by_recovery": {
+          "all_extras": 63,
+          "class3_extras": 45,
+          "class3_extras_after_any_physical_clearance": 30,
+          "class3_extras_after_last_event_end": 18,
+          "class3_extras_on_quiet": 0,
+          "criterion": "Wall-clock delivery after a scheduled class 1, 2, or 4 clearance in the same stream. Temporal association alone does not establish causation.",
+          "quiet_extras": 0
+        },
+        "point_metrics": {
+          "detection": 0.9196078431372549,
+          "extras": 63.0,
+          "family": 0.8862745098039215,
+          "joint": 0.8509803921568627,
+          "macro_f1": 0.885827540420214
+        }
+      },
+      "primary_extras_after_final_event_end": 18,
+      "primary_extras_by_family": {
+        "2": 6,
+        "3": 45,
+        "4": 7,
+        "6": 5
+      },
+      "primary_postclearance_torque": {
+        "after_fault": {
+          "events": 60,
+          "matched_any_alarm": 34,
+          "matched_class3": 34,
+          "matched_class3_and_source": 26,
+          "matched_exact_source": 26
+        },
+        "after_opening": {
+          "events": 30,
+          "matched_any_alarm": 21,
+          "matched_class3": 21,
+          "matched_class3_and_source": 20,
+          "matched_exact_source": 20
+        }
+      },
+      "score_ledger_sha256": "3e352616d7e02ca0492955fba1761784307ff82ef79ba6adc90b50ba84b4b6be"
+    }
+  },
+  "truth_sha256": "d90e9ccf3172efbe59f19779b70c94c70841bc7f999e63d8d4f3896433c38e64"
+}

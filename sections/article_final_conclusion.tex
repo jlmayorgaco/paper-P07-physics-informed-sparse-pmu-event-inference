@@ -1,22 +1,19 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-When a PMU disappears, its identity follows from the reporting flag.
-The harder inference is whether a physical disturbance occurred at
-another site. At clearance, recovery of the machine state gives a
-reference for that decision. On the reduced plant the two recursive
-readers located 89 of 120 later interventions within 1.5~s.
-ExtraTrees located two. The physical readers' advantage on later
-events fell to 9/120 versus 4/120 on the independent plant.
+Retaining rotor motion at clearance gives a reference for deciding
+whether another disturbance occurred. On the reduced plant the recursive
+readers located 89/120 later interventions, versus two for ExtraTrees;
+that advantage fell to 9/120 versus four on the independent plant.
+Native ANDES responses resolved 239/240 faults and openings on one
+blinded panel and 236/240 on another, but only 40/90 second torque pulses
+on the latter. Its 100 extras all occurred on disturbed streams.
 
-The plant-matched observer located 239/240 faults and line openings on
-one blinded ANDES panel and 236/240 on a second. On the latter it located
-40/90 second torque pulses. It also issued 56 unmatched torque declarations,
-28 after the final event ended. Both learned readers detected fewer
-events and issued fewer unmatched alarms. The observer stayed silent
-on every wholly quiet stream, yet exceeded the alarm budget during
-disturbed operation. Distinguishing a fresh mechanical input from
-post-clearance motion remains the main limitation.
+Conditioning torque evidence on prior motion reduced extras from 63 to
+34 on a separate paired panel, while exact diagnoses fell from 434/510
+to 414/510. Recounting with publication-report times recovered one diagnosis.
+The remaining problem is separating genuine input from recovery without
+rejecting weak inputs or confusing generator sites.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}
