@@ -1,0 +1,984 @@
+{
+  "generated_by": "scripts/audit_recovery_exposure.py",
+  "global_notes": [
+    "No simulation, training, or multigigabyte source replay was performed; only the small public clocked-alarms ZIPs and published results/protocol files were read.",
+    "Existing quiet-record post-hoc bound of 2.72 alarms/hour is not replaced or interpreted as a Poisson recovery confidence interval.",
+    "Paired-block BCa intervals apply only to paired differences in unmatched-alarm counts, not accuracy endpoints; with 30 blocks they are exploratory and do not guarantee nominal coverage. Failures are recorded rather than silently falling back.",
+    "Exact sign-flip p-values require block-level sign-exchangeability and are inferential summaries, not proof of causal recovery effects."
+  ],
+  "method_version": "1.0",
+  "studies": {
+    "andes7": {
+      "archive_manifest": {
+        "closure_sha256": "e127a42292ab8234058d33bb1b7f0245cf7081e7b1158b4b0ee9af010c29fe26",
+        "members": {
+          "cnnf-seal.json": "2550e83f2ec8c4a547ad251989207b31982ccaec9b2f3588eaa4a12c982aa37b",
+          "cnnf.jsonl": "9da1760b2f00d5ebf5956ef46a2a20327e3e3c0336fa2872739f1c55313e8563",
+          "data_seal.json": "f577689308a04e0551db65f07b71e0614dbf4aff3fcefa17f847f9ad9f04f627",
+          "design.json": "432bb535986a1a2ce119fcd158a3850dae47d1e297de4586e34d646c0bfe124c",
+          "draw.json": "33679742dee58a8f5115b2167e18f1b16dd48152bfb0c82a1a56752b72ab6355",
+          "freeze.json": "119271ef3bf51e90bf6b987cdc404a73de282b2b85c103beff5767e4cd3acf2e",
+          "physics-seal.json": "fafc6483b1c53889d26b9d12054fcae73cca4fa865dde05ddd00448cc192c546",
+          "physics.jsonl": "87ba73cb3ae5fc4f093d32db2a614f30ac372bfdc71c583a5cacff7eff1f47db",
+          "trees-seal.json": "0cc2bb48e58132886fcc603ca52bb850c8542b6eafed547d8a4557f89c7522b8",
+          "trees.jsonl": "4e3b2258138528597c0dfb10ed0f523b82c0ef6fc0bbb0684c9e356d5c5d090a"
+        },
+        "panel_sha256": "e7093a25a9002cb8385348761923f06733e82f0afe48770f55abc2ccabc7aa65"
+      },
+      "arms": {
+        "cnnf": {
+          "agreement_with_public_results_json": true,
+          "classification_by_alarm_identity": {
+            "correct_late_alarm": 6,
+            "spurious_or_wrong_class_site": 4
+          },
+          "per_block_unmatched_alarm_counts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rates_by_interval_family": {
+            "instrument_clearance_codes_5_6_7": {
+              "exposure_hours": 0.3008518518518518,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "physical_transient_clearance_codes_1_2_4": {
+              "exposure_hours": 0.7373333333333334,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 9.493670886075948,
+              "unmatched_alarms_with_published_prefix_in_union": 7
+            },
+            "sustained_input_hold_codes_3_6": {
+              "exposure_hours": 0.06513888888888889,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "separate_non_postclearance_context",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "sustained_input_postclearance_codes_3_6": {
+              "exposure_hours": 0.43939814814814815,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "union_postclearance_recovery_all_codes": {
+              "exposure_hours": 1.370324074074074,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 5.108280685158283,
+              "unmatched_alarms_with_published_prefix_in_union": 7
+            }
+          },
+          "reconstructed_unmatched_alarms": 10,
+          "unmatched_alarms_by_reported_pmu_prefix": {
+            "outside_postclearance_recovery": 3,
+            "physical_transient_recovery": 7
+          },
+          "unmatched_alarms_in_interval_families_nonexclusive": {
+            "physical_transient_clearance_codes_1_2_4": 7,
+            "union_postclearance_recovery_all_codes": 7
+          }
+        },
+        "physics": {
+          "agreement_with_public_results_json": true,
+          "classification_by_alarm_identity": {
+            "correct_late_alarm": 32,
+            "duplicate_correct_alarm": 15,
+            "spurious_or_wrong_class_site": 53
+          },
+          "per_block_unmatched_alarm_counts": [
+            4,
+            6,
+            5,
+            2,
+            4,
+            5,
+            4,
+            5,
+            9,
+            4,
+            2,
+            0,
+            2,
+            4,
+            2,
+            0,
+            4,
+            2,
+            0,
+            3,
+            4,
+            1,
+            5,
+            5,
+            3,
+            5,
+            3,
+            2,
+            1,
+            4
+          ],
+          "rates_by_interval_family": {
+            "instrument_clearance_codes_5_6_7": {
+              "exposure_hours": 0.3008518518518518,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 29.915056013788014,
+              "unmatched_alarms_with_published_prefix_in_union": 9
+            },
+            "physical_transient_clearance_codes_1_2_4": {
+              "exposure_hours": 0.7373333333333334,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 52.89330922242314,
+              "unmatched_alarms_with_published_prefix_in_union": 39
+            },
+            "sustained_input_hold_codes_3_6": {
+              "exposure_hours": 0.06513888888888889,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "separate_non_postclearance_context",
+              "unmatched_alarms_per_hour": 460.5543710021322,
+              "unmatched_alarms_with_published_prefix_in_union": 30
+            },
+            "sustained_input_postclearance_codes_3_6": {
+              "exposure_hours": 0.43939814814814815,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 22.758402697292173,
+              "unmatched_alarms_with_published_prefix_in_union": 10
+            },
+            "union_postclearance_recovery_all_codes": {
+              "exposure_hours": 1.370324074074074,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 40.86624548126626,
+              "unmatched_alarms_with_published_prefix_in_union": 56
+            }
+          },
+          "reconstructed_unmatched_alarms": 100,
+          "unmatched_alarms_by_reported_pmu_prefix": {
+            "instrument_clearance": 7,
+            "outside_postclearance_recovery": 14,
+            "physical_transient_recovery": 39,
+            "sustained_input_hold": 30,
+            "sustained_input_postclearance": 10
+          },
+          "unmatched_alarms_in_interval_families_nonexclusive": {
+            "instrument_clearance_codes_5_6_7": 9,
+            "physical_transient_clearance_codes_1_2_4": 39,
+            "sustained_input_hold_codes_3_6": 30,
+            "sustained_input_postclearance_codes_3_6": 10,
+            "union_postclearance_recovery_all_codes": 56
+          }
+        },
+        "trees": {
+          "agreement_with_public_results_json": true,
+          "classification_by_alarm_identity": {
+            "correct_late_alarm": 7,
+            "spurious_or_wrong_class_site": 4
+          },
+          "per_block_unmatched_alarm_counts": [
+            0,
+            2,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rates_by_interval_family": {
+            "instrument_clearance_codes_5_6_7": {
+              "exposure_hours": 0.3008518518518518,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "physical_transient_clearance_codes_1_2_4": {
+              "exposure_hours": 0.7373333333333334,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 8.137432188065098,
+              "unmatched_alarms_with_published_prefix_in_union": 6
+            },
+            "sustained_input_hold_codes_3_6": {
+              "exposure_hours": 0.06513888888888889,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "separate_non_postclearance_context",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "sustained_input_postclearance_codes_3_6": {
+              "exposure_hours": 0.43939814814814815,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "union_postclearance_recovery_all_codes": {
+              "exposure_hours": 1.370324074074074,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 4.378526301564242,
+              "unmatched_alarms_with_published_prefix_in_union": 6
+            }
+          },
+          "reconstructed_unmatched_alarms": 11,
+          "unmatched_alarms_by_reported_pmu_prefix": {
+            "outside_postclearance_recovery": 5,
+            "physical_transient_recovery": 6
+          },
+          "unmatched_alarms_in_interval_families_nonexclusive": {
+            "physical_transient_clearance_codes_1_2_4": 6,
+            "union_postclearance_recovery_all_codes": 6
+          }
+        }
+      },
+      "block_count": 30,
+      "block_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "counts_reconciled_to_public_results_json": true,
+      "event_truth_counts_by_code": {
+        "1": 120,
+        "2": 120,
+        "3": 120,
+        "4": 60,
+        "5": 30,
+        "6": 30,
+        "7": 30
+      },
+      "exposure": {
+        "instrument_clearance_codes_5_6_7": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 90,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.3008518518518518,
+          "union_report_ticks": 32492,
+          "union_seconds": 1083.0666666666666
+        },
+        "physical_transient_clearance_codes_1_2_4": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 300,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.7373333333333334,
+          "union_report_ticks": 79632,
+          "union_seconds": 2654.4
+        },
+        "scheduled_record_observation": {
+          "record_seconds_from_design": {
+            "720": 24.0
+          },
+          "records": 555,
+          "report_counts": {
+            "720": 555
+          },
+          "report_hz": 30,
+          "total_hours": 3.7,
+          "total_report_seconds": 13320.0
+        },
+        "sustained_input_hold_codes_3_6": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 150,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.06513888888888889,
+          "union_report_ticks": 7035,
+          "union_seconds": 234.5
+        },
+        "sustained_input_postclearance_codes_3_6": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 150,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.43939814814814815,
+          "union_report_ticks": 47455,
+          "union_seconds": 1581.8333333333333
+        },
+        "union_postclearance_recovery_all_codes": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 510,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 1.370324074074074,
+          "union_report_ticks": 147995,
+          "union_seconds": 4933.166666666667
+        }
+      },
+      "exposure_definition": {
+        "alarm_definition": "reconstructed unmatched declaration under time-only greedy primary match; event-attributed late alarms and correct duplicate alarms are separated from spurious/wrong-class/site declarations",
+        "clock": "reported PMU prefix index in alarms[].published, at 30 reports/s; no wall-clock delivery timestamp is used for exposure membership",
+        "instrument_clearance_codes": [
+          5,
+          6,
+          7
+        ],
+        "limitations": "Temporal association is descriptive and does not establish causation. Exposure intervals are audit denominators, not confidence intervals or Poisson assumptions.",
+        "physical_transient_codes": [
+          1,
+          2,
+          4
+        ],
+        "postclearance_interval": "[event.end, min(next event onset in same record, report_samples)); unioned per exposure family before duration is summed",
+        "rate_family_counts": "For each arm, unmatched alarms whose published prefix belongs to each family's within-record union are counted independently; family counts may overlap. The active sustained-input hold is reported separately and is not post-clearance.",
+        "rate_formula": "unmatched alarms in family / that family's union exposure hours; no Poisson interval is calculated",
+        "record_length": "simulation_audit.report_samples (720 reports = 24 s when present)",
+        "sustained_input_hold_codes": [
+          3,
+          6
+        ],
+        "sustained_input_postclearance_codes": [
+          3,
+          6
+        ]
+      },
+      "paired_block_contrasts": {
+        "physics_minus_cnnf": {
+          "bca95": {
+            "acceleration": 0.004225771273642583,
+            "adjusted_tail_probabilities": [
+              0.026817308638307613,
+              0.9767406608159821
+            ],
+            "bias_correction_z0": 0.007102173150960513,
+            "bootstrap_replicates_requested": 12000,
+            "ci95_bca_total": [
+              67.0,
+              114.0
+            ],
+            "interpretation": "Descriptive paired-block BCa interval; n=30 does not guarantee nominal coverage.",
+            "n_paired_blocks": 30,
+            "point_estimate_total": 90,
+            "status": "ok"
+          },
+          "block_level_differences": [
+            4,
+            6,
+            4,
+            1,
+            4,
+            5,
+            4,
+            5,
+            9,
+            3,
+            0,
+            -2,
+            1,
+            4,
+            2,
+            0,
+            3,
+            2,
+            0,
+            3,
+            4,
+            1,
+            5,
+            5,
+            3,
+            4,
+            3,
+            2,
+            1,
+            4
+          ],
+          "endpoint": "paired difference in total unmatched-alarm counts only; no BCa accuracy endpoint",
+          "exact_paired_sign_flip": {
+            "all_assignments": "1073741824",
+            "extreme_assignments": "240",
+            "n_paired_blocks": 30,
+            "null": "paired block-level exchangeability under sign flips; descriptive randomized comparison",
+            "statistic_total_difference": 90,
+            "two_sided_exact_sign_flip_p": 2.2351741790771484e-07
+          },
+          "existing_interval_estimand_note": "The archived interval is retained alongside this audit; the interval methods may differ.",
+          "percentile_ci95_from_existing_results_json": [
+            66.0,
+            113.0
+          ],
+          "point_estimate_total_difference": 90
+        },
+        "physics_minus_trees": {
+          "bca95": {
+            "acceleration": 0.018086739657352174,
+            "adjusted_tail_probabilities": [
+              0.028523167030269747,
+              0.9783685157745958
+            ],
+            "bias_correction_z0": -0.0052221659743473875,
+            "bootstrap_replicates_requested": 12000,
+            "ci95_bca_total": [
+              70.0,
+              111.0
+            ],
+            "interpretation": "Descriptive paired-block BCa interval; n=30 does not guarantee nominal coverage.",
+            "n_paired_blocks": 30,
+            "point_estimate_total": 89,
+            "status": "ok"
+          },
+          "block_level_differences": [
+            4,
+            4,
+            1,
+            1,
+            4,
+            5,
+            4,
+            5,
+            9,
+            3,
+            2,
+            0,
+            2,
+            4,
+            2,
+            0,
+            4,
+            2,
+            0,
+            3,
+            4,
+            1,
+            5,
+            5,
+            3,
+            4,
+            3,
+            2,
+            0,
+            3
+          ],
+          "endpoint": "paired difference in total unmatched-alarm counts only; no BCa accuracy endpoint",
+          "exact_paired_sign_flip": {
+            "all_assignments": "1073741824",
+            "extreme_assignments": "32",
+            "n_paired_blocks": 30,
+            "null": "paired block-level exchangeability under sign flips; descriptive randomized comparison",
+            "statistic_total_difference": 89,
+            "two_sided_exact_sign_flip_p": 2.9802322387695312e-08
+          },
+          "existing_interval_estimand_note": "The archived interval is retained alongside this audit; the interval methods may differ.",
+          "percentile_ci95_from_existing_results_json": [
+            68.97500000000002,
+            111.0
+          ],
+          "point_estimate_total_difference": 89
+        }
+      },
+      "public_sources": [
+        {
+          "bytes": 303153,
+          "path": "reproducibility/andes7/clocked-alarms.zip",
+          "sha256": "1efdf5638c8452e8ad695f4eed615d21c47e9ae3de6c3e91d77089a1d7b5add8"
+        },
+        {
+          "bytes": 15547,
+          "path": "reproducibility/andes7/results.json",
+          "sha256": "92c47dc20c59525aba38cd3a7eb997c2c03de63807caecbfc3383cea80a389f6"
+        },
+        {
+          "bytes": 3544,
+          "path": "reproducibility/andes7_protocol.json",
+          "sha256": "31131ceb5d0a1d2f458e4cacd3310ee567bfa364bc4a86de7ac0b85d1a16bef8"
+        }
+      ],
+      "record_count": 555,
+      "status": "reconstructed_from_public_archived_design_and_predictions",
+      "study": "andes7",
+      "unknown_window_records": []
+    },
+    "torque_recovery": {
+      "archive_manifest": {
+        "closure_sha256": "fdc75fb079b71e624fbf026b2b66e2cc944d21e0358ee2f027ba492000c3b828",
+        "members": {
+          "candidate-seal.json": "04bbb71d9b6670201b5358681aca6ebcfc9be7c8f029ae1f2381d4e332822d29",
+          "candidate.jsonl": "5cc0d828c70acd2d8867a91c20ad3b115bdcb41aee8dda8de7c8f077d5c2bef0",
+          "current-seal.json": "4a3379d5765ff049c7ca98690321f0a969234fda77854d08aa22dfeecc216c97",
+          "current.jsonl": "530532ccf9015075a75d44f4583d569a7f857cd66834e46e9d2b0ade050e7bc9",
+          "data_seal.json": "b44e09ed49722cb2e4acd8b790b4a206d7a5e7d613d508be79033d7620c0806a",
+          "design.json": "d90e9ccf3172efbe59f19779b70c94c70841bc7f999e63d8d4f3896433c38e64",
+          "draw.json": "35d5f4a38d5f663656936eb40122fe8c2de5e1dd4be2991c03b700044792586a",
+          "freeze.json": "6bd67c160c934b29f01d5579bdddbc4899bff76ccc3cb7ea19d4608cbf7e1a20"
+        },
+        "panel_sha256": "cd764e832d9d03a037f7bcf56857235d9714363badd96e76a5941bbdd1630f9f"
+      },
+      "arms": {
+        "candidate": {
+          "agreement_with_public_results_json": true,
+          "classification_by_alarm_identity": {
+            "correct_late_alarm": 1,
+            "duplicate_correct_alarm": 15,
+            "spurious_or_wrong_class_site": 18
+          },
+          "per_block_unmatched_alarm_counts": [
+            0,
+            0,
+            2,
+            1,
+            2,
+            0,
+            1,
+            3,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0,
+            1,
+            4,
+            1,
+            0,
+            1,
+            3,
+            1,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            1
+          ],
+          "rates_by_interval_family": {
+            "instrument_clearance_codes_5_6_7": {
+              "exposure_hours": 0.29815740740740737,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "physical_transient_clearance_codes_1_2_4": {
+              "exposure_hours": 0.7241296296296297,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 16.571618545891617,
+              "unmatched_alarms_with_published_prefix_in_union": 12
+            },
+            "sustained_input_hold_codes_3_6": {
+              "exposure_hours": 0.06110185185185185,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "separate_non_postclearance_context",
+              "unmatched_alarms_per_hour": 261.85785725109866,
+              "unmatched_alarms_with_published_prefix_in_union": 16
+            },
+            "sustained_input_postclearance_codes_3_6": {
+              "exposure_hours": 0.4599259259259259,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 6.5227894991141895,
+              "unmatched_alarms_with_published_prefix_in_union": 3
+            },
+            "union_postclearance_recovery_all_codes": {
+              "exposure_hours": 1.3733888888888888,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 10.921888273128111,
+              "unmatched_alarms_with_published_prefix_in_union": 15
+            }
+          },
+          "reconstructed_unmatched_alarms": 34,
+          "unmatched_alarms_by_reported_pmu_prefix": {
+            "outside_postclearance_recovery": 3,
+            "physical_transient_recovery": 12,
+            "sustained_input_hold": 16,
+            "sustained_input_postclearance": 3
+          },
+          "unmatched_alarms_in_interval_families_nonexclusive": {
+            "physical_transient_clearance_codes_1_2_4": 12,
+            "sustained_input_hold_codes_3_6": 16,
+            "sustained_input_postclearance_codes_3_6": 3,
+            "union_postclearance_recovery_all_codes": 15
+          }
+        },
+        "current": {
+          "agreement_with_public_results_json": true,
+          "classification_by_alarm_identity": {
+            "duplicate_correct_alarm": 16,
+            "spurious_or_wrong_class_site": 47
+          },
+          "per_block_unmatched_alarm_counts": [
+            2,
+            0,
+            4,
+            1,
+            4,
+            2,
+            0,
+            5,
+            2,
+            4,
+            3,
+            1,
+            1,
+            1,
+            1,
+            5,
+            1,
+            1,
+            1,
+            2,
+            4,
+            1,
+            0,
+            0,
+            5,
+            1,
+            1,
+            3,
+            5,
+            2
+          ],
+          "rates_by_interval_family": {
+            "instrument_clearance_codes_5_6_7": {
+              "exposure_hours": 0.29815740740740737,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 0.0,
+              "unmatched_alarms_with_published_prefix_in_union": 0
+            },
+            "physical_transient_clearance_codes_1_2_4": {
+              "exposure_hours": 0.7241296296296297,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 45.57195100120195,
+              "unmatched_alarms_with_published_prefix_in_union": 33
+            },
+            "sustained_input_hold_codes_3_6": {
+              "exposure_hours": 0.06110185185185185,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "separate_non_postclearance_context",
+              "unmatched_alarms_per_hour": 245.491741172905,
+              "unmatched_alarms_with_published_prefix_in_union": 15
+            },
+            "sustained_input_postclearance_codes_3_6": {
+              "exposure_hours": 0.4599259259259259,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 10.871315831856982,
+              "unmatched_alarms_with_published_prefix_in_union": 5
+            },
+            "union_postclearance_recovery_all_codes": {
+              "exposure_hours": 1.3733888888888888,
+              "interval_family_overlap_counting": "nonexclusive across families; one alarm counted at most once within this family",
+              "role": "postclearance_rate",
+              "unmatched_alarms_per_hour": 27.66878362525788,
+              "unmatched_alarms_with_published_prefix_in_union": 38
+            }
+          },
+          "reconstructed_unmatched_alarms": 63,
+          "unmatched_alarms_by_reported_pmu_prefix": {
+            "outside_postclearance_recovery": 10,
+            "physical_transient_recovery": 33,
+            "sustained_input_hold": 15,
+            "sustained_input_postclearance": 5
+          },
+          "unmatched_alarms_in_interval_families_nonexclusive": {
+            "physical_transient_clearance_codes_1_2_4": 33,
+            "sustained_input_hold_codes_3_6": 15,
+            "sustained_input_postclearance_codes_3_6": 5,
+            "union_postclearance_recovery_all_codes": 38
+          }
+        }
+      },
+      "block_count": 30,
+      "block_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "counts_reconciled_to_public_results_json": true,
+      "event_truth_counts_by_code": {
+        "1": 120,
+        "2": 120,
+        "3": 120,
+        "4": 60,
+        "5": 30,
+        "6": 30,
+        "7": 30
+      },
+      "exposure": {
+        "instrument_clearance_codes_5_6_7": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 90,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.29815740740740737,
+          "union_report_ticks": 32201,
+          "union_seconds": 1073.3666666666666
+        },
+        "physical_transient_clearance_codes_1_2_4": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 300,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.7241296296296297,
+          "union_report_ticks": 78206,
+          "union_seconds": 2606.866666666667
+        },
+        "scheduled_record_observation": {
+          "record_seconds_from_design": {
+            "720": 24.0
+          },
+          "records": 555,
+          "report_counts": {
+            "720": 555
+          },
+          "report_hz": 30,
+          "total_hours": 3.7,
+          "total_report_seconds": 13320.0
+        },
+        "sustained_input_hold_codes_3_6": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 150,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.06110185185185185,
+          "union_report_ticks": 6599,
+          "union_seconds": 219.96666666666667
+        },
+        "sustained_input_postclearance_codes_3_6": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 150,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 0.4599259259259259,
+          "union_report_ticks": 49672,
+          "union_seconds": 1655.7333333333333
+        },
+        "union_postclearance_recovery_all_codes": {
+          "independent_record_timelines_are_summed": true,
+          "intervals_before_union": 510,
+          "overlap_is_counted_once_within_each_record": true,
+          "union_hours": 1.3733888888888888,
+          "union_report_ticks": 148326,
+          "union_seconds": 4944.2
+        }
+      },
+      "exposure_definition": {
+        "alarm_definition": "reconstructed unmatched declaration under time-only greedy primary match; event-attributed late alarms and correct duplicate alarms are separated from spurious/wrong-class/site declarations",
+        "clock": "reported PMU prefix index in alarms[].published, at 30 reports/s; no wall-clock delivery timestamp is used for exposure membership",
+        "instrument_clearance_codes": [
+          5,
+          6,
+          7
+        ],
+        "limitations": "Temporal association is descriptive and does not establish causation. Exposure intervals are audit denominators, not confidence intervals or Poisson assumptions.",
+        "physical_transient_codes": [
+          1,
+          2,
+          4
+        ],
+        "postclearance_interval": "[event.end, min(next event onset in same record, report_samples)); unioned per exposure family before duration is summed",
+        "rate_family_counts": "For each arm, unmatched alarms whose published prefix belongs to each family's within-record union are counted independently; family counts may overlap. The active sustained-input hold is reported separately and is not post-clearance.",
+        "rate_formula": "unmatched alarms in family / that family's union exposure hours; no Poisson interval is calculated",
+        "record_length": "simulation_audit.report_samples (720 reports = 24 s when present)",
+        "sustained_input_hold_codes": [
+          3,
+          6
+        ],
+        "sustained_input_postclearance_codes": [
+          3,
+          6
+        ]
+      },
+      "paired_block_contrasts": {
+        "candidate_minus_current": {
+          "bca95": {
+            "acceleration": -0.0019855185211725725,
+            "adjusted_tail_probabilities": [
+              0.025788320532100617,
+              0.9757621394529863
+            ],
+            "bias_correction_z0": 0.01044447436732917,
+            "bootstrap_replicates_requested": 12000,
+            "ci95_bca_total": [
+              -41.0,
+              -17.0
+            ],
+            "interpretation": "Descriptive paired-block BCa interval; n=30 does not guarantee nominal coverage.",
+            "n_paired_blocks": 30,
+            "point_estimate_total": -29,
+            "status": "ok"
+          },
+          "block_level_differences": [
+            -2,
+            0,
+            -2,
+            0,
+            -2,
+            -2,
+            1,
+            -2,
+            -2,
+            -2,
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            1,
+            -3,
+            0,
+            1,
+            0,
+            -3,
+            -1,
+            -1,
+            -1,
+            -3,
+            -1
+          ],
+          "endpoint": "paired difference in total unmatched-alarm counts only; no BCa accuracy endpoint",
+          "exact_paired_sign_flip": {
+            "all_assignments": "1073741824",
+            "extreme_assignments": "201216",
+            "n_paired_blocks": 30,
+            "null": "paired block-level exchangeability under sign flips; descriptive randomized comparison",
+            "statistic_total_difference": -29,
+            "two_sided_exact_sign_flip_p": 0.00018739700317382812
+          },
+          "existing_interval_estimand_note": "The archived interval is retained alongside this audit; the interval methods may differ.",
+          "percentile_ci95_from_existing_results_json": [
+            -41.0,
+            -17.0
+          ],
+          "point_estimate_total_difference": -29
+        }
+      },
+      "public_sources": [
+        {
+          "bytes": 256942,
+          "path": "reproducibility/torque_recovery/clocked-alarms.zip",
+          "sha256": "4a04f61ecda31c5caa8c7b7d80622e6203f852afeded3880e2fe80af878a1832"
+        },
+        {
+          "bytes": 10479,
+          "path": "reproducibility/torque_recovery/results.json",
+          "sha256": "b8671270ccb77cfa43c3b889566fcd6c757e18d877d66307f57d4fb1e292ede9"
+        },
+        {
+          "bytes": 1549,
+          "path": "reproducibility/torque_recovery_protocol.json",
+          "sha256": "cb6f22caedc2818b7ff0e4281ad0cf63669261ee7ab477d5b37fe1c1e1c0e77d"
+        }
+      ],
+      "record_count": 555,
+      "status": "reconstructed_from_public_archived_design_and_predictions",
+      "study": "torque_recovery",
+      "unknown_window_records": []
+    }
+  },
+  "title": "Recovery-exposure audit for archived clocked alarms"
+}

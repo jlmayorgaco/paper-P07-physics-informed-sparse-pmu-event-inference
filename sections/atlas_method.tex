@@ -1,0 +1,250 @@
+\section{Recovery-Aware Joint Event Estimation}
+\label{sec:seven-method}
+
+The principal implementation is the native-response network observer,
+denoted MET\_BAYES\_GRAFO in the released software. It estimates a
+physical intervention and an instrument condition from the same PMU
+prefix. Earlier signature, history-refit and recursive readers are
+historical comparison readers, documented in the supplementary validation.
+We first define the physical inverse problem, then distinguish its
+exact identities from the approximations used online.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{figures/generated/method_overview.pdf}
+\caption{Available-terminal diagnosis and retention of the accepted
+physical history. Instrument availability selects observations;
+the physical model supplies competing source responses. The illustrated
+trajectory is outside the scored cohorts. Its dots denote decisions
+on the measurement clock, not measured computation times.}
+\label{fig:method-overview}\end{figure*}
+
+\subsection{Electrical and Machine Equations}
+Let $J$ connect the ten internal generator sources to the buses,
+$Y_q$ be the bus-admittance matrix including generator admittances,
+and $B_q$ map bus voltages to oriented branch currents. Kirchhoff's law
+gives
+\begin{equation}
+ v=Y_q^{-1}J u(\delta),\qquad i=B_qv .
+ \label{eq:seven-network}
+\end{equation}
+A fault adds a complex shunt $y_f e_be_b^\top$. At fixed internal
+sources, Sherman--Morrison gives
+\begin{equation}
+ \Delta v_{\mathcal P}=-S_vZe_b\frac{y_f v_b}{1+y_fZ_{bb}},
+ \quad Z=Y_q^{-1} .
+ \label{eq:seven-step}
+\end{equation}
+An opening removes the complete branch stamp, including its tap.
+The selected implementation uses native ANDES responses for the
+complex fault impedance $z_f=0.01+\mathrm{i}0.10$~p.u., with $y_f=z_f^{-1}$.
+It does not use
+the real-conductance fault catalogue in the reduced-model transfer
+control. Neither sources nor rotor states are assumed known exactly
+at a switch; they retain the uncertainty inferred from earlier reports.
+
+For the classical fixed-emf representation, write
+$\mathsf M=2\operatorname{diag}(H_i)$ and
+$x=(\delta,\omega,p_m)$. Its dynamics are
+\begin{align}
+ \dot\delta&=\omega_s\omega,\nonumber\\
+ \mathsf M\dot\omega&=p_m-P_e(\delta,q)-\mathsf D\omega+u_T,\nonumber\\
+ \mathsf T_g\dot p_m&=p^0-p_m-\mathsf K_R\omega .
+ \label{eq:seven-machine}
+\end{align}
+Here $\omega_s=2\pi60$~rad/s and powers use the 100-MVA system
+base after machine-base conversion, including the corresponding
+inertia and damping coefficients. The reduced governor intentionally
+uses $(\mathsf K_R)_{ii}=P_i^0/R_d$; its gain scales with dispatch.
+The ANDES response bank uses its native machine and control equations,
+rather than claiming that this reduced governor is exact for that plant.
+
+\subsection{An Exact Secant for the Classical Network}
+Let $\mathcal E_i$ be fixed internal voltage magnitudes and let
+$\mathcal K_q$ map their complex phasors to generator currents.
+Then
+$P_{e,i}=\Re\{\mathcal E_i e^{\mathrm{i}\delta_i}
+\overline{[\mathcal K_q(\mathcal E\odot e^{\mathrm{i}\delta})]_i}\}$.
+For each directed pair $e=(i,j)$, $i\ne j$, set
+$c_e=\mathcal E_i\mathcal E_j(\mathcal K_q)_{ij}$.
+The rows of $\Gamma$ are $(e_i-e_j)^\top$, and $\mathsf T_\Gamma$ assigns a pair
+to its receiving power equation. Thus
+\begin{equation}
+ P_e=p_{\rm self}+\mathsf T_\Gamma
+ [c^{\rm R}\odot\cos(\Gamma\delta)+c^{\rm I}\odot\sin(\Gamma\delta)].
+ \label{eq:atlas-power}
+\end{equation}
+
+\begin{lemma}[Finite-angle secant]
+For two angle vectors in the same fixed-emf network mode,
+let $\bar\delta=(\delta_1+\delta_0)/2$ and
+$\vartheta=\Gamma(\delta_1-\delta_0)$. With $\operatorname{sinc}(s)=\sin(s)/s$,
+\begin{align}
+ P_e(\delta_1,q)-P_e(\delta_0,q)&=\mathsf S_q(\delta_1-\delta_0),\nonumber\\
+ \mathsf S_q&=\mathsf T_\Gamma\operatorname{diag}(s_e)\Gamma,\nonumber\\
+ s_e&=\big[-c_e^{\rm R}\sin(\Gamma\bar\delta)_e\nonumber\\
+    &\qquad+c_e^{\rm I}\cos(\Gamma\bar\delta)_e\big]
+        \operatorname{sinc}(\vartheta_e/2).
+ \label{eq:atlas-secant}
+\end{align}
+\end{lemma}
+\begin{IEEEproof}
+Apply the sine and cosine sum-and-difference identities to each pair
+in \eqref{eq:atlas-power}. Diagonal self terms are angle invariant.
+The secant tends to the power Jacobian as $\delta_1\to\delta_0$.
+\end{IEEEproof}
+
+For trajectories sharing machine parameters, define
+$\Delta P_{\rm top}=P_e(\delta_0,q_1)-P_e(\delta_0,q_0)$.
+Between switches their exact classical-model increment obeys
+\begin{align}
+ \Delta\dot x&=\mathsf A_{\rm sec}\Delta x+
+ \mathsf B(\Delta u_T-\Delta P_{\rm top}),\nonumber\\
+ \mathsf A_{\rm sec}&=
+ \begin{bmatrix}
+ 0&\omega_s I&0\\
+ -\mathsf M^{-1}\mathsf S_{q_1}&-\mathsf M^{-1}\mathsf D&\mathsf M^{-1}\\
+ 0&-\mathsf T_g^{-1}\mathsf K_R&-\mathsf T_g^{-1}
+ \end{bmatrix},\quad
+ \mathsf B=\begin{bmatrix}0\\\mathsf M^{-1}\\0\end{bmatrix}.
+ \label{eq:atlas-increment}
+\end{align}
+This identity avoids a Taylor truncation in the electrical power term.
+It still depends on both trajectories. Evaluating an unknown trajectory
+requires iteration; the identity supplies neither a global optimizer
+nor an exact reduced representation of the full ANDES dynamics.
+
+\subsection{What Can Be Eliminated Without a Rotor Model?}
+At a fixed mode let $z=C_qY_q^{-1}JI_s=A_qI_s$ contain the
+available complex voltage and current phasors. With observation
+selector $M_k$ and noise whitening $W_k$, set
+$\widetilde A_k=W_kM_kA_q$ and
+$\Pi_k=I-\widetilde A_k\widetilde A_k^\dagger$.
+
+\begin{lemma}[Source-subspace invariance]
+If $Y^{\rm net}$ and $Y^{\rm net}+JD_GJ^\top$ are invertible, then
+\begin{equation}
+ \operatorname{range}\{C_q(Y^{\rm net}+JD_GJ^\top)^{-1}J\}
+ =\operatorname{range}\{C_q(Y^{\rm net})^{-1}J\}.
+ \label{eq:atlas-parity-invariance}
+\end{equation}
+\end{lemma}
+\begin{IEEEproof}
+Woodbury factors the operator before $C_q$ as
+$(Y^{\rm net})^{-1}J[I+D_GJ^\top(Y^{\rm net})^{-1}J]^{-1}$.
+The right factor is invertible and does not change its column space.
+\end{IEEEproof}
+
+Consequently $\Pi_kW_kM_kz$ removes changes produced solely by
+the internal sources, including recovery, under that network model.
+It also removes their mechanical-input component. Parity is therefore
+an electrical-consistency view, not a torque detector. The lemma
+does not make individual source columns invariant and does not
+establish that two generators are dynamically indistinguishable.
+It assumes the correct network, load law and terminal calibration.
+The unverified current phase at PMU~39 is omitted; a magnitude is not
+replaced with an invented complex phasor. For polar observations the
+corresponding real measurement map and covariance are used.
+
+\subsection{Joint Estimation on a Received Window}
+Let $h$ specify family, asset, application and removal times, and
+$m$ specify an available, missing or biased instrument. On $[a,k]$,
+an arrival distribution $(\bar x_a,P_a)$ summarizes reports before
+$a$ and the accepted event history. With bias vector $\beta_t$,
+\begin{align}
+ r_t&=y_t-M_t\mathcal H_{q_h(t)}(x_t,z_t)-C_m\beta_t,\nonumber\\
+ \mathcal J_{h,m}&=\tfrac12\|x_a-\bar x_a\|_{P_a^{-1}}^2
+ -\log p(\eta,\beta\mid h,m)\nonumber\\
+ &\quad+\tfrac12\log\det(2\pi P_a)\nonumber\\
+ &\quad+\tfrac12\sum_{t=a}^{k}
+       [\|r_t\|_{R_t^{-1}}^2+\log\det(2\pi R_t)]\nonumber\\
+ &\quad+\tfrac12\sum_{t=a}^{k-1}
+       [\|w_t\|_{Q_t^{-1}}^2+\log\det(2\pi Q_t)],\nonumber\\
+ \widehat X_{h,m}&\in\argmin\mathcal J_{h,m}\quad\text{subject to}\nonumber\\
+ x_{t+1}&=\Phi_{q_h(t)}(x_t,z_t,\eta)+w_t,\nonumber\\
+ 0&=g_{q_h(t)}(x_t,z_t,\eta).
+ \label{eq:atlas-mhe}
+\end{align}
+All covariance dimensions follow the selected observations. Missing
+coordinates have no residual rows. Clearance restores the electrical
+mode while retaining the state. A new input competes with continued
+recovery and removal of an already active input.
+
+Equation~\eqref{eq:atlas-mhe} is a finite-horizon MAP reference problem,
+not a claim that every tested reader solves its nonlinear DAE program.
+For linear Gaussian dynamics it is a Kalman smoothing problem
+\cite{rao2003constrained}. Its normal equations have a unique solution
+under positive-definite priors and noise covariances. The released
+linear reference solver handles changing masks and an uncertain
+constant input amplitude. Numerical checks compare its trajectory,
+covariances and normalized evidence with an independently assembled
+batch Gaussian model. These checks verify the estimator algebra;
+they are not additional seven-class test events.
+
+Source probabilities require marginal evidence, rather than comparing
+minimum residuals of models with different dimensions. In local
+coordinates where the algebraic variables have been eliminated, let
+$\mathcal U=(x_a,w_{a:k-1},\eta,\beta)$. Then
+\begin{equation}
+ p(h,m\mid y_{a:k})\ \propto\
+ \pi(h,m)\int\exp[-\mathcal J_{h,m}(\mathcal U)]\,d\mathcal U .
+ \label{eq:atlas-joint-posterior}
+\end{equation}
+This expression defines the reference posterior. Profile scores and
+empirically gated outputs used by the measured approximation are
+identified separately; they are not exact evaluations of this integral.
+
+For a local response model $r=O\Delta x_a+G_h\alpha+\epsilon$,
+$\Delta x_a\sim\mathcal N(0,P_a)$ and
+$\alpha\sim\mathcal N(0,\Lambda_h)$, integrating both variables gives
+\begin{align}
+ \Sigma_0&=R+OP_aO^\top,\quad
+ \Sigma_h=\Sigma_0+G_h\Lambda_hG_h^\top,\nonumber\\
+ \log B_h&=\tfrac12r^\top(\Sigma_0^{-1}-\Sigma_h^{-1})r
+             -\tfrac12\log\frac{\det\Sigma_h}{\det\Sigma_0} .
+ \label{eq:atlas-marginal}
+\end{align}
+Positive or bounded amplitudes require integration over their stated
+support instead. MAP source selection minimizes zero--one conditional
+error for the supplied posterior. Neither this property nor the
+nonlinear MAP reference establishes globally optimal stopping.
+The relation between parity, state priors and likelihood-ratio tests
+is established prior work \cite{tornqvist2008parity}.
+
+\subsection{Why Removing All Recovery Can Remove an Event}
+With whitened noise and orthonormal recovery columns $U$, let
+$\Sigma(\tau)=I+\tau^2UU^\top$. The information about a unit
+input signature $s_h$ is
+\begin{equation}
+ \mathcal I_h(\tau)=s_h^\top\Sigma(\tau)^{-1}s_h
+ \ \longrightarrow\ \|(I-UU^\top)s_h\|_2^2\quad(\tau\to\infty).
+ \label{eq:atlas-information-loss}
+\end{equation}
+Thus a hard projection is the limit of an uninformative recovery prior.
+It can suppress a genuine input that resembles free motion. A finite
+prior can retain that direction, but an overconfident prior can instead
+increase false alarms. The prior must be calibrated, not chosen to
+recover a particular test event. The three views---electrical jump,
+parity and dynamics---use the same reports and cannot be multiplied
+as independent scores without a joint covariance model.
+
+\subsection{Evaluated Online Approximation and Its Scope}
+The measured implementation uses native response catalogues and
+recursive history checks to approximate these comparisons. A short
+electrical window ranks a shunt, opening or load change. Branch-current
+loss and an independent live terminal support an opening. A supported
+reclosure updates the branch mode without announcing a new onset.
+A torque window compares signed generator responses after removing
+trend and a fitted free-motion basis. Availability identifies the lost
+PMU; a coincident physical proposal supplies the generator coordinate.
+The instrument-bias route tests inconsistent magnitudes at an otherwise
+reporting PMU. Every announcement is retained for one-to-one scoring.
+
+This approximation contains calibrated gates. The parameter register
+lists their values and the provenance that can be recovered; it does
+not replace a sensitivity experiment. Its projection corresponds to
+the large-variance limit in \eqref{eq:atlas-information-loss}. A
+separately tested conditional-covariance variant uses a finite empirical
+prior. It is an ablation, not a second recommended method.
+The full nonlinear moving-horizon reference and the new algebraic
+identities have not been evaluated as a combined streaming reader.
+Their numerical verification must not be read as a performance claim.

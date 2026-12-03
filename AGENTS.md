@@ -22,3 +22,14 @@
 
 Estas reglas no convierten en resultados ejecutados los módulos que el manuscrito
 describe como propuestos.
+
+## Cierre científico de la revisión
+
+- Antes de afirmar que el artículo está listo para enviar o que satisface la
+  revisión, ejecutar `python scripts/check_submission_readiness.py` y contrastar
+  `reproducibility/review_closure.json` con la evidencia. Un estado negativo no
+  se corrige cambiando objetivos o marcando experimentos pendientes como hechos.
+- Las verificaciones algebraicas de `models/atlas_core.py` y
+  `models/linear_mhe.py` no son un ensayo de siete clases. El MHE de referencia
+  no debe atribuirse a las métricas de los lectores anteriores sin una nueva
+  integración, congelación y evaluación documentadas.

@@ -1,0 +1,191 @@
+\section{Seven-Class Evaluation}
+\label{sec:seven-comparison}
+
+\subsection{One Primary Reader and a Common Delivery Contract}
+The primary comparison is the released native-ANDES study: the joint
+observer, an ANDES-trained ExtraTrees pipeline and an adapted spectral
+CNN-F process the same 555 streams in 30 independent operating blocks.
+Each stream lasts 24~s and contains eight PMUs at 30 reports/s.
+There are 510 events and 165 wholly quiet streams, giving 1.10~h of
+quiet exposure. Demand varies from 94\% to 106\% of nominal.
+Machine and controller parameters remain nominal; this is not a
+parameter-mismatch experiment. The model is IEEE~39 in ANDES~2.0.0
+\cite{cui2021hybrid}.
+
+An eligible alarm must be detected and delivered within 1.5~s of
+onset, including processing and queueing. The first eligible alarm
+is matched before checking class or location. Exact diagnosis requires
+the class and every affected site, including both sites of a mixed
+event. Unmatched declarations count as extras even if they describe
+a real event delivered too late. All four accuracy point estimates
+must reach 0.96 with at most seven extras to meet the study criterion.
+This criterion does not establish that population accuracy exceeds 0.96.
+
+Predictions were sealed before scoring. Physical test sites were
+excluded from source-labeled fitting and calibration for this panel,
+but the network catalogue includes those assets. Earlier studies had
+already examined some sites and the same generator family. Thus this
+draw is a frozen comparison, not an untouched external validation.
+Intervals resample whole blocks, not individual events or reports.
+Twelve thousand bootstrap resamples do not add simulation replicates
+\cite{morris2019simulation}. All manuscript-level comparisons are
+exploratory; no multiplicity-adjusted claim is made.
+
+\begin{table}[t]\centering\small
+\caption{Evaluation map. Each row is a distinct cohort; counts and
+clocks must not be pooled. The companion register separates all 16
+primary, diagnostic and earlier cohorts.}
+\label{tab:cohort-map}
+\begin{tabularx}{\columnwidth}{@{}lrrX@{}}\toprule
+Purpose & Blocks & Events & Plant and clock\\\midrule
+Primary comparison & 30 & 510 & Nominal ANDES; elapsed delivery\\
+Conditional ablation & 30 & 510 & Nominal ANDES, new draw; elapsed\\
+Earlier native panel & 30 & 510 & Nominal ANDES; elapsed\\
+Transfer control & 30/plant & 510/plant & Reduced and ANDES; elapsed\\
+History controls & 15/cohort & 510/cohort & Reduced, paired governors; two clocks\\
+Noise diagnostic & --- & 60 & Supplied onset/family; source ranking\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Development Data and Learned Controls}
+The two learned controls use the same 44 physical development parents:
+22 for fitting and 22 for calibration at separate operating conditions.
+Instrument overlays yield 62 fitting and 70 calibration streams, with
+all views of each parent kept together. ExtraTrees summarizes causal
+PMU windows and uses the native catalogue to rank physical sites.
+The CNN-F adaptation uses the same trigger and instrument decisions,
+then classifies a 30-report physical window spectrally. When a preceding
+trigger is available, its response is predicted and subtracted before
+the spectrum is computed \cite{liwang2019successive}.
+
+These are minimal-data controls. The CNN has 40 physical fitting
+windows, including three openings and three torque pulses. A shared
+trigger can prevent classification from being attempted. These results
+therefore characterize the fitted pipelines, not the general capacity
+of ExtraTrees or spectral CNNs. They are not a full reproduction of
+Li and Wang's experiment or evidence of superiority over the state
+of the art.
+
+\input{tables/generated/principal_parameters}
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Primary common-cohort comparison at 1.5~s elapsed delivery.
+Detection, family and exact site count all 510 scheduled events.
+Macro-F1 includes misses and every unmatched declaration.}
+\label{tab:andes-refitted}
+\input{tables/generated/primary_native_comparison}
+\end{table}
+
+The observer locates 413/510 events, including 236/240 faults and
+openings, but only 40/90 second torque pulses. It issues 100 extras.
+The learned controls locate 98 and 97 events with 11 and 10 extras.
+Neither detects an opening or torque-only event. No reader alarms on
+the 165 wholly quiet streams, and none meets the complete study criterion.
+Figure~\ref{fig:primary-native-summary} separates class errors, site
+errors, misses and unmatched calls on this same panel.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/generated/primary_native_summary.pdf}
+\caption{Primary nominal-ANDES panel, common to all three readers.
+(a) First matched classes for the joint observer. Counts are shown;
+each row has its own shading normalization. Extra counts every
+unmatched declaration. Class correctness does not imply correct site.
+(b) All 510 events split into exact diagnoses, site-only errors,
+class errors and misses. Unmatched calls are reported separately and
+are not part of the 510-event denominator.}
+\label{fig:primary-native-summary}\end{figure*}
+
+Memory growth required one worker restart after 102 completed observer
+streams. Outputs were retained; later workers retired between four
+complete streams. Counting every alarm on four potentially affected
+streams as late gives 412/510 exact and 102 extras. This sensitivity
+does not resolve the memory issue for a new final evaluation.
+
+\subsection{Alarm Exposure During Recovery}
+The alarm ledger permits a separate reconstruction of post-clearance
+exposure. For each event we take the interval from its recorded end
+to the next onset or the 24-s record boundary. Intervals are unioned
+within a record before summing duration. Membership uses the last
+received report at publication, not an absolute workstation timestamp.
+Each alarm is counted once within a given family of intervals. The
+different families may overlap, so their counts must not be summed.
+
+The primary panel supplies \RecoveryElectricalHours{}~h after electrical
+clearance and \RecoveryInputHours{}~h after torque ends. Including
+instrument restoration, their union supplies \RecoveryAllHours{}~h.
+Of the observer's 100 extras, 32 describe correct events delivered
+late, 15 repeat a correct diagnosis, and 53 have wrong class/site or
+no corresponding event. These categories remain extras in the primary
+score. Temporal association with recovery is descriptive, not proof
+of the cause of each alarm.
+
+\begin{table}[t]\centering\small
+\caption{Unmatched declarations per hour of specified post-clearance
+exposure on the primary panel. Electrical denotes fault, opening or
+load clearance. Input end denotes torque cessation. All ends also
+includes instrument restoration. Rates use separate unions of
+intervals; no Poisson assumption is imposed.}
+\label{tab:recovery-exposure}
+\input{tables/generated/recovery_exposure_table}
+\end{table}
+
+The observer has \RecoveryElectricalCount{} extras during electrical
+recovery and \RecoveryInputCount{} after torque ends. Its
+\RecoveryAllCount{} extras in the all-ends union expose an alarm
+problem that wholly quiet records do not test. A post-hoc paired-block
+BCa analysis of the observer-minus-forest extra count gives a 95\%
+interval of 70--111 per cohort, alongside the archived percentile
+interval. BCa does not guarantee nominal coverage with 30 blocks.
+The supplementary evidence retains both analyses and their estimands.
+
+\subsection{Recovery-Model Ablation and Plant Transfer}
+On another 30-block draw, a conditional Gaussian recovery prior
+reduces extras from 63 to 34 while exact diagnoses fall from 434/510
+to 414/510. Exact second torques fall from 46/90 to 41/90.
+Threshold selection used only four calibration pulses. Removing
+computation time from a post-hoc recount recovers one exact diagnosis,
+so most lost sensitivity is not a delivery-time artifact. This ablation
+does not justify replacing the principal reader.
+
+The earlier six-reader transfer control retains its adverse results
+in the supplementary validation: the reduced-model reader locates
+477/510 on its own plant with 55 extras, but 204/510 on ANDES with
+254 extras. It calls 95/120 ANDES faults openings. That control
+changes machine dynamics, operating point and event parameterization
+together, including a real-conductance approximation to a complex
+fault. Its failure motivates the native complex response model used
+in the primary comparison, but does not isolate fault admittance as
+the sole cause of transfer error.
+
+\subsection{Signal Retention and Measurement-Error Boundaries}
+\label{sec:source-ranking}
+Reconstructing the frozen torque templates verifies the projection in
+\eqref{eq:atlas-information-loss}. After detrending and post-electrical
+recovery projection, the bus-35 template retains 1.55\% of its energy
+with all PMUs and 0.91\% without PMU~5
+(Fig.~\ref{fig:projection-retention}). This is model-template geometry,
+not a new event-diagnosis experiment. Discarded energy can be genuinely
+confounded with recovery; retaining it requires a calibrated prior.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/generated/torque_projection_retention.pdf}
+\caption{Fraction of each native torque template's detrended energy
+remaining after the implemented recovery projection. The calculation
+uses the frozen response banks and no evaluation labels. It measures
+signal suppression, not accuracy or recoverable information.}
+\label{fig:projection-retention}\end{figure}
+
+Known-onset development diagnostics already show a measurement limit:
+0.1\% added RMS phasor error reduces correct generator rankings from
+48/60 to 26/60, and 1\% gives 7/60. A separate 0.7-Hz timing error
+with 10~$\mu$s RMS deviation gives 16/60. These are supplied-onset
+source tests, not end-to-end primary results. They do not validate
+field operation or realistic PMU filtering.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/generated/source_resolution.pdf}
+\caption{Previously measured source-resolution diagnostic, promoted
+here as a principal limitation. Onset and family are supplied.
+(a) Model distance between generators 35 and 36. (b) Added RMS
+phasor error on the same 60 development cases. This is not a seven-class
+detection or delivery curve.}
+\label{fig:source-resolution}\end{figure}

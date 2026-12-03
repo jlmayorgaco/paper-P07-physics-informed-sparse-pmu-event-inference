@@ -24,6 +24,7 @@
 \input{generated/revision_20261104_macros}
 \input{generated/revision_baselines_macros}
 \input{tables/generated/recursive_clock_macros}
+\input{tables/generated/closure_macros}
 
 \begin{document}
 \input{metadata}
@@ -35,27 +36,27 @@
 }
 
 \begin{abstract}
-Sparse phasor measurements must distinguish a new grid disturbance
-from ongoing recovery and instrument failure. We study detection,
-classification and localization of seven event classes using eight
-phasor measurement units on the IEEE 39-bus network. Network-admittance
-and machine equations predict competing source responses at the
-terminals still reporting. The observer retains rotor motion through
-clearance and separates physical-source identity from instrument
-availability, allowing a joint diagnosis of torque and PMU loss.
-Frozen readers process identical streams under a 1.5-s onset-to-delivery
-deadline, including computation and queueing. A six-reader comparison
-uses 30 simulation blocks per plant and paired block intervals. The
-step-arbitrated observer locates 477/510 events with 55 unmatched
-declarations on the reduced plant, but 204/510 with 254 on ANDES.
-A separate test using nominal ANDES responses locates 413/510,
-including 236/240 faults and openings, with macro-F1 0.794 and 100
-unmatched declarations. ANDES-trained tree and spectral-CNN controls
-locate 98/510 and 97/510, with 11 and 10 unmatched declarations.
-A conditional-recovery ablation reduces extras from 63 to 34 while
-reducing exact diagnoses from 434/510 to 414/510. Recovery modeling
-improves some source decisions, but plant mismatch and second-input
-ambiguity prevent meeting the joint accuracy and false-alarm targets.
+A grid disturbance can coincide with loss of a phasor measurement
+unit or occur while the machines recover from an earlier event.
+We formulate detection, classification and localization of seven
+physical and measurement event classes as a joint inverse problem
+using eight PMUs on the IEEE 39-bus system. Network equations separate
+electrical consistency from changes in internal sources. An exact
+classical-model secant describes finite-angle power increments, and
+a moving-horizon formulation retains the arrival state's uncertainty
+through event clearance. Its linear Gaussian solution is verified as
+a separate reference; streaming results use the existing response-bank observer.
+In a common 30-block nominal-ANDES test, the observer locates 236 of
+240 faults and line openings, but 413 of all 510 events, with macro-F1
+0.794 and 100 unmatched declarations at a 1.5-s delivery deadline.
+A ledger audit exposes frequent alarms during post-event recovery.
+Frozen-template analysis shows that the recovery projection retains
+only 1.55 percent of one difficult generator's detrended response
+energy. A separately tested finite-covariance variant reduces alarms
+but loses sensitivity. The results identify useful electrical
+structure and a specific recovery-estimation limitation; robust
+seven-class operation under measurement and plant mismatch remains
+unestablished.
 \end{abstract}
 
 \begin{keywords}
@@ -66,17 +67,15 @@ event detection and localization, measurement integrity, phasor measurement unit
 \PSevenMakePreprintTitle
 \raggedbottom
 
-\input{sections/article_intro}
+\input{sections/focused_intro}
 \input{sections/article_related}
 \input{sections/narrative_problem}
-\input{sections/seven_method}
+\input{sections/nomenclature}
+\input{sections/atlas_method}
 \FloatBarrier
-\input{sections/seven_comparison}
-\input{sections/seven_confirmation}
-\input{sections/seven_delivery_transfer}
-\input{sections/seven_recovery}
-\input{sections/seven_limits}
-\input{sections/article_final_conclusion}
+\input{sections/primary_results}
+\input{sections/closing_discussion}
+\input{sections/closing_conclusion}
 
 \FloatBarrier
 \bibliographystyle{IEEEtran}

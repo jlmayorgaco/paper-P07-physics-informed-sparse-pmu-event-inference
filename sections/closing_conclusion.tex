@@ -1,0 +1,32 @@
+\section{Conclusion}
+\label{sec:conclusion}
+Sparse-PMU diagnosis benefits from separating the affected physical
+asset from the instrument condition and retaining the state reached
+at clearance. The network equations provide an electrical-consistency
+subspace, while the machine dynamics distinguish inputs that remain
+in the source-response subspace. A finite-horizon formulation makes
+the role of the arrival-state prior explicit. Its secant identity is
+exact for the stated classical model; its linear Gaussian estimator
+has an exact conditional solution.
+
+The native-response implementation locates 236/240 faults and
+openings on the primary nominal-ANDES panel, but 413/510 events
+overall with 100 unmatched declarations. Recovery projection removes
+much of the torque-template energy, and a finite-covariance ablation
+trades fewer alarms for lower sensitivity. These results support the
+physical decomposition and identify a specific estimation problem;
+they do not establish robust seven-class performance under field
+measurement error or plant mismatch.
+
+\section*{Data and Code Availability}
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{public repository}
+contains the released predictions, scores, protocols, fitted controls,
+parameter and cohort registers, and commands for reconstruction.
+The versioned runtime supplies the response banks and event generator.
+Supplementary validation preserves the earlier readers, distinct
+cohorts and both measurement-time and elapsed-time results.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with manuscript editing, research software and
+source-ranking analyses. The authors also received editorial comments
+generated with ChatGPT and Claude.

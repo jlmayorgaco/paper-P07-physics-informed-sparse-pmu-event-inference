@@ -1,6 +1,10 @@
 # Sparse-PMU event diagnosis on the IEEE 39-bus network
 
-Eight sparse PMUs observe four grid disturbances, a lost PMU, a biased PMU, and a torque pulse coincident with a lost PMU. A diagnosis identifies the event and affected bus, line or instrument within 1.5 s of elapsed time. The main article and its supplement compile with pdfLaTeX on Overleaf. [Article](main.tex) · [Supplement](supplement.tex)
+Eight sparse PMUs observe four grid disturbances, a lost PMU, a biased PMU, and a torque pulse coincident with a lost PMU. A diagnosis identifies the event and affected bus, line or instrument within 1.5 s of elapsed time. The article and supplementary documents compile with pdfLaTeX on Overleaf. [Article](main.tex) · [Validation details](validation_details.tex) · [Earlier supplement](supplement.tex)
+
+The focused article uses one principal native-response observer and one common-cohort primary comparison. [Supplementary validation](validation_details.tex) preserves the earlier reader variants, cohorts and clocks. The [review-closure register](reproducibility/review_closure.json) distinguishes completed corrections from missing experiments. Run `python scripts/check_submission_readiness.py`; a nonzero exit code means the requested scientific and review gates remain unmet.
+
+The [atlas core and moving-horizon reference](docs/atlas_core_verification.md) have 13 algebraic/numerical tests. They do **not** establish a new seven-class streaming result. Run `python -m pytest tests/test_atlas_core.py tests/test_linear_mhe.py -q`. The [recovery-exposure audit](docs/recovery_exposure.md) reconstructs unmatched declarations per hour from published ledgers without simulation or retraining.
 
 The [technical and statistical review](docs/IEEE_REVIEW_20261203.md) distinguishes the evaluated readers, comparison limits and remaining experiments. Figure 5 retains the verified 55 reduced-plant and 254 ANDES-transfer extra declarations. Recount published block metrics with `python scripts/audit_primary_statistics.py`; validate the figure with `python scripts/render_primary_confusion.py --check`. These commands audit existing evidence without simulation or training.
 

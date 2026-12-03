@@ -60,3 +60,20 @@ from intermittent PMUs \cite{le2026sparseoperator}. A trajectory estimate
 can supply the state for a source test. Our performance measures also
 require the event class, the identity of the affected asset, and the
 time at which that decision becomes available.
+
+Unknown-input state estimation addresses a closely related inverse
+problem. Nguyen \emph{et al.} jointly estimate inputs and dynamic
+states in microgrid and distribution networks \cite{nguyen2021unknown}.
+Here an inferred input must additionally select a physical family,
+asset and onset while competing with a changed instrument condition.
+The finite-horizon formulation retains these distinctions rather than
+identifying a state estimate with an event diagnosis.
+
+Instrument corruption also requires a defined threat model. Chauhan
+and Gao detect and correct spoofed PMU data using state-estimation
+residuals \cite{chauhan2021spoofing}. Commercial-PMU experiments by
+Kim \emph{et al.} show that time manipulation can cause holdover or
+invalid data, and that stealthy phase manipulation has additional
+conditions \cite{kim2025spoofing}. Our available-but-biased magnitude
+class does not cover those timing mechanisms. It must not be presented
+as a general spoofing detector.

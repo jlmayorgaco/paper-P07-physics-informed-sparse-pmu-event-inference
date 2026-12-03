@@ -1,0 +1,78 @@
+\section{Scope, Identifiability and Remaining Validation}
+\label{sec:discussion}
+
+The supported positive result is conditional: native electrical
+responses distinguish and locate nearly all faults and openings on
+the nominal ANDES panel, while the full seven-class reader remains
+limited by torque attribution and repeated alarms. No tested reader
+achieves the joint 0.96 accuracy targets and seven-alarm budget. The
+method is not established as a robust operational solution.
+
+\subsection{Source Information and Model Uncertainty}
+For two fixed Gaussian hypotheses with shared observed covariance,
+their minimum equal-prior error is
+\begin{equation}
+ P_{e,ij}=\Phi\!\left[-\tfrac12
+ \|R_o^{-1/2}M(\mu_i-\mu_j)\|_2\right].
+ \label{eq:seven-separation}
+\end{equation}
+The Euclidean norm applies to the whitened observations. This is a
+two-simple-hypothesis result. Unknown amplitude, onset, state and
+machine parameters change the relevant trajectory sets. Absolute
+complex cosine also removes relative phase and is not a sufficient
+criterion for physical-event equivalence with real amplitudes.
+Static collinearity must not merge generator labels before checking
+their finite-horizon dynamics.
+
+Earlier profiled distances had rank correlation $-0.38$ with pair
+errors, and a calibrated source set retained nine of ten generators.
+Those diagnostics do not establish useful predictive localization
+or precise uncertainty after plant transfer. An atlas must be checked
+against all recorded confusions and control pairs, with block-level
+uncertainty, before it is used to prune candidates.
+
+The finite prior in \eqref{eq:atlas-marginal} is one way to retain
+directions lost in hard projection. Its failed conditional ablation
+shows that a more elaborate covariance does not automatically improve
+diagnosis. A prior should depend on the accepted physical history,
+topology and input removal; generic motion modes can absorb genuine
+inputs. If an unknown input and model discrepancy enter the same
+equation additively, observations identify their sum unless further
+restrictions separate them.
+
+\subsection{Tests Not Established by the Current Evidence}
+The primary result varies demand, not inertia, exciter/governor
+parameters or load law. Controlled parameter-mismatch sweeps, ZIP
+loads, a full seven-class 0.1\%/1\% TVE study and representative PMU
+filter responses remain necessary. A TVE specification limit is not
+the standard deviation of an independent Gaussian noise model.
+Four-report step tests can lose sensitivity when filtering spreads
+the transition. The known-onset noise curves cannot replace those
+streaming tests.
+
+The score and covariance settings are versioned, but a $\pm20\%$
+sensitivity experiment and adequate physical-class training budgets
+for the learned controls have not been completed. More hours of quiet
+and post-event exposure are also needed. Zero alarms over 1.10~h
+gives a one-sided 95\% Poisson upper bound of 2.72/h only if that
+arrival model is appropriate; it does not constrain recovery alarms.
+
+Only one PMU fails at a time. Corruption changes magnitudes while
+preserving availability and angles. Clock spoofing, unflagged held
+values, multiple failures and generation trips are different models.
+The finite shaft-input pulse is a controlled generation-input change,
+not a validated substitute for every generation event. RAW0001 has
+already informed calibration and retrospective work, so a further
+replay cannot be called an untouched final test.
+
+The verified wiring of the synthetic experiment is distinguished from
+uncertain original-reference wiring at PMU~5 and phase at PMU~39.
+The latter phase is excluded. In deployment these conventions require
+calibration or an explicit uncertainty model. Neither algebraic
+parity nor more training repairs an incorrect terminal map.
+
+Catalogue growth, candidate-window cost and queueing govern scale.
+One-system tests do not establish transfer to larger networks. The
+linear reference smoother exploits sparse temporal structure, but
+its algebraic verification does not establish the runtime of a
+full nonlinear seven-class moving-horizon solver.
