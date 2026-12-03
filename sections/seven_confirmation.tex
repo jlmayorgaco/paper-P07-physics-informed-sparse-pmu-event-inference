@@ -2,10 +2,9 @@
 \label{sec:recovery7-confirmation}
 \subsection{History and Restoration on the PMU Clock}
 \label{sec:return7-comparison}
-Two reduced-plant experiments tested false alarms after a correct first
-diagnosis. Each used 555 fresh streams (510 event slots, 165 quiet);
-readers were fixed before each draw. Table~\ref{tab:recovery7-paired}
-scores decision reports; later tests also charge delivery computation.
+Two frozen-reader experiments each used 555 fresh reduced-plant streams
+(510 events, 165 quiet). Table~\ref{tab:recovery7-paired} scores PMU
+decision times, without charging computation.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{History and restoration comparisons on the PMU clock.
@@ -24,76 +23,54 @@ History confirmation & 508 & 508 & 506 & 0.9976 & 2\\
 Restoration fit & 508 & 508 & 506 & 0.9988 & 0\\\bottomrule
 \end{tabular}\end{table}
 
-History checking corrected seven locations (paired gain 1.37 percentage
-points; 95\% block interval 0.20--2.75). Five location errors remained:
-bus~35 torque pulses assigned to bus~36. Both fits missed two bus~24
-demand changes after fault clearance. Of three extras, one followed a
-load removal estimated one report late and two followed PMU return after
-a torque pulse.
-
-In the second cohort, restoration fitting removed two alarms after
-correct bus~32 generator diagnoses: PMU~6 return competed with a
-bus~39 torque call, and PMU~5 return with a bus~4 fault. Returning
-measurements supported the generator in both cases. No fault-plus-load
-proposal occurred, so this cohort cannot estimate the effect of
-modeling load removal. The paired 95\% interval for change in extras
-was $[-5,0]$.
-
-In 24 matched intervention/recovery-control pairs, both fits located
-12/12 later events after fault-plus-load and 11/12 after a mixed event.
-Both missed the second bus~35 torque pulse after a bus~32 pulse and
-PMU~5 loss. Restoration fitting reduced extras from 3 to 0 on controls
-and from 8 to 6 on intervention streams.
+History checking corrected seven sites (gain 1.37 percentage points,
+95\% block interval 0.20--2.75). Five bus-35 pulses remained assigned
+to bus~36, and two bus-24 loads were missed. Three extras followed load
+removal or PMU return. In the second cohort, fitting restoration removed
+two PMU-return alarms (paired extra difference interval $[-5,0]$).
+No fault-plus-load proposal occurred, leaving the load-removal effect
+untested. In 24 intervention--control pairs, both readers located
+12/12 later events after fault-plus-load and 11/12 after a mixed event,
+missing a bus-35 pulse. Restoration reduced extras from 3 to 0 on
+controls and from 8 to 6 on intervention arms.
 
 \subsection{Prospective Test of Successive Events and Publication Delay}
 \label{sec:succ7-clock}
-The frozen fits then received 555 new streams and 24 new
-intervention--control pairs, with six later events from each physical
-family. We scored each delivery on two clocks: at most 45 reports after
-onset on the PMU clock; on the workstation clock, reports arrive at
-$k/30$~s and queue during computation. The first delivery is
-irrevocable. Eligible calls match by earliest detection, then delivery
-time and ledger order, before label/site scoring. Initialization
-precedes acquisition.
+The next frozen comparison used 555 new streams and 24 new
+intervention--control pairs, six later events per physical family.
+PMU time allows 45 reports from onset. Elapsed time also charges
+processing and queued arrivals. First delivery is irrevocable, and
+matching precedes class/site scoring. Initialization precedes acquisition.
 
 \input{tables/generated/succ7_clock_table}
 
-On the PMU clock, both readers detected all 510 primary events and
-gave 508 exact diagnoses (Table~\ref{tab:succ7-clock}; macro-F1 0.9958
-each). In both governor settings of one block, each called the bus~16
-load a bus~24 fault; each also added one unmatched fault after a mixed
-event. In the paired challenge, history refitting detected all 24 later
-events and located 23, versus 23 detections and 22 exact diagnoses for
-restoration fitting. Both called the bus~27 load a bus~39 fault. The
-history fit recovered an extra bus~38 torque pulse and located both
-later bus~35 pulses. Both fits gave 70 exact diagnoses for 72 initial
-events.
+Both readers detected all 510 primary events on the PMU clock,
+with 508 exact diagnoses and macro-F1 0.9958
+(Table~\ref{tab:succ7-clock}). Both misclassified the same load in
+two paired governor settings and issued one extra after a mixed event.
+On the challenge, history refitting detected 24/24 later events and
+located 23, versus 23/24 and 22/24 for restoration fitting. Both gave
+70/72 exact initial diagnoses. Challenge extras fell from 5 to 3
+(paired 95\% block interval $[-6,2]$), including one recovery-only
+torque call.
 
-Across the 48 streams (24 intervention--control pairs), extras fell
-from 5 to 3 (paired 95\% block interval $[-6,2]$); one was a bus~32
-torque call on a recovery-only control.
+Including processing reduced timely exact later diagnoses to one
+for history refitting (bus~38, 0.87~s) and zero for restoration.
+Of 26 history-fit extras, 22 were correct later diagnoses delivered
+too late. The two bus-35 calls used 1.17 and 0.53~s of observations
+but returned at 16.72 and 6.58~s. Profiling found 106 and 103 nonlinear
+fits, requiring 13,312 and 3,392 simulated trajectories.
+Restoration issued 73 extras across these 48 streams.
 
-Including processing, history refitting delivered one exact later
-diagnosis within 1.5~s: the bus~38 torque pulse at 0.87~s; restoration
-fitting delivered none. Of 26 history-fit extras, 22 had the right
-class and site for later interventions but missed deadline. For the two
-bus~35 pulses, decisions used 1.17 and 0.53~s of measurements; calls
-took 15.51 and 5.97~s, for onset-to-return times 16.72 and 6.58~s.
-Profiling the same prefixes found 106 and 103 nonlinear least-squares
-fits and 13,312 and 3,392 simulated trajectories, respectively.
-Restoration fitting issued 73 unmatched declarations across these 48
-streams.
-
-In the full seven-class replay, readers processed the same 555 streams
-in separate passes on an Intel Core Ultra~9 185H, using four independent
-single-logical-CPU processes. History refitting delivered 498 timely
-detections and 496 exact diagnoses of 510 events, versus 357/357 for
-restoration fitting. Macro-F1 rose from 0.5744 to 0.9778 (paired 95\%
-block-bootstrap interval $[0.3732,0.4290]$). Its 13 extras were nine
-correct torque calls, three correct late load calls, and one redundant
-fault call; neither reader alarmed on 165 quiet streams. The primary
-schedule tests all seven classes; only the paired challenge requires a
-second intervention after full fault--load or mixed history.
+The full seven-class replay used an Intel Core Ultra~9 185H and
+four single-logical-CPU workers in separate reader passes. History
+refitting delivered 498 detections and 496 exact diagnoses, versus
+357/357 for restoration. Macro-F1 rose from 0.5744 to 0.9778
+(paired gain interval $[0.3732,0.4290]$). Its 13 extras comprised
+nine correct late torques, three correct late loads and a redundant
+fault. Both readers remained silent on the 165 quiet streams.
+Only the challenge requires a further intervention after full
+fault--load or mixed history.
 
 Figure~\ref{fig:seven-results-page}(D--F) separates mixed-event
 components: history confirmation and ExtraTrees each located 30/30
@@ -117,14 +94,10 @@ diagnosis within 1.5~s of PMU observations.}
 
 \subsection{Recursive State Updates Under the Delivery Deadline}
 \label{sec:recursive-clock-test}
-After fixing both estimators and timing protocol, we tested the
-recursive observer (Section~\ref{sec:recursive-clock-method}) and
-history refit on 555 fresh records and 24 intervention--control pairs.
-They processed identical measurements in separate runs on the same
-workstation, with predictions closed before scoring. The challenge
-required timely exact diagnosis of every later event and zero extras
-across both arms; the seven-class panel also compared per-class family
-F1 and exact-site recall.
+Frozen recursive and history-refit readers processed 555 fresh records
+and 24 intervention--control pairs on the same workstation, with
+predictions closed before scoring. The challenge required every later
+diagnosis on time and zero extras across both arms.
 
 \input{tables/generated/recursive_clock_table}
 \input{tables/generated/recursive_clock_classes}
@@ -138,19 +111,14 @@ six openings, four of six torque pulses, and three of six loads. All
 three misclassified loads were timely but reported as faults. Four
 extras occurred on recovery controls and four on intervention streams.
 
-Neither bus~35 torque pulse received a timely exact diagnosis. After a
-joint generator-32/PMU~5 event, the 16-report fit selected bus~35 but
-the 22-report fit selected bus~36; failed agreement at true onset left
-the reader silent. After fault-plus-load, it called bus~36 at 1.61~s;
-faster delivery would not correct the source.
+Neither bus-35 pulse received a timely exact diagnosis. After a mixed
+event, the 16- and 22-report fits disagreed between buses 35 and 36.
+After fault-plus-load, the reader called bus~36 at 1.61~s.
 
-Across seven classes, the recursive reader detected three more events
-and matched the refit's correct-class count, but gave one fewer exact
-diagnosis and five more extras. Macro-F1 changed from
+Across seven classes, recursion gained three detections but lost one
+exact diagnosis and added five extras. Macro-F1 changed from
 \ClockRefitFScore{} to \ClockRecFScore{} (paired 95\% block interval
-\ClockFInterval{}). Fault/dropout localization improved; exact diagnoses
-fell by one for torque, two for load, and one for mixed events. Mixed
-had the lowest F1 (0.9508) despite 29/30 exact
+\ClockFInterval{}). Mixed had the lowest F1 (0.9508), despite 29/30 exact
 (Table~\ref{tab:recursive-clock-classes}). All four aggregate measures
 exceeded 0.96, but the reader issued eight primary extras (budget seven)
 and eight challenge extras (target zero).

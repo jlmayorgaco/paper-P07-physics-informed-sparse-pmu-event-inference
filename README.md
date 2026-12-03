@@ -2,6 +2,8 @@
 
 Eight sparse PMUs observe four grid disturbances, a lost PMU, a biased PMU, and a torque pulse coincident with a lost PMU. A diagnosis identifies the event and affected bus, line or instrument within 1.5 s of elapsed time. The main article and its supplement compile with pdfLaTeX on Overleaf. [Article](main.tex) · [Supplement](supplement.tex)
 
+The [technical and statistical review](docs/IEEE_REVIEW_20261203.md) distinguishes the evaluated readers, comparison limits and remaining experiments. Figure 5 retains the verified 55 reduced-plant and 254 ANDES-transfer extra declarations. Recount published block metrics with `python scripts/audit_primary_statistics.py`; validate the figure with `python scripts/render_primary_confusion.py --check`. These commands audit existing evidence without simulation or training.
+
 ## Project guide
 
 | Directory | Contents |

@@ -31,6 +31,34 @@ terminals, and the decision has separate coordinates for the machine
 and the PMU. A source inferred from quiet-versus-pulse evidence can
 therefore be published together with the observed instrument loss.
 
+The implementations below share this problem formulation, but differ
+in their state and response models. Table~\ref{tab:reader-definitions}
+identifies the reader used in each principal comparison. Results from
+different readers or cohorts are not successive measurements of one
+unchanged estimator.
+
+\begin{table}[t]\centering\small
+\caption{Physical readers and their evaluation scope. All use the
+instrument decisions in Section~\ref{sec:seven-integrity}.}
+\label{tab:reader-definitions}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}\toprule
+Reader & State model and reported comparison\\\midrule
+Signature bank & Calibrated Student proposals with causal, post-fault
+and integrity checks; named Network estimator in the PMU-clock
+comparison, Table~\ref{tab:seven-primary}.\\
+History refit & Fits declared interventions to the received history;
+reduced-plant recovery and timing controls.\\
+Recursive & Carries machine state between reports
+(Section~\ref{sec:recursive-clock-method}); reduced-plant timing and
+the six-reader comparison.\\
+Step-arbitrated & Recursive reader with the electrical-step contrast
+(Section~\ref{sec:step-method}); Table~\ref{tab:primary-seven-two-plant}
+and Fig.~\ref{fig:primary-plant-confusion}.\\
+Plant-matched & Native ANDES switching responses and torque projection
+(Section~\ref{sec:native-reader}); Table~\ref{tab:andes-refitted}.
+Conditional recovery is a separate ablation of this reader.\\\bottomrule
+\end{tabularx}\end{table}
+
 \subsection{Mapping a Disturbance to the Surviving Terminals}
 Let $J$ map the internal generator sources $u(\delta)$ to network
 current injections, $Y_q$ denote the reduced plant's bus-admittance
@@ -82,7 +110,7 @@ separate those labels without an additional observation or assumption.
 \input{sections/seven_integrity_rule}
 
 \subsection{Testing a New Physical Cause Against Recovery}
-The initial physical decision compares a bank of simulated signatures
+The signature-based proposal stage compares simulated signatures
 for the four grid-event families with continued operation. Let $r_k$ be
 the standardized 31-coordinate innovation and $s_{h,k}$ the signature
 at the current age of candidate $h$ (family, site and onset). With
@@ -94,10 +122,25 @@ the increment to that candidate's log likelihood ratio is
                  {\nu v_k+\|r_k-s_{h,k}\|^2}.
  \label{eq:physical-innovation}
 \end{equation}
-The estimator accumulates these increments from the candidate onset.
-Training trajectories supply the innovation scales and calibrate the
-odds of any event against quiet operation. Summing candidate weights
-over onset and template gives a probability for each family--site pair.
+The bank accumulates these increments from each candidate onset.
+Prior mass is uniform across the four physical families and across
+sites within a family. Fixed quadrature weights cover severity, and
+three training-derived representative durations share duration mass.
+A discrete onset hazard distributes event-to-quiet prior odds over
+the admissible onsets. If $w_h$ is a candidate's prior weight times
+its accumulated likelihood ratio, then
+\begin{equation}
+ q_h=\frac{w_h}{\sum_j w_j},\qquad
+ \operatorname{logit}p_E=a_c+b\log\sum_j w_j .
+ \label{eq:seven-calibrated-mass}
+\end{equation}
+Here $q_h$ is conditional on an event. The event probability $p_E$
+uses logistic calibration on 96 development streams, with separate
+intercepts $a_c$ before and after a declaration and a common
+nonnegative slope $b$. The seven-class proposal policy further
+divides the calibrated odds by 16, fixed before evaluation. Thus
+$p_E q_h$ is a calibrated decision weight, not an exact posterior
+under a fully specified generative model.
 This 31-coordinate bank uses the fixed-width input described above.
 The mixed-source decision uses only observed channels in
 \eqref{eq:seven-masked}.
@@ -112,7 +155,9 @@ requires a forecast, 96 simulated continuations from at most 192
 retained paths estimate the expected risk at the next decision.
 This is a one-interval decision for proposing a physical event.
 Instrument evidence and the checks below determine which proposals
-are released.
+are released. The stated costs define the tested operating policy;
+they were fixed in development, and no cost-sensitivity study was run.
+The recursive state reader below uses a separate innovation gate.
 
 The network estimator carries the state reached during a fault or a
 line opening through clearance. At each decision time it compares
@@ -231,13 +276,10 @@ optimality guarantee.
 
 \subsection{Load Removal and the First Reports From a Returning PMU}
 \label{sec:return7-method}
-Two changes can produce a sharp residual without a new disturbance.
-Removing a load changes the network admittance in a single report.
-Restoring a PMU changes which terminals the estimator can see. These
-changes enter different sides of the measurement equation. For an
-accepted history $\mathcal H$, let $c$ denote its unknown removal
-report, $\theta$ its physical parameters and $M_t$ the coordinates
-available at report $t$. The standardized residual is
+Load removal changes the admittance; PMU return changes the observation
+operator. For accepted history $\mathcal H$, unknown removal report
+$c$, parameters $\theta$ and available-coordinate selector $M_t$,
+the standardized residual is
 \begin{equation}
  r_t(c,\theta)=W_t M_t\bigl[y_t-
        \hat y_t(\mathcal H,c,\theta)\bigr].
@@ -249,20 +291,14 @@ the principal interval. $W_t$ scales each retained coordinate.
 The predicted phasors come from \eqref{eq:seven-network} and
 \eqref{eq:seven-machine}.
 
-After a fault and a declared load change, we let the load stamp
-disappear at a candidate report $c$ and propagate the rotor state
-across that change. For each tested $c$ the physical parameters
-can move with it. This matters when two adjacent removal times give
-similar voltage trajectories but different terminal currents. The
-load may also remain connected through the current report. After
-a joint torque and dropout declaration, the machine state continues
-to evolve while its source and the missing instrument retain their
-declared identities. The measurement operator $M_t$ omits the
-missing terminal during the gap and restores its rows on its first
-valid report. Both the surviving and returning terminals then
-constrain the same torque history. These two checks use reports up to
-the proposed publication report. For the mixed-history fit let $N$
-be the number of observed scalar residuals. At least 60 must be available.
+After a fault and declared load change, we profile the removal report
+$c$ jointly with the physical parameters, carrying the rotor state
+through removal. The load may remain connected through the current
+report. After a mixed declaration, the source and instrument identities
+persist while the state evolves. $M_t$ restores the missing rows on
+the first valid report, so returning and surviving terminals constrain
+the same history. Both checks end at the publication report. The
+mixed-history fit requires $N\geq60$ observed scalar residuals.
 The largest absolute residual
 must be at most $-\Phi^{-1}(0.001/(2N))$. Over the last 45 reports
 (or all reports if fewer are available), the sum of squared observed

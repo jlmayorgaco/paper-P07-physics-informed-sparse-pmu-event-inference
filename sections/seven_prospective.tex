@@ -20,20 +20,32 @@ whereas the reduced observer models a real shunt conductance. ANDES
 varied constant active and reactive demand for a load step.
 The observer models that step as an admittance change.
 
-The revised reader checks competing physical and instrument diagnoses
+The step-arbitrated reader checks competing physical and instrument diagnoses
 using \eqref{eq:step-evidence}. Before publication it suppresses a
 repeat proposal with the same class, sites and inferred onset.
-The original recursive observer and the fitted forest provided
-references. We added three comparators. A Kalman innovation filter
-linearized the swing and network equations at the operating point and
-maximized a Student likelihood ratio over intervention signatures.
-An interacting multiple-model (IMM) filter used the same decision
-rule with three transition rates and mixed their state means and
-covariances \cite{blom1988imm}. Both included instrument modes.
-A temporal convolutional classifier used the available measurements
-and a learned graph-based source ranking. We fitted it on 24 training
-blocks and chose its operating threshold on six separate training
-blocks under a seven-extra budget. Each reader processed the same
+The recursive observer and ExtraTrees provided references. ExtraTrees
+votes over randomized decision trees fitted to causal window summaries
+\cite{geurts2006extremely}; a separate physical ranker returns sites
+outside the supervised labels. Its window and integrity rules are
+specified below. Three further comparators isolate state estimation
+and learned temporal features.
+
+Kalman--GLR propagates a 30-state linearization of the swing and
+Kirchhoff equations under continued operation. It tests filtered
+innovations against the physical signatures using a Student likelihood
+ratio \cite{willsky1976glr}. IMM--GLR mixes three such state estimates,
+including between-mode covariance, before applying the same source test
+\cite{blom1988imm}. The modes scale the nominal state-transition rate
+by 0.78, 1 and 1.18, with self-transition probability 0.96. Both readers
+include explicit loss, corruption and mixed-event decisions. These are
+implemented reference pipelines based on the cited principles.
+
+The temporal CNN maps the last 45 received reports to class/site
+scores using three 64-channel convolutional layers and temporal
+pooling, with a shared learned graph-based source ranking. It uses
+24 fitting blocks and six separate calibration blocks; threshold
+selection seeks at most seven extras on calibration data. It does not
+subtract the first-event response. Each reader processed the same
 time-ordered reports in its own four-worker pass. We sealed all
 twelve passes before matching the first eligible alarm to each event.
 The 1.5-s deadline includes processing and queueing.
@@ -50,11 +62,14 @@ number of unmatched declarations from 40 to 55 relative to the
 recursive observer, without a gain in total exact diagnoses.
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.92\textwidth]{figures/generated/primary_plant_confusion.pdf}
-\caption{First seven-class declarations from the revised observer on
-the two 30-block panels. Cells give counts. Shading gives the fraction
-of each row. Miss denotes a scheduled event with no timely match.
-The extra row counts all unmatched declarations by reported class.
+\includegraphics[width=.92\textwidth]{figures/generated/primary_plant_confusion_audited.pdf}
+\caption{Step-arbitrated reduced-model observer on the two 30-block
+panels in Table~\ref{tab:primary-seven-two-plant}. The ANDES panel tests
+transfer of that reader, before the native-response comparison.
+Cells give counts and each row is shaded independently by its own
+fractions; compare counts across rows. Miss denotes a scheduled event
+with no timely match. Extra counts every unmatched declaration by
+reported class: 55 on the reduced plant and 254 on ANDES.
 Lost and bias denote a missing PMU and a reporting PMU with corrupted
 magnitudes, respectively. Mixed requires a torque pulse and a lost
 PMU. Site errors among correctly classified events appear in the
@@ -72,7 +87,13 @@ revised reader called 95 line openings and correctly located none
 event-bearing streams. Of these, 165 were torque alarms and 181
 were delivered after the last scheduled event had ended.
 Neither plant met the four 0.96 accuracy targets and seven-extra
-budget. The intervals resample the 30 blocks within each plant.
+budget. The intervals resample the 30 blocks within each plant. This
+transfer test changes machine dynamics, operating point and event
+parameterization together, so it does not isolate any one source of
+model mismatch. Blockwise Monte Carlo standard errors for exact
+diagnosis are 0.81 and 1.50 percentage points on the reduced and
+ANDES panels, respectively; those of the paired gains over ExtraTrees
+are 1.90 and 1.87 points.
 
 \subsection{Native ANDES Responses and Shaft Input}
 \label{sec:native-andes-test}
@@ -104,6 +125,11 @@ When an earlier trigger was available it predicted and subtracted the
 earlier response before computing the spectrum. Both readers ranked
 physical sites with the native ANDES catalogue. The CNN had 40 physical
 training windows, including three openings and three torque pulses.
+This adapts the spectral and response-subtraction ideas rather than
+reproducing Li and Wang's complete experiment. Its shared tree trigger
+can prevent a valid CNN diagnosis from being attempted. The comparison
+therefore evaluates these fitted pipelines, rather than the general
+capacity of spectral CNNs or learned event classifiers.
 
 We froze these two readers and the plant-matched observer before drawing
 30 new operating blocks. Each reader received the same 555 streams at

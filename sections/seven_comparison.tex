@@ -1,5 +1,30 @@
 \section{Seven-Class Detection and Localization}
 \label{sec:seven-comparison}
+\subsection{Evaluation Units and Comparison Contract}
+Frozen readers receive identical streams without event labels.
+Table~\ref{tab:primary-seven-two-plant} tests reduced-model transfer;
+Table~\ref{tab:andes-refitted} uses native ANDES responses and
+ANDES-trained controls on a separate draw. Each panel has 30
+simulation blocks. Subsequent reduced-plant studies use 15 independent
+scenario blocks with paired governors. Shared-noise arms stay together
+in uncertainty estimates; the 510 events are not independent replicates.
+
+Random generation supplies Monte Carlo replication under the stated
+plant and event distribution \cite{morris2019simulation}. For a rate,
+let $u_b$ be the successful fraction in block $b$. With equal event
+counts per block, its Monte Carlo standard error is
+$s(u_b)/\sqrt{B}$, where $B$ is the number of independent blocks.
+For paired gains we apply the same calculation to within-block
+differences. The 12,000 bootstrap resamples used for percentile
+intervals reuse these blocks; they do not add simulated evidence.
+Intervals are pointwise and conditional on the generator and tested
+policy, without adjustment for the multiple comparisons.
+
+Success requires four accuracy point estimates of at least 0.96
+and at most seven extras. This does not establish population accuracy
+above 0.96. Draws and failures remain separate. Historical site studies
+and repeated development limit claims of an untouched external test.
+
 \input{sections/seven_prospective}
 
 \subsection{Reduced-Plant Experiments With Matched Recovery Controls}
@@ -48,7 +73,7 @@ line, or PMU (both sites for mixed events). Each fraction uses all 510
 events. Macro-F1 averages seven event F1 scores; misses reduce recall
 and unmatched calls count as false positives. Prespecified success is
 at least 0.96 on all four measures and at most seven extras over all
-streams. Paired percentile intervals resample whole blocks 12,000 times.
+streams. Paired intervals retain both governor arms within each block.
 
 \subsection{ExtraTrees Reference}
 ExtraTrees estimates onset, classifies physical events, and ranks

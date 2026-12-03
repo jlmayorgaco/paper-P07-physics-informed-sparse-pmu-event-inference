@@ -10,29 +10,17 @@ For exact diagnosis, the block interval was 94.1--100\%, extending
 below the target. Its 15 unmatched alarms exceeded the prespecified
 budget of seven. ExtraTrees issued six. Both methods remained silent throughout the 165 quiet records.
 
-Both estimators located all 30 missing instruments and all 30 corrupted
-instruments when there was no physical event
-(Table~\ref{tab:seven-families}). The paired generator controls
-isolate what the outage cost. With all terminals available, the
-network estimator located 30 of 30 generator pulses and ExtraTrees located
-27. After applying a dropout to those same recordings, the physics
-estimator located both sites in 29 cases and ExtraTrees in
-24. The missed joint diagnosis involved bus~35 and PMU~22 under the
-variable governor. The network estimator identified PMU~22 as missing but
-published no joint diagnosis by the deadline. Figure~\ref{fig:seven-latency}
-shows when the two sites became available in PMU-observation time.
+Both estimators located all 30 isolated losses and all 30 isolated
+corruptions (Table~\ref{tab:seven-families}). On matched generator
+recordings, exact counts were 30/30 and 27/30 without dropout,
+versus 29/30 and 24/30 after removing a PMU. The missed joint diagnosis
+paired bus~35 with PMU~22 under the altered governor
+(Fig.~\ref{fig:seven-latency}).
 
-All 15 extra declarations from the network estimator named a
-physical event. Twelve occurred on fault trajectories, two on mixed
-trajectories and one on a repeated line opening. Eight occurred in
-one block. Its initial fault occurred at bus~32. Across three matched
-arms and both governor settings the network estimator assigned it to bus~10,
-accounting for all six fault-location errors. Under the nominal
-governor it then called the same spurious load change at bus~4 on
-report 213 in the fault-only, fault--generator and fault--load streams.
-The genuine second events at bus~38 (generator) and bus~16 (load)
-went undetected in those latter two streams. A wrong first site
-changes the predicted recovery in every subsequent report. The paired interval
-for the difference in extras was $-3$ to 25 alarms per cohort. The
-observed count, including each repeated alarm, is the quantity to
-which the budget applies.
+All 15 extras named physical events: twelve on fault streams, two
+on mixed streams and one on a repeated opening. Eight occurred in one
+block, whose bus-32 fault was assigned to bus~10 across paired arms,
+causing all six fault-site errors. The resulting recovery prediction
+also admitted a spurious load and missed the later bus-38 torque and
+bus-16 load. The extra-count difference interval was $[-3,25]$ per
+cohort. Repeated alarms remain in the count to which the budget applies.
