@@ -64,7 +64,14 @@ is continuous and the post-switch network determines $z(s^+)$,
  \label{eq:narrative-switch}
 \end{equation}
 We fix the angle reference and work on local solutions with nonsingular
-algebraic Jacobian. A report at $s$ uses the post-switch solution.
+algebraic Jacobian. The continuous-time model distinguishes the two
+one-sided solutions at a switch. The archived ANDES producer stores the
+coincident DAE point before applying the timed switch, whereas its
+branch-current postprocessing uses the tagged half-open event interval.
+At a boundary report, the voltage sample and the current readout can
+therefore represent different sides of the switch. The response bank
+retains the two report alignments; this reporting convention must be
+distinguished from a physical discontinuity in the machine state.
 Reclosing a branch restores its admittance. The machine angles and speeds
 take their values from the immediately preceding instant, so the same
 admittance can produce a different terminal current after reclosure.

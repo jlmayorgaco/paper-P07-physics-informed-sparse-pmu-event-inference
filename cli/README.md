@@ -14,3 +14,8 @@ Run `python cli/andes7.py --help` from the repository root. Use the same `--run-
 | `run` | Generation, all three timed replays, then scoring |
 
 For a custom fit, pass `--weights PATH_TO_REFIT` from the freeze onward. The [study guide](../docs/andes7_study.md) contains full command sequences and hardware details.
+
+`python cli/native_development.py --help` runs the native state/input successor on
+TRAIN or CAL only. Its [guide](../docs/NATIVE_SEVEN_REPRODUCTION.md) specifies FIFO
+delivery, the public parameter recipe and source/label seals. It cannot issue a
+blind seed. Development scores remain separate from the released comparison.

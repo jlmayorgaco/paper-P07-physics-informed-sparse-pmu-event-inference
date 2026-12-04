@@ -1,6 +1,6 @@
 # Sparse-PMU detection, classification and localization
 
-The article studies four physical disturbances (fault, line opening, shaft-input pulse and load change), PMU loss, PMU magnitude corruption, and a simultaneous physical disturbance plus PMU loss on the IEEE 39-bus network. Its input is eight paired voltage/current streams with an explicit [terminal map](docs/terminal_operator_audit_20261203.md). Two current channels use remote terminals: this is not a validated wiring description for eight colocated devices.
+The article studies four physical disturbances (fault, line opening, shaft-input pulse and load change), PMU loss, PMU magnitude corruption, and a simultaneous shaft-input pulse plus PMU loss on the IEEE 39-bus network. Its input is eight paired voltage/current streams with an explicit [terminal map](docs/terminal_operator_audit_20261203.md). Two current channels use remote terminals: this is not a validated wiring description for eight colocated devices.
 
 [Main article](main.tex) · [Supplementary validation](validation_details.tex) · [Review closure](reproducibility/review_closure.json) · [Earlier evidence](docs/RESULTS_HISTORY_20261203.md)
 
@@ -9,6 +9,7 @@ The article studies four physical disturbances (fault, line opening, shaft-input
 | Implementation | Role | Evidence |
 |---|---|---|
 | `MET_BAYES_GRAFO`, pinned native-response observer | Evaluated method in the main article; native physical signatures, recovery history, instrument decisions | Frozen 30-block ANDES comparison: 413/510 exact, macro-F1 0.794, 100 extra declarations at 1.5 s elapsed delivery |
+| `models/autonomous_native_reader.py` | Native state/input development successor of `MET_BAYES_GRAFO`; physical modes, PQ and shaft inputs, measurement availability and magnitude bias | Complete CAL: 105/121 exact, macro-F1 0.760, 102 extras and three failed records. Development target unmet; no replacement of the primary result |
 | `models/joint_observer.py` | Development successor; finite recovery covariance and joint physical/instrument decisions | New TRAIN/CAL work; not the source of the published primary metrics |
 | `models/native_state_tracker.py`, `models/native_input_decoder.py` | Development of a native DAE state/input posterior and conditional torque/bias decisions | Four selected input checks: four correct inputs and ends, one extra declaration. Electrical modes supplied; not an autonomous seven-class blind result |
 | `models/atlas_core.py`, `models/linear_mhe.py` | Secant, parity and linear moving-horizon reference | Algebraic/numerical verification; not a completed seven-class streaming campaign |
@@ -19,6 +20,9 @@ There is no new confirmed 0.96 result. The response-bank score solves a constrai
 The [revision record](docs/REVISION_IMPLEMENTATION_20261203.md) documents the expanded development data and controls, corrected labels, and the failed shared-window preflight. That successor was not promoted and the final blind draw was preserved.
 The [native-state development](docs/state_input_observer.md) addresses the missing trajectory-specific recovery state, correlated PMU noise and the posterior dependence between an input and its possible end. Its [execution contract](docs/STATE_INPUT_PLAN_20261203.md) keeps assisted state diagnostics separate from autonomous event evaluation.
 The [development results](docs/STATE_OBSERVER_RESULTS_20261203.md) preserve the failed attempts, the corrected torque-input map and the remaining extra declaration. Recount the sealed checks with `python scripts/verify_native_development.py`.
+The [autonomous-reader derivation](docs/NATIVE_SEVEN_METHOD_20261204.md) describes the current implementation and its approximations. The [runtime audit](docs/NATIVE_RUNTIME_AUDIT_20261204.md) explains the hybrid-core placement problem. New development runs archive their code and parameters before prediction; their source hashes, actual delivery protocol and every failed record remain in the prediction seal.
+The [complete native CAL report](docs/NATIVE_SEVEN_RESULTS_20261204.md) shows why the selected eight-case preflight cannot support a general accuracy claim. [Reproduction instructions](docs/NATIVE_SEVEN_REPRODUCTION.md) and the [fixed development recipe](reproducibility/native_seven_development/contextual/observer_recipe.json) identify the exact parameters and clock.
+The [recovery repair audit](docs/NATIVE_RECOVERY_REPAIR_20261204.md) records native checkpoint corrections and the rejected clearance variants. Its [sealed delivery diagnostic](reproducibility/native_seven_development/delivery_diagnostic.json) separates report-clock decisions from actual delivery. None of those selected engineering trials replaces the primary evidence or passes the submission target.
 The [revision release](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/review-method-audit-20261203) supplies the compiled article and development replication bundle, including unsuccessful attempts. It is not a new blind result.
 
 ## Reproduce the released comparison
@@ -44,6 +48,7 @@ The same 555 streams and 510 events were given to all three original readers. Ex
 python cli/review_campaign.py --help
 python cli/calibrate_policy.py --help
 python cli/review_robustness.py --help
+python cli/native_development.py --help
 ```
 
 TRAIN and CAL contain disjoint simulated parents. Instrument overlays do not create independent physical simulations. Development failures retain their schedules and seeds. Whole-reader calibration seals all prediction ledgers before scoring, checks source/data hashes, and preserves unsuccessful variants. A test seed is drawn only after all readers, parameters, scoring and software are frozen. Blind elapsed replay includes calculation and queueing; measurement-clock diagnostics are labelled separately.

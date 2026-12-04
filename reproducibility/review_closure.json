@@ -3,25 +3,101 @@
   "scope": "Seven-class physics-informed sparse-PMU detection, classification and exact localization",
   "primary_results": "reproducibility/andes7/results.json",
   "primary_reader": "physics",
-  "targets": {"detection": 0.96, "macro_f1": 0.96, "family": 0.96, "joint": 0.96, "max_extras": 7},
+  "targets": {
+    "detection": 0.96,
+    "macro_f1": 0.96,
+    "family": 0.96,
+    "joint": 0.96,
+    "max_extras": 7
+  },
   "requirements": [
-    {"id":"M1","status":"partial","done":"One principal native-response reader, one primary cohort, historical readers moved to validation_details.tex. The local profile-score derivation is distinguished from the complete executed proposal/adjudication pipeline and from the reference Bayesian smoother.","remaining":"The combined moving-horizon streaming estimator is not evaluated. Seven-class operational accuracy remains below the target."},
-    {"id":"M2","status":"open","done":"Nominal-model and plant-transfer scopes are explicit. A paired parameter-stress generator and audit/checkpoint CLI are implemented and tested; no complete mismatch campaign is claimed.","remaining":"Controlled inertia/governor/exciter/load-law mismatch sweeps on a frozen reader."},
-    {"id":"M3","status":"open","done":"Known-onset measurement-error failures are prominent in the main evaluation. Causal additional-complex-noise and filter transformations are implemented with tests; added error is distinguished from total TVE and certification.","remaining":"Primary seven-class runs at 0.1% and 1% additional phasor RMS error and justified PMU filter responses, with the full measurement-error model disclosed."},
-    {"id":"M4","status":"closed","done":"The selected reader uses native responses to the complex fault impedance; real-shunt transfer is a historical control and is not recommended.","remaining":""},
-    {"id":"M5","status":"partial","done":"Finite torque pulse distinguished from a generation trip; RAW0001 acknowledged as previously examined.","remaining":"Generation step/trip scope and a clearly retrospective RAW0001 case study, or a justified narrower event claim."},
-    {"id":"M6","status":"partial","done":"Learned readers labeled minimal-data controls; no general learned-method or SOTA-superiority claim. Expanded ExtraTrees and adapted CNN-F controls fitted on new disjoint development parents; the CNN has 248 physical fitting windows rather than 40. Development CAL labels were corrected in an immutable successor.","remaining":"Elapsed held-out comparison of the stronger matched-development controls; independent direct-competitor reproduction before any broad SOTA claim."},
-    {"id":"M7","status":"partial","done":"Recovery exposure and unmatched declarations/hour reconstructed from released ledgers, with late and repeated correct calls separated.","remaining":"Longer quiet and recovery exposure and a method that satisfies the alarm budget."},
-    {"id":"S1","status":"partial","done":"40-setting register with role, code location and recoverable selection provenance; principal settings shown in the article.","remaining":"Origin gaps and a frozen +/-20% sensitivity experiment."},
-    {"id":"S2","status":"open","done":"Repeated development and previously examined records are identified.","remaining":"Reserved external-generator or controlled-mismatch final evaluation. RAW0001 is not untouched."},
-    {"id":"S3","status":"closed","done":"One primary comparison on common streams/clock, a main cohort map, complete 16-cohort register and separate supplementary validation.","remaining":""},
-    {"id":"S4","status":"partial","done":"Weighted parity, exact secant and trajectory-identifiability limits derived; frozen-template signal loss quantified.","remaining":"Dynamic atlas checked against all confusions/control pairs and its predictive association with block-level uncertainty."},
-    {"id":"S5","status":"partial","done":"Three-decimal primary macro-F1, exploratory comparison scope and an additional paired-block BCa audit for extra counts.","remaining":"Appropriate accuracy-interval sensitivity where required. BCa is not a universal coverage guarantee."},
-    {"id":"S6","status":"closed","done":"Nomenclature table and distinct symbols for shunt, projection, covariance, droop and hypothesis in the central derivation.","remaining":""},
-    {"id":"S7","status":"partial","done":"Governor-base assumption, prior interpretation and limitations of physical screens are explicit.","remaining":"Prior sensitivity and feasible-versus-relaxed-state acceptance audit for the historical screening route."}
+    {
+      "id": "M1",
+      "status": "partial",
+      "done": "One principal native-response reader, one primary cohort, historical readers moved to validation_details.tex. The local profile-score derivation is distinguished from the complete executed proposal/adjudication pipeline and from the reference Bayesian smoother. An autonomous native state/input reader, TRAIN-calibrated uncertainty and immutable source/prediction sealing are implemented. The complete 120-record CAL and three paired recovery-development executions are archived, including failures.",
+      "remaining": "The autonomous reader failed full CAL and elapsed recovery diagnostics. Complete seven-class accuracy and the alarm budget remain unmet; no new held-out success is claimed."
+    },
+    {
+      "id": "M2",
+      "status": "open",
+      "done": "Nominal-model and plant-transfer scopes are explicit. A paired parameter-stress generator and audit/checkpoint CLI are implemented and tested; no complete mismatch campaign is claimed.",
+      "remaining": "Controlled inertia/governor/exciter/load-law mismatch sweeps on a frozen reader."
+    },
+    {
+      "id": "M3",
+      "status": "open",
+      "done": "Known-onset measurement-error failures are prominent in the main evaluation. Causal additional-complex-noise and filter transformations are implemented with tests; added error is distinguished from total TVE and certification.",
+      "remaining": "Primary seven-class runs at 0.1% and 1% additional phasor RMS error and justified PMU filter responses, with the full measurement-error model disclosed."
+    },
+    {
+      "id": "M4",
+      "status": "closed",
+      "done": "The selected reader uses native responses to the complex fault impedance; real-shunt transfer is a historical control and is not recommended.",
+      "remaining": ""
+    },
+    {
+      "id": "M5",
+      "status": "partial",
+      "done": "Finite torque pulse distinguished from a generation trip; RAW0001 acknowledged as previously examined.",
+      "remaining": "Generation step/trip scope and a clearly retrospective RAW0001 case study, or a justified narrower event claim."
+    },
+    {
+      "id": "M6",
+      "status": "partial",
+      "done": "Learned readers labeled minimal-data controls; no general learned-method or SOTA-superiority claim. Expanded ExtraTrees and adapted CNN-F controls fitted on new disjoint development parents; the CNN has 248 physical fitting windows rather than 40. Development CAL labels were corrected in an immutable successor.",
+      "remaining": "Elapsed held-out comparison of the stronger matched-development controls; independent direct-competitor reproduction before any broad SOTA claim."
+    },
+    {
+      "id": "M7",
+      "status": "partial",
+      "done": "Recovery exposure and unmatched declarations/hour reconstructed from released ledgers, with late and repeated correct calls separated.",
+      "remaining": "Longer quiet and recovery exposure and a method that satisfies the alarm budget."
+    },
+    {
+      "id": "S1",
+      "status": "partial",
+      "done": "40-setting register with role, code location and recoverable selection provenance; principal settings shown in the article.",
+      "remaining": "Origin gaps and a frozen +/-20% sensitivity experiment."
+    },
+    {
+      "id": "S2",
+      "status": "open",
+      "done": "Repeated development and previously examined records are identified.",
+      "remaining": "Reserved external-generator or controlled-mismatch final evaluation. RAW0001 is not untouched."
+    },
+    {
+      "id": "S3",
+      "status": "closed",
+      "done": "One primary comparison on common streams/clock, a main cohort map, complete 16-cohort register and separate supplementary validation.",
+      "remaining": ""
+    },
+    {
+      "id": "S4",
+      "status": "partial",
+      "done": "Weighted parity, exact secant and trajectory-identifiability limits derived; frozen-template signal loss quantified.",
+      "remaining": "Dynamic atlas checked against all confusions/control pairs and its predictive association with block-level uncertainty."
+    },
+    {
+      "id": "S5",
+      "status": "partial",
+      "done": "Three-decimal primary macro-F1, exploratory comparison scope and an additional paired-block BCa audit for extra counts.",
+      "remaining": "Appropriate accuracy-interval sensitivity where required. BCa is not a universal coverage guarantee."
+    },
+    {
+      "id": "S6",
+      "status": "closed",
+      "done": "Nomenclature table and distinct symbols for shunt, projection, covariance, droop and hypothesis in the central derivation.",
+      "remaining": ""
+    },
+    {
+      "id": "S7",
+      "status": "partial",
+      "done": "Governor-base assumption, prior interpretation and limitations of physical screens are explicit.",
+      "remaining": "Prior sensitivity and feasible-versus-relaxed-state acceptance audit for the historical screening route."
+    }
   ],
   "integrity": {
-    "new_seven_class_experiment_in_this_revision": false,
+    "new_seven_class_experiment_in_this_revision": true,
     "atlas_algebra_checks_are_event_trials": false,
     "linear_mhe_is_integrated_streaming_reader": false,
     "historical_negative_results_preserved": true,
@@ -29,6 +105,9 @@
     "normalized_current_angles_verify_absolute_ct_polarity": false,
     "eight_paired_streams_establish_eight_colocated_devices": false,
     "shared_window_candidate_passed_engineering_preflight": false,
-    "fresh_revision_test_seed_issued": false
+    "fresh_revision_test_seed_issued": false,
+    "new_seven_class_experiments_scope": "TRAIN/CAL development replays only; no new final test seed and no replacement of primary evidence",
+    "autonomous_native_complete_calibration_passed": false,
+    "experimental_clearance_variants_promoted": false
   }
 }
