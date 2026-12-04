@@ -1,0 +1,482 @@
+{
+  "status": "complete",
+  "development_only": true,
+  "diagnostic_not_event_accuracy": true,
+  "cal_row": 86,
+  "unique_parent": "o01-189f292bd504::cal-b000-mix0",
+  "supplied_electrical_modes_and_onsets": true,
+  "supplied_torque": false,
+  "supplied_operating_scale": true,
+  "initialization_available_at_report": 0,
+  "first24_are_startup_replay_not_live_decisions": false,
+  "operating_scale_uncertainty_not_propagated": true,
+  "operating_point_fit": {
+    "gamma": 1.048526288335613,
+    "conditional_variance": 9.488041816036205e-09,
+    "conditional_standard_error": 9.740657994220003e-05,
+    "fisher_information": 105395825.54430261,
+    "residual_chi2": 7.252576524712222,
+    "residual_dof": 7,
+    "residual_chi2_per_dof": 1.0360823606731746,
+    "at_grid_boundary": false,
+    "observation_mean_current_A": [
+      874.1692042962051,
+      788.7959899441856,
+      564.598877846239,
+      499.6142727595839,
+      728.864958933741,
+      1038.2250286655703,
+      513.3297031398979,
+      305.5193089003568
+    ],
+    "fitted_current_A": [
+      874.3700611243518,
+      787.7738126253281,
+      564.6147047760832,
+      500.7007122317181,
+      729.5418935820031,
+      1038.5835295673764,
+      513.8089424767953,
+      305.69139955744134
+    ],
+    "slope_current_A_per_gamma": [
+      2479.8988476063782,
+      58.688752286590265,
+      -1011.1816229265733,
+      -1084.8058061922097,
+      -1030.092942014634,
+      -89.92083034221454,
+      -93.01445665464969,
+      3259.336097222459
+    ],
+    "mean_covariance_A2": [
+      [
+        0.3075381605303693,
+        0.001283334159170731,
+        -0.00024825857804789943,
+        -0.0033905577383799524,
+        -0.002222401059601811,
+        -0.004762395579833524,
+        0.001845391439657801,
+        -0.01041665581711756
+      ],
+      [
+        0.001283334159170731,
+        0.5239324824596423,
+        -0.0016527486896813475,
+        0.000738133213961369,
+        -0.0004696416286236667,
+        0.01044608669561211,
+        -0.003926734118736321,
+        -0.001961896563408271
+      ],
+      [
+        -0.00024825857804789943,
+        -0.0016527486896813475,
+        0.463177133515685,
+        0.004427425677618404,
+        -0.0010371824039319714,
+        0.007134088114264962,
+        -0.0009314228650748338,
+        0.0086396503540541
+      ],
+      [
+        -0.0033905577383799524,
+        0.000738133213961369,
+        0.004427425677618404,
+        0.33452274848686575,
+        0.004147264041511048,
+        0.0057243358136056,
+        0.0009691089575621983,
+        0.007977150525164768
+      ],
+      [
+        -0.002222401059601811,
+        -0.0004696416286236667,
+        -0.0010371824039319714,
+        0.004147264041511048,
+        0.6395175213032084,
+        0.006819369559055374,
+        0.004049587570341775,
+        0.005823876856973117
+      ],
+      [
+        -0.004762395579833524,
+        0.01044608669561211,
+        0.007134088114264962,
+        0.0057243358136056,
+        0.006819369559055374,
+        0.8450749385013147,
+        -0.0054457435097945775,
+        0.002070921259209782
+      ],
+      [
+        0.001845391439657801,
+        -0.003926734118736321,
+        -0.0009314228650748338,
+        0.0009691089575621983,
+        0.004049587570341775,
+        -0.0054457435097945775,
+        0.3555880686457893,
+        0.006722326425795499
+      ],
+      [
+        -0.01041665581711756,
+        -0.001961896563408271,
+        0.0086396503540541,
+        0.007977150525164768,
+        0.005823876856973117,
+        0.002070921259209782,
+        0.006722326425795499,
+        0.14827119576086617
+      ]
+    ],
+    "reports_used": 24,
+    "method": "bounded GLS over natural cubic interpolation of seven nominal constant-power PQ operating points",
+    "uses_condition_load_scale": false
+  },
+  "used_load_scale": 1.0485771832289843,
+  "reports_requested": 465,
+  "assimilate": true,
+  "native_model_sha256": "7d10693deacc457fcce5ff495e0f48f54233c8790c1cbec580726c06f7cc9ffd",
+  "tracker_sha256": "290f5d53c51a2e9148ba82da95e749723a3fe7dc573802e1e9fe21af55b621ef",
+  "noise_fit_sha256": "8af18d573654c9f7b9e860873e26d99cce9cd6504fd1e1f96d1d26c0eb9b0698",
+  "source_reference_sha256": "9904b9edf5f8ec5029c23852c95b2b4b872d56dad9971b8e84846f9349a99552",
+  "prediction_comparison_is_not_independent_replication": true,
+  "process_seconds": 30.11033370019868,
+  "reports_completed": 465,
+  "native_source_unchanged_during_run": true,
+  "tracker_source_unchanged_during_run": true,
+  "input_evidence_checkpoints": [
+    {
+      "report": 236,
+      "best": [
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 225,
+          "log_bayes_factor": -7.334280731396473,
+          "amplitude": 0.027466403649560024
+        },
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 228,
+          "log_bayes_factor": -8.237864942004089,
+          "amplitude": 0.022107021557139568
+        },
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 219,
+          "log_bayes_factor": -8.293980142396745,
+          "amplitude": 0.01755439019668635
+        },
+        {
+          "code": 7,
+          "site": 39,
+          "onset": 231,
+          "log_bayes_factor": -8.315198152152368,
+          "amplitude": 0.021902693771724588
+        },
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 222,
+          "log_bayes_factor": -8.316606020988772,
+          "amplitude": 0.018407706333552067
+        }
+      ]
+    },
+    {
+      "report": 251,
+      "best": [
+        {
+          "code": 7,
+          "site": 29,
+          "onset": 234,
+          "log_bayes_factor": -2.951810314116048,
+          "amplitude": 0.04577523605378367
+        },
+        {
+          "code": 7,
+          "site": 29,
+          "onset": 237,
+          "log_bayes_factor": -3.687833353647586,
+          "amplitude": 0.04637289639923985
+        },
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 237,
+          "log_bayes_factor": -5.152190523847035,
+          "amplitude": 0.03866658954775603
+        },
+        {
+          "code": 7,
+          "site": 2,
+          "onset": 228,
+          "log_bayes_factor": -5.854040691028448,
+          "amplitude": 0.028540464531693347
+        },
+        {
+          "code": 7,
+          "site": 29,
+          "onset": 246,
+          "log_bayes_factor": -5.855512207496883,
+          "amplitude": 0.050736620840617905
+        }
+      ]
+    },
+    {
+      "report": 399,
+      "best": [
+        {
+          "code": 3,
+          "site": 36,
+          "onset": 394,
+          "log_bayes_factor": 8844326.139343528,
+          "amplitude": 16.100019661752498
+        },
+        {
+          "code": 3,
+          "site": 31,
+          "onset": 394,
+          "log_bayes_factor": 7539413.079805476,
+          "amplitude": 6.536386001144555
+        },
+        {
+          "code": 3,
+          "site": 32,
+          "onset": 394,
+          "log_bayes_factor": 6839675.355778161,
+          "amplitude": 9.835176519445906
+        },
+        {
+          "code": 3,
+          "site": 36,
+          "onset": 391,
+          "log_bayes_factor": 5891898.191785089,
+          "amplitude": 5.192533414289894
+        },
+        {
+          "code": 3,
+          "site": 32,
+          "onset": 391,
+          "log_bayes_factor": 5493694.813077661,
+          "amplitude": 3.5762315420383173
+        }
+      ]
+    },
+    {
+      "report": 411,
+      "best": [
+        {
+          "code": 3,
+          "site": 31,
+          "onset": 388,
+          "log_bayes_factor": 1424763.9591038325,
+          "amplitude": 0.46408243103918684
+        },
+        {
+          "code": 3,
+          "site": 31,
+          "onset": 391,
+          "log_bayes_factor": 861016.4031469902,
+          "amplitude": 0.3809368187187264
+        },
+        {
+          "code": 3,
+          "site": 36,
+          "onset": 388,
+          "log_bayes_factor": 682065.3966859565,
+          "amplitude": 0.5277718212979501
+        },
+        {
+          "code": 3,
+          "site": 35,
+          "onset": 388,
+          "log_bayes_factor": 452017.01271269756,
+          "amplitude": 0.4706644115529962
+        },
+        {
+          "code": 3,
+          "site": 32,
+          "onset": 388,
+          "log_bayes_factor": 403366.6500066397,
+          "amplitude": 0.2970433326325282
+        }
+      ]
+    },
+    {
+      "report": 432,
+      "best": [
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 415,
+          "log_bayes_factor": 5.614402236174091,
+          "amplitude": 0.014579154340857537
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 412,
+          "log_bayes_factor": 5.436711464399561,
+          "amplitude": 0.011381586684265834
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 409,
+          "log_bayes_factor": 5.1287102745875845,
+          "amplitude": 0.009353778823070326
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 418,
+          "log_bayes_factor": 4.765773650768587,
+          "amplitude": 0.019497784364509236
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 421,
+          "log_bayes_factor": 3.007458960324585,
+          "amplitude": 0.028061469117716276
+        }
+      ]
+    },
+    {
+      "report": 433,
+      "best": [
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 413,
+          "log_bayes_factor": 6.589631870124373,
+          "amplitude": 0.011814412163511244
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 416,
+          "log_bayes_factor": 6.429463957350767,
+          "amplitude": 0.01498387272581363
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 410,
+          "log_bayes_factor": 6.29109457168005,
+          "amplitude": 0.009715141038076896
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 419,
+          "log_bayes_factor": 5.044361021708302,
+          "amplitude": 0.019726750902289827
+        },
+        {
+          "code": 3,
+          "site": 39,
+          "onset": 422,
+          "log_bayes_factor": 3.103885642020604,
+          "amplitude": 0.028232518455464976
+        }
+      ]
+    },
+    {
+      "report": 449,
+      "best": [
+        {
+          "code": 3,
+          "site": 34,
+          "onset": 435,
+          "log_bayes_factor": 546514.7082239517,
+          "amplitude": 1.0464392916320873
+        },
+        {
+          "code": 3,
+          "site": 34,
+          "onset": 432,
+          "log_bayes_factor": 532417.1863428664,
+          "amplitude": 0.8392706965898551
+        },
+        {
+          "code": 3,
+          "site": 33,
+          "onset": 438,
+          "log_bayes_factor": 524273.6434210175,
+          "amplitude": 1.2420365275002168
+        },
+        {
+          "code": 3,
+          "site": 33,
+          "onset": 435,
+          "log_bayes_factor": 524135.72118458274,
+          "amplitude": 1.0389074824848161
+        },
+        {
+          "code": 3,
+          "site": 34,
+          "onset": 438,
+          "log_bayes_factor": 483805.69349340734,
+          "amplitude": 1.3731617077034863
+        }
+      ]
+    },
+    {
+      "report": 464,
+      "best": [
+        {
+          "code": 3,
+          "site": 33,
+          "onset": 441,
+          "log_bayes_factor": 1295614.3685893987,
+          "amplitude": 1.1917207052420675
+        },
+        {
+          "code": 3,
+          "site": 34,
+          "onset": 441,
+          "log_bayes_factor": 1096377.273795691,
+          "amplitude": 0.9452977958927752
+        },
+        {
+          "code": 3,
+          "site": 33,
+          "onset": 444,
+          "log_bayes_factor": 1010406.7001009566,
+          "amplitude": 1.1399203377152753
+        },
+        {
+          "code": 3,
+          "site": 34,
+          "onset": 444,
+          "log_bayes_factor": 831976.9781831981,
+          "amplitude": 0.8969243340085297
+        },
+        {
+          "code": 3,
+          "site": 33,
+          "onset": 447,
+          "log_bayes_factor": 728335.9904942584,
+          "amplitude": 1.060449491871156
+        }
+      ]
+    }
+  ],
+  "timing_seconds": {
+    "median": 0.04384329984895885,
+    "p95": 0.06514845998026428,
+    "max": 0.11149899987503886,
+    "sum": 21.785942499991506
+  },
+  "state_error": {
+    "last_rms": 0.004894264574379892,
+    "max_rms": 0.004894264574379892
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "local_numeric_audit_only",
+  "primary_results_unchanged": true,
+  "artifacts": {
+    "equilibrium_state_tangent.json": "7556fd9f7bca09f47e605755b2921372b79a725408413cb74e973517f03b0bab",
+    "equilibrium_state_tangent_resolved.json": "201da847b43544a3174cda02906da670e2af9297ac3e44f82b101832436a0764"
+  },
+  "native_source_sha256": "7d10693deacc457fcce5ff495e0f48f54233c8790c1cbec580726c06f7cc9ffd",
+  "audit_source_sha256": "314e4b2656f5210a2c223f22c6f2e37e886bc801b1d4b4ba9819b6e2ffc5d60d",
+  "failed_attempt": {
+    "file": "equilibrium_state_tangent.json",
+    "newton_tolerance": 1e-10,
+    "state_epsilon_scale": 1e-06,
+    "scope": "Attempt reached base one-report integration after H sweep; native solve failed. Preserved."
+  },
+  "completed_attempt": {
+    "file": "equilibrium_state_tangent_resolved.json",
+    "newton_tolerance": 1e-06,
+    "state_epsilon_scale": 0.0001,
+    "torque_epsilon": 0.001
+  },
+  "note": "H covers all 150 free directions; F covers 20 rotor angle/speed directions, at one equilibrium. Non-equilibrium curvature remains unvalidated."
+}

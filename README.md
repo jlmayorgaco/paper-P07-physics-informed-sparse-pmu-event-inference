@@ -10,12 +10,15 @@ The article studies four physical disturbances (fault, line opening, shaft-input
 |---|---|---|
 | `MET_BAYES_GRAFO`, pinned native-response observer | Evaluated method in the main article; native physical signatures, recovery history, instrument decisions | Frozen 30-block ANDES comparison: 413/510 exact, macro-F1 0.794, 100 extra declarations at 1.5 s elapsed delivery |
 | `models/joint_observer.py` | Development successor; finite recovery covariance and joint physical/instrument decisions | New TRAIN/CAL work; not the source of the published primary metrics |
+| `models/native_state_tracker.py`, `models/native_input_decoder.py` | Development of a native DAE state/input posterior and conditional torque/bias decisions | Four selected input checks: four correct inputs and ends, one extra declaration. Electrical modes supplied; not an autonomous seven-class blind result |
 | `models/atlas_core.py`, `models/linear_mhe.py` | Secant, parity and linear moving-horizon reference | Algebraic/numerical verification; not a completed seven-class streaming campaign |
 | ExtraTrees and adapted CNN-F | Learned controls | Original minimal-data controls in the primary comparison; expanded-development versions are being evaluated separately |
 
 There is no new confirmed 0.96 result. The response-bank score solves a constrained local least-squares problem; the finite-covariance successor integrates specified amplitude and timing priors. Neither statement establishes global optimality under model mismatch. [Executed-score derivation](docs/EXECUTED_ESTIMATOR_DERIVATION_20261203.md)
 
 The [revision record](docs/REVISION_IMPLEMENTATION_20261203.md) documents the expanded development data and controls, corrected labels, and the failed shared-window preflight. That successor was not promoted and the final blind draw was preserved.
+The [native-state development](docs/state_input_observer.md) addresses the missing trajectory-specific recovery state, correlated PMU noise and the posterior dependence between an input and its possible end. Its [execution contract](docs/STATE_INPUT_PLAN_20261203.md) keeps assisted state diagnostics separate from autonomous event evaluation.
+The [development results](docs/STATE_OBSERVER_RESULTS_20261203.md) preserve the failed attempts, the corrected torque-input map and the remaining extra declaration. Recount the sealed checks with `python scripts/verify_native_development.py`.
 The [revision release](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/review-method-audit-20261203) supplies the compiled article and development replication bundle, including unsuccessful attempts. It is not a new blind result.
 
 ## Reproduce the released comparison

@@ -38,6 +38,14 @@ The [positive-amplitude derivation](positive_gaussian_derivation.md), independen
 
 ## Requirements still open
 
+The next [native state/input development](STATE_OBSERVER_RESULTS_20261203.md)
+corrected the DAE state chart, global torque-input addresses, switching-sample
+phase and singular arrival covariance. Four selected conditional input checks
+now identify their input/source and end, with one extra declaration. Electrical
+modes are supplied, elapsed delivery is unqualified, and the complete seven-
+class successor has not been promoted. The new receipts preserve unsuccessful
+attempts and do not supersede the primary results.
+
 The submission gate remains negative: eight requirements are partial, three are open and three are closed. Remaining scientific evidence includes frozen elapsed-time seven-class performance of the successor and stronger controls, controlled plant/measurement mismatch, prior sensitivity, longer normal/recovery exposure, and a clearer generation-event scope beyond finite shaft-input pulses. The measurement operator must also be independently calibrated before deployment on producer data.
 
 The released primary result remains 413/510 exact, macro-F1 0.794 and 100 unmatched declarations. Its scores were not overwritten by the new fit, diagnostics, or manuscript edits.
