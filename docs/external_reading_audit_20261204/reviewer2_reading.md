@@ -60,4 +60,3 @@ Son opciones editoriales que conservan la evidencia actual; no agregan resultado
 4. ¿Qué alcance tiene «within the known asset catalogue» frente al desconocimiento de activos fuera del catálogo? Una frase podría enfatizar que no se evalúa detección abierta de activos desconocidos.
 5. ¿Qué parte de Table 4 representa todo el pipeline medido y qué parte solo los test de respuesta eléctrica/torque? La tabla resume valores principales, pero se remite al registro de 40 settings.
 6. ¿El contraste de los controles debe leerse como comparación de algoritmos o de pipelines con el mismo presupuesto de entrenamiento y reloj? El texto ya limita la conclusión a pipelines fitted, pero una formulación uniforme en abstract/conclusión ayudaría.
-
