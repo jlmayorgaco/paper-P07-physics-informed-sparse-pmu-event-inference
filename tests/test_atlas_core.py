@@ -12,6 +12,68 @@ from models.atlas_core import (
 )
 
 
+def test_norton_schur_current_matches_full_bus_elimination():
+    rng = np.random.default_rng(20261204)
+    a = rng.normal(size=(6, 6))
+    network = a.T @ a + np.eye(6) * (2 + .4j)
+    connection = np.eye(6)[:, [1, 4]]
+    generators = np.diag([.2 - 2.1j, .3 - 1.7j])
+    admittance = network + connection @ generators @ connection.T
+    emf = np.array([1.1 * np.exp(.4j), .9 * np.exp(-.7j)])
+    voltage = np.linalg.solve(admittance, connection @ generators @ emf)
+    terminal_current = generators @ (emf - connection.T @ voltage)
+    schur = generators - generators @ connection.T @ np.linalg.solve(
+        admittance, connection @ generators)
+    np.testing.assert_allclose(schur @ emf, terminal_current, rtol=1e-13, atol=1e-13)
+
+
+def test_polar_parity_needs_readout_jacobian_and_is_only_local():
+    rng = np.random.default_rng(91728)
+    a = rng.normal(size=(6, 2)) + 1j * rng.normal(size=(6, 2))
+    source = np.array([1.2 + .3j, -.4 + .7j])
+    direction = np.array([.3 - .2j, -.1 + .4j])
+    z = a @ source
+    real_map = np.block([[a.real, -a.imag], [a.imag, a.real]])
+    denominator = np.abs(z) ** 2
+    readout_jacobian = np.block([
+        [np.diag(z.real / denominator), np.diag(z.imag / denominator)],
+        [np.diag(-z.imag / denominator), np.diag(z.real / denominator)],
+    ])
+    local_map = readout_jacobian @ real_map
+    local_projector = np.eye(12) - local_map @ np.linalg.pinv(local_map)
+    wrong_projector = np.eye(12) - real_map @ np.linalg.pinv(real_map)
+
+    def polar_change(step):
+        relative = np.log((a @ (source + step * direction)) / z)
+        return np.r_[relative.real, relative.imag]
+
+    first = np.linalg.norm(local_projector @ polar_change(1e-4))
+    second = np.linalg.norm(local_projector @ polar_change(2e-4))
+    assert 3.5 < second / first < 4.5  # second-order local remainder
+    assert np.linalg.norm(wrong_projector @ polar_change(1e-4)) > 100 * first
+    assert np.linalg.norm(local_projector @ polar_change(.15)) > 1e-5
+    complex_projector = np.eye(6) - a @ np.linalg.pinv(a)
+    np.testing.assert_allclose(complex_projector @ (a @ direction), 0, atol=1e-14)
+
+
+def test_unconstrained_source_parity_is_blind_to_generator_bus_shunt():
+    rng = np.random.default_rng(624)
+    seed = rng.normal(size=(6, 6))
+    network = seed.T @ seed + np.eye(6) * (2 + .3j)
+    connection = np.eye(6)[:, [1, 4]]
+    generators = np.diag([.2 - 2j, .3 - 1.7j])
+    admittance = network + connection @ generators @ connection.T
+    source = generators @ np.array([1.1 + .2j, .8 - .3j])
+    source_map = np.linalg.solve(admittance, connection)
+    projector = np.eye(6) - source_map @ np.linalg.pinv(source_map)
+    before = source_map @ source
+    bus = connection[:, 0]
+    after = np.linalg.solve(admittance + (5 - .2j) * np.outer(bus, bus),
+                            connection @ source)
+    assert np.linalg.norm(after - before) > .01
+    np.testing.assert_allclose(projector @ after, 0, atol=1e-13)
+
+
 def test_complex_secant_is_exact_for_large_angle_change_and_diagonal_is_invariant():
     rng = np.random.default_rng(917)
     n = 5

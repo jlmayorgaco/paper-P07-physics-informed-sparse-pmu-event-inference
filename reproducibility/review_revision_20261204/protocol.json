@@ -1,0 +1,22 @@
+{
+  "scope": "Exploratory complete-CAL audit after external review; never a new blind",
+  "date": "2026-12-04",
+  "development_directory": "output/review_campaign_20261203_changepoint/development_balanced",
+  "selection": "all 120 CAL records, all 720 reports; no outcome-based selection",
+  "independent_physical_parent_splits": true,
+  "gates_refitted": false,
+  "nominal_methods": ["bank", "trees", "cnnf"],
+  "one_factor_ablations": ["bank-no-parallel", "bank-no-projection"],
+  "ablation_operating_points": "fixed original gates; not equal-false-alarm calibration or a full physical-MHT comparator",
+  "measurement_variants": ["noise_0p1", "noise_1p0", "filter_only"],
+  "measurement_variant_seed": 8316407,
+  "measurement_variants_are_new_power_system_simulations": false,
+  "measurement_variant_design": "same saved pre-observer parent trajectories; shared observer draw within parent, integrity overlay after filtering",
+  "clocks": "full diagnostic measurement-clock runs, followed by sequential four-lane elapsed nominal comparisons",
+  "elapsed_cpu_lanes": [13, 18, 17, 14],
+  "elapsed_delivery": "fifo, one report per call; all methods identical scheduler",
+  "constructor_time": "reported separately and excluded; model-specific online initialization remains inside clock",
+  "failed_records": "retained in denominator with only immutable outputs completed before failure",
+  "final_test_seed_issued": false,
+  "promotion_gate": "No final-test draw before development meets the declared complete seven-class accuracy and alarm contract"
+}

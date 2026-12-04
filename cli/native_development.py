@@ -65,9 +65,10 @@ def write(path, value):
 
 
 def _source_paths(runtime):
-    paths = (sorted((ROOT/'models').glob('*.py'))
+    paths = (sorted((ROOT/'models').rglob('*.py'))
              + sorted((Path(runtime)/'src').rglob('*.py'))
              + sorted((ROOT/'reproducibility').rglob('*.py'))
+             + sorted((ROOT/'simulators').rglob('*.py'))
              + sorted((ROOT/'scripts').glob('*.py'))
              + [Path(__file__).resolve()])
     unique = {p.resolve() for p in paths}
@@ -76,6 +77,16 @@ def _source_paths(runtime):
 
 def _source_hashes(runtime):
     return {p.relative_to(ROOT).as_posix(): sha(p) for p in _source_paths(runtime)}
+
+
+def _verify_pinned_runtime(runtime):
+    """Verify deferred large assets against the pinned release as well."""
+    runtime = Path(runtime)
+    expected = json.loads((runtime/'runtime_manifest.json').read_text(encoding='utf-8'))['files']
+    for name, digest in expected.items():
+        if sha(runtime/name) != digest:
+            raise RuntimeError(f'pinned runtime file changed: {name}')
+    return len(expected)
 
 
 def _bundle_hashes(folder):
@@ -104,6 +115,12 @@ def _asset_paths(runtime, weights_path=None, discrepancy_path=None, transition_e
         if not path.is_file():
             raise FileNotFoundError(f'pinned runtime asset is missing: {path}')
         paths[path.relative_to(ROOT).as_posix()] = path
+    # The seven-class bank's parallel route also uses the older swing,
+    # integrity and conditional-fill assets. Archive and authenticate these,
+    # rather than relying on the four visible physics modules alone.
+    for path in sorted((runtime/'src').rglob('*')):
+        if path.is_file() and path.suffix in ('.npz', '.npy', '.json', '.joblib', '.pt'):
+            paths[path.relative_to(ROOT).as_posix()] = path
     native_params = ROOT/'reproducibility/state_observer_development'
     for name in ('noise_fit.npz', 'noise_fit.json',
                  'operating_point_bank.npz', 'operating_point_bank.json'):
@@ -169,6 +186,12 @@ def _asset_hashes(runtime, weights_path=None, discrepancy_path=None, transition_
         actual = hashes[path.relative_to(ROOT).as_posix()]
         if expected.get(rel) != actual:
             raise RuntimeError(f'pinned runtime asset hash mismatch for {rel}: {actual} != {expected.get(rel)}')
+    for name, actual in hashes.items():
+        path = paths[name]
+        if path.is_relative_to(Path(runtime)/'src'):
+            rel = path.relative_to(runtime).as_posix()
+            if expected.get(rel) != actual:
+                raise RuntimeError(f'pinned runtime asset hash mismatch for {rel}')
     return hashes
 
 
@@ -252,6 +275,7 @@ def _prediction_task(task):
         if cpu not in proc.cpu_affinity():
             raise ValueError(f'requested logical CPU {cpu} is not available to worker')
         proc.cpu_affinity([cpu])
+        result['memory_rss_before_constructor_bytes'] = proc.memory_info().rss
         bootstrap.activate(runtime)
         drift = {p: digest for p, digest in sources.items() if sha(ROOT/p) != digest}
         if drift:
@@ -281,10 +305,14 @@ def _prediction_task(task):
         elif method == 'cnnf':
             from models.andes_controls import build
             model = build('cnnf', Path(weights_path)/'adapted_cnn')
+        elif method in ('bank', 'bank-no-parallel', 'bank-no-projection', 'bank-cached'):
+            from models.bank_review_variants import build
+            model = build(method)
         else:
             raise ValueError(f'unsupported prediction method: {method}')
         loading_seconds = time.perf_counter()-initialization_started
         result['loading_seconds_constructor_excluded'] = loading_seconds
+        result['memory_rss_after_constructor_bytes'] = proc.memory_info().rss
         # Capture pools only after the selected reader has imported its numerical stack.
         result['threadpool_info'] = _threadpools()
         prediction_started = time.perf_counter()
@@ -353,7 +381,16 @@ def _prediction_task(task):
     finally:
         result['process_seconds'] = time.perf_counter()-started
         result['step_timings_seconds'] = timings
+        try:
+            memory = proc.memory_info()
+            result['memory_rss_after_prediction_bytes'] = memory.rss
+            result['process_peak_working_set_bytes'] = getattr(memory, 'peak_wset', None)
+        except Exception:
+            pass
         if model is not None:
+            exact_cache = getattr(model, 'exact_load_cache', None)
+            if exact_cache is not None:
+                result['exact_load_cache'] = exact_cache.snapshot()
             result.update(scale_fit=getattr(model, 'scale_fit', None),
                            mode_diagnostics=getattr(model, 'mode_diagnostics', []),
                            topology_end_diagnostics=getattr(model, 'topology_end_diagnostics', []),
@@ -418,6 +455,9 @@ def _lane(tasks):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--split', choices=('train', 'cal'), default='cal')
+    p.add_argument('--development-dir', type=Path,
+                   default=ROOT/'output/review_campaign_20261203_changepoint/development_balanced',
+                   help='parent directory containing TRAIN/CAL development only; never a final test')
     p.add_argument('--rows', default='all')
     p.add_argument('--reports', type=int, default=720)
     p.add_argument('--output', type=Path, required=True)
@@ -439,7 +479,8 @@ def main():
                    help='fixed CPU lanes (1-4); each lane owns a spawned worker')
     p.add_argument('--cpus', default=None,
                    help='optional comma-separated logical CPU IDs, one per worker')
-    p.add_argument('--method', choices=('native', 'trees', 'cnnf'), default='native')
+    p.add_argument('--method', choices=('native', 'trees', 'cnnf', 'bank', 'bank-no-parallel',
+                                       'bank-no-projection', 'bank-cached'), default='native')
     p.add_argument('--control-weights', type=Path,
                    default=ROOT/'output/review_campaign_20261203_changepoint/weights')
     a = p.parse_args()
@@ -451,7 +492,8 @@ def main():
         raise FileExistsError('preserving prior development output; choose a new destination')
     runtime = bootstrap.DEFAULT_RUNTIME
     bootstrap.activate(runtime)
-    folder = ROOT/'output/review_campaign_20261203_changepoint/development_balanced'/a.split
+    pinned_runtime_file_count = _verify_pinned_runtime(runtime)
+    folder = a.development_dir.resolve()/a.split
     pmu_path, design_path = folder/'pmu.npy', folder/'design.json'
     raw = np.load(pmu_path, mmap_mode='r', allow_pickle=False)
     rows = list(range(len(raw))) if a.rows == 'all' else [int(v) for v in a.rows.split(',')]
@@ -484,15 +526,15 @@ def main():
         raise ValueError('requested CPU lanes are unavailable under the current affinity')
     weights_path = None
     weight_hashes = {}
-    if a.method != 'native':
+    if a.method in ('trees', 'cnnf'):
         weights_path = a.control_weights.resolve()
         weight_hashes = _bundle_hashes(weights_path)
     a.output.mkdir(parents=True)
     sources = _source_hashes(runtime)
     pmu_digest = sha(pmu_path)
-    discrepancy_path = str(a.discrepancy.resolve()) if a.discrepancy else None
-    transition_error_path = str(a.transition_error.resolve()) if a.transition_error else None
-    topology_end_prior_path = str(a.topology_end_prior.resolve()) if a.topology_end_prior else None
+    discrepancy_path = str(a.discrepancy.resolve()) if a.discrepancy and a.method == 'native' else None
+    transition_error_path = str(a.transition_error.resolve()) if a.transition_error and a.method == 'native' else None
+    topology_end_prior_path = str(a.topology_end_prior.resolve()) if a.topology_end_prior and a.method == 'native' else None
     if topology_end_prior_path is not None and a.topology_end_policy is None:
         p.error('--topology-end-prior requires an explicit --topology-end-policy; experimental variants failed CAL')
     topology_end_policy = a.topology_end_policy or 'template'
@@ -516,6 +558,7 @@ def main():
         source_snapshot_zip='source_snapshot.zip',
         source_snapshot_zip_sha256=snapshot_zip_digest,
         source_snapshot_member_count=len(archived_hashes),
+        pinned_runtime_files_verified_before_prediction=pinned_runtime_file_count,
         discrepancy_sha256=discrepancy_digest,
         discrepancy_coordinates=a.discrepancy_coordinates,
         transition_error_path=transition_error_path,
@@ -523,7 +566,12 @@ def main():
         topology_end_policy=topology_end_policy,
         constructor_time_excluded=True,
         dynamic_initialization_in_step_23_included=(a.method == 'native'),
-        startup_assumes_24_nominal_reports=True,
+        startup_assumes_24_nominal_reports=(a.method == 'native'),
+        development_input_directory=str(folder),
+        ablation_gates_recalibrated=False,
+        exact_initialize_cache=(a.method == 'bank-cached'),
+        exact_cache_limits=(dict(max_entries=1024, max_bytes=128*1024*1024)
+                            if a.method == 'bank-cached' else None),
         operating_scale_is_plugin=(a.method == 'native'),
         global_nonlinear_optimality_claim=False))
     tasks_by_lane = {cpu: [] for cpu in cpus}
@@ -574,6 +622,7 @@ def main():
     write(a.output/'prediction_seal.json', seal)
     if drift or asset_drift or weight_drift or discrepancy_drift or snapshot_drift:
         raise RuntimeError(f'source/input changed during prediction; label scoring stopped: {drift}, asset_drift={asset_drift}, asset_error={asset_error}, weight_drift={weight_drift}, discrepancy_drift={discrepancy_drift}, snapshot_drift={snapshot_drift}')
+    _verify_pinned_runtime(runtime)
     # Verify the complete prediction ledger and source seal before labels are opened.
     if any(sha(a.output/name) != digest for name, digest in files.items()):
         raise RuntimeError('prediction row changed before label scoring')

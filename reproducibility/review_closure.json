@@ -1,5 +1,5 @@
 {
-  "review_date": "2026-12-03",
+  "review_date": "2026-12-04",
   "scope": "Seven-class physics-informed sparse-PMU detection, classification and exact localization",
   "primary_results": "reproducibility/andes7/results.json",
   "primary_reader": "physics",
@@ -14,7 +14,7 @@
     {
       "id": "M1",
       "status": "partial",
-      "done": "One principal native-response reader, one primary cohort, historical readers moved to validation_details.tex. The local profile-score derivation is distinguished from the complete executed proposal/adjudication pipeline and from the reference Bayesian smoother. An autonomous native state/input reader, TRAIN-calibrated uncertainty and immutable source/prediction sealing are implemented. The complete 120-record CAL and three paired recovery-development executions are archived, including failures.",
+      "done": "One principal native-response reader, one primary cohort, historical readers moved to validation_details.tex. The local profile-score derivation is distinguished from the complete executed proposal/adjudication pipeline and from the reference Bayesian smoother. An autonomous native state/input reader, TRAIN-calibrated uncertainty and immutable source/prediction sealing are implemented. The complete 120-record CAL and three paired recovery-development executions are archived, including failures. The reference/runtime correspondence, seven-label route map and complete score/gate/publication algorithm are now in the main article. Arrival/history uncertainty, masked observations and the limited meanings of LS, MAP and label-optimal decisions are explicit.",
       "remaining": "The autonomous reader failed full CAL and elapsed recovery diagnostics. Complete seven-class accuracy and the alarm budget remain unmet; no new held-out success is claimed."
     },
     {
@@ -25,9 +25,9 @@
     },
     {
       "id": "M3",
-      "status": "open",
-      "done": "Known-onset measurement-error failures are prominent in the main evaluation. Causal additional-complex-noise and filter transformations are implemented with tests; added error is distinguished from total TVE and certification.",
-      "remaining": "Primary seven-class runs at 0.1% and 1% additional phasor RMS error and justified PMU filter responses, with the full measurement-error model disclosed."
+      "status": "partial",
+      "done": "Known-onset measurement-error failures are prominent in the main evaluation. Causal additional-complex-noise and filter transformations are implemented with tests; added error is distinguished from total TVE and certification. Complete paired CAL checks on 120 records/121 events show 80 exact and 126 extras with 0.1% added error, and 92 exact/27 extras with a causal one-pole filter, versus 100/20 nominally. These are report-clock software perturbations, not plant simulations or certification. The full 1% added-error CAL replay is complete: 58/121 exact, macro-F1 0.334, 525 extras including 59 on the ten quiet records, with zero failed records. All 90 completed uncached reference alarm histories match the cached replay exactly.",
+      "remaining": "Justify an instrument/noise model and evaluate measurement robustness under an independent primary elapsed-delivery contract. Completed software perturbations fail the requested accuracy and alarm targets."
     },
     {
       "id": "M4",
@@ -44,7 +44,7 @@
     {
       "id": "M6",
       "status": "partial",
-      "done": "Learned readers labeled minimal-data controls; no general learned-method or SOTA-superiority claim. Expanded ExtraTrees and adapted CNN-F controls fitted on new disjoint development parents; the CNN has 248 physical fitting windows rather than 40. Development CAL labels were corrected in an immutable successor.",
+      "done": "Learned readers labeled minimal-data controls; no general learned-method or SOTA-superiority claim. Expanded ExtraTrees and adapted CNN-F controls fitted on new disjoint development parents; the CNN has 248 physical fitting windows rather than 40. Development CAL labels were corrected in an immutable successor. Complete expanded-CAL report-clock replays: ExtraTrees macro-F1 0.903/one extra, response bank 0.820/20, source-corrected CNN-F 0.832/six. The CNN source-routing correction preserves weights, classification and publication but changes source and some onset estimates; original ledgers and adapter are retained. Complete common-lane FIFO elapsed CAL passes give observer 99/121 exact, macro-F1 0.814, 21 extras; ExtraTrees 94/121, 0.903, one; corrected CNN-F 91/121, 0.826, seven. All 120 records per method are retained with no failures.",
       "remaining": "Elapsed held-out comparison of the stronger matched-development controls; independent direct-competitor reproduction before any broad SOTA claim."
     },
     {
@@ -68,7 +68,7 @@
     {
       "id": "S3",
       "status": "closed",
-      "done": "One primary comparison on common streams/clock, a main cohort map, complete 16-cohort register and separate supplementary validation.",
+      "done": "One primary comparison on common streams/clock, a main cohort map, complete cohort register, now also including the expanded six-block CAL and its paired replay variants and separate supplementary validation. Original 15 project source hashes are byte-identical to commit ee10027; source archives and compact sealed ledgers separate primary and expanded-development evidence.",
       "remaining": ""
     },
     {
@@ -86,7 +86,7 @@
     {
       "id": "S6",
       "status": "closed",
-      "done": "Nomenclature table and distinct symbols for shunt, projection, covariance, droop and hypothesis in the central derivation.",
+      "done": "Nomenclature table and distinct symbols for shunt, projection, covariance, droop and hypothesis in the central derivation. Real versus complex parity, polar-coordinate linearization, generator-bus shunt blindness, Norton Schur dimensions, free bias coordinates and the pre-switch-voltage/tagged-current reporting boundary have independent mathematical review and numerical checks.",
       "remaining": ""
     },
     {
@@ -108,6 +108,15 @@
     "fresh_revision_test_seed_issued": false,
     "new_seven_class_experiments_scope": "TRAIN/CAL development replays only; no new final test seed and no replacement of primary evidence",
     "autonomous_native_complete_calibration_passed": false,
-    "experimental_clearance_variants_promoted": false
+    "experimental_clearance_variants_promoted": false,
+    "primary_results_unchanged": true,
+    "expanded_cal_comparison_clock": "Both report timestamps (computation/queue excluded) and separate common-input FIFO elapsed passes; explored CAL, not a new independent test",
+    "full_nonlinear_mhe_is_the_evaluated_primary_method": false,
+    "matched_physical_mht_glrt_comparison_completed": false,
+    "primary_latency_audit_is_a_new_replay": false,
+    "noise_1_percent_complete": true,
+    "expanded_cal_elapsed_complete": true,
+    "cached_nominal_alarm_dictionaries_identical": true,
+    "cached_noise_completed_reference_rows_identical": 90
   }
 }

@@ -2,7 +2,7 @@
 \label{sec:seven-comparison}
 
 \subsection{Common Cohort and Delivery Contract}
-The primary comparison is the released native-ANDES study: the joint
+The primary comparison uses the released ANDES study: the response-bank
 observer, an ANDES-trained ExtraTrees pipeline and an adapted spectral
 CNN-F process the same 555 streams in 30 independent operating blocks.
 Each record lasts 24~s and contains eight paired phasor streams at
@@ -14,8 +14,15 @@ IEEE~39 in ANDES~2.0.0
 \cite{cui2021hybrid}.
 
 An eligible alarm must be detected and delivered within 1.5~s of
-onset, including processing and queueing. The first eligible alarm
-is matched before checking class or location. Exact diagnosis requires
+onset, including processing and queueing. Time zero is arrival of report
+zero. Reports follow an ideal 30-Hz arrival schedule; acquisition and
+communication delays are not modeled. For onset $o$ and detection index $d$,
+eligibility requires
+$o\leq d\leq o+45$ and $d/30\leq t_{\rm return}\leq o/30+1.5$,
+with inclusive boundaries. The measured call-return time
+$t_{\rm return}$ determines delivery, rather than the timestamp of the
+last consumed report. Matching chooses the smallest pair
+$(d,t_{\rm return})$ before checking class or location. Exact diagnosis requires
 the class and every affected site, including both sites of a mixed
 event. Unmatched declarations count as extras even if they describe
 a real event delivered too late. All four accuracy point estimates
@@ -24,8 +31,10 @@ This is a criterion on the observed point estimates; the intervals
 describe sampling uncertainty.
 
 Predictions were sealed before scoring. Physical test sites were
-excluded from source-labeled fitting and calibration for this panel,
-but the network catalogue includes those assets. Earlier studies had
+excluded from this panel's source-labeled fitting and calibration
+records, while the known network model still generates bank responses
+at those sites. Both learned pipelines can use that native catalogue
+for site ranking. Earlier studies had
 already examined some sites and the same generator family. Thus this
 draw is a frozen internal comparison. Its exploratory intervals use
 12,000 bootstrap resamples of the 30 independent blocks, preserving
@@ -35,18 +44,47 @@ no multiplicity adjustment.
 
 \begin{table}[t]\centering\small
 \caption{Evaluation map. Each row is a distinct cohort; counts and
-clocks must not be pooled. The companion register separates all 16
+clocks must not be pooled. The companion register separates the
 primary, diagnostic and earlier cohorts.}
 \label{tab:cohort-map}
 \begin{tabularx}{\columnwidth}{@{}lrrX@{}}\toprule
 Purpose & Blocks & Events & Plant and clock\\\midrule
 Primary comparison & 30 & 510 & Nominal ANDES; elapsed delivery\\
+Expanded development & 6 & 121 & Nominal ANDES; report and elapsed clocks\\
 Conditional ablation & 30 & 510 & Nominal ANDES, new draw; elapsed\\
-Earlier native panel & 30 & 510 & Nominal ANDES; elapsed\\
 Transfer control & 30/plant & 510/plant & Reduced and ANDES; elapsed\\
 History controls & 15/cohort & 510/cohort & Reduced, paired governors; two clocks\\
 Noise diagnostic & --- & 60 & Supplied onset/family; source ranking\\\bottomrule
 \end{tabularx}\end{table}
+
+\input{tables/generated/seven_class_protocol}
+
+Table~\ref{tab:seven-class-protocol} separates the generator laws from
+the ranges realized in the sealed panel. A composite event uses the
+union of its physical-input and dropout intervals. The masks and bias
+are applied to saved physical trajectories, so all views of a parent
+remain together in the development split. The primary plant starts
+from a solved equilibrium; the earliest possible dropout still leaves
+71 healthy reports. The amplitude fields stored for faults and line
+openings are not varied physical impedances or partial openings in
+the ANDES implementation. Demand varies across blocks, while machine
+and control parameters remain nominal.
+
+Current-magnitude noise combines one common AR state and eight
+PMU-local AR states; current-angle noise combines a two-state common
+VAR process and eight local AR states. The innovation covariances,
+loadings and transition matrices are provided in the numerical receipt.
+
+Each block contains six single-event physical records and four
+two-event records: fault--torque twice, opening--torque, and fault--load.
+For a second event with raw onset $o_b^0$ and duration $d_b$, the
+schedule sets $o_b=\min\{\max(o_b^0,e_a+G),719-d_b\}$, where $e_a$
+is the preceding event's end and $G\sim U\{25,\ldots,69\}$ reports.
+Thus the realized gap need not be uniform. Three instrument records
+complete the event-bearing panel; the first 15 blocks have five quiet
+records each and the remaining blocks have six. The 90 following torque
+pulses are therefore responses after faults or openings, rather than
+two consecutive torque pulses on the same trajectory.
 
 \subsection{Development Data and Learned Controls}
 The two learned controls use the same 44 physical development parents:
@@ -63,8 +101,14 @@ The comparison measures performance in a small-data setting. The CNN
 has 40 physical fitting windows, including three openings and three
 torque pulses, and its physical classifications depend on the shared
 trigger. It is an adaptation of Li and Wang's spectral approach.
-The resulting differences apply to these fitted pipelines and training
-budgets; broader comparisons require stronger learned controls.
+The original tree threshold was selected under a calibration budget
+of one extra in 70 streams: it matched 27/97 events with no extras.
+A matching alarm-budget selection record is unavailable for the
+physical observer. Its gates include thresholds calibrated on
+recovery responses, but this does not establish equivalent operating
+points. The primary contrast therefore measures these fitted pipelines
+and their alarm policies, rather than intrinsic superiority over the
+learned model families.
 
 \input{tables/generated/principal_parameters}
 
@@ -81,12 +125,29 @@ The observer delivers 413/510 exact diagnoses, compared with 98/510
 for ExtraTrees and 97/510 for the adapted CNN-F. Its paired gain over
 ExtraTrees is 61.8 percentage points (95\% block-bootstrap interval,
 57.6--65.7 points). It correctly locates 236/240 faults and openings.
-The main unresolved physical class is the second torque pulse, with
+The main unresolved physical case is torque following a fault or opening, with
 40/90 exact diagnoses. Neither learned control detects an opening or
 torque-only event under its fitted pipeline.
 
+Table~\ref{tab:primary-class-audit} gives the complete class breakdown.
+Of the events without an exact diagnosis, \PrimaryMissed{} lack an
+eligible detection, \PrimaryWrongFamily{} have the wrong family and
+\PrimaryWrongSite{} have the correct family but the wrong site.
+The conditional site accuracy, \PrimaryConditionalSite{}\%, diagnoses
+where the pipeline loses events; it does not replace accuracy over all
+510 events. Torque still has a spatial limitation: six of its seven
+site errors confuse bus~35 with bus~36.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Primary response-bank observer by class. Every column retains
+all scheduled events of its class; Exact requires both sites for a
+mixed event. Counts are reconstructed from the frozen result.}
+\label{tab:primary-class-audit}
+\input{tables/generated/primary_class_audit}
+\end{table}
+
 The accuracy gain comes with more unmatched declarations: 100 for
-the observer, 11 for ExtraTrees and 10 for CNN-F. All three readers
+the observer, 11 for ExtraTrees and 10 for CNN-F. All three methods
 remain silent on the 165 wholly quiet streams. Thus the primary panel
 demonstrates effective electrical-event attribution while locating the
 remaining errors in successive torque events and alarm precision.
@@ -96,8 +157,8 @@ errors, misses and unmatched calls on this same panel.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/primary_native_summary.pdf}
-\caption{Primary nominal-ANDES panel, common to all three readers.
-(a) First matched classes for the joint observer. Counts are shown;
+\caption{Primary nominal-ANDES panel, common to all three pipelines.
+(a) First matched classes for the response-bank observer. Counts are shown;
 each row has its own shading normalization. The Extra row counts all
 unmatched declarations. Class correctness does not imply correct site.
 (b) All 510 events split into exact diagnoses, site-only errors,
@@ -110,6 +171,8 @@ streams. Outputs were retained; later workers retired between four
 complete streams. Counting every alarm on four potentially affected
 streams as late gives 412/510 exact and 102 extras. Sustained deployment
 requires bounded worker memory under the same delivery contract.
+
+\input{sections/primary_latency}
 
 \subsection{Alarm Exposure During Recovery}
 The alarm ledger permits a separate reconstruction of post-clearance
@@ -152,21 +215,20 @@ supplementary evidence; the 30-block sample limits interval precision.
 \subsection{Recovery-Model Ablation and Plant Transfer}
 On another 30-block draw, a conditional Gaussian recovery prior
 reduces extras from 63 to 34 while exact diagnoses fall from 434/510
-to 414/510. Exact second torques fall from 46/90 to 41/90.
+to 414/510. Exact torques following a fault or opening fall from 46/90 to 41/90.
 Threshold selection used only four calibration pulses. Removing
 computation time from a post-hoc recount recovers one exact diagnosis,
 so most lost sensitivity arises before the delivery-time check. The
-principal reader remains the reference operating point: the tested
-finite prior trades sensitivity for fewer alarms.
+response bank is the primary operating point. The tested finite prior
+trades sensitivity for fewer alarms and does not resolve both goals.
 
-The earlier six-reader control quantifies the cost of plant transfer
-in the supplementary validation: the reduced-model reader locates
+A separate plant-transfer control in the supplementary validation
+quantifies model mismatch: the reduced-model reader locates
 477/510 on its own plant with 55 extras, but 204/510 on ANDES with
 254 extras. It calls 95/120 ANDES faults openings. That control
 changes machine dynamics, operating point and event parameterization
 together, including a real-conductance approximation to a complex
-fault. These combined changes motivated the native complex response
-model in the primary comparison. Their individual contributions to
+fault. The primary observer instead uses ANDES responses to complex faults. Their individual contributions to
 transfer error require controlled mismatch tests.
 
 \subsection{Signal Retention and Measurement-Error Boundaries}
@@ -182,7 +244,7 @@ requires a calibrated state prior.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/torque_projection_retention.pdf}
-\caption{Fraction of each native torque template's detrended energy
+\caption{Fraction of each ANDES torque template's detrended energy
 remaining after the implemented recovery projection. The calculation
 uses the frozen response banks without evaluation labels. The energy
 fraction describes the projection geometry; diagnosis accuracy is
@@ -204,3 +266,5 @@ Section~\ref{sec:discussion}.
 phasor error on the same 60 development cases. Both panels assess
 source ranking under those prescribed conditions.}
 \label{fig:source-resolution}\end{figure}
+
+\input{sections/revision_validation}

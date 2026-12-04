@@ -1,15 +1,19 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The results separate two estimation tasks that are often combined in
-a single event score. Electrical changes are strongly localized by
-their terminal response: the observer identifies 236/240 faults and
-openings on the nominal ANDES panel. A second torque pulse requires
-distinguishing forced motion from the recovery already in progress.
-The projection analysis explains why this distinction is harder even
-when the candidate source is represented in the network model.
-Together, these findings support joint treatment of event history,
-state uncertainty and instrument availability.
+The reported metrics belong to the evaluated seven-class observer, which
+combines physical and instrument proposals, calibrated gates, and
+adjudication against the accepted event history. They do not measure a
+solution of the full finite-horizon maximum-a-posteriori (MAP) problem.
+On the nominal ANDES panel, this observer exactly locates 236/240 faults
+and openings. Its harder case is a torque input during electrical recovery,
+when the projection may discard motion that distinguishes the new source.
+The 100 unmatched declarations also indicate an alarm-precision cost.
+These results support explicit treatment
+of event history, machine motion, and instrument availability in the
+seven-class task; they do not establish optimality of the combined
+observer or superiority to a matched multiple-hypothesis or
+likelihood-ratio implementation.
 
 \subsection{Source Information and Model Uncertainty}
 For two fixed Gaussian hypotheses with shared observed covariance,
@@ -27,7 +31,7 @@ criterion for physical-event equivalence with real amplitudes.
 Static collinearity must not merge generator labels before checking
 their finite-horizon dynamics.
 
-Earlier profiled distances had rank correlation $-0.38$ with pair
+Exploratory profiled distances had rank correlation $-0.38$ with pair
 errors, and a calibrated source set retained nine of ten generators.
 These are exploratory diagnostics of source resolution. Using an atlas
 to prune candidates requires checking it against all recorded
@@ -47,19 +51,26 @@ observations identify their sum unless further restrictions separate them.
 
 \subsection{Operating Conditions and Validation Scope}
 The primary result varies demand, not inertia, exciter/governor
-parameters or load law. Controlled parameter-mismatch sweeps, ZIP
-loads, a full seven-class 0.1\%/1\% TVE study and representative PMU
-filter responses remain necessary. A TVE specification limit is not
+parameters or load law. The paired software checks in
+Section~\ref{sec:software-measurement} test the frozen observation model
+under added error and filtering. Controlled parameter-mismatch sweeps,
+ZIP loads and independently justified PMU models remain necessary.
+A TVE specification limit is not
 the standard deviation of an independent Gaussian noise model.
-Four-report step tests can lose sensitivity when filtering spreads
-the transition. The known-onset noise curves cannot replace those
-streaming tests.
+Four-report step tests can change source rankings when filtering spreads
+the transition. The known-onset noise curves and full-stream software
+checks answer different questions; both require a separate elapsed-time
+assessment under their specified measurement models.
 
 The score and covariance settings are versioned, but a $\pm20\%$
-sensitivity experiment remains necessary. Expanded learned controls
-have been fitted on disjoint development parents; their elapsed-time
-comparison is pending. The reported tree and CNN results use the
-smaller training sets described in Section~\ref{sec:seven-comparison}.
+sensitivity experiment remains necessary. The complete development replay
+in Section~\ref{sec:expanded-development} shows that stronger fitted
+controls substantially change the comparison: the expanded forest has
+higher macro-F1 and fewer extras than the observer under both report
+timestamps and elapsed delivery (Section~\ref{sec:expanded-elapsed}).
+An independent held-out comparison of those controls remains necessary.
+The primary tree and CNN results use the smaller training sets described
+in Section~\ref{sec:seven-comparison}.
 More hours of quiet
 and post-event exposure are also needed. Zero alarms over 1.10~h
 gives a one-sided 95\% Poisson upper bound of 2.72/h only if that
@@ -82,7 +93,8 @@ and baseline-phasor calibration, since these determine the physical
 meaning of each channel.
 
 Catalogue growth, candidate-window cost and queueing govern scale.
-The present evaluation covers one network. The linear reference
-smoother exploits sparse temporal structure; larger catalogues and
-the full nonlinear seven-class solver require their own elapsed-time
-and memory measurements.
+The present evaluation covers one network. The linear-Gaussian smoother
+for the finite-horizon formulation exploits
+sparse temporal structure. The evaluated observer and any future integrated
+nonlinear seven-class solver require separate elapsed-time and memory
+measurements.

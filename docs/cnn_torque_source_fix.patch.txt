@@ -1,0 +1,36 @@
+Finding: `_predict_cnn` maps every predicted physical family to
+`_best_native_source`. CNN family 3 is the torque class, but the electrical
+catalogue contains classes 1, 2, and 4 only. The call therefore returns no
+source for family 3. The frozen copy at
+`reproducibility/andes7/andes_controls_frozen.py.txt` has the same route.
+
+Minimal source patch (apply only after the source guard is lifted):
+
+--- a/models/andes_controls.py
++++ b/models/andes_controls.py
+@@ -346,7 +346,10 @@ class _Reader:
+             z=[(torch.tensor(q,dtype=torch.float32)[:,None]-m)/s for q,m,s in zip((a,b),self.cnn["means"],self.cnn["scales"])]
+             with torch.no_grad(): logits=self.cnn["model"](z[0],z[1])
+             family=int(logits.argmax(1).item())+1
+-            source,onset_rank=_best_native_source(x,publish,family)
++            if family==3:
++                source,onset_rank=_best_torque_source(x,publish)
++            else:
++                source,onset_rank=_best_native_source(x,publish,family)
+             result={"code":family,"source":source,"detected":int(alarm.get("detected",publish)),
+                 "published":publish,"onset_est":int(onset_rank if source else onset)}
+             self._alarms[key]=result
+
+Scope: routes only predicted family 3 to the existing torque-source function;
+families 1, 2, and 4 retain their current electrical ranking. The torque helper
+receives the current prefix and truncates it at `publish`, so it does not use
+reports after the publication time. No weights or thresholds change.
+
+The same faulty route exists in the frozen file. Preserve that recovery copy.
+Do not infer that the published 97/510 CNN result changes until an alarm-ledger
+audit maps family-3 source failures to the affected primary predictions.
+
+No Python files or regression tests were edited or run. A focused fake-model
+test should verify: family 3 calls `_best_torque_source` and never the
+electrical ranker; families 1, 2, and 4 still call `_best_native_source`;
+publication time and prefix causality remain unchanged.

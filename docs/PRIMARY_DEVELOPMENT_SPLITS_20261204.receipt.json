@@ -1,0 +1,1836 @@
+{
+  "purpose": "Reproducible counts and realized asset/parent/view sets derived only from authenticated primary-study development train/cal design files.",
+  "freeze_json_sha256": "119271ef3bf51e90bf6b987cdc404a73de282b2b85c103beff5767e4cd3acf2e",
+  "verified_before_parsing": {
+    "train": {
+      "path": "output/andes7_comparison/development/train/design.json",
+      "sha256_expected": "8bb8c3900f4d78debec90fc8e054b1ddcf4318830a285670d3c3f318a87c3691",
+      "sha256_actual": "8bb8c3900f4d78debec90fc8e054b1ddcf4318830a285670d3c3f318a87c3691",
+      "match": true
+    },
+    "cal": {
+      "path": "output/andes7_comparison/development/cal/design.json",
+      "sha256_expected": "1cdc10f89ab0528b7c06592cc0c4917c4f3c7a1921c87f65c7b80a2623e667e2",
+      "sha256_actual": "1cdc10f89ab0528b7c06592cc0c4917c4f3c7a1921c87f65c7b80a2623e667e2",
+      "match": true
+    }
+  },
+  "independence_and_scope": {
+    "parent_overlap": [],
+    "train_unique_parents": 22,
+    "cal_unique_parents": 22,
+    "test_parent_count": "not derived; no test design/labels read"
+  },
+  "split_summary": {
+    "train": {
+      "rows": 62,
+      "unique_parents": 22,
+      "truth_events_by_class": {
+        "1": 26,
+        "2": 3,
+        "3": 3,
+        "6": 24,
+        "4": 8,
+        "5": 8,
+        "7": 8
+      },
+      "unique_parents_by_class": {
+        "1": 10,
+        "2": 3,
+        "3": 3,
+        "4": 8,
+        "5": 1,
+        "6": 3,
+        "7": 1
+      },
+      "parent_ids_by_class": {
+        "1": [
+          "sequence-0",
+          "sequence-6",
+          "sequence-7",
+          "sequence-8",
+          "shunt-0",
+          "shunt-10",
+          "shunt-2",
+          "shunt-4",
+          "shunt-6",
+          "shunt-8"
+        ],
+        "2": [
+          "sequence-1",
+          "sequence-2",
+          "sequence-3"
+        ],
+        "3": [
+          "sequence-4",
+          "sequence-6",
+          "sequence-7"
+        ],
+        "4": [
+          "sequence-5",
+          "sequence-8",
+          "shunt-1",
+          "shunt-11",
+          "shunt-3",
+          "shunt-5",
+          "shunt-7",
+          "shunt-9"
+        ],
+        "5": [
+          "quiet-0"
+        ],
+        "6": [
+          "sequence-4",
+          "sequence-6",
+          "sequence-7"
+        ],
+        "7": [
+          "quiet-0"
+        ]
+      },
+      "assets_by_class": {
+        "1": {
+          "bus": [
+            "BUS10",
+            "BUS12",
+            "BUS25",
+            "BUS28",
+            "BUS3",
+            "BUS4",
+            "BUS5",
+            "BUS7"
+          ]
+        },
+        "2": {
+          "branch": [
+            "Line_12 (LINE6-11)",
+            "Line_20 (LINE15-16)",
+            "Line_39 (LINE12-13)"
+          ]
+        },
+        "3": {
+          "bus": [
+            "BUS30",
+            "BUS36",
+            "BUS37"
+          ]
+        },
+        "4": {
+          "bus": [
+            "BUS15",
+            "BUS18",
+            "BUS3",
+            "BUS31",
+            "BUS39",
+            "BUS4",
+            "BUS7",
+            "BUS8"
+          ]
+        },
+        "5": {
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        },
+        "6": {
+          "bus": [
+            "BUS30",
+            "BUS36",
+            "BUS37"
+          ],
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        },
+        "7": {
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        }
+      },
+      "observation_rows": {
+        "as recorded": 22,
+        "instrument overlay on torque parent": 24,
+        "instrument overlay on quiet parent": 16
+      },
+      "parent_views": [
+        {
+          "parent": "quiet-0",
+          "rows": 17,
+          "base_events": [],
+          "overlay_row_count": 16,
+          "overlay_summary": {
+            "instrument overlay on quiet parent": 16
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-0",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS28"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-1",
+          "rows": 1,
+          "base_events": [
+            "c2 line=Line_20(LINE15-16)"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-2",
+          "rows": 1,
+          "base_events": [
+            "c2 line=Line_12(LINE6-11)"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-3",
+          "rows": 1,
+          "base_events": [
+            "c2 line=Line_39(LINE12-13)"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-4",
+          "rows": 9,
+          "base_events": [
+            "c3 bus=BUS37"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS37 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-5",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS39"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-6",
+          "rows": 9,
+          "base_events": [
+            "c1 bus=BUS5",
+            "c3 bus=BUS36"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS5",
+                "c6 bus=BUS36 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-7",
+          "rows": 9,
+          "base_events": [
+            "c1 bus=BUS25",
+            "c3 bus=BUS30"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS25",
+                "c6 bus=BUS30 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-8",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS10",
+            "c4 bus=BUS31"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-0",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS3"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-1",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS3"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-10",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS12"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-11",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS18"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-2",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS4"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-3",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS4"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-4",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS5"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-5",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS7"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-6",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS7"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-7",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS8"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-8",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS10"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-9",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS15"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        }
+      ]
+    },
+    "cal": {
+      "rows": 70,
+      "unique_parents": 22,
+      "truth_events_by_class": {
+        "1": 26,
+        "2": 11,
+        "3": 4,
+        "6": 32,
+        "4": 8,
+        "5": 8,
+        "7": 8
+      },
+      "unique_parents_by_class": {
+        "1": 10,
+        "2": 3,
+        "3": 4,
+        "4": 8,
+        "5": 1,
+        "6": 4,
+        "7": 1
+      },
+      "parent_ids_by_class": {
+        "1": [
+          "sequence-14",
+          "sequence-15",
+          "sequence-17",
+          "sequence-9",
+          "shunt-12",
+          "shunt-14",
+          "shunt-16",
+          "shunt-18",
+          "shunt-20",
+          "shunt-22"
+        ],
+        "2": [
+          "sequence-10",
+          "sequence-11",
+          "sequence-16"
+        ],
+        "3": [
+          "sequence-12",
+          "sequence-14",
+          "sequence-15",
+          "sequence-16"
+        ],
+        "4": [
+          "sequence-13",
+          "sequence-17",
+          "shunt-13",
+          "shunt-15",
+          "shunt-17",
+          "shunt-19",
+          "shunt-21",
+          "shunt-23"
+        ],
+        "5": [
+          "quiet-1"
+        ],
+        "6": [
+          "sequence-12",
+          "sequence-14",
+          "sequence-15",
+          "sequence-16"
+        ],
+        "7": [
+          "quiet-1"
+        ]
+      },
+      "assets_by_class": {
+        "1": {
+          "bus": [
+            "BUS10",
+            "BUS15",
+            "BUS18",
+            "BUS22",
+            "BUS23",
+            "BUS28",
+            "BUS29",
+            "BUS7",
+            "BUS8"
+          ]
+        },
+        "2": {
+          "branch": [
+            "Line_17 (LINE10-13)",
+            "Line_28 (LINE22-23)",
+            "Line_37 (LINE10-32)"
+          ]
+        },
+        "3": {
+          "bus": [
+            "BUS30",
+            "BUS31",
+            "BUS37",
+            "BUS39"
+          ]
+        },
+        "4": {
+          "bus": [
+            "BUS20",
+            "BUS23",
+            "BUS25",
+            "BUS28",
+            "BUS29",
+            "BUS39",
+            "BUS7"
+          ]
+        },
+        "5": {
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        },
+        "6": {
+          "bus": [
+            "BUS30",
+            "BUS31",
+            "BUS37",
+            "BUS39"
+          ],
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        },
+        "7": {
+          "pmu": [
+            "PMU10",
+            "PMU19",
+            "PMU2",
+            "PMU22",
+            "PMU29",
+            "PMU39",
+            "PMU5",
+            "PMU6"
+          ]
+        }
+      },
+      "observation_rows": {
+        "as recorded": 22,
+        "instrument overlay on torque parent": 32,
+        "instrument overlay on quiet parent": 16
+      },
+      "parent_views": [
+        {
+          "parent": "quiet-1",
+          "rows": 17,
+          "base_events": [],
+          "overlay_row_count": 16,
+          "overlay_summary": {
+            "instrument overlay on quiet parent": 16
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c5 pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            },
+            {
+              "observation": "instrument overlay on quiet parent",
+              "events": [
+                "c7 pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-10",
+          "rows": 1,
+          "base_events": [
+            "c2 line=Line_37(LINE10-32)"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-11",
+          "rows": 1,
+          "base_events": [
+            "c2 line=Line_17(LINE10-13)"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-12",
+          "rows": 9,
+          "base_events": [
+            "c3 bus=BUS39"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c6 bus=BUS39 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-13",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS7"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-14",
+          "rows": 9,
+          "base_events": [
+            "c1 bus=BUS10",
+            "c3 bus=BUS37"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS10",
+                "c6 bus=BUS37 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-15",
+          "rows": 9,
+          "base_events": [
+            "c1 bus=BUS15",
+            "c3 bus=BUS30"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c1 bus=BUS15",
+                "c6 bus=BUS30 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-16",
+          "rows": 9,
+          "base_events": [
+            "c2 line=Line_28(LINE22-23)",
+            "c3 bus=BUS31"
+          ],
+          "overlay_row_count": 8,
+          "overlay_summary": {
+            "instrument overlay on torque parent": 8
+          },
+          "overlays": [
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU2"
+              ],
+              "pmus": [
+                "PMU2"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU5"
+              ],
+              "pmus": [
+                "PMU5"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU6"
+              ],
+              "pmus": [
+                "PMU6"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU10"
+              ],
+              "pmus": [
+                "PMU10"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU19"
+              ],
+              "pmus": [
+                "PMU19"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU22"
+              ],
+              "pmus": [
+                "PMU22"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU29"
+              ],
+              "pmus": [
+                "PMU29"
+              ]
+            },
+            {
+              "observation": "instrument overlay on torque parent",
+              "events": [
+                "c2 line=Line_28(LINE22-23)",
+                "c6 bus=BUS31 + pmu=PMU39"
+              ],
+              "pmus": [
+                "PMU39"
+              ]
+            }
+          ]
+        },
+        {
+          "parent": "sequence-17",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS7",
+            "c4 bus=BUS23"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "sequence-9",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS8"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-12",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS15"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-13",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS20"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-14",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS18"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-15",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS23"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-16",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS22"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-17",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS25"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-18",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS23"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-19",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS28"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-20",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS28"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-21",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS29"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-22",
+          "rows": 1,
+          "base_events": [
+            "c1 bus=BUS29"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        },
+        {
+          "parent": "shunt-23",
+          "rows": 1,
+          "base_events": [
+            "c4 bus=BUS39"
+          ],
+          "overlay_row_count": 0,
+          "overlay_summary": {},
+          "overlays": []
+        }
+      ]
+    }
+  },
+  "same_class_asset_overlap": {
+    "1": {
+      "bus": {
+        "n_train": 8,
+        "n_cal": 9,
+        "overlap": [
+          "BUS10",
+          "BUS28",
+          "BUS7"
+        ]
+      }
+    },
+    "2": {
+      "branch": {
+        "n_train": 3,
+        "n_cal": 3,
+        "overlap": []
+      }
+    },
+    "3": {
+      "bus": {
+        "n_train": 3,
+        "n_cal": 4,
+        "overlap": [
+          "BUS30",
+          "BUS37"
+        ]
+      }
+    },
+    "4": {
+      "bus": {
+        "n_train": 8,
+        "n_cal": 7,
+        "overlap": [
+          "BUS39",
+          "BUS7"
+        ]
+      }
+    },
+    "5": {
+      "pmu": {
+        "n_train": 8,
+        "n_cal": 8,
+        "overlap": [
+          "PMU10",
+          "PMU19",
+          "PMU2",
+          "PMU22",
+          "PMU29",
+          "PMU39",
+          "PMU5",
+          "PMU6"
+        ]
+      }
+    },
+    "6": {
+      "pmu": {
+        "n_train": 8,
+        "n_cal": 8,
+        "overlap": [
+          "PMU10",
+          "PMU19",
+          "PMU2",
+          "PMU22",
+          "PMU29",
+          "PMU39",
+          "PMU5",
+          "PMU6"
+        ]
+      },
+      "bus": {
+        "n_train": 3,
+        "n_cal": 4,
+        "overlap": [
+          "BUS30",
+          "BUS37"
+        ]
+      }
+    },
+    "7": {
+      "pmu": {
+        "n_train": 8,
+        "n_cal": 8,
+        "overlap": [
+          "PMU10",
+          "PMU19",
+          "PMU2",
+          "PMU22",
+          "PMU29",
+          "PMU39",
+          "PMU5",
+          "PMU6"
+        ]
+      }
+    }
+  },
+  "asset_overlap_across_all_classes_by_type": {
+    "bus": {
+      "train": [
+        "BUS10",
+        "BUS12",
+        "BUS15",
+        "BUS18",
+        "BUS25",
+        "BUS28",
+        "BUS3",
+        "BUS30",
+        "BUS31",
+        "BUS36",
+        "BUS37",
+        "BUS39",
+        "BUS4",
+        "BUS5",
+        "BUS7",
+        "BUS8"
+      ],
+      "cal": [
+        "BUS10",
+        "BUS15",
+        "BUS18",
+        "BUS20",
+        "BUS22",
+        "BUS23",
+        "BUS25",
+        "BUS28",
+        "BUS29",
+        "BUS30",
+        "BUS31",
+        "BUS37",
+        "BUS39",
+        "BUS7",
+        "BUS8"
+      ],
+      "overlap": [
+        "BUS10",
+        "BUS15",
+        "BUS18",
+        "BUS25",
+        "BUS28",
+        "BUS30",
+        "BUS31",
+        "BUS37",
+        "BUS39",
+        "BUS7",
+        "BUS8"
+      ]
+    },
+    "branch": {
+      "train": [
+        "Line_12 (LINE6-11)",
+        "Line_20 (LINE15-16)",
+        "Line_39 (LINE12-13)"
+      ],
+      "cal": [
+        "Line_17 (LINE10-13)",
+        "Line_28 (LINE22-23)",
+        "Line_37 (LINE10-32)"
+      ],
+      "overlap": []
+    },
+    "pmu": {
+      "train": [
+        "PMU10",
+        "PMU19",
+        "PMU2",
+        "PMU22",
+        "PMU29",
+        "PMU39",
+        "PMU5",
+        "PMU6"
+      ],
+      "cal": [
+        "PMU10",
+        "PMU19",
+        "PMU2",
+        "PMU22",
+        "PMU29",
+        "PMU39",
+        "PMU5",
+        "PMU6"
+      ],
+      "overlap": [
+        "PMU10",
+        "PMU19",
+        "PMU2",
+        "PMU22",
+        "PMU29",
+        "PMU39",
+        "PMU5",
+        "PMU6"
+      ]
+    }
+  },
+  "interpretation": "Rows/views that share one parent are grouped under that parent; they are not independent parent runs. A disjoint parent split does not imply disjoint asset pools."
+}

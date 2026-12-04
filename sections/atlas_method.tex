@@ -1,36 +1,58 @@
 \section{Recovery-Aware Joint Event Estimation}
 \label{sec:seven-method}
 
-The network observer estimates a physical intervention and an
-instrument condition from the same PMU prefix. Its network-admittance model maps
-each candidate asset to measured terminals, and its dynamic model
-propagates the accepted history through application and clearance.
-We first derive the inverse problem and its reference estimator, then
-specify the response-bank approximation evaluated online.
+The evaluated observer processes each received prefix in three steps:
+(1) native electrical and torque banks propose physical changes;
+(2) the parallel AC-mode and integrity routes propose or refine a class
+and site, with explicit association of a torque and a PMU loss; and
+(3) accepted transitions update the topology, pulse and alarm histories.
+Table~\ref{tab:reference-implementation-map} distinguishes the
+reference inference problem from its evaluated approximation, while
+Table~\ref{tab:seven-route-map} summarizes the seven emitted labels.
+The executed-score equations and route-specific gates identify what
+generated the reported streaming metrics.
+
+\input{tables/generated/reference_implementation_map}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/method_overview.pdf}
-\caption{Available-terminal diagnosis and retention of the accepted
-physical history. Instrument availability selects observations;
-the physical model supplies competing source responses. The illustrated
-trajectory is outside the scored cohorts. Its dots denote decisions
-on the measurement clock, not measured computation times.}
+\caption{Available-terminal diagnosis using network-response scores
+against the accepted event history. Instrument availability selects
+observations; accepted decisions update the topology and event ledger.
+The profile fits and scores are given in
+\eqref{eq:executed-profile}--\eqref{eq:executed-variance}. Dashed feedback
+retains the event ledgers and auxiliary filter state. The illustrated trajectory is outside the scored cohorts;
+its dots mark measurement-clock decisions, not measured computation times.}
 \label{fig:method-overview}\end{figure*}
 
 \subsection{Electrical and Machine Equations}
+We use a classical Norton network for the closed-form identities in
+this subsection. The evaluated responses are generated with the full
+ANDES machine and controller equations.
 Let $J$ connect the ten internal generator sources to the buses,
 $Y_q^{\rm g}$ include network and generator admittances, and $B_q$
-map bus voltages to oriented branch currents. Kirchhoff's law gives
+map bus voltages to oriented branch-terminal currents. With $n_b=39$
+buses and $n_g=10$ generators, $J\in\{0,1\}^{n_b\times n_g}$
+places each source at its host bus,
+$I_s(\delta)\in\mathbb C^{n_g}$ is the Norton source-current vector,
+$Y_q^{\rm g}\in\mathbb C^{n_b\times n_b}$, and
+$B_q\in\mathbb C^{n_{\rm term}\times n_b}$ for the represented
+oriented terminals. The internal source enters the network equation as
+the bus-current injection $J I_s(\delta)$. Kirchhoff's law gives
 \begin{align}
- Y_q^{\rm g}v&=J u(\delta)-i_L(v,s_L),\qquad i=B_qv,\nonumber\\
+ Y_q^{\rm g}v&=J I_s(\delta)-i_L(v,s_L),\qquad i=B_qv,\nonumber\\
  i_{L,b}^{\rm PQ}&=\overline{s_{L,b}/v_b} .
  \label{eq:seven-network}
 \end{align}
 The second line describes the native constant-power load. For the
 classical fixed-admittance model, $i_L=Y_Lv$; defining
-$Y_q=Y_q^{\rm g}+Y_L$ gives $v=Y_q^{-1}Ju(\delta)$.
-A fault adds a complex shunt $y_f e_be_b^\top$. With fixed load
-admittance and internal sources, Sherman--Morrison gives
+$Y_q=Y_q^{\rm g}+Y_L$ gives $v=Y_q^{-1}JI_s(\delta)$.
+A fault at bus $b$ adds the rank-one shunt $y_f e_be_b^\top$,
+where $e_b\in\mathbb R^{39}$ is the bus selector. Let
+$S_v\in\{0,1\}^{8\times39}$ select the instrumented voltage buses,
+so $\Delta v_{\mathcal P}=S_v\Delta v\in\mathbb C^8$; $Z$ is
+$39\times39$. With fixed load admittance and internal sources,
+Sherman--Morrison gives, when both admittance matrices are nonsingular,
 \begin{equation}
  \Delta v_{\mathcal P}=-S_vZe_b\frac{y_f v_b}{1+y_fZ_{bb}},
  \quad Z=Y_q^{-1} .
@@ -52,23 +74,34 @@ $x=(\delta,\omega,p_m)$. Its dynamics are
  \mathsf T_g\dot p_m&=p^0-p_m-\mathsf K_R\omega .
  \label{eq:seven-machine}
 \end{align}
-Here $\omega_s=2\pi60$~rad/s and powers use the 100-MVA system
-base after machine-base conversion, including the corresponding
-inertia and damping coefficients. The reduced governor intentionally
+Here $\delta$ is the electrical rotor angle in the synchronous frame,
+$\omega$ is per-unit speed deviation and $\omega_s=2\pi60$~rad/s.
+Powers use the 100-MVA system base. The inertia coefficient uses
+$H_i=H_i^{\rm mach}S_i/S_{\rm base}$, with damping converted to the
+same base. In this classical power-balance equation, $u_T$ is the
+power-equivalent shaft-input increment at nominal speed; the ANDES
+bank uses the native torque input. The reduced governor intentionally
 uses $(\mathsf K_R)_{ii}=P_i^0/R_d$; its gain scales with dispatch.
 The ANDES response bank instead follows its native machine and
 control equations.
 
 \subsection{An Exact Secant for the Classical Network}
-Let $\mathcal E_i$ be fixed internal voltage magnitudes and let
-$\mathcal K_q$ map their complex phasors to generator currents.
+Let $\mathcal E_i$ be fixed internal voltage magnitudes and $D_G$ the
+diagonal generator Norton admittance. Eliminating the bus voltages
+from the classical fixed-admittance network gives
+\begin{align*}
+ I_s(\delta)&=D_G(\mathcal E\odot e^{\mathrm i\delta}),\\
+ \mathcal K_q&=D_G-D_GJ^\top Y_q^{-1}JD_G\in\mathbb C^{10\times10}.
+\end{align*}
+This Schur complement maps internal voltage phasors to generator currents.
 Then
 $P_{e,i}=\Re\{\mathcal E_i e^{\mathrm{i}\delta_i}
 \overline{[\mathcal K_q(\mathcal E\odot e^{\mathrm{i}\delta})]_i}\}$.
 For each directed pair $e=(i,j)$, $i\ne j$, set
 $c_e=\mathcal E_i\mathcal E_j(\mathcal K_q)_{ij}$.
-The rows of $\Gamma$ are $(e_i-e_j)^\top$, and $\mathsf T_\Gamma$ assigns a pair
-to its receiving power equation. Thus
+The rows of $\Gamma$ are $(e_i-e_j)^\top$, and $\mathsf T_\Gamma$ assigns
+pair $(i,j)$ to generator $i$'s power equation. The self term is
+$(p_{\rm self})_i=\mathcal E_i^2\Re(\mathcal K_q)_{ii}$. Thus
 \begin{equation}
  P_e=p_{\rm self}+\mathsf T_\Gamma
  [c^{\rm R}\odot\cos(\Gamma\delta)+c^{\rm I}\odot\sin(\Gamma\delta)].
@@ -117,14 +150,23 @@ by the native response bank.
 
 \subsection{Separating Electrical Consistency From Source Motion}
 For calibrated absolute phasors in the classical fixed-admittance mode, let
-$z=C_qY_q^{-1}JI_s=A_qI_s$ contain the
-available complex voltage and current phasors. With observation
-selector $M_k$ and noise whitening $W_k$, set
-$\widetilde A_k=W_kM_kA_q$ and
-$\Pi_k=I-\widetilde A_k\widetilde A_k^\dagger$.
+$S_I\in\{0,1\}^{8\times n_{\rm term}}$ select the eight reported
+branch-terminal rows of $B_q$ and define
+$C_q=\begin{bmatrix}S_v\\S_IB_q\end{bmatrix}\in\mathbb C^{16\times39}$,
+including fixed terminal orientation and calibration. Then
+$\zeta=C_qY_q^{-1}JI_s=A_qI_s\in\mathbb C^{16}$ contains the
+complex voltage and current phasors. In these complex coordinates,
+let $S_k^{\rm c}$ select available phasor rows and $W_k^{\rm c}$ whiten
+their noise. Set $\widetilde A_k^{\rm c}=W_k^{\rm c}S_k^{\rm c}A_q$
+and $\Pi_k^{\rm c}=I-\widetilde A_k^{\rm c}
+(\widetilde A_k^{\rm c})^\dagger$.
 
 \begin{lemma}[Source-subspace invariance]
-If $Y^{\rm net}$ and $Y^{\rm net}+JD_GJ^\top$ are invertible, then
+Here $Y^{\rm net}\in\mathbb C^{39\times39}$ includes the network and
+fixed load admittances, excluding the Norton generator shunts, and
+$D_G\in\mathbb C^{10\times10}$ is diagonal, so
+$JD_GJ^\top\in\mathbb C^{39\times39}$. If $Y^{\rm net}$ and
+$Y^{\rm net}+JD_GJ^\top$ are invertible, then
 \begin{equation}
  \operatorname{range}\{C_q(Y^{\rm net}+JD_GJ^\top)^{-1}J\}
  =\operatorname{range}\{C_q(Y^{\rm net})^{-1}J\}.
@@ -137,48 +179,194 @@ $(Y^{\rm net})^{-1}J[I+D_GJ^\top(Y^{\rm net})^{-1}J]^{-1}$.
 The right factor is invertible and does not change its column space.
 \end{IEEEproof}
 
-Consequently $\Pi_kW_kM_kz$ removes changes produced solely by
+Consequently $\Pi_k^{\rm c}W_k^{\rm c}S_k^{\rm c}\zeta$ removes changes produced solely by
 the internal sources, including recovery, under that network model.
 The mechanical-input response lies in that same source space.
-Electrical changes can therefore be tested in parity coordinates,
-while torque attribution uses the retained source coordinates and
-their dynamics. The lemma preserves the aggregate source space;
+Electrical changes outside that source space can be tested in parity
+coordinates; source-overlapping changes require the retained coordinates
+and their dynamics. In particular, a shunt at a generator bus adds
+$J\Delta D J^\top$ without changing $B_q$ and preserves the aggregate
+source space by the same identity. Spatial parity alone is blind to that
+case; the source-continuity constraint and fault response carry the
+distinction. The lemma preserves the aggregate source space;
 individual columns and finite-horizon source distinguishability still
 depend on the model. It assumes the specified network, load law and
-terminal calibration. The observation map excludes the unverified
-current phase at PMU~39. Polar observations use the corresponding
-real measurement map and covariance.
+terminal calibration.
+
+Magnitude/angle coordinates are nonlinear. Writing
+\begin{equation*}
+ A_q^{\mathbb R}=\begin{bmatrix}\Re A_q&-\Im A_q\\
+                              \Im A_q&\Re A_q\end{bmatrix}
+ \in\mathbb R^{32\times20},
+\end{equation*}
+their local source map is $W_kM_kD\mathcal R_{\bar\zeta}A_q^{\mathbb R}$,
+where $D\mathcal R_{\bar\zeta}$ is the real readout Jacobian at the
+reference phasors. This gives local parity where the map is differentiable,
+rather than exact annihilation of finite polar-coordinate changes.
+The real selector can omit the unverified current phase at PMU~39 alone.
+Zero-current angle rows require the producer's fixed-readout convention.
 
 \subsection{Joint Estimation on a Received Window}
-Let $h$ specify family, asset, application and removal times, and
-$m$ specify an available, missing or biased instrument. On $[a,k]$,
-an arrival distribution $(\bar x_a,P_a)$ summarizes reports before
-$a$ and the accepted event history. With bias vector $\beta_t$,
+The candidate space has a no-new-event label and seven event families, each
+with its admissible sites and event times; it is not a Cartesian product
+of every physical event with every instrument condition. The null
+continues the accepted history, including residual motion and active
+modes; it does not reset the state to equilibrium. Clearance alone
+updates that history without announcing a new onset. Families~1--4
+pair one physical event with nominal instruments; family~5 is one
+missing PMU without a physical event; family~6 is a torque event with
+one missing PMU; and family~7 is one available, magnitude-biased PMU
+without a physical event. Let $A_{0:k}$ denote the observed availability
+flags and $\mathcal H_{\rm acc}$ the accepted event history. The family
+prior is conditioned on these data,
+$\pi_A(h,m)=p(h,m\mid A_{0:k},\mathcal H_{\rm acc})$, and is zero for
+instrument schedules incompatible with $A_{0:k}$. Availability fixes
+$M_t$, and this selector is held fixed for every candidate $(h,m)$ on
+the received prefix. Thus a missing coordinate contributes no residual
+row under any candidate. If quiet and a missing-PMU hypothesis have
+the same mask and no bias or physical change, their PMU residual terms
+are identical; their odds then come from the observed-availability and
+accepted-history-conditioned prior, not from those residuals. The mask
+is observed conditioning data, not an additional residual term.
+
+Let $h$ specify event family, asset, application and removal times,
+and the resulting mode schedule $q_h(t)$ for inter-report dynamics;
+that schedule also induces the sampled-voltage and branch-status tags
+$q_{h,t}^V$ and $q_{h,t}^I$ at a report. Its continuous event
+nuisance vector is $\eta_h\in\mathcal E_h\subseteq\mathbb R^{d_h}$;
+its class-dependent meaning is explicit: families~1--2 have no
+continuous event nuisance because impedance and full topology toggle
+are fixed in $h$; families~3 and~6 use a torque-input scale $a_T$ on
+the active interval in $h$; family~4 uses a scalar relative load scale
+$\lambda_L$ with $\Delta(P_L,Q_L)=\lambda_L(P_L^0,Q_L^0)$ on its
+active interval; families~5 and~7 have no additional physical-event
+nuisance because their loss/bias episode times are in $h$ and their
+instrument offsets are in $\beta$. Fixed
+quantities need not be included in $\eta_h$. Retained active-input
+amplitudes $\eta_{\rm hist}$ remain uncertain under continuation and
+every competing onset; below $\eta=(\eta_{\rm hist},\eta_h)$ contains
+both blocks with their joint conditional prior. Let $m$
+specify an available, missing or biased instrument. On $[a,k]$, an
+arrival distribution $(\bar x_a,P_a)$ summarizes reports before $a$
+and the accepted event history. In the reference calculation, that
+arrival distribution and history use reports before $a$; reports in
+$[a,k]$ enter the measurement likelihood once. Let $n_y$ be the number of real
+coordinates in the route's complete observation vector. $M_t\in
+\{0,1\}^{n_{o,t}\times n_y}$ selects its $n_{o,t}$ available rows;
+$y_t\in\mathbb R^{n_{o,t}}$ denotes the selected observation.
+
+At a switch report, the archived producer stores the coincident DAE
+voltage before applying the timed switch. Its current postprocessing
+uses the tagged half-open branch status. For candidate schedule $h$, let
+$q_{h,t}^V$ denote the mode and input status at the stored DAE sample and
+$q_{h,t}^I$ the branch-status tag used to calculate terminal currents;
+$v(x_t,z_t)$ denotes that sampled bus-voltage vector. The fixed map
+$\mathcal R$ applies terminal calibration and the route-specific real
+magnitude/angle coordinates, and is held fixed across hypotheses in a
+given comparison, so the full report vector is
+\begin{equation}
+ \mathcal H^{\rm rep}_{q_{h,t}^V,q_{h,t}^I}(x_t,z_t)
+ =\mathcal R\!\left(\begin{bmatrix}S_vv(x_t,z_t)\\
+             S_IB_{q_{h,t}^I}v(x_t,z_t)\end{bmatrix}\right)
+ \in\mathbb R^{n_y}.
+ \label{eq:producer-report-map}
+\end{equation}
+At an exact switch boundary, $z_t$ and $v(x_t,z_t)$ remain the stored
+pre-switch DAE sample, while $q_{h,t}^I$ can be post-switch for the
+branch-current rows.
+This is a mixed measurement operator: the current rows use the tagged
+branch map applied to the stored voltage. It does not re-solve the DAE
+for a physical post-switch voltage. If a tagged-open branch current is
+zero, its stored current angle follows the producer's zero-angle
+convention. Away from a switch, $q_{h,t}^V=q_{h,t}^I$ and the ordinary
+same-mode measurement map is recovered. The frozen response channels
+preserve this producer convention. The two alignments in the evaluated
+electrical bank are additional global report offsets (zero or one
+report); they do not replace this voltage-sample/branch-status rule.
+This map defines the reference likelihood and the archived-report
+observation convention; re-solving the post-switch algebraic state
+defines a different observation model.
+
+For the class~7 bias hypothesis $m=\mathrm{bias}$, set
+$d_{\beta,m}=2$; other instrument hypotheses have $d_{\beta,m}=0$ unless additional
+bias channels are explicitly introduced. Let $C_m^{\rm full}\in
+\mathbb R^{n_y\times d_{\beta,m}}$ embed its bias coordinates in the
+full observation vector and put $C_{m,t}=M_tC_m^{\rm full}\in
+\mathbb R^{n_{o,t}\times d_{\beta,m}}$. Thus $\beta_t\in
+\mathbb R^{d_{\beta,m}}$ and $C_{m,t}\beta_t$ has exactly the
+selected-observation dimension. For the evaluated corruption class,
+the affected rows are the log-voltage-magnitude and current-magnitude
+coordinates of one available PMU; phase and availability are preserved.
+For a general reference hypothesis, the two magnitude biases may be
+independent coordinates with a proper conditional prior. In the evaluated
+corruption family the temporal pulse is rectangular: during
+$\tau\leq t<\kappa$, $\beta_t=\alpha(0.015,25)^\top$ in log-voltage
+magnitude and current amperes, and it is zero outside that interval;
+the channel availability is unchanged and the benchmark generator uses
+$\alpha\sim\mathrm{Uniform}[0.7,1.3]$ for this injected offset. Thus
+the evaluated family lies on a one-dimensional ray in the two-row bias
+space, not the full two-parameter product; the generator law specifies
+the injection, not its inference prior. The reference model uses a proper conditional prior on its free nuisance
+parameters. To avoid
+integrating redundant copies of a constant bias, write
+$\beta_t=D_{m,t}\xi_m$, where $\xi_m$ contains only free bias
+parameters. A two-parameter constant bias uses
+$D_{m,t}=I_2\mathbf1_{[\tau,\kappa)}(t)$; the benchmark ray uses
+$D_{m,t}=(0.015,25)^\top\mathbf1_{[\tau,\kappa)}(t)$ and scalar
+$\xi_m=\alpha$. Use the conditional prior $p_a(\eta,\xi_m\mid x_a,h,m)$ when an
+uncertain input retained from the accepted history is correlated with
+the arrival state. A new input independent of that state is a special
+case. Let $X=(x_{a:k},z_{a:k},w_{a:k-1},\eta,\xi_m)$ collect the
+optimization variables.
+
+Covariances live in distinct spaces: $P_a\in\mathbb R^{n_x\times n_x}$
+for the arrival state, $Q_t\in\mathbb R^{n_x\times n_x}$ for the
+additive state-transition noise $w_t\in\mathbb R^{n_x}$, and
+$R_t\in\mathbb R^{n_{o,t}\times n_{o,t}}$ for selected observations.
+Changing the availability mask changes $M_t$, $n_{o,t}$, $C_{m,t}$,
+and $R_t$; it does not change the state dimensions of $P_a$ or $Q_t$.
+The factorization below assumes conditionally independent Gaussian
+transition and measurement innovations. Temporal measurement correlation
+requires causal whitening or an augmented noise state in $x_t$;
+a per-report $R_t$ alone does not represent it. The benchmark's colored
+current noise is specified in Table~\ref{tab:seven-class-protocol}.
+The evaluated profile scores use their stated channel scales rather
+than this full trajectory likelihood.
+With these definitions, the residual is
 \begin{align}
- r_t&=y_t-M_t\mathcal H_{q_h(t)}(x_t,z_t)-C_m\beta_t,\nonumber\\
+ r_t&=y_t-M_t\mathcal H^{\rm rep}_{q_{h,t}^V,q_{h,t}^I}(x_t,z_t)
+             -C_{m,t}\beta_t,\nonumber\\
  \mathcal J_{h,m}&=\tfrac12\|x_a-\bar x_a\|_{P_a^{-1}}^2
- -\log p(\eta,\beta\mid h,m)\nonumber\\
+ -\log p_a(\eta,\xi_m\mid x_a,h,m)\nonumber\\
  &\quad+\tfrac12\log\det(2\pi P_a)\nonumber\\
  &\quad+\tfrac12\sum_{t=a}^{k}
        [\|r_t\|_{R_t^{-1}}^2+\log\det(2\pi R_t)]\nonumber\\
  &\quad+\tfrac12\sum_{t=a}^{k-1}
        [\|w_t\|_{Q_t^{-1}}^2+\log\det(2\pi Q_t)],\nonumber\\
  \widehat X_{h,m}&\in\argmin\mathcal J_{h,m}\quad\text{subject to}\nonumber\\
- x_{t+1}&=\Phi_{q_h(t)}(x_t,z_t,\eta)+w_t,\nonumber\\
- 0&=g_{q_h(t)}(x_t,z_t,\eta).
+ x_{t+1}&=\Phi_{h,t}(x_t;\eta)+w_t,\nonumber\\
+ 0&=g_{q_{h,t}^V}(x_t,z_t,\eta).
  \label{eq:atlas-mhe}
 \end{align}
-All covariance dimensions follow the selected observations. Missing
-coordinates have no residual rows. Clearance restores the electrical
-mode while retaining the state. A new input competes with continued
-recovery and removal of an already active input.
+Here $\Phi_{h,t}$ is the DAE flow over the inter-report interval,
+including the active input schedule and the post-switch algebraic
+solve in \eqref{eq:narrative-switch}. The observation algebraic variable
+$z_t$ instead satisfies the mode and input status at the stored sample,
+$q_{h,t}^V$. At a switch boundary it is not constrained a second time
+by the post-switch network. Missing coordinates have no residual rows.
+Clearance restores the
+electrical mode while retaining the differential state. A new input
+competes with continued recovery and removal of an already active input.
 
 Equation~\eqref{eq:atlas-mhe} defines the finite-horizon MAP reference
-problem. For linear Gaussian dynamics it is a Kalman smoothing problem
-\cite{rao2003constrained}. Its normal equations have a unique solution
-under positive-definite priors and noise covariances. The released
-linear reference solver handles changing masks and an uncertain
-constant input amplitude. Numerical checks compare its trajectory,
+problem. With linear-Gaussian dynamics and Gaussian conditional priors
+on its continuous variables, it reduces to Kalman smoothing
+\cite{rao2003constrained}; positive-definite priors and noise
+covariances give a unique normal-equation solution. The released linear
+reference solver checks this Gaussian specialization with changing
+masks and an uncertain constant input amplitude. A bounded or uniform
+amplitude law instead enters its stated support in the MAP and evidence
+calculations and is not this exact Gaussian case. Numerical checks compare its trajectory,
 covariances and normalized evidence with an independently assembled
 batch Gaussian model. These are algebraic verification checks,
 separate from the streaming event evaluation in
@@ -187,30 +375,51 @@ Section~\ref{sec:seven-comparison}.
 Source probabilities require marginal evidence, rather than comparing
 minimum residuals of models with different dimensions. In local
 coordinates where the algebraic variables have been eliminated, let
-$\mathcal U=(x_a,w_{a:k-1},\eta,\beta)$. Then
+$\mathcal U=(x_a,w_{a:k-1},\eta,\xi_m)$. Then
 \begin{equation}
- p(h,m\mid y_{a:k})\ \propto\
- \pi(h,m)\int\exp[-\mathcal J_{h,m}(\mathcal U)]\,d\mathcal U .
+ p(h,m\mid y_{a:k},A_{0:k},\mathcal H_{\rm acc})\ \propto\
+ \pi_A(h,m)\int\exp[-\mathcal J_{h,m}(\mathcal U)]\,d\mathcal U .
  \label{eq:atlas-joint-posterior}
 \end{equation}
-This expression defines the reference posterior. The measured
-implementation approximates source comparison with response scores
-and calibrated gates, as specified below.
+The integral is over these free coordinates; shared temporal bias
+parameters are integrated once. This defines the reference posterior.
+The evaluated implementation uses the response scores and fixed gates
+specified below.
 
-For a local response model $r=O\Delta x_a+G_h\alpha+\epsilon$,
-$\Delta x_a\sim\mathcal N(0,P_a)$ and
-$\alpha\sim\mathcal N(0,\Lambda_h)$, integrating both variables gives
+For an additional forcing in a fixed accepted mode schedule, collect the arrival
+state and shared history amplitudes in $s_a=(x_a,\eta_{\rm hist})$,
+with covariance $P_a^s$; $P_a^s=P_a$ when that history block is empty.
+Let $r$ be the stacked observation residual about the continuation
+prediction. In the local model $r=O\Delta s_a+G_h\alpha+\epsilon$,
+$\alpha$ is the local new-input coordinate from $\eta_h$;
+let $\epsilon\sim\mathcal N(0,R)$ be independent of the state/input
+prior. Here $R$ includes stacked measurement and propagated process-noise
+covariances. With
+$\Delta s_a\sim\mathcal N(0,P_a^s)$ and
+$\alpha\sim\mathcal N(0,\Lambda_h)$ independent of the augmented arrival
+state, integrating both variables gives
 \begin{align}
- \Sigma_0&=R+OP_aO^\top,\quad
+ \Sigma_0&=R+OP_a^sO^\top,\quad
  \Sigma_h=\Sigma_0+G_h\Lambda_hG_h^\top,\nonumber\\
  \log B_h&=\tfrac12r^\top(\Sigma_0^{-1}-\Sigma_h^{-1})r
              -\tfrac12\log\frac{\det\Sigma_h}{\det\Sigma_0} .
  \label{eq:atlas-marginal}
 \end{align}
+For a joint arrival/input prior with cross-covariance
+$C_a=\operatorname{Cov}(\Delta s_a,\alpha)$, $\Sigma_h$ also contains
+$OC_aG_h^\top+G_hC_a^\top O^\top$. Uncertainty of a shared active
+input is already present in $\Sigma_0$ through $P_a^s$, under both
+continuation and a new-event hypothesis.
 Positive or bounded amplitudes require integration over their stated
-support instead. Under unit loss for an incorrect joint label,
-choosing the largest marginal posterior minimizes conditional
-classification error. This decision property is distinct from the
+support instead. Let $\ell=L(h,m)$ retain the class and sites of a new
+onset, without requiring its exact onset or removal time. Continuation
+or clearance alone maps to the no-new-event label. Its probability is
+$p(\ell\mid\cdot)=\sum_{L(h,m)=\ell}p(h,m\mid\cdot)$, summing
+all admissible discrete event times. Choosing the largest label
+probability minimizes conditional classification error under unit loss.
+Unit loss targets per-decision exact-label error; macro-F1 and the alarm
+budget impose different objectives.
+Maximizing a single timed hypothesis need not select that label. This decision property is distinct from the
 conditional state MAP solution and from choosing when to stop:
 the 1.5-s delivery rule is evaluated separately. Global optimization
 of the nonlinear reference problem is not assumed.
@@ -229,35 +438,30 @@ input signature $s_h$ is
 Thus a hard projection is the limit of an uninformative recovery prior.
 It can suppress a genuine input that resembles free motion. A finite
 prior can retain that direction, but an overconfident prior can instead
-increase false alarms. The prior is calibrated on development data.
+increase false alarms. Its uncertainty requires calibration on separate
+development trajectories.
 Electrical jump, parity and dynamics share the same reports, so joint
 evidence must account for their cross-covariance.
 
 \subsection{Evaluated Online Approximation}
-The evaluated observer combines native electrical and
-torque response banks with a parallel trajectory-level physical and
-instrument-integrity proposal channel. It adjudicates candidates against
-the accepted transition history before publication. A short electrical
-window ranks a shunt, opening or load change. Branch-current loss and an
-independent live terminal support an opening; a supported reclosure updates
-the branch mode without announcing a new onset. A torque window compares
-signed generator responses after removing trend and a fitted free-motion
-basis. The normalized profile gain is screened against shifted-onset
-templates when it exceeds 45; a shifted gain greater than 1.03 times the
-candidate gain vetoes that candidate. The trajectory-level channel also
-proposes physical and instrument-integrity calls for chronological
-adjudication. Availability identifies the lost PMU; a coincident physical
-proposal supplies the generator coordinate. Every announcement is retained
-for one-to-one scoring.
+The evaluated observer combines electrical and torque response banks
+with a trajectory-level physical and instrument-integrity proposal
+channel. Candidates are adjudicated against the accepted history before
+publication. The following equations define its local inverse problems;
+Algorithm~\ref{alg:executed-observer} gives the route precedence and
+publication rules. Table~\ref{tab:principal-parameters} lists principal
+gates, with their available selection provenance in the complete register.
 
-The parameter register specifies the calibrated gates and their
-available selection provenance. The implemented projection corresponds
-to the large-variance limit in \eqref{eq:atlas-information-loss}; the
-conditional-covariance ablation tests a finite empirical prior. All
-reported seven-class metrics belong to this composed observer,
-including its parallel proposal and adjudication path.
-The full nonlinear moving-horizon problem supplies the reference
-formulation and remains to be integrated and evaluated as a combined
-streaming solver.
+The evaluated composition has an outer received-prefix observer
+and an auxiliary trajectory-level reader. The latter uses the frozen
+runtime's preprocessor and history filters; after its first class-1,
+class-2, or class-6 route trigger it retains its accepted declarations
+and continues with bounded readers rather than repeatedly refitting the
+same full history. The outer observer also runs the native electrical
+and torque routes on the raw prefix, maintains availability and alarm
+ledgers, and reconciles their proposals with the auxiliary outputs.
+These channels are complementary deterministic proposal routes. Their
+gates and precedence do not compute the marginal posterior in
+\eqref{eq:atlas-joint-posterior}.
 
 \input{sections/executed_observer}

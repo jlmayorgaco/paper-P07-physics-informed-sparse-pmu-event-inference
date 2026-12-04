@@ -35,6 +35,22 @@ On Windows, if generation stops with a directory rename error after writing a bl
 
 ### Recreate the published draw
 
+Use the published source version for this exact reconstruction. The current
+development adapter contains the later CNN source-routing repair and must
+not be substituted into the old freeze. Commit `ee10027` was checked against
+all 15 entries of `material.project_sha256`; all match. A standalone source
+copy can be extracted without creating a branch or changing the working
+repository:
+
+```shell
+git archive --format=zip --output=output/andes7_source_ee10027.zip ee10027
+python -c "import zipfile; zipfile.ZipFile('output/andes7_source_ee10027.zip').extractall('output/reproduce_primary_ee10027')"
+```
+
+Run setup and the reconstruction commands below from that extracted
+directory. This identifies the historical implementation; a new elapsed
+replay is still a new timing measurement, not a claim of identical latency.
+
 Start in a new run directory with the published software versions and weights. The commands below rebuild the development data, freeze the readers, and verify that the freeze is byte-identical to the public commitment. Then they install the recorded draw and generate the same simulated trajectories. A new elapsed-time replay can produce different delivery times on other hardware or under a different system load.
 
 ```shell

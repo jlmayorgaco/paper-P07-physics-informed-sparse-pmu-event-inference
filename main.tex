@@ -25,6 +25,8 @@
 \input{generated/revision_baselines_macros}
 \input{tables/generated/recursive_clock_macros}
 \input{tables/generated/closure_macros}
+\input{tables/generated/primary_class_macros}
+\input{tables/generated/revision_metrics}
 
 \begin{document}
 \input{metadata}
@@ -37,30 +39,34 @@
 
 \begin{abstract}
 Sparse phasor measurements must distinguish a new grid disturbance
-from recovery after an earlier event, even when an instrument fails.
-We formulate detection, classification and localization of seven
-physical and measurement event classes as joint inference over event
-history, network state and instrument condition. With eight voltage
-and eight branch-current channels on the IEEE 39-bus system, network equations separate electrical
-consistency from internal-source motion. An exact classical-model
-secant relates finite-angle power increments to the graph, and a
-moving-horizon formulation carries state uncertainty through event
-clearance. The reference estimator has an exact linear Gaussian solution.
-Experiments evaluate a chronological response-bank approximation
-with native dynamic responses and calibrated history checks.
-On 510 events in 30 nominal-ANDES operating blocks, it delivers 413
-exact diagnoses within the known asset catalogue and 1.5~s,
-compared with 98 and 97 for matched
-minimal-data ExtraTrees and spectral-CNN controls. The paired exact
-diagnosis gain over ExtraTrees is 61.8 percentage points, with a 95\%
-block-bootstrap interval of 57.6--65.7 points. The observer locates
-236 of 240 faults and openings; its overall macro-F1 is 0.794, with
-100 unmatched declarations and none on 165 wholly quiet streams.
-Recovery analysis links the remaining difficulty to source ambiguity
-and signal suppression: projection retains 1.55\% of one difficult
-generator's detrended response energy. These results establish the value of
-network-constrained attribution on the nominal plant and quantify the
-recovery information that a joint state-and-input estimator must retain.
+from recovery after an earlier event, including episodes with a failed
+instrument. We present a network-constrained observer for detection,
+classification and localization of seven physical and measurement event
+classes. It compares measured voltage and branch-current responses
+with simulated network interventions, tests mechanical forcing against
+recovery, and combines physical proposals with instrument-integrity
+proposals while retaining the accepted event history. The derivation
+relates topology changes and internal-source motion to PMU residuals;
+conditional quadratic fits yield closed-form amplitude estimates.
+The complete monitor also uses calibrated proposal and publication
+rules, whose decisions are specified separately from a Bayesian
+trajectory-estimation reference. With eight paired phasor streams on
+the nominal IEEE 39-bus ANDES plant, it delivers 413/510 exact diagnoses
+within 1.5~s of elapsed delivery, including 236/240 faults and openings.
+On this primary panel, macro-F1 is 0.794, with 100 unmatched declarations
+and none on 165 wholly quiet streams.
+Small-data ExtraTrees and adapted spectral-CNN pipelines deliver
+98/510 and 97/510. On a separate 121-event development panel with elapsed
+delivery, expanded ExtraTrees reaches macro-F1 \RevisionElapsedTreesFOne{}
+with \RevisionElapsedTreesExtras{} extra, compared with
+\RevisionElapsedBankFOne{} and \RevisionElapsedBankExtras{} for the observer.
+Report-clock software checks with 0.1\% and 1\% added voltage RMS error
+and coupled current error reduce macro-F1 to
+\RevisionMeasureNoiseLowFOne{} and \RevisionMeasureNoiseHighFOne{}, with
+\RevisionMeasureNoiseLowExtras{} and \RevisionMeasureNoiseHighExtras{} extras.
+Recovery projection
+retains only 1.55\% of one difficult generator's detrended response
+energy, identifying a mechanism that limits successive-event diagnosis.
 \end{abstract}
 
 \begin{keywords}

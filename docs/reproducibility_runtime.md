@@ -76,3 +76,27 @@ reader returned BUS36/class 3 (published 117). On a constant synthetic quiet
 trace v3 and v1 were silent; ExtraTrees made one PMU6 integrity declaration,
 so that synthetic quiet check is only an import/execute smoke check, not a
 reported performance result.
+
+## Exact source of the primary learned controls
+
+The released weight manifest pins `models/andes_controls.py` to SHA-256
+`57a71396bba3a3e69cb8874504815922fa91caa052d8e860af872a332268b3c4`.
+The current development adapter includes subsequent return-type and CNN torque-source routing repairs;
+it is a different source version. The exact earlier bytes are retained in
+`reproducibility/andes7/andes_controls_frozen.py.txt`, recovered from commit
+`ee10027`, with a separate `frozen_control_source.json` receipt. The `.txt`
+extension keeps this archival copy outside normal module discovery. Python
+can load it explicitly with `importlib.machinery.SourceFileLoader` when a
+new replay of that version is intended. It is not the expanded control used
+by `cli/native_development.py`.
+
+Recounting `clocked-alarms.zip` uses its original predictions and does not
+need either adapter to be rerun. A new prediction run must record the exact
+adapter, weights and scheduler; it cannot inherit an old result because the
+method has the same name. None of the recovery or new calibration runs
+changes the released primary ledgers.
+
+For the full primary reconstruction, all 15 project-source hashes in the
+published freeze match commit `ee10027`. The standalone `git archive`
+instructions in [the study guide](andes7_study.md#recreate-the-published-draw)
+preserve that source without reverting the current `main` or creating a branch.

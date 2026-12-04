@@ -118,9 +118,22 @@ def main():
     (TABLES / "closure_macros.tex").write_text("\n".join(macro)+"\n")
 
     rows = list(csv.DictReader((ROOT / "tables/review_parameters.csv").open(encoding="utf-8-sig")))
-    selected = [r for r in rows if r["parameter"] in {"Electrical window", "Electrical channel scales", "Electrical event energy floor", "Electrical amplitude box", "Electrical score gate", "Fault-line window", "Fault-line scales", "Torque innovation window", "Torque subspace ranks", "Torque amplitude box", "Torque event selection", "Delayed standalone PMU-loss report"}]
+    selected = [r for r in rows if r["parameter"] in {"Electrical window", "Electrical channel scales", "Electrical event energy floor", "Electrical amplitude box", "Electrical score gate", "Fault-line window", "Fault-line scales", "Torque innovation window", "Torque channel scales", "Torque subspace ranks", "Torque amplitude box", "Torque event selection", "Torque post-electrical gain threshold", "Delayed standalone PMU-loss report"}]
     lines = [r"\begin{table*}[t]\centering\small", r"\caption{Principal settings of the evaluated native-response observer. The complete versioned register gives all 40 recovered settings, their code locations and available selection provenance.}", r"\label{tab:principal-parameters}", r"\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}\toprule", r"Setting & Executed value\\\midrule"]
-    lines += [esc(r["parameter"])+" & "+esc(r["value"].replace("3.5646149188476555", "3.565"))+r"\\" for r in selected]
+    readable = {
+        "Electrical window": r"7 pre-onset and 4 post-onset reports; quadratic detrending",
+        "Electrical channel scales": r"$0.002$ log-$|V|$, $0.002$ rad voltage angle, $7$ A current magnitude, $0.015^\circ$ current angle",
+        "Electrical amplitude box": r"Fault/opening: $[0.62,1.48]$; load: $[0.40,2.05]$ response scale",
+        "Electrical score gate": r"Profile gain $\ge115$ and explained fraction $\ge0.66$",
+        "Fault-line window": r"12 pre-onset and 4 post-onset reports",
+        "Fault-line scales": r"$0.001$ log-$|V|$, $0.001$ rad voltage angle, $3.565$ A current magnitude, $10^\circ$ current angle",
+        "Torque innovation window": r"12 pre-onset and 24 post-onset reports; linear detrending",
+        "Torque channel scales": r"$0.0015$ log-$|V|$, $0.0015$ rad voltage angle, $5$ A current magnitude, $0.012^\circ$ current angle",
+        "Torque subspace ranks": r"Up to 20 modes before an electrical event, 40 afterward; relative singular-value cutoff $0.002$. Auxiliary development basis: at most 20 modes, cutoff $0.025$",
+        "Torque event selection": r"Three-point local peak; matched fraction $\ge0.06$; onset spacing $\ge7$ reports; ordinary gain threshold $75$",
+        "Delayed standalone PMU-loss report": r"34 reports after loss; direct torque/loss association within $\pm10$ reports; auxiliary mixed-event fallback within $\pm11$ reports",
+    }
+    lines += [esc(r["parameter"])+" & "+readable.get(r["parameter"], esc(r["value"].replace("3.5646149188476555", "3.565")))+r"\\" for r in selected]
     lines += [r"\bottomrule\end{tabularx}\end{table*}"]
     (TABLES / "principal_parameters.tex").write_text("\n".join(lines)+"\n")
     print("Rendered two evidence figures, parameter/exposure tables and macros")

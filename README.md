@@ -2,18 +2,52 @@
 
 The article studies four physical disturbances (fault, line opening, shaft-input pulse and load change), PMU loss, PMU magnitude corruption, and a simultaneous shaft-input pulse plus PMU loss on the IEEE 39-bus network. Its input is eight paired voltage/current streams with an explicit [terminal map](docs/terminal_operator_audit_20261203.md). Two current channels use remote terminals: this is not a validated wiring description for eight colocated devices.
 
-[Main article](main.tex) · [Supplementary validation](validation_details.tex) · [Review closure](reproducibility/review_closure.json) · [Earlier evidence](docs/RESULTS_HISTORY_20261203.md)
+[Main article](main.tex) · [Compiled PDF](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/download/reading-audit-20261204/main.pdf) · [Supplementary validation](validation_details.tex) · [Review closure](reproducibility/review_closure.json) · [Earlier evidence](docs/RESULTS_HISTORY_20261203.md)
+
+The [4 December reading-audit response](docs/REVISION_20261204_RESPONSE.md)
+records the revised derivation, explicit executed algorithm, citation checks
+and paired development diagnostics. The [sealed nominal development summary](reproducibility/review_revision_20261204/nominal_summary.json)
+contains 120 records and 121 events, evaluated on PMU report timestamps.
+It is separate from the primary elapsed-delivery comparison below.
+Expanded ExtraTrees obtains macro-F1 0.903 with one extra; the response bank
+obtains 0.820 with 20, and the corrected CNN-F obtains 0.832 with six.
+The complete [common-input FIFO elapsed comparison](reproducibility/review_revision_20261204/elapsed_summary.json)
+uses the same four CPU lanes in sequential passes: the response bank has
+99/121 exact diagnoses, macro-F1 0.814 and 21 extras; expanded ExtraTrees
+94/121, 0.903 and one; CNN-F 91/121, 0.826 and seven. These are explored CAL
+records, not a new blind or an equal-false-alarm-budget comparison.
+The complete paired software measurement checks also fail the robustness
+target: 0.1% added voltage RMS error gives macro-F1 0.623, 80/121 exact
+and 126 extras; 1% gives 0.334, 58/121 and 525. The
+[measurement summary](reproducibility/review_revision_20261204/measurement_summary.json)
+retains all 120 records per run, without failures. These report-clock
+perturbations are not total-TVE measurements or PMU certification.
+The [CNN correction audit](docs/CNN_SOURCEFIX_VALIDATION_20261204.md)
+preserves the earlier outputs and documents its source/onset-estimate changes.
+The optional initialization cache reproduces all 132 alarm dictionaries and
+publication reports on all 120 nominal CAL records; the
+[equivalence receipt](reproducibility/review_revision_20261204/cached_nominal_equivalence.json)
+records the comparison. This is a computational implementation of the same
+observer, not another statistical estimator or a new accuracy result.
 
 ## Which method and which result?
 
 | Implementation | Role | Evidence |
 |---|---|---|
-| `MET_BAYES_GRAFO`, pinned native-response observer | Evaluated method in the main article; native physical signatures, recovery history, instrument decisions | Frozen 30-block ANDES comparison: 413/510 exact, macro-F1 0.794, 100 extra declarations at 1.5 s elapsed delivery |
+| `MET_BAYES_GRAFO`, pinned native-response observer | Evaluated method in the main article; physical signatures, recovery history and instrument decisions. The opt-in initialization cache reuses identical computations | Frozen 30-block ANDES comparison: 413/510 exact, macro-F1 0.794, 100 extras at 1.5 s elapsed delivery. The cache reproduces the complete nominal CAL alarm history |
+| ExtraTrees and adapted CNN-F | Learned comparison pipelines | Small-data controls in the primary panel; expanded CAL elapsed macro-F1 0.903/one extra and 0.826/seven, respectively |
+| `models/atlas_core.py`, `models/linear_mhe.py` | Finite-horizon Bayesian reference, secant and parity identities | Algebraic/numerical verification; the full nonlinear formulation is not the evaluated seven-class streaming algorithm |
+
+<details>
+<summary>Development successors and unsuccessful attempts</summary>
+
+| Implementation | Role | Evidence |
+|---|---|---|
 | `models/autonomous_native_reader.py` | Native state/input development successor of `MET_BAYES_GRAFO`; physical modes, PQ and shaft inputs, measurement availability and magnitude bias | Complete CAL: 105/121 exact, macro-F1 0.760, 102 extras and three failed records. Development target unmet; no replacement of the primary result |
 | `models/joint_observer.py` | Development successor; finite recovery covariance and joint physical/instrument decisions | New TRAIN/CAL work; not the source of the published primary metrics |
 | `models/native_state_tracker.py`, `models/native_input_decoder.py` | Development of a native DAE state/input posterior and conditional torque/bias decisions | Four selected input checks: four correct inputs and ends, one extra declaration. Electrical modes supplied; not an autonomous seven-class blind result |
-| `models/atlas_core.py`, `models/linear_mhe.py` | Secant, parity and linear moving-horizon reference | Algebraic/numerical verification; not a completed seven-class streaming campaign |
-| ExtraTrees and adapted CNN-F | Learned controls | Original minimal-data controls in the primary comparison; expanded-development versions are being evaluated separately |
+
+</details>
 
 There is no new confirmed 0.96 result. The response-bank score solves a constrained local least-squares problem; the finite-covariance successor integrates specified amplitude and timing priors. Neither statement establishes global optimality under model mismatch. [Executed-score derivation](docs/EXECUTED_ESTIMATOR_DERIVATION_20261203.md)
 

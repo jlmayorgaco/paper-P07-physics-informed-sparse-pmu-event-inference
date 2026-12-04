@@ -442,8 +442,12 @@ class AutonomousNativeReader:
         for (key, original), prior_odds in zip(active, odds_prior, strict=True):
             code, site = int(key[0]), str(key[1])
             try:
+                # A tagged close report retains the pre-close voltage. Only
+                # its monitored current readout changes before assimilation.
+                # For faults/unmonitored edges this one report has BF=0;
+                # evidence from subsequent flow requires native_replay.
                 result = compare_instant_end(self.tracker, row, code, site,
-                    algebraic_seed=self._mode_closure_seeds.get((code, site)))
+                    readout_only=True)
                 bf = float(result['log_bayes_factor_closed_vs_open'])
                 mass = continue_mass-log_normalizer+np.log(prior_odds)+bf
                 candidates.append((float(mass), key, original, result))
@@ -463,12 +467,16 @@ class AutonomousNativeReader:
         if odds <= 0:
             return False
         tr = self.tracker
-        prior_snapshot = result['native_closed_prior_snapshot']
+        prior_snapshot = result['native_report_prior_snapshot']
         old_log, old_count = tr.filter.log_evidence, tr.filter.report_count
         tr.plant.restore(prior_snapshot)
         tr.filter = CachedGaussianFilter(result['posterior_mean'], result['posterior_covariance'])
         tr.filter.log_evidence = old_log+result['log_bayes_factor_closed_vs_open']
         tr.filter.report_count = old_count
+        # The observation is complete. Preserve its corrected physical state
+        # in the old mode, then install the topology for the next interval.
+        tr.plant.set_state(tr.filter.mean[:tr.np])
+        tr.plant.apply_electrical(int(key[0]), str(key[1]), active=False)
         tr._electrical_process_context(int(key[0]), False)
         tr.rows.clear()
         tr._refresh_tangent()

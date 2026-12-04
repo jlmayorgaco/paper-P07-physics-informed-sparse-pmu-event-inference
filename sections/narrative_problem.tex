@@ -4,12 +4,12 @@
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/event_taxonomy_grid.pdf}
 \caption{Representative signatures from the archived RAW0001 reference simulation
-of SGSMA 2026 \cite{sgsma2026data}. Class 0 shows normal operation. Classes
-1--5 and 7 show recorded traces aligned to the event labels. In class 6
+of SGSMA 2026 \cite{sgsma2026data}. Panel 0 shows normal operation. Panels
+1--5 and 7 show recorded traces aligned to the archive's event labels. In panel 6
 an illustrative 0--30~s mask hides the response at PMU~2 to a generation
 event at 15~s. Orange shows available frequency or the Yes level, blue
 indicates No, and gray shows the underlying simulated frequency. The
-mask and the clock trains in panels 5 and 6 are illustrative. Class 8
+mask and the clock trains in panels 5 and 6 are illustrative. Panel 8
 depicts the definition of an unknown event.}
 \label{fig:reference-event-types}\end{figure*}
 
@@ -66,12 +66,16 @@ is continuous and the post-switch network determines $z(s^+)$,
 We fix the angle reference and work on local solutions with nonsingular
 algebraic Jacobian. The continuous-time model distinguishes the two
 one-sided solutions at a switch. The archived ANDES producer stores the
-coincident DAE point before applying the timed switch, whereas its
-branch-current postprocessing uses the tagged half-open event interval.
-At a boundary report, the voltage sample and the current readout can
-therefore represent different sides of the switch. The response bank
-retains the two report alignments; this reporting convention must be
-distinguished from a physical discontinuity in the machine state.
+coincident DAE point before applying the timed switch. Branch-current
+postprocessing uses that sampled voltage, but forces the affected
+terminal current to zero on the tagged half-open line-opening interval.
+At a boundary, the voltage-state side and the branch-status tag can
+therefore differ. This is a composition of a sampled voltage and a
+branch-status readout, not a second solved post-switch DAE point.
+The archived responses preserve this convention. The additional onset
+alignments searched by the observer do not replace that readout;
+Section~\ref{sec:seven-method} specifies its operator. The reporting
+convention does not imply a jump in the machine state.
 Reclosing a branch restores its admittance. The machine angles and speeds
 take their values from the immediately preceding instant, so the same
 admittance can produce a different terminal current after reclosure.

@@ -149,6 +149,8 @@ def test_fault_readout_only_is_exact_null_branch():
 def test_monitored_line_changes_only_its_two_current_rows():
     tracker=FakeTracker(monitored=True); before=tracker.snapshot(); row=_row(tracker)
     result=compare_instant_end(tracker,row,2,"LINE_A",readout_only=True)
+    assert result['native_report_prior_snapshot']['line_open'] is True
+    np.testing.assert_array_equal(result['native_report_prior_snapshot']['x'], row['prior_mean'][:2])
     h_new=np.array([[1.,.2,0.],[.3,-.7,0.],[2.,.5,0.],[-.4,1.1,0.]])
     offset=np.array([.1,-.2,.05,-.15])
     expected_H=row["H"].copy(); expected_d=row["d"].copy()

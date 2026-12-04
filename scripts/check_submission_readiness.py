@@ -1,5 +1,6 @@
 """Fail closed when review evidence or the user's scientific target is missing."""
 import argparse
+import csv
 from collections import Counter
 import hashlib
 import json
@@ -46,7 +47,9 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(text, encoding="utf-8")
     if args.markdown:
-        lines = ["# Cierre de la revisión del 3 de diciembre de 2026", "",
+        with (ROOT / "tables/review_cohorts.csv").open(newline="", encoding="utf-8-sig") as stream:
+            cohort_count = len(list(csv.DictReader(stream)))
+        lines = [f"# Cierre de la revisión — {closure['review_date']}", "",
                  "Registro generado desde `reproducibility/review_closure.json`. No convierte correcciones editoriales ni pruebas algebraicas en experimentos ejecutados.", "",
                  "El lector principal es MET_BAYES_GRAFO con respuestas nativas ANDES, evaluado en `reproducibility/andes7/results.json`: 413/510 diagnósticos exactos y 100 extras. El conjunto de siete clases permanece como objetivo. Los lectores y cohortes anteriores se conservan en `validation_details.tex`.", "",
                  "La nueva derivación secante, paridad y horizonte móvil está implementada y comprobada en módulos de referencia. El MHE no lineal combinado no está integrado ni evaluado como lector de siete clases.", "",
@@ -57,7 +60,7 @@ def main():
             lines.append("| " + " | ".join(str(row[k]).replace("|", "/") for k in ("id", "status", "done", "remaining")) + " |")
         lines += ["", "## Evidencia y controles", "",
                   "- `tables/review_parameters.csv`: 40 configuraciones, función, valor ejecutado, archivo/línea y procedencia recuperable. Los orígenes no documentados permanecen señalados.",
-                  "- `tables/review_cohorts.csv`: 16 cohortes separadas, incluyendo los bloques pareados de 15, paneles de 30 y 12 tripletes secundarios. Eventos y reportes no se tratan como réplicas independientes.",
+                  f"- `tables/review_cohorts.csv`: {cohort_count} cohortes separadas, incluyendo los bloques pareados de 15, paneles de 30 y 12 tripletes secundarios. Eventos y reportes no se tratan como réplicas independientes.",
                   "- `docs/recovery_exposure.md` y `tables/generated/recovery_exposure_audit.json`: exposición, tasas y descomposición de extras, con análisis BCa exploratorio de diferencias de conteo.",
                   "- `docs/atlas_core_verification.md`: identidades y referencia lineal, con 13 pruebas numéricas. No son eventos de evaluación.",
                   "- El fallo de transferencia, la pérdida de sensibilidad de la variante condicional y los controles aprendidos con pocos datos siguen visibles y no se han convertido en afirmaciones de superioridad general.",

@@ -1,0 +1,335 @@
+{
+  "elapsed_rows": [
+    {
+      "cpu_lanes": [
+        13,
+        18,
+        17,
+        14
+      ],
+      "events": 121,
+      "failures": 0,
+      "method": "bank-cached",
+      "path": "output/review_revision_20261204/elapsed_clean/bank_cached",
+      "point_metrics": {
+        "detection": 0.9173553719008265,
+        "extras": 21.0,
+        "family": 0.8264462809917356,
+        "joint": 0.8181818181818182,
+        "macro_f1": 0.813983888128895
+      },
+      "records": 120,
+      "status": "Complete"
+    },
+    {
+      "cpu_lanes": [
+        13,
+        18,
+        17,
+        14
+      ],
+      "events": 121,
+      "failures": 0,
+      "method": "trees",
+      "path": "output/review_revision_20261204/elapsed_clean/trees",
+      "point_metrics": {
+        "detection": 0.8512396694214877,
+        "extras": 1.0,
+        "family": 0.8512396694214877,
+        "joint": 0.7768595041322314,
+        "macro_f1": 0.9027670527670528
+      },
+      "records": 120,
+      "status": "Complete"
+    },
+    {
+      "cpu_lanes": [
+        13,
+        18,
+        17,
+        14
+      ],
+      "events": 121,
+      "failures": 0,
+      "method": "cnnf",
+      "path": "output/review_revision_20261204/elapsed_clean/cnnf",
+      "point_metrics": {
+        "detection": 0.9173553719008265,
+        "extras": 7.0,
+        "family": 0.7933884297520661,
+        "joint": 0.7520661157024794,
+        "macro_f1": 0.8257324679280696
+      },
+      "records": 120,
+      "status": "Complete"
+    }
+  ],
+  "elapsed_summary_path": "reproducibility/review_revision_20261204/elapsed_summary.json",
+  "inputs": [
+    {
+      "path": "reproducibility/review_revision_20261204/ablation_summary.json",
+      "sha256": "121e16633d084cb018316b30bf2e219b9fde40989a24035052bb7373ac3fc673"
+    },
+    {
+      "path": "reproducibility/review_revision_20261204/primary_latency_audit.json",
+      "sha256": "0e113409852820582ad45f2ec6de17197f84679c88169514b00b7da671f4ff8f"
+    },
+    {
+      "path": "reproducibility/review_revision_20261204/measurement_summary.json",
+      "sha256": "235c7296c5fa01ad8876e8dc5e1434ae7ed33e0503420f79631cf3751efa4bdc"
+    },
+    {
+      "path": "reproducibility/review_revision_20261204/elapsed_summary.json",
+      "sha256": "dd1dcc33fb13ebbd79ebc5974d69db72527374d8db55b928dccead4e197370e3"
+    },
+    {
+      "path": "reproducibility/andes7/results.json",
+      "sha256": "92c47dc20c59525aba38cd3a7eb997c2c03de63807caecbfc3383cea80a389f6"
+    }
+  ],
+  "latency": {
+    "anchor_results_sha256": "92c47dc20c59525aba38cd3a7eb997c2c03de63807caecbfc3383cea80a389f6",
+    "matched_total": 441,
+    "rows": [
+      {
+        "D50_s": 0.03690280010923708,
+        "H50_s": 0.1,
+        "L50_s": 0.1369028001092376,
+        "L95_s": 0.408189906716968,
+        "class": 1,
+        "label": "Fault",
+        "n": 120
+      },
+      {
+        "D50_s": 0.031101833361510955,
+        "H50_s": 0.1,
+        "L50_s": 0.1311018333615106,
+        "L95_s": 0.497077603394476,
+        "class": 2,
+        "label": "Line open",
+        "n": 119
+      },
+      {
+        "D50_s": 0.10202926650332955,
+        "H50_s": 0.8500000000000001,
+        "L50_s": 0.942561283273001,
+        "L95_s": 1.3104945750208574,
+        "class": 3,
+        "label": "Torque pulse",
+        "n": 76
+      },
+      {
+        "D50_s": 0.08475826654272822,
+        "H50_s": 0.1,
+        "L50_s": 0.19116439991630685,
+        "L95_s": 1.075248449924401,
+        "class": 4,
+        "label": "Load step",
+        "n": 51
+      },
+      {
+        "D50_s": 0.1061365332764872,
+        "H50_s": 1.1666666666666667,
+        "L50_s": 1.2588170334075892,
+        "L95_s": 1.4557826667713623,
+        "class": 5,
+        "label": "Missing PMU",
+        "n": 21
+      },
+      {
+        "D50_s": 0.04565551662041489,
+        "H50_s": 0.8500000000000001,
+        "L50_s": 0.9030959667793166,
+        "L95_s": 1.3405513616666827,
+        "class": 6,
+        "label": "Torque + loss",
+        "n": 24
+      },
+      {
+        "D50_s": 0.0361332666516927,
+        "H50_s": 0.0,
+        "L50_s": 0.0361332666516927,
+        "L95_s": 0.23899528500623968,
+        "class": 7,
+        "label": "PMU bias",
+        "n": 30
+      }
+    ]
+  },
+  "measurement_rows": [
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "Response bank",
+      "method": "bank",
+      "path": "output/review_revision_20261204/measurement_clock/bank",
+      "point_metrics": {
+        "detection": 0.9256198347107438,
+        "extras": 20.0,
+        "family": 0.8347107438016529,
+        "joint": 0.8264462809917356,
+        "macro_f1": 0.8203330944781013
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/measurement_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "0.1\\% added error",
+      "method": "bank",
+      "path": "output/review_revision_20261204/measurement_clock/noise_0p1_rerun",
+      "point_metrics": {
+        "detection": 0.8016528925619835,
+        "extras": 126.0,
+        "family": 0.71900826446281,
+        "joint": 0.6611570247933884,
+        "macro_f1": 0.6234388809287156
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/measurement_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "1\\% added error",
+      "method": "bank-cached",
+      "path": "output/review_revision_20261204/measurement_clock/noise_1p0_cached",
+      "point_metrics": {
+        "detection": 0.7355371900826446,
+        "extras": 525.0,
+        "family": 0.5537190082644629,
+        "joint": 0.4793388429752066,
+        "macro_f1": 0.33369098165518807
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/measurement_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "Causal filter",
+      "method": "bank",
+      "path": "output/review_revision_20261204/measurement_clock/filter_only",
+      "point_metrics": {
+        "detection": 0.9256198347107438,
+        "extras": 27.0,
+        "family": 0.859504132231405,
+        "joint": 0.7603305785123967,
+        "macro_f1": 0.8377128629229469
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/measurement_summary.json"
+    }
+  ],
+  "measurement_summary_path": "reproducibility/review_revision_20261204/measurement_summary.json",
+  "measurement_table": {
+    "source_summary_path": "reproducibility/review_revision_20261204/measurement_summary.json",
+    "written": true
+  },
+  "nominal_rows": [
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "Response bank",
+      "method": "bank",
+      "path": "output/review_revision_20261204/measurement_clock/bank",
+      "point_metrics": {
+        "detection": 0.9256198347107438,
+        "extras": 20.0,
+        "family": 0.8347107438016529,
+        "joint": 0.8264462809917356,
+        "macro_f1": 0.8203330944781013
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/ablation_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "Expanded ExtraTrees",
+      "method": "trees",
+      "path": "output/review_revision_20261204/measurement_clock/trees",
+      "point_metrics": {
+        "detection": 0.8512396694214877,
+        "extras": 1.0,
+        "family": 0.8512396694214877,
+        "joint": 0.7768595041322314,
+        "macro_f1": 0.9027670527670528
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/ablation_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "Expanded CNN-F",
+      "method": "cnnf",
+      "path": "output/review_revision_20261204/measurement_clock/cnnf_sourcefix",
+      "point_metrics": {
+        "detection": 0.9256198347107438,
+        "extras": 6.0,
+        "family": 0.8016528925619835,
+        "joint": 0.7603305785123967,
+        "macro_f1": 0.8318114952836927
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/ablation_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "No parallel route",
+      "method": "bank-no-parallel",
+      "path": "output/review_revision_20261204/measurement_clock/bank-no-parallel",
+      "point_metrics": {
+        "detection": 0.7933884297520661,
+        "extras": 9.0,
+        "family": 0.768595041322314,
+        "joint": 0.7603305785123967,
+        "macro_f1": 0.756618464961068
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/ablation_summary.json"
+    },
+    {
+      "events": 121,
+      "failures": 0,
+      "label": "No recovery projection",
+      "method": "bank-no-projection",
+      "path": "output/review_revision_20261204/measurement_clock/bank-no-projection_rerun",
+      "point_metrics": {
+        "detection": 0.9752066115702479,
+        "extras": 132.0,
+        "family": 0.8842975206611571,
+        "joint": 0.8347107438016529,
+        "macro_f1": 0.7848866050438819
+      },
+      "records": 120,
+      "status": "Complete",
+      "summary_path": "reproducibility/review_revision_20261204/ablation_summary.json"
+    }
+  ],
+  "nominal_summary_path": "reproducibility/review_revision_20261204/ablation_summary.json",
+  "output_sha256": {
+    "tables/generated/development_revision_comparison.tex": "20a51fc9f8429f171bdd57ca4391b75ed42bbefb3b4c301e63ea36ddc8f545c0",
+    "tables/generated/elapsed_revision_comparison.tex": "cb092ec39b0674d74da663e05b8af79459f3a0b11b14b9ea146045fc74680290",
+    "tables/generated/measurement_revision_comparison.tex": "60f796f12ab14df77715b931bfb64f97bb0a39c0879d287903b866fe83a043c9",
+    "tables/generated/primary_latency_table.tex": "4cd49102e55676c782da96bd7438c2d37ddf8cb48bbedb9539e2d16c7aa1edd2",
+    "tables/generated/revision_metrics.tex": "f8994e06fc1ebe8a84589ee4280fbbacbd1d4251b1e5a9be26306b122d8fa86e"
+  },
+  "schema": "revision-table-render-receipt-v1",
+  "summary_flags": {
+    "development_only": true,
+    "new_independent_test": false,
+    "no_test_seed_issued": true
+  }
+}

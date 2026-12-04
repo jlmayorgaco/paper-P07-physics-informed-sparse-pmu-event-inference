@@ -84,6 +84,7 @@ def _null_current_posterior(tracker, row, code, site):
         "posterior_mean": tracker.filter.mean.copy(),
         "posterior_covariance": tracker.filter.covariance.copy(),
         "native_closed_state": None, "closure_projection_deferred": True,
+        "native_report_prior_snapshot": tracker.plant.snapshot(),
         "innovation": np.empty(0), "innovation_covariance": np.empty((0, 0)),
         "reports_assimilated": 1, "committed": False,
     }
@@ -133,6 +134,7 @@ def compare_instant_end(tracker, row, code, site, readout_only=False, algebraic_
             # spuriously alter the likelihood for identical physical modes.
             tracker.filter = CachedGaussianFilter(prior, prior_cov)
             tracker.plant.set_state(prior[:tracker.np])
+            native_report_prior_snapshot = tracker.plant.snapshot()
             with tracker.plant.current_readout(site, closed=True):
                 lin = tracker.plant.observation_model()
                 D = tracker.observation_input_map(lin)
@@ -154,6 +156,7 @@ def compare_instant_end(tracker, row, code, site, readout_only=False, algebraic_
                 "log_bayes_factor_closed_vs_open": float(candidate_ll-baseline_ll),
                 "posterior_mean": posterior_mean, "posterior_covariance": posterior_cov,
                 "native_closed_state": None, "closure_projection_deferred": True,
+                "native_report_prior_snapshot": native_report_prior_snapshot,
                 "innovation": innovation, "innovation_covariance": S,
                 "changed_observation_rows": affected_rows,
                 "reports_assimilated": 1, "committed": False,

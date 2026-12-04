@@ -1,36 +1,44 @@
 \section{Conclusion}
 \label{sec:conclusion}
-We formulated seven-class sparse-PMU diagnosis as joint inference
-over physical events, instrument condition and the state carried
-through clearance. Kirchhoff's law supplies an electrical-consistency
-subspace, and machine dynamics describe the source motion that remains
-within it. The finite-angle secant and finite-horizon formulation make
-the physical coupling and arrival-state uncertainty explicit, with an
-exact reference solution for linear Gaussian dynamics. The measured
-implementation uses chronological response-bank adjudication.
+We formulate diagnosis of all seven grid and measurement event classes
+as joint inference over physical events, instrument condition, and the
+state carried through clearance. Network topology enters through the bus
+admittance and terminal-current operators; machine dynamics describe the
+source motion that persists after an input ends. The finite-angle secant
+for the classical fixed-emf model and the finite-horizon MAP formulation
+make this coupling and arrival-state uncertainty explicit. The latter
+has an exact solution under linear-Gaussian assumptions. The evaluated
+algorithm combines response-bank proposals,
+calibrated decision gates, and chronological adjudication. The reported
+metrics belong to this observer; they do not establish optimality or
+performance of the full moving-horizon estimator.
 
-On the nominal-ANDES panel, with the asset catalogue known, this observer delivers
-413/510 exact diagnoses at 1.5~s, including 236/240 faults and openings.
-Its exact-diagnosis gain over the fitted ExtraTrees control is 61.8
-percentage points within this small-data comparison. The 100 unmatched declarations and sensitivity of
-successive torque attribution delimit this operating point. Controlled
-plant-mismatch tests, measurement-error trials and an elapsed-time
-evaluation of the stronger fitted controls remain necessary for
-operational and broader superiority claims.
+On the nominal ANDES panel, with the asset catalogue known, the evaluated
+observer delivers 413/510 exact diagnoses within 1.5~s, including
+236/240 faults and openings. The expanded-development forest has higher
+macro-F1 and fewer unmatched calls on the separate development panel,
+including the common-input elapsed-delivery comparison.
+The observer's 100 primary unmatched declarations and difficulty with
+torque attribution during recovery delimit the result. Controlled
+plant-mismatch tests and independent elapsed-delivery comparisons with
+perturbed measurements and stronger fitted controls are needed to establish
+performance beyond the nominal observation model.
 
-The main design implication is that clearance must preserve both the
-estimated motion and its uncertainty. Removing all recovery can remove
-the very input being sought. The released equations, response banks and
-alarm ledgers provide a reproducible basis for estimating that motion
-and testing event attribution under a common delivery deadline.
+Clearance leaves motion that can overlap the input being sought.
+In paired development checks, omitting recovery projection adds 112
+unmatched declarations for one additional exact diagnosis. Together
+with the retained-energy calculation, this measures the information
+and alarm cost of the approximation. The released response banks,
+complete alarm ledgers and ablation receipts make that tradeoff
+inspectable for further estimator development.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{public repository}
-contains the released predictions, scores, protocols, fitted controls,
+and its versioned release assets contain the predictions, scores, protocols, fitted controls,
 parameter and cohort registers, and commands for reconstruction.
 The versioned runtime supplies the response banks and event generator.
-Supplementary validation preserves the earlier readers, distinct
-cohorts and both measurement-time and elapsed-time results.
+Supplementary validation preserves earlier observer implementations,
+distinct cohorts, and both measurement-time and elapsed-time results.
 
 \section*{Acknowledgment}
 OpenAI Codex assisted with manuscript editing, research software and

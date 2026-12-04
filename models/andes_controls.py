@@ -346,7 +346,10 @@ class _Reader:
             z=[(torch.tensor(q,dtype=torch.float32)[:,None]-m)/s for q,m,s in zip((a,b),self.cnn["means"],self.cnn["scales"])]
             with torch.no_grad(): logits=self.cnn["model"](z[0],z[1])
             family=int(logits.argmax(1).item())+1
-            source,onset_rank=_best_native_source(x,publish,family)
+            if family==3:
+                source,onset_rank=_best_torque_source(x,publish)
+            else:
+                source,onset_rank=_best_native_source(x,publish,family)
             result={"code":family,"source":source,"detected":int(alarm.get("detected",publish)),
                 "published":publish,"onset_est":int(onset_rank if source else onset)}
             self._alarms[key]=result
@@ -381,7 +384,7 @@ def _torque_source(raw, onset):
     _runtime_check(torque_innovation)
     from bayes_v3.torque_innovation import TorqueInnovation, LEFT, RIGHT
     left=int(onset)-LEFT; right=int(onset)+RIGHT
-    if left<0 or right>len(raw): return ""
+    if left<0 or right>len(raw): return "",float("-inf")
     result=TorqueInnovation().evaluate(np.asarray(raw[left:right],np.float64))
     return (str(result[0]),float(result[1])) if result else ("",-1.)
 

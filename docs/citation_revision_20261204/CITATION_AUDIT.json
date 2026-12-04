@@ -1,0 +1,464 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "metadata_drift",
+  "summary": "24 active citation keys checked; one verified metadata correction applied; two bounded context notes retained.",
+  "audited_input_hashes": {
+    "main.tex": "sha256:3f5902b4aa43f4b03712dd32e9fc72c6de80a6c1d20fcccbf3c4099b58934418",
+    "references.bib": "sha256:b5d48fc034b4263cabd755a84204275208f280742bbcc39ab40f449a0edb137d",
+    "sections/article_related.tex": "sha256:4f811298c54942a528906e094eea043265b1c545dedcfa6b279881e6525b1467",
+    "sections/primary_results.tex": "sha256:70d6c1385271457de71d13bc3599741b9710be6d748513bc6906f3be109f1ea1",
+    "sections/narrative_problem.tex": "sha256:0d960a03a674ca3c738362da4b2a180bb6227056cfa49a16a6d63e5504792294",
+    "sections/atlas_method.tex": "sha256:1cef9b57c93f4d371bae81dde28dbd7f83bb80f74809deb8315003b1aa2d2606"
+  },
+  "trace_path": "docs/citation_revision_20261204/",
+  "thread_id": null,
+  "reviewer_model": "gpt-6-luna requested via collaboration.spawn_agent; backend identity not independently verified",
+  "reviewer_reasoning": "high (requested)",
+  "generated_at": "2026-12-04T15:40:56Z",
+  "details": {
+    "active_tex_files": 30,
+    "total_entries": 24,
+    "counts": {
+      "KEEP": 23,
+      "FIX": 1,
+      "REPLACE": 0,
+      "REMOVE": 0
+    },
+    "scope_note": "Only keys cited by main.tex and recursively reachable inputs were audited. Unused bibliography entries were excluded.",
+    "limitations": [
+      "The citation-audit skill names gpt-5.4 via Codex MCP, but no configured Codex MCP reviewer capability was available; the root agent explicitly spawned this fresh independent reviewer agent with model=gpt-6-luna and reasoning_effort=high. Backend model identity is not independently verified.",
+      "warner2023highfidelity is a TechRxiv preprint; its PDF calls it preliminary and not peer reviewed.",
+      "pandey2020realtime and boers2005m3h have bounded context notes; no replacement/removal is recommended.",
+      "No compilation, PDF/figure review, readiness check, Python edits, or sealed experiment changes were performed, per request."
+    ],
+    "per_entry": [
+      {
+        "key": "tate2008outage",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://doi.org/10.1109/TPWRS.2008.2004826",
+        "source_description": "IEEE official record and abstract",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 6,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "rovatsos2017outage",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://aledan.ece.illinois.edu/files/2017/04/TSP_2017.pdf",
+        "source_description": "University/author-hosted published paper",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 9,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "yang2021particle",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://arxiv.org/abs/2107.06754",
+        "source_description": "arXiv author preprint",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 9,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "warner2023highfidelity",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://doi.org/10.36227/techrxiv.23264519.v1",
+        "source_description": "TechRxiv record/PDF; preliminary, not peer reviewed",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 11,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "azizi2021log",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://eprints.whiterose.ac.uk/id/eprint/169323/1/LOG_Final.pdf",
+        "source_description": "University repository copy of accepted IEEE article",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 12,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "kim2018widearea",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://yonsei.elsevierpure.com/en/publications/pmu-based-event-localization-technique-for-wide-area-power-system/",
+        "source_description": "Institutional publication record",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 18,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "wang2015pmulowrank",
+        "verdict": "FIX",
+        "axis_failures": [
+          "METADATA"
+        ],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "MEDIUM",
+        "source_url": "https://sites.ecse.rpi.edu/~wang/pub/HICSS15.pdf",
+        "source_description": "Author-hosted HICSS paper and author institutional CV verify the author list, content, venue, and pages; the DOI was not independently resolved.",
+        "verified_change": "Last author initial corrected to M. P. Razanousky, verified against institutional author record/CV.",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 24,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "liu2023imperfectpmu",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://arxiv.org/abs/2110.10128",
+        "source_description": "arXiv preprint; journal metadata corroborated at https://dblp.org/rec/journals/iotj/LiuYGLCCZ23.html",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 28,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "pandey2020realtime",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "WEAK",
+        "certainty": "HIGH",
+        "source_url": "https://doi.org/10.1109/TPWRS.2020.2986019",
+        "source_description": "IEEE official record; data-quality characterization bounded to anomaly-detection stage",
+        "context_note": "Supports event detection/classification/localization; retain only the bounded claim that the cited pipeline includes anomaly detection.",
+        "uses": [
+          {
+            "verdict": "WEAK",
+            "line": 28,
+            "file": "sections/article_related.tex"
+          }
+        ],
+        "note": "The context supports event detection/classification/localization; constrain the data-quality claim to the cited anomaly-detection stage."
+      },
+      {
+        "key": "som2022dpmu",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S0306261921015312",
+        "source_description": "Publisher article page",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 31,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "lopes2025multilabel",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S0142061525005848",
+        "source_description": "Publisher article page",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 34,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "willsky1976glr",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://willsky.lids.mit.edu/publ_pdfs/14_pub_IEEE.pdf",
+        "source_description": "Author-hosted IEEE paper",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 40,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "boers2005m3h",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "WEAK",
+        "certainty": "HIGH",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S0005109804003243",
+        "source_description": "Publisher page; methodological lineage, not power-system successive-event application",
+        "context_note": "Supports multiple-model/multiple-hypothesis filtering in Markovian switching systems, not specifically power-system successive-event diagnosis; manuscript wording is methodological lineage.",
+        "uses": [
+          {
+            "verdict": "WEAK",
+            "line": 40,
+            "file": "sections/article_related.tex"
+          }
+        ],
+        "note": "Methodological lineage for multiple-model/multiple-hypothesis filtering, not a power-system successive-event application."
+      },
+      {
+        "key": "tornqvist2008parity",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://www.control.isy.liu.se/research/reports/2008/2862.pdf",
+        "source_description": "Linköping University technical report",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 43,
+            "file": "sections/article_related.tex"
+          },
+          {
+            "verdict": "SUPPORTS",
+            "line": 322,
+            "file": "sections/atlas_method.tex"
+          }
+        ]
+      },
+      {
+        "key": "liwang2019successive",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "MEDIUM",
+        "source_url": "https://sites.ecse.rpi.edu/~wang/pub/TPWRS19_2.pdf",
+        "source_description": "Author-hosted article PDF verifies paper content and authors; the attempted IEEE DOI page did not load, so DOI/venue metadata has medium certainty.",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 45,
+            "file": "sections/article_related.tex"
+          },
+          {
+            "verdict": "SUPPORTS",
+            "line": 73,
+            "file": "sections/primary_results.tex"
+          }
+        ]
+      },
+      {
+        "key": "chevalier2018forced",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://arxiv.org/abs/1807.02449",
+        "source_description": "arXiv preprint; published version: https://dspace.mit.edu/entities/publication/8fa68124-d8aa-4634-86cc-2828cbbfaa3d",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 60,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "le2026sparseoperator",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://arxiv.org/abs/2611.10468",
+        "source_description": "arXiv preprint",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 65,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "nguyen2021unknown",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S0378779621004910",
+        "source_description": "Publisher article page",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 73,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "chauhan2021spoofing",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "MEDIUM",
+        "source_url": "https://ieeexplore.ieee.org/abstract/document/9324757",
+        "source_description": "IEEE official indexed record provides title/abstract/issue/DOI; author metadata was not fully exposed in the retrieved page, so certainty is medium.",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 81,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "kim2025spoofing",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://pure.kaist.ac.kr/en/publications/revisiting-gps-spoofing-in-phasor-measurement-real-world-exploita/",
+        "source_description": "KAIST institutional publication record",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 84,
+            "file": "sections/article_related.tex"
+          }
+        ]
+      },
+      {
+        "key": "sgsma2026data",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "MEDIUM",
+        "source_url": "https://sgsma2026.cl/call-for-applications",
+        "source_description": "Official competition page verifies the dataset/guidelines and competition; the organization-as-author bib field is a web-page citation, not a separately published paper.",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 7,
+            "file": "sections/narrative_problem.tex"
+          }
+        ]
+      },
+      {
+        "key": "rao2003constrained",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "MEDIUM",
+        "source_url": "https://doi.org/10.1109/TAC.2002.808470",
+        "source_description": "The DOI URL is recorded in the bib; the IEEE page was not retrieved in this run. Indexed references and bibliographic records support title/authors/year/pages, but certainty is medium.",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 279,
+            "file": "sections/atlas_method.tex"
+          }
+        ]
+      },
+      {
+        "key": "cui2021hybrid",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://old.curent.utk.edu/2021IndustryConference/Cui_Hantao_UTK_Li_1.pdf",
+        "source_description": "IEEE paper copy hosted by research center",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 14,
+            "file": "sections/primary_results.tex"
+          }
+        ]
+      },
+      {
+        "key": "morris2019simulation",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "context": "SUPPORTS",
+        "certainty": "HIGH",
+        "source_url": "https://discovery.ucl.ac.uk/id/eprint/10066118/",
+        "source_description": "UCL institutional repository author manuscript",
+        "uses": [
+          {
+            "verdict": "SUPPORTS",
+            "line": 32,
+            "file": "sections/primary_results.tex"
+          }
+        ]
+      }
+    ],
+    "hash_note": "audited_input_hashes are preserved as the original audit-time snapshot; later source edits may intentionally make them stale."
+  }
+}

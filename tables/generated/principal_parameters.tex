@@ -3,16 +3,18 @@
 \label{tab:principal-parameters}
 \begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}\toprule
 Setting & Executed value\\\midrule
-Electrical window & PRE=7; POST=4; WINDOW=11 reports\\
-Electrical channel scales & [0.002 log|V|, 0.002 rad angle V, 7 A |I|, 0.015 deg angle I]\\
+Electrical window & 7 pre-onset and 4 post-onset reports; quadratic detrending\\
+Electrical channel scales & $0.002$ log-$|V|$, $0.002$ rad voltage angle, $7$ A current magnitude, $0.015^\circ$ current angle\\
 Electrical event energy floor & 125 (scaled sum of squares)\\
-Electrical amplitude box & code 4: [0.40,2.05]; other catalog codes: [0.62,1.48]\\
-Electrical score gate & profile gain >=115 AND explained fraction >=0.66\\
-Fault-line window & 12 pre + 4 post reports\\
-Fault-line scales & sigma=[0.001 log|V|,0.001 rad V angle,3.565 A,10 degrees I angle]\\
-Torque innovation window & LEFT=12, RIGHT=24; L=36 reports; projection removes degree-1 trend\\
-Torque subspace ranks & pre-electrical up to 20 modes; post-electrical up to 40; singular value cutoff 0.002 of leading mode; dev basis max 20 and cutoff 0.025 of leading mode\\
+Electrical amplitude box & Fault/opening: $[0.62,1.48]$; load: $[0.40,2.05]$ response scale\\
+Electrical score gate & Profile gain $\ge115$ and explained fraction $\ge0.66$\\
+Fault-line window & 12 pre-onset and 4 post-onset reports\\
+Fault-line scales & $0.001$ log-$|V|$, $0.001$ rad voltage angle, $3.565$ A current magnitude, $10^\circ$ current angle\\
+Torque innovation window & 12 pre-onset and 24 post-onset reports; linear detrending\\
+Torque channel scales & $0.0015$ log-$|V|$, $0.0015$ rad voltage angle, $5$ A current magnitude, $0.012^\circ$ current angle\\
+Torque subspace ranks & Up to 20 modes before an electrical event, 40 afterward; relative singular-value cutoff $0.002$. Auxiliary development basis: at most 20 modes, cutoff $0.025$\\
 Torque amplitude box & [0.45,1.65] absolute response scale\\
-Torque event selection & 3-point local peak; matched fraction >=0.06; minimum onset gap 7 reports; ordinary gain threshold 75\\
-Delayed standalone PMU-loss report & 34 reports after availability loss; torque/dropout association within +/-11 reports\\
+Torque event selection & Three-point local peak; matched fraction $\ge0.06$; onset spacing $\ge7$ reports; ordinary gain threshold $75$\\
+Torque post-electrical gain threshold & 280\\
+Delayed standalone PMU-loss report & 34 reports after loss; direct torque/loss association within $\pm10$ reports; auxiliary mixed-event fallback within $\pm11$ reports\\
 \bottomrule\end{tabularx}\end{table*}

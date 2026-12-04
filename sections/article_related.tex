@@ -23,7 +23,7 @@ instrument that stops reporting. Wang \emph{et al.} used low-rank
 structure across PMUs for missing-data recovery, substitution detection
 and disturbance localization \cite{wang2015pmulowrank}. Liu \emph{et al.}
 classified events in imperfect Western Interconnection PMU records,
-and Pandey \emph{et al.} incorporated data-quality checks into grid
+and Pandey \emph{et al.} developed a real-time pipeline for grid
 event detection, classification and localization
 \cite{liu2023imperfectpmu,pandey2020realtime}. In a microgrid, Som
 \emph{et al.} used the other instruments to predict each measured voltage
@@ -35,30 +35,37 @@ records and evaluated their classifier over six months of operation
 instrument failure removes some of the very observations needed to
 locate a generator. A mixed diagnosis must identify both sites.
 
-The sequential test builds on innovations-based change detection and
-multiple-hypothesis filtering \cite{willsky1976glr,boers2005m3h}.
-Li and Wang predicted and subtracted the response to an initial
-disturbance before classifying the next event with a spectral
-convolutional network \cite{liwang2019successive}. Here recovery is
-itself a candidate explanation at the surviving terminals. A second
-input has to improve the fit relative to continuation or removal of
-the first input. A multiple-hypothesis filter can represent these
-alternatives. Our contribution lies in specifying the competing
-physical histories and testing which part of each generator's response
-remains distinguishable in the available phasors. This places the
-observer within multiple-hypothesis filtering, with a physical
-specification of the recovery, switching and instrument alternatives.
-The comparisons assess those model choices under a fixed observation
-and delivery budget.
+Generalized likelihood-ratio (GLR) detection of jumps in linear systems
+\cite{willsky1976glr} and multiple-model multiple-hypothesis filtering
+for Markovian switching systems \cite{boers2005m3h} are established
+methods. Törnqvist and Gustafsson
+relate parity-space tests to GLR while accounting for prior information
+about the initial state and linearizing nonlinear trajectories
+\cite{tornqvist2008parity}. Li and Wang also predicted and subtracted an
+initial disturbance response before classifying a later event
+\cite{liwang2019successive}. These results provide the foundations in
+multiple-hypothesis tracking (MHT), GLR testing, parity and response
+subtraction. Our contribution is the task-specific formulation
+of physical and instrument hypotheses for all seven event classes. After
+clearance, a candidate torque input competes with motion predicted from
+the accepted history; during PMU loss, surviving channels must distinguish
+which generator produced the torque response. The evaluated observer
+implements these comparisons through network-model response proposals and
+calibrated chronological adjudication. Its advantage over a matched
+physical MHT or generalized likelihood-ratio test (GLRT) remains untested.
 
-Chevalier \emph{et al.} infer the source of a forced oscillation under
-uncertain generator parameters \cite{chevalier2018forced}. Here a finite
-mechanical input can end while the machines continue to swing. Le
-\emph{et al.} use a graph neural operator to estimate machine trajectories
-from intermittent PMUs \cite{le2026sparseoperator}. A trajectory estimate
-can supply the state for a source test. Our performance measures also
-require the event class, the identity of the affected asset, and the
-time at which that decision becomes available.
+Chevalier \emph{et al.} locate a forced-oscillation source while
+accounting for uncertain generator parameters
+\cite{chevalier2018forced}. Our task includes a finite mechanical pulse
+that can end while machine motion continues; it also requires the event
+class and asset, and both affected locations for a mixed event with a
+missing PMU. Le \emph{et al.} estimate machine trajectories from
+intermittent PMUs with a graph neural operator
+\cite{le2026sparseoperator}; such a trajectory can inform source
+attribution, but does not itself provide the seven-class label and
+required locations. Here network topology enters explicitly through
+admittance and terminal-current operators; the method does not depend on
+a graph neural network.
 
 Unknown-input state estimation addresses a closely related inverse
 problem. Nguyen \emph{et al.} jointly estimate inputs and dynamic
@@ -76,3 +83,7 @@ invalid data, and that stealthy phase manipulation has additional
 conditions \cite{kim2025spoofing}. The corruption class evaluated here
 models an available instrument with biased magnitudes. Timing attacks
 require a separate observation and threat model.
+
+Table~\ref{tab:literature-scope} summarizes the estimated quantities
+and their relation to the seven-class task.
+\input{tables/generated/literature_scope}

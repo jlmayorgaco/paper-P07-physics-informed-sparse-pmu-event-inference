@@ -1,0 +1,14 @@
+{
+  "scope": "Diagnostic resource cap; parameters unchanged",
+  "maximum_own_inference_workers": 6,
+  "measurement_overlay_workers": 2,
+  "measurement_overlay_cpus": [
+    11,
+    12
+  ],
+  "reason": "Eight own workers were too large for shared physical memory. Repeat full overlay with two workers while four-worker ablation continues; stop adding work if free memory degrades.",
+  "clock": "Measurement timestamps only; throughput comparisons are excluded.",
+  "new_output": "measurement_clock/noise_0p1_rerun",
+  "repeat_is_full_cohort": true,
+  "test_seed_issued": false
+}
