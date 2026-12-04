@@ -6,15 +6,17 @@ through clearance. Kirchhoff's law supplies an electrical-consistency
 subspace, and machine dynamics describe the source motion that remains
 within it. The finite-angle secant and finite-horizon formulation make
 the physical coupling and arrival-state uncertainty explicit, with an
-exact reference solution for linear Gaussian dynamics.
+exact reference solution for linear Gaussian dynamics. The measured
+implementation uses chronological response-bank adjudication.
 
-On the nominal-ANDES panel, the response-bank observer delivers
+On the nominal-ANDES panel, with the asset catalogue known, this observer delivers
 413/510 exact diagnoses at 1.5~s, including 236/240 faults and openings.
 Its exact-diagnosis gain over the fitted ExtraTrees control is 61.8
-percentage points. The 100 unmatched declarations and sensitivity of
+percentage points within this small-data comparison. The 100 unmatched declarations and sensitivity of
 successive torque attribution delimit this operating point. Controlled
-plant-mismatch tests, measurement-error trials and stronger learned
-controls remain necessary for operational and broader superiority claims.
+plant-mismatch tests, measurement-error trials and an elapsed-time
+evaluation of the stronger fitted controls remain necessary for
+operational and broader superiority claims.
 
 The main design implication is that clearance must preserve both the
 estimated motion and its uncertainty. Removing all recovery can remove
