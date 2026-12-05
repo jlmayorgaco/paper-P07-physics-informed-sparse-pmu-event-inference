@@ -1,0 +1,1297 @@
+{
+  "study": "Recovery-return new held ANDES development panel",
+  "purpose": "Native physical data generation only; no estimator, model, weights, or predictions read.",
+  "plant": "Native ANDES IEEE-39 full workbook via bayes_v2.plants.simulate_andes_record",
+  "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "andes_version": "2.0.0",
+  "pmus": [
+    2,
+    5,
+    6,
+    10,
+    19,
+    22,
+    29,
+    39
+  ],
+  "sample_rate_hz": 30,
+  "reports": 720,
+  "record_shape": [
+    720,
+    8,
+    5
+  ],
+  "frozen_electrical_bank": {
+    "path": "output/sequential_graph_risk/fault_clearance",
+    "sites": [
+      8,
+      12,
+      20,
+      26,
+      29,
+      39
+    ],
+    "freeze_sha256": "6ff3e213ccd3d90193db481ec4f8ae890746d4fe58a1fae8c17d3d6ac0a84284",
+    "bank_site_array_sha256": "632816bcd5d56bd3f185923ca38945d17c7ac49f4e82689282a288ac1ad8077e"
+  },
+  "predecessor_panel": {
+    "panel": "output/switch_pair/held",
+    "array_sha256": "be722d1c9f38c16cb2f95d76c7debb6c7f2bde01177a321c2fe218a788b297a9",
+    "design_sha256": "410d5188f70112b8ce677ab7d66d29bbd5f4dcbabbb709bc8108a2bb4a08316f",
+    "protocol_sha256": "4636bca91979609512d1a36dedecf9ec6b420e37a54889f5e5dd9f85d464d563",
+    "receipt_sha256": "108b91294e4d4d1823ce8448bc25f8065b92b303a8a4bce5e186002d27f33241",
+    "scales": [
+      0.94,
+      0.96,
+      0.98,
+      1.0
+    ],
+    "onsets": [
+      132,
+      177,
+      223,
+      268
+    ],
+    "short_durations": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "record_count": 43,
+    "protocol_study": "Predeclared held development cohort for physical clearing/reclosing switch pairs"
+  },
+  "blocks": [
+    {
+      "block": 0,
+      "family": "return-b00",
+      "condition": {
+        "load_scale": 0.92
+      },
+      "primary": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 118,
+        "end": 124,
+        "duration": 6,
+        "strength": 1.0
+      },
+      "long_clear_control": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 118,
+        "end": 163,
+        "duration": 45,
+        "strength": 1.0
+      },
+      "secondary_onset": 167,
+      "gap_reports_after_clear": 43,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS33",
+        "bus": 33,
+        "onset": 167,
+        "end": 173,
+        "duration": 6,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE2-3",
+        "line": "Line_3",
+        "a": 2,
+        "b": 3,
+        "onset": 167,
+        "end": 173,
+        "duration": 6,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS35",
+        "bus": 35,
+        "onset": 167,
+        "end": 182,
+        "duration": 15,
+        "strength": 0.082
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS3",
+        "idx": "PQ_1",
+        "bus": 3,
+        "onset": 167,
+        "end": 182,
+        "duration": 15,
+        "strength": 0.08
+      },
+      "additional_site_fault": {
+        "code": 1,
+        "source": "BUS8",
+        "bus": 8,
+        "onset": 87,
+        "end": 93,
+        "duration": 6,
+        "strength": 1.0
+      },
+      "load_restore_expected_report": 182
+    },
+    {
+      "block": 1,
+      "family": "return-b01",
+      "condition": {
+        "load_scale": 0.97
+      },
+      "primary": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 246,
+        "end": 255,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "long_clear_control": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 246,
+        "end": 291,
+        "duration": 45,
+        "strength": 1.0
+      },
+      "secondary_onset": 312,
+      "gap_reports_after_clear": 57,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 312,
+        "end": 320,
+        "duration": 8,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE1-2",
+        "line": "Line_1",
+        "a": 1,
+        "b": 2,
+        "onset": 312,
+        "end": 320,
+        "duration": 8,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS35",
+        "bus": 35,
+        "onset": 312,
+        "end": 330,
+        "duration": 18,
+        "strength": 0.116
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS7",
+        "idx": "PQ_3",
+        "bus": 7,
+        "onset": 312,
+        "end": 330,
+        "duration": 18,
+        "strength": 0.08
+      },
+      "additional_site_fault": {
+        "code": 1,
+        "source": "BUS12",
+        "bus": 12,
+        "onset": 215,
+        "end": 224,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "load_restore_expected_report": 330
+    },
+    {
+      "block": 2,
+      "family": "return-b02",
+      "condition": {
+        "load_scale": 1.02
+      },
+      "primary": {
+        "code": 1,
+        "source": "BUS33",
+        "bus": 33,
+        "onset": 387,
+        "end": 400,
+        "duration": 13,
+        "strength": 1.0
+      },
+      "long_clear_control": {
+        "code": 1,
+        "source": "BUS33",
+        "bus": 33,
+        "onset": 387,
+        "end": 432,
+        "duration": 45,
+        "strength": 1.0
+      },
+      "secondary_onset": 474,
+      "gap_reports_after_clear": 74,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 474,
+        "end": 486,
+        "duration": 12,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE16-17",
+        "line": "Line_21",
+        "a": 16,
+        "b": 17,
+        "onset": 474,
+        "end": 486,
+        "duration": 12,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS36",
+        "bus": 36,
+        "onset": 474,
+        "end": 495,
+        "duration": 21,
+        "strength": 0.082
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS12",
+        "idx": "PQ_5",
+        "bus": 12,
+        "onset": 474,
+        "end": 495,
+        "duration": 21,
+        "strength": 0.08
+      },
+      "additional_site_fault": {
+        "code": 1,
+        "source": "BUS29",
+        "bus": 29,
+        "onset": 356,
+        "end": 369,
+        "duration": 13,
+        "strength": 1.0
+      },
+      "load_restore_expected_report": 495
+    },
+    {
+      "block": 3,
+      "family": "return-b03",
+      "condition": {
+        "load_scale": 1.04
+      },
+      "primary": {
+        "code": 2,
+        "source": "LINE2-3",
+        "line": "Line_3",
+        "a": 2,
+        "b": 3,
+        "onset": 518,
+        "end": 534,
+        "duration": 16,
+        "strength": 1.0
+      },
+      "long_clear_control": {
+        "code": 2,
+        "source": "LINE2-3",
+        "line": "Line_3",
+        "a": 2,
+        "b": 3,
+        "onset": 518,
+        "end": 563,
+        "duration": 45,
+        "strength": 1.0
+      },
+      "secondary_onset": 625,
+      "gap_reports_after_clear": 91,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS33",
+        "bus": 33,
+        "onset": 625,
+        "end": 641,
+        "duration": 16,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 625,
+        "end": 641,
+        "duration": 16,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS36",
+        "bus": 36,
+        "onset": 625,
+        "end": 649,
+        "duration": 24,
+        "strength": 0.116
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS16",
+        "idx": "PQ_7",
+        "bus": 16,
+        "onset": 625,
+        "end": 649,
+        "duration": 24,
+        "strength": 0.08
+      },
+      "additional_site_fault": {
+        "code": 1,
+        "source": "BUS39",
+        "bus": 39,
+        "onset": 487,
+        "end": 503,
+        "duration": 16,
+        "strength": 1.0
+      },
+      "load_restore_expected_report": 649
+    }
+  ],
+  "scheduled_truth_design": [
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "quiet",
+      "truth": [],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178000,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "short_primary_only",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 124,
+          "duration": 6,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178029,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "long_clear_control",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 163,
+          "duration": 45,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178058,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "successive_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 124,
+          "duration": 6,
+          "strength": 1.0
+        },
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 167,
+          "end": 173,
+          "duration": 6,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178087,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "successive_line",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 124,
+          "duration": 6,
+          "strength": 1.0
+        },
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 167,
+          "end": 173,
+          "duration": 6,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178116,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "successive_torque",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 124,
+          "duration": 6,
+          "strength": 1.0
+        },
+        {
+          "code": 3,
+          "source": "BUS35",
+          "bus": 35,
+          "onset": 167,
+          "end": 182,
+          "duration": 15,
+          "strength": 0.082
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178145,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "successive_load",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 118,
+          "end": 124,
+          "duration": 6,
+          "strength": 1.0
+        },
+        {
+          "code": 4,
+          "source": "BUS3",
+          "idx": "PQ_1",
+          "bus": 3,
+          "onset": 167,
+          "end": 182,
+          "duration": 15,
+          "strength": 0.08
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178174,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 0,
+      "global_block_index": 0,
+      "family": "return-b00",
+      "arm": "additional_site_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS8",
+          "bus": 8,
+          "onset": 87,
+          "end": 93,
+          "duration": 6,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.92
+      },
+      "seed": 1178203,
+      "noise_seed": 1178991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "quiet",
+      "truth": [],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190000,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "short_primary_only",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 255,
+          "duration": 9,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190029,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "long_clear_control",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 291,
+          "duration": 45,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190058,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "successive_fault",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 255,
+          "duration": 9,
+          "strength": 1.0
+        },
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 312,
+          "end": 320,
+          "duration": 8,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190087,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "successive_line",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 255,
+          "duration": 9,
+          "strength": 1.0
+        },
+        {
+          "code": 2,
+          "source": "LINE1-2",
+          "line": "Line_1",
+          "a": 1,
+          "b": 2,
+          "onset": 312,
+          "end": 320,
+          "duration": 8,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190116,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "successive_torque",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 255,
+          "duration": 9,
+          "strength": 1.0
+        },
+        {
+          "code": 3,
+          "source": "BUS35",
+          "bus": 35,
+          "onset": 312,
+          "end": 330,
+          "duration": 18,
+          "strength": 0.116
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190145,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "successive_load",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 246,
+          "end": 255,
+          "duration": 9,
+          "strength": 1.0
+        },
+        {
+          "code": 4,
+          "source": "BUS7",
+          "idx": "PQ_3",
+          "bus": 7,
+          "onset": 312,
+          "end": 330,
+          "duration": 18,
+          "strength": 0.08
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190174,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 1,
+      "global_block_index": 1,
+      "family": "return-b01",
+      "arm": "additional_site_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS12",
+          "bus": 12,
+          "onset": 215,
+          "end": 224,
+          "duration": 9,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 0.97
+      },
+      "seed": 1190203,
+      "noise_seed": 1190991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "quiet",
+      "truth": [],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202000,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "short_primary_only",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 400,
+          "duration": 13,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202029,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "long_clear_control",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 432,
+          "duration": 45,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202058,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "successive_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 400,
+          "duration": 13,
+          "strength": 1.0
+        },
+        {
+          "code": 1,
+          "source": "BUS20",
+          "bus": 20,
+          "onset": 474,
+          "end": 486,
+          "duration": 12,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202087,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "successive_line",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 400,
+          "duration": 13,
+          "strength": 1.0
+        },
+        {
+          "code": 2,
+          "source": "LINE16-17",
+          "line": "Line_21",
+          "a": 16,
+          "b": 17,
+          "onset": 474,
+          "end": 486,
+          "duration": 12,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202116,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "successive_torque",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 400,
+          "duration": 13,
+          "strength": 1.0
+        },
+        {
+          "code": 3,
+          "source": "BUS36",
+          "bus": 36,
+          "onset": 474,
+          "end": 495,
+          "duration": 21,
+          "strength": 0.082
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202145,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "successive_load",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 387,
+          "end": 400,
+          "duration": 13,
+          "strength": 1.0
+        },
+        {
+          "code": 4,
+          "source": "BUS12",
+          "idx": "PQ_5",
+          "bus": 12,
+          "onset": 474,
+          "end": 495,
+          "duration": 21,
+          "strength": 0.08
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202174,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 2,
+      "global_block_index": 2,
+      "family": "return-b02",
+      "arm": "additional_site_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS29",
+          "bus": 29,
+          "onset": 356,
+          "end": 369,
+          "duration": 13,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.02
+      },
+      "seed": 1202203,
+      "noise_seed": 1202991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "quiet",
+      "truth": [],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214000,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "short_primary_only",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 534,
+          "duration": 16,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214029,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "long_clear_control",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 563,
+          "duration": 45,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214058,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "successive_fault",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 534,
+          "duration": 16,
+          "strength": 1.0
+        },
+        {
+          "code": 1,
+          "source": "BUS33",
+          "bus": 33,
+          "onset": 625,
+          "end": 641,
+          "duration": 16,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214087,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "successive_line",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 534,
+          "duration": 16,
+          "strength": 1.0
+        },
+        {
+          "code": 2,
+          "source": "LINE1-39",
+          "line": "Line_2",
+          "a": 1,
+          "b": 39,
+          "onset": 625,
+          "end": 641,
+          "duration": 16,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214116,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "successive_torque",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 534,
+          "duration": 16,
+          "strength": 1.0
+        },
+        {
+          "code": 3,
+          "source": "BUS36",
+          "bus": 36,
+          "onset": 625,
+          "end": 649,
+          "duration": 24,
+          "strength": 0.116
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214145,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "successive_load",
+      "truth": [
+        {
+          "code": 2,
+          "source": "LINE2-3",
+          "line": "Line_3",
+          "a": 2,
+          "b": 3,
+          "onset": 518,
+          "end": 534,
+          "duration": 16,
+          "strength": 1.0
+        },
+        {
+          "code": 4,
+          "source": "BUS16",
+          "idx": "PQ_7",
+          "bus": 16,
+          "onset": 625,
+          "end": 649,
+          "duration": 24,
+          "strength": 0.08
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214174,
+      "noise_seed": 1214991
+    },
+    {
+      "block": 3,
+      "global_block_index": 3,
+      "family": "return-b03",
+      "arm": "additional_site_fault",
+      "truth": [
+        {
+          "code": 1,
+          "source": "BUS39",
+          "bus": 39,
+          "onset": 487,
+          "end": 503,
+          "duration": 16,
+          "strength": 1.0
+        }
+      ],
+      "condition": {
+        "load_scale": 1.04
+      },
+      "seed": 1214203,
+      "noise_seed": 1214991
+    }
+  ],
+  "arms": [
+    "quiet",
+    "short_primary_only",
+    "long_clear_control",
+    "successive_fault",
+    "successive_line",
+    "successive_torque",
+    "successive_load",
+    "additional_site_fault"
+  ],
+  "new_operating_scales": [
+    0.92,
+    0.97,
+    1.02,
+    1.04
+  ],
+  "new_seeds": [
+    1178000,
+    1178029,
+    1178058,
+    1178087,
+    1178116,
+    1178145,
+    1178174,
+    1178203,
+    1190000,
+    1190029,
+    1190058,
+    1190087,
+    1190116,
+    1190145,
+    1190174,
+    1190203,
+    1202000,
+    1202029,
+    1202058,
+    1202087,
+    1202116,
+    1202145,
+    1202174,
+    1202203,
+    1214000,
+    1214029,
+    1214058,
+    1214087,
+    1214116,
+    1214145,
+    1214174,
+    1214203
+  ],
+  "timing_and_duration_rule": "Primary onsets [118,246,387,518]; short durations [6,9,13,16]; secondary events begin after post-clear gaps [43,57,74,91]. Long-clear control duration 45 reports. These schedules differ from switch_pair held.",
+  "seven_class_plan": {
+    "1": "faults at BUS20/BUS33 plus additional frozen-bank BUS8/12/29/39 and successive faults",
+    "2": "primary and successive short line openings with native reclose",
+    "3": "successive torque pulses at BUS35/36",
+    "4": "successive +8% load step with native restoration",
+    "5": "derived PMU dropout with finite mask and verified return",
+    "6": "torque plus dropout overlay with finite mask and verified return",
+    "7": "derived PMU bias with finite corruption window and return"
+  },
+  "overlay_plan": {
+    "class5": "one per block on short_primary_only; fixed rotated channels index [1,3,5,7]",
+    "class6": "one per block on successive_torque; fixed rotated channels index [0,2,4,6]",
+    "class7": "one per block on successive_load; fixed rotated channels index [2,4,6,0]",
+    "seed_rule": "SeedSequence([881007, block, code, physical_seed, channel]); provenance stores parent_record_index and overlay metadata."
+  },
+  "recoveries": "PMU dropout/bias masks end within the 720-report record; verify the affected PMU fields return to the parent record after mask_end/corrupt_end. Load increment restoration is verified from native audit actions at its scheduled end.",
+  "parallelism": {
+    "workers": 2,
+    "BLAS_threads": 1
+  },
+  "no_model_or_prediction_access": true,
+  "generator_sha256": "84a1c64213397dc92a5e90ef0fe26b33f7feccfac622834e074814d73a7089f2"
+}

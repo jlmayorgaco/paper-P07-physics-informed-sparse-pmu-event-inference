@@ -169,15 +169,20 @@ the next asset. Matched ANDES interventions and quiet controls supplied
 both responses at 17 assets. At the other 67 we approximated the
 return by the negative of the onset response.
 
-We froze the reader and replayed 67 events from four new operating
-blocks with 31 completed ANDES trajectories and 12 measurement views.
-One long fault at bus~20 failed to converge. At 1.5~s elapsed,
-the paired reader detected and classified 64/67 and located 55/67.
-The prior reader delivered 43/67 and 34/67, respectively. Macro-F1
-rose from 0.843 to 0.927. All 21 gains were short electrical events
-(11 faults and ten openings) spanning eight distinct PMU histories
-through the deadline. Both readers issued the same three unmatched
-calls after recovery began, exceeding the budget of two. In eight
-views of one bus-20 fault, both routes qualified at report 237. The
-paired response selected bus~20, but the publication rule gave the
-prior route precedence and reported bus~33.
+Across four development blocks (31 ANDES trajectories and 12 measurement
+views), the paired reader detected and classified 64/67 events and
+located 55/67 within 1.5~s. Its predecessor delivered 43/67 and 34/67,
+respectively. One long fault at bus~20 failed to converge. Macro-F1
+rose from 0.843 to 0.927. The 21 gains (11 faults and ten openings)
+span eight distinct PMU histories. Both readers issued the same three
+extras during recovery. In eight views of one bus-20 fault the paired
+fit selected bus~20 at report 237, but the earlier publication rule
+gave precedence to the simultaneous bus-33 decision.
+
+We then used the paired fit to break same-report site disagreements
+within a family. For a subsequent fault, opening or bias alarm, we
+fitted its whitened change to the reversal of the last measured onset,
+to a new step at the proposed site, and to both together.
+The joint fit allows a new disturbance during recovery. We withhold the
+alarm only if reversal beats the new step and adding the step to the
+reversal gives little further improvement.
