@@ -1,105 +1,100 @@
 % !TeX program = pdflatex
-% Main article only. See README.md for compilation instructions.
+% Main article only. Build both documents with scripts/build_manuscript_bundle.ps1.
 % ieeeaccess.cls reuses \year as a metadata setter. Preserve the TeX primitive
 % so PGF/TikZ can initialize its deterministic machinery while loading.
 \let\PSevenTeXYear\year
 \documentclass{ieeeaccess}
 
 \input{preamble}
-\renewcommand{\PSevenDraftFooter}{}
 \usepackage{placeins}
+\input{generated/results_macros}
+\input{generated/continuous_macros}
+\input{generated/narrative_macros}
 \input{generated/c01_macros}
 \input{generated/recovery_comparison_macros}
-\input{generated/recovery_c03_macros}
-\input{generated/c03_extended_macros}
-\input{generated/second_family}
-\input{generated/restoration_macros}
-\input{generated/torque_terminal_macros}
-\input{generated/switch_trial_macros}
-\input{generated/postfault_trial_macros}
-\input{generated/seven_class_macros}
-\input{generated/pmu_contrast_macros}
-\input{generated/pmu_history_macros}
-\input{generated/modal_recovery}
-\input{generated/revision_20261104_macros}
+\input{generated/channel_information_macros}
+\input{generated/channel_profile_macros}
+\input{generated/reader_macros}
+\input{generated/evidence_bridge_macros}
+\input{generated/review_audit_macros}
+\IfFileExists{generated/ei_x02_macros.tex}{\input{generated/ei_x02_macros}}{}
+\input{generated/revision_history_macros}
 \input{generated/revision_baselines_macros}
-\input{tables/generated/recursive_clock_macros}
-\input{tables/generated/closure_macros}
-\input{tables/generated/primary_class_macros}
-\input{tables/generated/revision_metrics}
+\input{generated/revision_secondplant_macros}
+\IfFileExists{generated/submission_s01_macros.tex}{\input{generated/submission_s01_macros}}{}
+\IfFileExists{generated/submission_s01_learning_macros.tex}{\input{generated/submission_s01_learning_macros}}{}
+\IfFileExists{generated/submission_s01_raw_macros.tex}{\input{generated/submission_s01_raw_macros}}{}
+\IfFileExists{generated/submission_s01_ml_h04_macros.tex}{\input{generated/submission_s01_ml_h04_macros}}{}
+\IfFileExists{generated/submission_s01_system_macros.tex}{\input{generated/submission_s01_system_macros}}{}
+\input{generated/revision_20261104_macros}
+\input{generated/revision_integrity_macros}
+\input{generated/revision_allevents_macros}
 
 \begin{document}
 \input{metadata}
 \hypersetup{
-  pdftitle={Detection, Classification, and Localization of Seven Grid and Measurement Events With Sparse PMUs},
+  pdftitle={Recovery-Aware Physical Attribution of Load and Line Events From Sparse PMUs},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez},
   pdfsubject={Causal physical event attribution, recovery, and source resolution from sparse PMUs},
-  pdfkeywords={change detection and isolation, differential-algebraic equations, event attribution, phasor measurement units, physics-informed inference}
+  pdfkeywords={change detection and isolation, differential-algebraic equations, event attribution, measurement integrity, phasor measurement units, physics-informed inference}
 }
 
 \begin{abstract}
-Sparse phasor measurements must distinguish a new grid disturbance
-from recovery after an earlier event, including episodes with a failed
-instrument. We present a network-constrained observer for detection,
-classification and localization of seven physical and measurement event
-classes. It compares measured voltage and branch-current responses
-with simulated network interventions, tests mechanical forcing against
-recovery, and combines physical proposals with instrument-integrity
-proposals while retaining the accepted event history. The derivation
-relates topology changes and internal-source motion to PMU residuals;
-conditional quadratic fits yield closed-form amplitude estimates.
-The complete monitor also uses calibrated proposal and publication
-rules, whose decisions are specified separately from a Bayesian
-trajectory-estimation reference. With eight paired phasor streams on
-the nominal IEEE 39-bus ANDES plant, it delivers 413/510 exact diagnoses
-within 1.5~s of elapsed delivery, including 236/240 faults and openings.
-On this primary panel, macro-F1 is 0.794, with 100 unmatched declarations
-and none on 165 wholly quiet streams.
-Small-data ExtraTrees and adapted spectral-CNN pipelines deliver
-98/510 and 97/510. On a separate 121-event development panel with elapsed
-delivery, expanded ExtraTrees reaches macro-F1 \RevisionElapsedTreesFOne{}
-with \RevisionElapsedTreesExtras{} extra, compared with
-\RevisionElapsedBankFOne{} and \RevisionElapsedBankExtras{} for the observer.
-Report-clock software checks with 0.1\% and 1\% added voltage RMS error
-and coupled current error reduce macro-F1 to
-\RevisionMeasureNoiseLowFOne{} and \RevisionMeasureNoiseHighFOne{}, with
-\RevisionMeasureNoiseLowExtras{} and \RevisionMeasureNoiseHighExtras{} extras.
-Recovery projection
-retains only 1.55\% of one difficult generator's detrended response
-energy, identifying a mechanism that limits successive-event diagnosis.
+When a load is restored or a line is reclosed, the electrical
+response can persist and resemble a new intervention. We formulate
+source attribution from eight phasor measurement units (PMUs) in the
+IEEE 39-bus system using switched differential-algebraic predictors.
+The bank carries the estimated state through restoration and retains
+the preceding intervention as a candidate explanation of the remaining
+response. Nominal signatures describe separation under the assumed
+plant and noise model. With thresholds calibrated separately to a target
+of one normal alarm per hour, the bank correctly attributed the family and source of
+\RecBankTimely{} interventions before physical restoration,
+compared with \RecGlrTimely{} for a continuous
+generalized likelihood ratio observer and \RecTreesTimely{} for
+ExtraTrees. The bank gained \RecGlrDiff{} percentage points over the
+continuous observer (95\% interval \RecGlrCI{} across \RecParents{}
+physical parents) and emitted \RecBankExtras{} unmatched alarms,
+compared with \RecGlrExtras{} and \RecTreesExtras{}, respectively.
+No method emitted a normal alarm in \RecNormalHours{} monitored hours.
+At fixed thresholds in a separate control, resetting the estimated
+physical state reduced timely attribution from 108/108 to 75/108.
+Independent per-PMU noise at \RevNoiseAddedRmsLow{}\% added RMS total vector error degraded load
+attribution. The bank--comparator contrast does not isolate history retention.
+The results describe sequential, nonoverlapping
+interventions in a known catalog on one simulator family.
 \end{abstract}
 
 \begin{keywords}
-event detection and localization, measurement integrity, phasor measurement units, physics-informed inference, power system dynamics.
+change detection and isolation, differential-algebraic equations, event attribution, measurement integrity, phasor measurement units, physics-informed inference, power system dynamics.
 \end{keywords}
 
 \titlepgskip=-21pt
-\PSevenMakePreprintTitle
+\maketitle
 \raggedbottom
 
-\input{sections/focused_intro}
+\input{sections/article_intro}
 \input{sections/article_related}
 \input{sections/narrative_problem}
-\input{sections/nomenclature}
-\input{sections/atlas_method}
+\input{sections/article_method}
+\input{sections/article_theory}
 \FloatBarrier
-\input{sections/primary_results}
-\input{sections/closing_discussion}
-\input{sections/closing_conclusion}
+\input{sections/narrative_protocol}
+\section{Results and Controlled Comparisons}\label{sec:narrative-results}
+\input{sections/article_recovery_comparison}
+\input{sections/08c_c01_confirmatory}
+\input{sections/narrative_results}
+\input{sections/article_ablation_design}
+\input{sections/article_controlled_ablation}
+\input{sections/article_noise_stress}
+\input{sections/article_compute_cost}
+\input{sections/article_interpretation}
+\input{sections/article_final_conclusion}
 
 \FloatBarrier
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-% Keep the author entries together at the end of the reference list.
-\begingroup
-\makeatletter
-\def\@IEEEBIOskipN{.75\baselineskip}
-\expandafter\patchcmd\csname\string\IEEEbiography\endcsname
-  {\vskip \@IEEEBIOskipN plus 1fil minus 0\baselineskip}{\vskip\@IEEEBIOskipN}{}{}
-\patchcmd{\IEEEbiographynophoto}{\vskip 4\baselineskip plus 1fil minus 0\baselineskip}{\vskip\@IEEEBIOskipN}{}{}
-\makeatother
 \input{author_biographies}
-\endgroup
 \EOD
 
 \end{document}

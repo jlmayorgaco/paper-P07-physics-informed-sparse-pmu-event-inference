@@ -1,133 +1,115 @@
-\section{Interventions and PMU Observations}
+\section{Problem and Measurement Model}
 \label{sec:narrative-problem}
+
+At report $k$, inference uses measurements through $t_k=k/30$ to decide
+whether a physical intervention occurred. Detection concerns its presence;
+classification selects a physical operator; localization selects a bus or
+branch. These outputs can become reliable at different times. We record
+the estimated physical onset $\widehat\tau$ separately from the alarm and
+diagnosis emission times.
+
+Figure~\ref{fig:reference-event-types} introduces the broader measurement
+phenomena using the reference record released with the SGSMA 2026
+competition. Faults, line changes,
+generation changes and load changes alter the physical network; missing or
+corrupted reports alter observation integrity. The causal attribution test
+addresses load changes and line openings with restoration; missing and
+corrupted data are diagnosed by the integrity relations of
+the supplementary integrity analysis. Faults and generation changes provide
+context, not additional validated event classes.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/event_taxonomy_grid.pdf}
-\caption{Representative signatures from the archived RAW0001 reference simulation
-of SGSMA 2026 \cite{sgsma2026data}. Panel 0 shows normal operation. Panels
-1--5 and 7 show recorded traces aligned to the archive's event labels. In panel 6
-an illustrative 0--30~s mask hides the response at PMU~2 to a generation
-event at 15~s. Orange shows available frequency or the Yes level, blue
-indicates No, and gray shows the underlying simulated frequency. The
-mask and the clock trains in panels 5 and 6 are illustrative. Panel 8
-depicts the definition of an unknown event.}
+\caption{Representative signatures from the archived RAW0001 reference simulation of the SGSMA 2026 competition, arranged by label 0--8. Class 0 shows a normal interval; classes 1--5 and 7 retain the original trace values. Class 6 applies an illustrative data-loss mask from 0 to 30 s to the PMU 2 frequency trace (generation onset at 15 s): orange shows the available response and Yes level; blue marks No, while gray shows the response hidden during the gap, not a detector reconstruction. The mask is not the recorded outage interval. The gray clock trains in panels 5 and 6 are illustrative, not measured report timing. Class 8 is a definition schematic, not an observed trace or a validated bank output. Event traces are aligned to source labels for illustration only. Only load and line mechanisms enter the main causal evaluation.}
 \label{fig:reference-event-types}\end{figure*}
 
-Every report has a timestamp $t_k=k/30$~s. The output for an event
-is a class, a publication time and a site or pair of sites.
-Classes 1--4 denote a bus fault, a line opening, a generator torque pulse
-and a load change. Class~5 names a missing PMU, and class~7 names an
-available PMU reporting corrupted values. Class~6 requires a torque
-pulse and a missing PMU in the same episode. In normal operation the
-desired output is silence. Class~8 in Fig.~\ref{fig:reference-event-types}
-denotes an unknown event and lies outside the seven-class evaluation.
-Figure~\ref{fig:reference-event-types} illustrates the event definitions.
-The scored trajectories were generated separately from that reference record.
-
-For a single-component event, the deadline is 45 reports after onset.
-For a mixed event it starts at the earlier of the two component onsets.
-The physical source can be remote from the missing PMU. A pair of separate
-component alarms does not constitute an exact mixed diagnosis. Each
-publication can match at most one scheduled event. A timely match counts
-as a detection even if the class or site is wrong. Exact diagnosis also
-requires the correct class and every required site. Unmatched declarations
-count as extras. We distinguish the timestamp of the last PMU report used
-from the time the computation returns the decision to an operator.
-
-\subsection{Switched Network Model}
-
-A shunt changes the bus admittance, a line opening removes a branch
-stamp, and a torque pulse adds mechanical input at one machine.
-In the native ANDES plant, a load event changes the specified active
-and reactive powers in proportion to their base demand. The nominal
-dynamic load is constant power; the fixed-admittance representation
-used for the closed-form network identities is a separate classical
-model. Line candidates use the response horizons supported by the
-native catalogue. A complete scored record requires a solved trajectory
-over the observation interval. An intervention can end well before the resulting rotor
-oscillation has decayed.
-
-For network mode $q$, differential states $x$ include the machines and
-their controls, algebraic variables $z$ include the bus voltages, $u$
-contains external inputs such as a torque pulse, and $\theta$ denotes the plant parameters. They
-satisfy
-\begin{equation}
- \dot x=f_q(x,z,u;\theta),\qquad 0=g_q(x,z,u;\theta).
- \label{eq:narrative-dae}
-\end{equation}
-At the modeled onset $\tau$ or clearance $\kappa$, write $s$ for the
-switch time. The differential state
-is continuous and the post-switch network determines $z(s^+)$,
-\begin{equation}
- x(s^+)=x(s^-),\quad
- g_{q^+}\big(x(s^-),z(s^+),u(s^+);\theta\big)=0.
- \label{eq:narrative-switch}
-\end{equation}
-We fix the angle reference and work on local solutions with nonsingular
-algebraic Jacobian. The continuous-time model distinguishes the two
-one-sided solutions at a switch. The archived ANDES producer stores the
-coincident DAE point before applying the timed switch. Branch-current
-postprocessing uses that sampled voltage, but forces the affected
-terminal current to zero on the tagged half-open line-opening interval.
-At a boundary, the voltage-state side and the branch-status tag can
-therefore differ. This is a composition of a sampled voltage and a
-branch-status readout, not a second solved post-switch DAE point.
-The archived responses preserve this convention. The additional onset
-alignments searched by the observer do not replace that readout;
-Section~\ref{sec:seven-method} specifies its operator. The reporting
-convention does not imply a jump in the machine state.
-Reclosing a branch restores its admittance. The machine angles and speeds
-take their values from the immediately preceding instant, so the same
-admittance can produce a different terminal current after reclosure.
-
-\subsection{Measurement Model}
-
-% PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/generated/narrative_topology.pdf}
-\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage channels. Orange branches and load arrows mark the nine line and nine load candidates in the separate two-family recovery study. Gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
-\label{fig:narrative-topology}\end{figure}
-
-The eight voltage channels sample the buses marked in
-Fig.~\ref{fig:narrative-topology},
+The network has 39 buses, but the prescribed PMU set is
 \begin{equation}
  \mathcal P=\{2,5,6,10,19,22,29,39\}.
  \label{eq:narrative-pmus}
 \end{equation}
-Current refers to a specific branch terminal. For example, the voltage
-at bus~2 is paired with current at the bus~3 end of line~2--3
-(Table~\ref{tab:main-terminal-map}). In both simulators, the bus~5 channel
-measures the bus~5 end of line~5--6. The original instrument wiring
-for that channel could not be verified from the reference data.
-The current paired with voltage at bus~10 likewise uses the bus~11
-terminal. These are eight paired phasor streams with a specified
-observation operator; the experiment does not establish eight colocated
-voltage/current instruments. The physical source fit excludes the
-bus~39 current angle because its producer convention remains uncertain.
-Its current magnitude still enters the instrument-bias test.
+Voltage is measured at each PMU bus. Current is measured at a specified branch terminal, which can differ from that bus. The causal implementation uses 47 coordinates: eight voltage magnitudes, eight voltage angles, eight current magnitudes, seven current angles, eight absolute frequencies and eight ROCOFs, at 30 reports/s. BUS39 current angle is excluded because its interpretation remains partially validated. The BUS5 current terminal retains the provisional historical 5--6 assignment. These are declared measurement assumptions, not identities inferred from classification accuracy.
 
-\input{tables/generated/main_terminal_map}
+The exported magnitudes are in V and A, angles in degrees, frequency in Hz
+and ROCOF in Hz/s. Internal centered coordinates do not replace the
+definition of absolute frequency. These are reporting-rate phasor measurements;
+waveform harmonics or THD are not measured by these channels.
 
-At each site the seven-class experiment exports log voltage magnitude
-relative to the operating point, voltage-angle deviation, terminal
-current magnitude, current-angle deviation, and a report-availability
-bit. In particular, a voltage of zero in a missing packet is a storage
-convention. The availability bit determines whether it can enter the
-observation model. A corrupted packet remains available. Its location
-must be inferred from discrepancies in the measurements.
-Voltage angles are stored in radians and current-angle deviations in
-degrees; each inference route converts or scales them explicitly.
-Before measurement noise is added, the normalization is
+The causal stream is exported from one balanced complex phasor per PMU:
+phase A supplies the voltage and current magnitudes and angles. The CSV
+exporter constructs B and C by equal magnitudes and angle offsets of
+$-120^\circ$ and $+120^\circ$. Retaining A therefore loses no independent
+phase information in these synthetic records; it is not measured
+positive-sequence extraction or a model of unbalanced faults. The vector is
+$y_k=(|V_A|_{\mathcal P},\angle V_A{}_{\mathcal P},
+|I_A|_{\mathcal P},\angle I_A{}_{\mathcal P\setminus\{39\}},
+f_{\mathcal P},\dot f_{\mathcal P})_k$.
+The supplementary measurement table gives all eight current-terminal
+assignments, polarities, gains and phase offsets. Products of voltage and
+current measured at different terminals are power proxies.
+
+% PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/generated/narrative_topology.pdf}
+\caption{IEEE 39-bus single-line diagram: 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage PMUs. Orange branches and load arrows identify the nine line and nine load candidates; gray arrows denote other loads. Current terminals follow the separate measurement contract. All routes are orthogonal.}
+\label{fig:narrative-topology}\end{figure}
+
+The physical model is
 \begin{align}
- y^V_j&=\big(\log|V_j/V_j^0|,\arg(V_j/V_j^0)\big),\nonumber\\
- y^I_j&=\big(|c_j I_{e_j}|+\mu_j,
-             \arg[(c_j I_{e_j})/(c_j I_{e_j}^0)]\big).
- \label{eq:normalized-observations}
+ \dot x&=f_q(x,z,u;\theta),&0&=g_q(x,z,u;\theta),\label{eq:narrative-dae}\\
+ h_k&=H_q(x_k,z_k,u_k),\nonumber\\
+ \eta_k&=F_M(\eta_{k-1},h_k;\theta_M),\nonumber\\
+ y_k&=G_M(\eta_k,h_k;\theta_M)+b+\varepsilon_k.\label{eq:narrative-measurement}
 \end{align}
-Here $e_j$ specifies the branch and terminal, $c_j$ is its fixed
-complex instrument gain, and $\mu_j$ is the archived current center.
-Fixed polarity and phase offsets cancel from the current-angle ratio;
-the normalized records therefore cannot verify those calibration
-constants. Absolute-phasor consistency tests require their reference
-phasors as additional calibration information. The synthetic study
-fixes the terminal map rather than inferring the producer wiring.
+Figure~\ref{fig:physical-measurement-chain} maps these physical and
+measurement operations to the report consumed by inference.
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{figures/generated/physics_measurement_chain.pdf}
+\caption{Illustrative chain from load/line intervention to causal PMU report.
+At OFF, the operator returns to baseline while $x$ and phase-history $\eta$
+persist; algebraic voltages and currents are re-solved. Eight PMUs yield 47
+coordinates at 30 reports/s; BUS39 current angle is omitted. Symbols and traces
+are schematic. Phase B/C are reconstructed from A; raw waveforms and harmonics
+are not inference inputs.}
+\label{fig:physical-measurement-chain}\end{figure*}
+Here $x$ contains machine and control dynamics, $z$ the algebraic network
+variables, $q$ the topology/intervention mode, and $\theta_M$ the measurement
+convention. $H_q$ selects electrical phasors; $\eta_k$ retains the causal
+phase history used for frequency/ROCOF and the measurement-filter state.
+The observation thus depends on an augmented state. Bus frequency comes
+from phase evolution, not a machine's rotor speed. Instrumental noise is
+generated by the noise model described in Section~\ref{sec:narrative-protocol}.
+
+An intervention history is the discrete tuple
+$h=(e,c,\tau,\kappa,\mathcal I)$: family, source, onset, restoration time
+($\kappa=\infty$ for a sustained event) and, for a load, a severity interval
+$\mathcal I$. The severity $a\in\mathcal I$ is a continuous latent variable
+conditioned on $h$ and integrated in the evidence; a line opening has no
+severity. A load changes its local P/Q setpoints by the common factor
+$1+a$; a line opening switches its branch primitive. For the
+supported impulse-free switches,
+\begin{equation}
+ x(\tau^+)=x(\tau^-),\qquad g_{q^+}(x(\tau^-),z(\tau^+),u;\theta)=0.
+ \label{eq:narrative-switch}
+\end{equation}
+The algebraic voltage/current response may jump even though dynamic states remain continuous. Physical restoration reverses the intervention operator. It does not return the machines to their pre-event state, so electrical recovery can continue after OFF.
+
+Switch-aligned reports use the consistent post-switch algebraic solution.
+The local reduction requires an invertible algebraic Jacobian after fixing
+the angle reference; the catalog excludes islanding line alternatives.
+Successful solves and local residual checks validate the admitted cases,
+not global regularity for arbitrary switching topologies.
+
+\begin{table}[t]\centering\small
+\caption{Scope of the executed causal component. The source is an intervention asset; it is not necessarily a measured PMU bus.}\label{tab:narrative-scope}
+\begin{tabularx}{\columnwidth}{@{}lXX@{}}\toprule
+Case & Physical operator & Executed claim\\\midrule
+Normal & No intervention & Monitor after startup\\
+Load & Local P/Q factor; optional restoration & Nine candidate buses\\
+Line & Branch open; optional reclose & Nine candidate branches\\
+Fault/generation & Different shunt/input/trip operators & Outside this causal test\\
+Missing/bad data & Measurement-integrity mechanism & Parity diagnosis (supplement)\\
+Unknown & Unresolved diagnosis & Not a new physical family\\\bottomrule
+\end{tabularx}\end{table}
+
+The generator stores event schedules and true states separately from the PMU stream. Inference receives the nominal network, permitted calibration and reports through the current time. It receives no source, switch time, true R/X realization or solver state. Initial operating context and noise scale are estimated from 300 startup reports; monitoring begins after a 12-s warmup. This startup estimate assumes an intervention-free prefix.

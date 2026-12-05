@@ -1,57 +1,48 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{A}{t} a control center, reports from a few phasor measurement
-units (PMUs) must answer three questions. Has a disturbance begun?
-What changed? Which bus, branch or instrument was affected? A failed
-instrument can remove channels needed to distinguish candidate sources.
-The coincident torque pulse and PMU loss in
-Fig.~\ref{fig:problem-method}(A) require two locations, with the
-generator inferred from the surviving phasors.
+\PARstart{A}{fter} a load is restored or a line is reclosed, physical state
+continues to evolve. A second intervention may begin before that response
+decays. With eight PMUs, the observed change can combine recovery from the
+earlier event with forcing from a new source
+(Fig.~\ref{fig:problem-method}(a)).
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
-\caption{Two simulated examples of event attribution, drawn outside the scored cohorts. (A) PMU~19
-stops reporting while PMU~22 measures the voltage-angle response to a torque
-pulse at bus~30. The circular marker gives the PMU timestamp of the joint diagnosis.
-The square marks the first report received from PMU~19 after the outage.
-(B) A fault at bus~37 clears and a torque pulse follows at bus~31.
-Points show every seventh voltage-angle report at PMU~22. The curve
-fits the two declared interventions using observations through the
-dashed line, when a further fault was proposed. The oscillation is
-consistent with that history. (C) The sites required for each diagnosis.}
+\includegraphics[width=.99\textwidth]{figures/generated/paper_method.pdf}
+\caption{Recovery-aware event attribution from sparse PMUs. (a) A new intervention can begin while an earlier response persists. (b) Network-derived predictors compare recovery and new-event histories using the same report; integrated severity evidence updates their weights before detection, source diagnosis and restoration are published. The state continues through physical restoration; confirmed episode closure compresses histories to the retained state mean. (c) A separate nominal diagnostic measures source ambiguity; it does not gate publication. The electrical motif and traces are schematic.}
 \label{fig:problem-method}\end{figure*}
 
-The same measurements pose a second problem after a fault clears. The
-network can return to its original configuration while the machines
-are still swinging. An estimator that compares each new report with
-the steady operating point can then declare another event during the
-recovery from the first. Figure~\ref{fig:problem-method}(B) shows a
-case in which a fresh fault appeared plausible until the observed
-voltages were compared with the motion predicted from the declared events.
+The inference problem is to decide whether a new source is needed to
+explain the incoming reports. Because the preceding response is still
+evolving, the observation law depends on the earlier intervention.
+Classical change
+detection and isolation treats a single change of an otherwise stationary
+law \cite{nikiforov1995generalized,lai2000sequential,tartakovsky2014sequential},
+and the generalized-likelihood approach of Willsky and Jones detects jumps
+in a fixed linear system \cite{willsky1976glr}. Power-system outage
+detectors compare network hypotheses under quasi-static or linearized
+models \cite{tate2008outage,chen2016quickest,rovatsos2017outage}, and
+trajectory libraries diagnose faults from sparse PMUs
+\cite{warner2023highfidelity}. These precedents motivate retaining a restored intervention as an explicit
+competitor when attributing later observations in a switched DAE network.
 
-We use the network in two places. Its admittance maps a proposed bus
-or branch disturbance to the observed terminal voltages and currents.
-The swing and governor equations predict how that response evolves
-after the input ends. During a dropout, competing torque sources are
-compared at the same surviving terminals. During recovery, a new input
-must explain more of the measured motion than continuation or removal of
-the first input. Figure~\ref{fig:method-overview} shows how these tests
-produce a class and a location from successive reports.
+We develop a bank of switched-DAE predictors that carries the estimated
+state through restoration. Each history specifies a source, onset and
+restoration time; load severity is integrated analytically. Separate active
+and cause weights allow an intervention to end while its response remains
+an explanation of later reports (Section~\ref{sec:narrative-method}).
 
-The contribution has three parts. First, the diagnosis separates the
-physical source from the observation condition, so an instrument loss
-and a grid event can be identified at different sites. Second, the
-source comparison retains the state reached by earlier events and
-tests continuation, input removal and a further intervention at the
-same surviving terminals. Third, matched streaming comparisons expose
-both source errors and unmatched declarations under a common 1.5-s
-delivery deadline. The method specifies physical response models and
-decision rules within multiple-hypothesis inference.
+We then examine two consequences of this construction. Nominal signature
+energy describes source separation under the assumed plant and noise model,
+and a reset analysis quantifies the innovation bias caused by discarding
+physical state (Section~\ref{sec:theory}). A held-out comparison measures
+timely attribution and extra alarms against a continuous physical GLR and
+ExtraTrees after calibrating each procedure to the same normal-alarm target
+(one normal alarm/h; Section~\ref{sec:recovery-comparison}). This comparison evaluates complete
+procedures. Isolating the benefit of explicit recovery histories requires
+controls that distinguish state continuity from the uncertainty lost when
+histories are compressed.
 
-Section~\ref{sec:seven-method} distinguishes the implemented readers.
-Section~\ref{sec:seven-comparison} first compares six frozen readers
-on reduced and ANDES plants, then tests ANDES-trained controls.
-The remaining experiments isolate recovery, delivery cost and source
-resolution. They retain failed transfer and false-alarm results as
-well as gains on the reduced plant.
+The evaluation covers a known catalog of sequential load and line
+interventions. The supplement records auxiliary analyses and
+reproducibility details.

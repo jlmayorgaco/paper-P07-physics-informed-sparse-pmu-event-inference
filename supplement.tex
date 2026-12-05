@@ -7,16 +7,7 @@
 \newtheorem{theorem}{Theorem}
 \input{generated/results_macros}
 \input{generated/continuous_macros}
-\input{generated/reader_macros}
-\input{generated/review_audit_macros}
 \input{generated/recovery_comparison_macros}
-\input{generated/recovery_c03_macros}
-\input{generated/restoration_macros}
-\input{generated/torque_terminal_macros}
-\input{generated/switch_trial_macros}
-\input{generated/pmu_contrast_macros}
-\input{generated/pmu_size_macros}
-\input{generated/pmu_history_macros}
 \input{generated/channel_information_macros}
 \input{generated/channel_profile_macros}
 \input{generated/narrative_macros}
@@ -34,7 +25,7 @@
 \begin{document}
 \history{}
 \doi{}
-\title{Supplementary Material for Distinguishing Grid Events From PMU Data Loss and Corruption With Sparse Phasor Measurements}
+\title{Supplementary Material for Recovery-Aware Physical Attribution of Load and Line Events From Sparse PMUs}
 \author{\uppercase{Jorge Luis Mayorga Taborda}\authorrefmark{1}, \uppercase{Yessica Africano Rodriguez}\authorrefmark{1}, \uppercase{Masoud Barati}\authorrefmark{2}, \uppercase{Payman Dehghanian}\authorrefmark{3}, AND \uppercase{David Felipe Celeita Rodr\'iguez}\authorrefmark{4}}
 \address[1]{Universidad de los Andes, Bogot\'a, Colombia}
 \address[2]{Department of Electrical and Computer Engineering, University of Pittsburgh, Pittsburgh, PA, USA}
@@ -42,29 +33,31 @@
 \address[4]{Faculty of Engineering, Universidad de La Sabana, Ch\'ia, Colombia}
 \markboth{Mayorga Taborda \headeretal, Supplementary Material}{Mayorga Taborda \headeretal, Supplementary Material}
 \hypersetup{
-  pdftitle={Supplementary Material for Distinguishing Grid Events From PMU Data Loss and Corruption With Sparse Phasor Measurements},
+  pdftitle={Supplementary Material for Recovery-Aware Physical Attribution of Load and Line Events From Sparse PMUs},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez}
 }
 
 \begin{abstract}
-This supplement gives the confusion matrices and replication details
-for the seven-class blind comparison. Separate experiments investigate
-the physical components of the estimator, including the switched
-predictor, bounded load-severity update and PMU terminal map. Their
-tables specify the measurement model, source separation, alarms,
-normal exposure and reporting horizon for each experiment. The
-competition record and the different simulated plants provide
-separate tests of the underlying components.
+This supplement documents the implemented recovery-aware history bank:
+its local filtering calculations, measurement map, publication rules and
+simulation contracts. It records the complete confirmatory outcomes,
+controlled severity-score/state-carry ablation and continuous single-state
+control. The operating-point signature and recovery-geometry studies keep
+their separate, known-onset contracts and denominators. All empirical
+results reuse the fixed evidence; no new campaign or threshold selection
+is introduced here. Earlier voltage-reconstruction, simultaneous-source
+and general diagnosability studies are preserved in the separately
+compiled Historical Technical Notes.
+An explicitly prospective section specifies an adaptive extension and
+its separate cyber interface; its small-model checks are not campaign results.
 \end{abstract}
 \begin{keywords}
 phasor measurement units, sequential diagnosis, physical state continuity,
 conditional filtering, reproducibility.
 \end{keywords}
 \titlepgskip=-21pt
-\PSevenMakePreprintTitle
+\maketitle
 \raggedbottom
-\input{supplement/seven_blind}
-\input{supplement/recovery7_rules}
 \appendices
 
 \input{supplement/implemented_filter_details}
@@ -78,35 +71,30 @@ conditional filtering, reproducibility.
 \label{app:comparator-lineage}
 \input{tables/generated/comparator_lineage}
 
-\input{supplement/recovery_comparison}
-\input{supplement/c03_results}
-
-\FloatBarrier
-\input{generated/modal_recovery}
-\input{supplement/modal_recovery}
-
 \FloatBarrier
 \input{supplement/c01_narrative_details}
-\input{supplement/secondary_evaluation_protocol}
-\input{supplement/secondary_evaluation_results}
+
+\FloatBarrier
+\input{supplement/recovery_comparison}
 
 \input{supplement/ablation_a01}
-\input{supplement/ablation_severity_scores}
 \paragraph{Exposure convention for the ablation alarm rate.}
 The ablation table reports extras per event-hour with the complete
 120-s event record, including startup, as denominator. Its continuous exposure is
-$18\times120=2160$ s. The separate two-family recovery experiment
-uses monitored exposure after the 12-s startup. Under that
+$18\times120=2160$ s. The main article's confirmatory alarm-rate figure
+instead uses monitored exposure after the 12-s startup. Under that
 convention the ablation exposure would be $18\times108=1944$ s and each
 reported rate difference and interval bound would be multiplied by
-$120/108$. Rate comparisons between those experiments require this
-conversion.
+$120/108$. Counts, event matches and the stored table are unchanged;
+these two rate conventions must not be compared without this conversion.
 
 \input{supplement/appendix_single_state}
 \input{supplement/development_streams}
 
 \FloatBarrier
 \input{supplement/theory_and_noise_stress}
+
+\FloatBarrier
 \input{supplement/channel_information}
 \input{supplement/recovery_information_geometry}
 
@@ -115,7 +103,6 @@ conversion.
 \input{supplement/integrity_theory}
 \input{sections/article_integrity}
 \input{sections/article_allevents}
-\input{supplement/window_source_localization}
 
 \FloatBarrier
 \input{sections/article_ei_x02}
@@ -128,35 +115,7 @@ conversion.
 \input{sections/article_recovery_x04}
 
 \FloatBarrier
-\input{supplement/four_family_conditional}
-\input{supplement/restoration_comparison}
-\input{supplement/torque_terminal}
-\input{supplement/line_switch_filter}
-\input{supplement/postfault_recovery}
-
-\FloatBarrier
 \input{supplement/adaptive_architecture}
-
-\FloatBarrier
-\input{supplement/hamiltonian_graph_bayes}
-
-\FloatBarrier
-\input{supplement/descriptor_bridge}
-
-\FloatBarrier
-\input{supplement/relinearized_recovery}
-
-\FloatBarrier
-\input{supplement/recovery_uncertainty_checks}
-
-\FloatBarrier
-\input{supplement/memory_covariance_audit}
-
-\FloatBarrier
-\input{supplement/oracle_pmu_covariance}
-\input{supplement/pmu_noise_history}
-\input{supplement/pmu_noise_contrast}
-\input{supplement/unknown_onset_bridge}
 
 \FloatBarrier
 \raggedbottom

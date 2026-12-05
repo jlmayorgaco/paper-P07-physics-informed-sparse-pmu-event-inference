@@ -1,29 +1,18 @@
 \section{Conclusion}
 \label{sec:conclusion}
-
-Retaining rotor motion at clearance gives a reference for deciding
-whether another disturbance occurred. On the reduced plant the recursive
-readers located 89/120 later interventions, versus two for ExtraTrees;
-that advantage fell to 9/120 versus four on the independent plant.
-Native ANDES responses resolved 239/240 faults and openings on one
-blinded panel and 236/240 on another, but only 40/90 second torque pulses
-on the latter. Its 100 extras all occurred on disturbed streams.
-
-Conditioning torque evidence on prior motion reduced extras from 63 to
-34 on a separate paired panel, while exact diagnoses fell from 434/510
-to 414/510. Recounting with publication-report times recovered one diagnosis.
-The remaining problem is separating genuine input from recovery without
-rejecting weak inputs or confusing generator sites.
-
-\section*{Data and Code Availability}
-The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{companion repository}
-provides the ANDES development trajectories, event generator, fitted
-comparison models, scoring code and event-level results. Its
-\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/tag/andes7-replication-v1}{versioned runtime}
-contains the observer's response banks and instrument mapping. The
-installation guide gives commands for regeneration and elapsed-time replay.
-
-\section*{Acknowledgment}
-OpenAI Codex assisted with manuscript editing, research software and the
-source-ranking analyses. The authors received additional editorial
-comments generated with ChatGPT and Claude.
+We formulated sequential load and line attribution from sparse PMUs as
+a comparison of switched physical histories. The predictor retains
+estimated state at restoration and separates an active intervention
+from a preceding cause of recovery. On a held-out simulation under a
+common calibration budget, the nominal bank made timely,
+correct family-and-source attributions for \RecBankTimely{}
+interventions, versus \RecGlrTimely{} for a continuous
+physical GLR and \RecTreesTimely{} for ExtraTrees. The respective
+unmatched alarm counts were \RecBankExtras{}, \RecGlrExtras{} and
+\RecTreesExtras{}. A fixed-threshold state-reset control shows the cost
+of discarding the estimated state. The complete-procedure comparison does
+not isolate the benefit of retaining recovery histories from the loss of
+uncertainty under compression. The findings apply to sequential interventions
+from a known catalog in one simulator family. Transfer to another dynamic
+plant, shorter gaps and unseen sources remain untested; independent per-PMU
+noise at \RevNoiseAddedRmsLow{}\% added RMS TVE severely degrades load attribution.
