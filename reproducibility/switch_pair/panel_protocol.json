@@ -1,0 +1,566 @@
+{
+  "study": "Predeclared held development cohort for physical clearing/reclosing switch pairs",
+  "purpose": "Native physical generation only; no model, weight, fit, or prediction access.",
+  "plant": "Native ANDES IEEE-39 full workbook through bayes_v2.plants.simulate_andes_record",
+  "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "andes_version": "2.0.0",
+  "frozen_electrical_bank": {
+    "path": "output/sequential_graph_risk/fault_clearance",
+    "sites": [
+      8,
+      12,
+      20,
+      26,
+      29,
+      39
+    ],
+    "freeze_sha256": "6ff3e213ccd3d90193db481ec4f8ae890746d4fe58a1fae8c17d3d6ac0a84284",
+    "inputs_sha256": "d1cbaeadf97c89d5a0b19a89171803341f92511ac5fd68619a14796ddd6fc109",
+    "site_array_sha256": "632816bcd5d56bd3f185923ca38945d17c7ac49f4e82689282a288ac1ad8077e"
+  },
+  "pmus": [
+    2,
+    5,
+    6,
+    10,
+    19,
+    22,
+    29,
+    39
+  ],
+  "rate_hz": 30,
+  "reports": 720,
+  "record_shape": [
+    720,
+    8,
+    5
+  ],
+  "channels": [
+    "log_voltage_magnitude",
+    "voltage_angle_rad",
+    "current_magnitude_A",
+    "current_angle_deg",
+    "availability"
+  ],
+  "blocks": [
+    {
+      "kind": "fault",
+      "bus": 32,
+      "source": "BUS32",
+      "onset": 132,
+      "short_duration": 8,
+      "long_duration": 60,
+      "gap": 60,
+      "scale": 0.94,
+      "torque_bus": 35,
+      "torque_strength": 0.089,
+      "second_fault_bus": 8,
+      "bank_probe_bus": 29,
+      "family": "switch-b00",
+      "primary_event": {
+        "code": 1,
+        "source": "BUS32",
+        "bus": 32,
+        "onset": 132,
+        "end": 140,
+        "duration": 8,
+        "strength": 1.0
+      },
+      "long_control_event": {
+        "code": 1,
+        "source": "BUS32",
+        "bus": 32,
+        "onset": 132,
+        "end": 192,
+        "duration": 60,
+        "strength": 1.0
+      },
+      "secondary_onset": 200,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS8",
+        "bus": 8,
+        "onset": 200,
+        "end": 209,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE2-3",
+        "line": "Line_3",
+        "a": 2,
+        "b": 3,
+        "onset": 200,
+        "end": 210,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS35",
+        "bus": 35,
+        "onset": 200,
+        "end": 218,
+        "duration": 18,
+        "strength": 0.089
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS3",
+        "idx": "PQ_1",
+        "bus": 3,
+        "onset": 200,
+        "end": 218,
+        "duration": 18,
+        "strength": 0.06
+      },
+      "bank_probe": {
+        "code": 1,
+        "source": "BUS29",
+        "bus": 29,
+        "onset": 107,
+        "end": 115,
+        "duration": 8,
+        "strength": 1.0
+      },
+      "primary_line_asset": null,
+      "secondary_line_asset": {
+        "idx": "Line_3",
+        "source": "LINE2-3",
+        "endpoints": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "line",
+      "line": {
+        "idx": "Line_2",
+        "source": "LINE1-39",
+        "a": 1,
+        "b": 39
+      },
+      "onset": 177,
+      "short_duration": 10,
+      "long_duration": 60,
+      "gap": 72,
+      "scale": 0.96,
+      "torque_bus": 35,
+      "torque_strength": 0.11,
+      "second_fault_bus": 12,
+      "bank_probe_bus": 39,
+      "family": "switch-b01",
+      "primary_event": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 177,
+        "end": 187,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "long_control_event": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 177,
+        "end": 237,
+        "duration": 60,
+        "strength": 1.0
+      },
+      "secondary_onset": 259,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS12",
+        "bus": 12,
+        "onset": 259,
+        "end": 268,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE1-2",
+        "line": "Line_1",
+        "a": 1,
+        "b": 2,
+        "onset": 259,
+        "end": 269,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS35",
+        "bus": 35,
+        "onset": 259,
+        "end": 277,
+        "duration": 18,
+        "strength": 0.11
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS7",
+        "idx": "PQ_3",
+        "bus": 7,
+        "onset": 259,
+        "end": 277,
+        "duration": 18,
+        "strength": 0.06
+      },
+      "bank_probe": {
+        "code": 1,
+        "source": "BUS39",
+        "bus": 39,
+        "onset": 152,
+        "end": 162,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "primary_line_asset": {
+        "idx": "Line_2",
+        "source": "LINE1-39",
+        "endpoints": [
+          1,
+          39
+        ]
+      },
+      "secondary_line_asset": {
+        "idx": "Line_1",
+        "source": "LINE1-2",
+        "endpoints": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "fault",
+      "bus": 20,
+      "source": "BUS20",
+      "onset": 223,
+      "short_duration": 12,
+      "long_duration": 60,
+      "gap": 84,
+      "scale": 0.98,
+      "torque_bus": 36,
+      "torque_strength": 0.089,
+      "second_fault_bus": 26,
+      "bank_probe_bus": 8,
+      "family": "switch-b02",
+      "primary_event": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 223,
+        "end": 235,
+        "duration": 12,
+        "strength": 1.0
+      },
+      "long_control_event": {
+        "code": 1,
+        "source": "BUS20",
+        "bus": 20,
+        "onset": 223,
+        "end": 283,
+        "duration": 60,
+        "strength": 1.0
+      },
+      "secondary_onset": 319,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS26",
+        "bus": 26,
+        "onset": 319,
+        "end": 328,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE1-39",
+        "line": "Line_2",
+        "a": 1,
+        "b": 39,
+        "onset": 319,
+        "end": 329,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS36",
+        "bus": 36,
+        "onset": 319,
+        "end": 337,
+        "duration": 18,
+        "strength": 0.089
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS12",
+        "idx": "PQ_5",
+        "bus": 12,
+        "onset": 319,
+        "end": 337,
+        "duration": 18,
+        "strength": 0.06
+      },
+      "bank_probe": {
+        "code": 1,
+        "source": "BUS8",
+        "bus": 8,
+        "onset": 198,
+        "end": 210,
+        "duration": 12,
+        "strength": 1.0
+      },
+      "primary_line_asset": null,
+      "secondary_line_asset": {
+        "idx": "Line_2",
+        "source": "LINE1-39",
+        "endpoints": [
+          1,
+          39
+        ]
+      }
+    },
+    {
+      "kind": "line",
+      "line": {
+        "idx": "Line_21",
+        "source": "LINE16-17",
+        "a": 16,
+        "b": 17
+      },
+      "onset": 268,
+      "short_duration": 14,
+      "long_duration": 60,
+      "gap": 96,
+      "scale": 1.0,
+      "torque_bus": 36,
+      "torque_strength": 0.11,
+      "second_fault_bus": 29,
+      "bank_probe_bus": 39,
+      "family": "switch-b03",
+      "primary_event": {
+        "code": 2,
+        "source": "LINE16-17",
+        "line": "Line_21",
+        "a": 16,
+        "b": 17,
+        "onset": 268,
+        "end": 282,
+        "duration": 14,
+        "strength": 1.0
+      },
+      "long_control_event": {
+        "code": 2,
+        "source": "LINE16-17",
+        "line": "Line_21",
+        "a": 16,
+        "b": 17,
+        "onset": 268,
+        "end": 328,
+        "duration": 60,
+        "strength": 1.0
+      },
+      "secondary_onset": 378,
+      "second_fault": {
+        "code": 1,
+        "source": "BUS29",
+        "bus": 29,
+        "onset": 378,
+        "end": 387,
+        "duration": 9,
+        "strength": 1.0
+      },
+      "second_line": {
+        "code": 2,
+        "source": "LINE1-2",
+        "line": "Line_1",
+        "a": 1,
+        "b": 2,
+        "onset": 378,
+        "end": 388,
+        "duration": 10,
+        "strength": 1.0
+      },
+      "torque": {
+        "code": 3,
+        "source": "BUS36",
+        "bus": 36,
+        "onset": 378,
+        "end": 396,
+        "duration": 18,
+        "strength": 0.11
+      },
+      "load": {
+        "code": 4,
+        "source": "BUS16",
+        "idx": "PQ_7",
+        "bus": 16,
+        "onset": 378,
+        "end": 396,
+        "duration": 18,
+        "strength": 0.06
+      },
+      "bank_probe": {
+        "code": 1,
+        "source": "BUS39",
+        "bus": 39,
+        "onset": 243,
+        "end": 257,
+        "duration": 14,
+        "strength": 1.0
+      },
+      "primary_line_asset": {
+        "idx": "Line_21",
+        "source": "LINE16-17",
+        "endpoints": [
+          16,
+          17
+        ]
+      },
+      "secondary_line_asset": {
+        "idx": "Line_1",
+        "source": "LINE1-2",
+        "endpoints": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "arms": [
+    "quiet",
+    "short_primary_only",
+    "long_clear_control",
+    "second_fault",
+    "second_line",
+    "second_torque",
+    "second_load",
+    "bank_site_fault"
+  ],
+  "scheduled_native_integrations": 32,
+  "seed_rule": "962000 + block*10000 + arm_index*17; block noise seed 962000 + block*10000 + 950.",
+  "operating_scales": [
+    0.94,
+    0.96,
+    0.98,
+    1.0
+  ],
+  "event_duration_reports": {
+    "short_primary": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "long_clear_control": 60,
+    "second_fault": 9,
+    "second_line": 10,
+    "torque": 18,
+    "load": 18
+  },
+  "timing_rule": "Short primary onset varies by block (reports 132,177,223,268). Paired second physical interventions begin 60,72,84,96 reports after scheduled short-primary clearance. Long-clear controls preserve the same event with 60-report duration, then clear inside the 24-second native run.",
+  "line_assets": {
+    "required_LINE1-39": {
+      "idx": "Line_2",
+      "source": "LINE1-39",
+      "endpoints": [
+        1,
+        39
+      ]
+    },
+    "other_primary": [
+      {
+        "idx": "Line_21",
+        "source": "LINE16-17",
+        "endpoints": [
+          16,
+          17
+        ]
+      },
+      {
+        "idx": "Line_3",
+        "source": "LINE2-3",
+        "endpoints": [
+          2,
+          3
+        ]
+      },
+      {
+        "idx": "Line_25",
+        "source": "LINE17-18",
+        "endpoints": [
+          17,
+          18
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "idx": "Line_3",
+        "source": "LINE2-3",
+        "endpoints": [
+          2,
+          3
+        ]
+      },
+      {
+        "idx": "Line_1",
+        "source": "LINE1-2",
+        "endpoints": [
+          1,
+          2
+        ]
+      },
+      {
+        "idx": "Line_2",
+        "source": "LINE1-39",
+        "endpoints": [
+          1,
+          39
+        ]
+      },
+      {
+        "idx": "Line_1",
+        "source": "LINE1-2",
+        "endpoints": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "seven_class_coverage": {
+    "1": "short cleared faults at BUS32 and frozen-bank buses; second cleared fault",
+    "2": "short line opening with native branch reclose",
+    "3": "torque pulses across BUS35/36 and amplitudes .089/.110",
+    "4": "reversible 6% PQ load increments",
+    "5": "derived PMU dropout overlay",
+    "6": "derived mixed torque-plus-dropout view",
+    "7": "derived PMU bias overlay"
+  },
+  "views": {
+    "native_integrations": 32,
+    "derived_views": 12,
+    "derived_view_parentage": "record_index links to native parent_record_index; overlay metadata and physical_truth preserved",
+    "overlay_plan": "For every block: class 5 dropout and class 7 bias on short_primary_only; class 6 torque-dropout on second_torque. Channels rotate by block through PMUs 2,6,19,29."
+  },
+  "control_scope": "quiet, matched short-primary-only continuation control, and longer 60-report initial disturbance that clears and reconnects within the native record. Native simulator asserts clearing and reconnection; no beyond-horizon un-cleared events are attempted because the authenticated native generator rejects uncleared events.",
+  "parallelism": {
+    "workers": 2,
+    "BLAS_threads": 1
+  },
+  "no_score_access": true,
+  "generator_sha256": "45c9e4e4a76b6deec726a1fb7d75d55c73bd2e5772debc0d5aaf05dfac419a5b",
+  "generation_source_sha256": "d02fec3fb76674dcd8e04bd325433b789b7f140c0d4a7a0731eb108a8020cc60"
+}

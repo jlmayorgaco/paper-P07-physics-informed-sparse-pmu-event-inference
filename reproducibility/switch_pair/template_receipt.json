@@ -1,0 +1,2275 @@
+{
+  "status": "partial_with_failures",
+  "protocol": {
+    "schema": 1,
+    "study": "Train-only physical onset/clearance and opening/reclosure response templates",
+    "status": "predeclared before native integrations",
+    "data_source": "Native ANDES IEEE-39 full workbook via bayes_v2.plants.simulate_andes_record",
+    "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+    "simulator_source_sha256": "1a8444e8fb6592aa457ec49b81b19177de1204f0b64459ee19abeec75095d654",
+    "generator_sha256": "fd0edcafc5364aba1d4a297ca593323e5e717462f2e5667bba4ef41745dbf121",
+    "andes_version": "2.0.0",
+    "split": "train only; no CAL, held panel, prediction, or classifier files are read",
+    "catalogue": {
+      "fault_buses": [
+        1,
+        2,
+        5,
+        10,
+        16,
+        19,
+        29,
+        32,
+        35
+      ],
+      "line_sources": [
+        "LINE1-2",
+        "LINE1-39",
+        "LINE2-3",
+        "LINE5-6",
+        "LINE10-32",
+        "LINE16-17",
+        "LINE16-21",
+        "LINE22-23",
+        "LINE29-38"
+      ],
+      "count_by_code": {
+        "1": 9,
+        "2": 9
+      }
+    },
+    "conditions": {
+      "load_scales": [
+        0.96,
+        1.04
+      ],
+      "assignment": "alternating by site and duration; each site spans both conditions"
+    },
+    "transitions": {
+      "onset_report": 300,
+      "durations_reports": [
+        8,
+        14
+      ],
+      "return_edge": "onset + duration",
+      "transition_mean_reports": 3,
+      "before_interval": "[edge-3, edge)",
+      "after_interval": "[edge, edge+3)",
+      "output": "paired event-minus-quiet mean(after) minus mean(before); circular difference for columns 1 and 3",
+      "report_zero_based": true
+    },
+    "channels": {
+      "order": [
+        "log_voltage_magnitude",
+        "voltage_angle_rad",
+        "current_magnitude_A",
+        "current_angle_deg"
+      ],
+      "source_representation": "physical noisy PMU record; log-voltage magnitude channel remains logarithmic, voltage angle radians, current magnitude amperes, current angle degrees"
+    },
+    "counterfactual": {
+      "quiet_truth": [],
+      "same_load_scale": true,
+      "same_seed": true,
+      "same_measurement_noise_seed": true,
+      "comparison": "event and quiet records are separate full native DAE integrations with identical pre-event operating point and noise draws"
+    },
+    "plan": [
+      {
+        "code": 1,
+        "site": "BUS1",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970000,
+        "shared_noise_seed": 1070000,
+        "asset": {
+          "bus": 1
+        },
+        "task_index": 0
+      },
+      {
+        "code": 1,
+        "site": "BUS1",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970001,
+        "shared_noise_seed": 1070001,
+        "asset": {
+          "bus": 1
+        },
+        "task_index": 1
+      },
+      {
+        "code": 1,
+        "site": "BUS2",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970100,
+        "shared_noise_seed": 1070100,
+        "asset": {
+          "bus": 2
+        },
+        "task_index": 2
+      },
+      {
+        "code": 1,
+        "site": "BUS2",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970101,
+        "shared_noise_seed": 1070101,
+        "asset": {
+          "bus": 2
+        },
+        "task_index": 3
+      },
+      {
+        "code": 1,
+        "site": "BUS5",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970200,
+        "shared_noise_seed": 1070200,
+        "asset": {
+          "bus": 5
+        },
+        "task_index": 4
+      },
+      {
+        "code": 1,
+        "site": "BUS5",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970201,
+        "shared_noise_seed": 1070201,
+        "asset": {
+          "bus": 5
+        },
+        "task_index": 5
+      },
+      {
+        "code": 1,
+        "site": "BUS10",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970300,
+        "shared_noise_seed": 1070300,
+        "asset": {
+          "bus": 10
+        },
+        "task_index": 6
+      },
+      {
+        "code": 1,
+        "site": "BUS10",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970301,
+        "shared_noise_seed": 1070301,
+        "asset": {
+          "bus": 10
+        },
+        "task_index": 7
+      },
+      {
+        "code": 1,
+        "site": "BUS16",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970400,
+        "shared_noise_seed": 1070400,
+        "asset": {
+          "bus": 16
+        },
+        "task_index": 8
+      },
+      {
+        "code": 1,
+        "site": "BUS16",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970401,
+        "shared_noise_seed": 1070401,
+        "asset": {
+          "bus": 16
+        },
+        "task_index": 9
+      },
+      {
+        "code": 1,
+        "site": "BUS19",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970500,
+        "shared_noise_seed": 1070500,
+        "asset": {
+          "bus": 19
+        },
+        "task_index": 10
+      },
+      {
+        "code": 1,
+        "site": "BUS19",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970501,
+        "shared_noise_seed": 1070501,
+        "asset": {
+          "bus": 19
+        },
+        "task_index": 11
+      },
+      {
+        "code": 1,
+        "site": "BUS29",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970600,
+        "shared_noise_seed": 1070600,
+        "asset": {
+          "bus": 29
+        },
+        "task_index": 12
+      },
+      {
+        "code": 1,
+        "site": "BUS29",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970601,
+        "shared_noise_seed": 1070601,
+        "asset": {
+          "bus": 29
+        },
+        "task_index": 13
+      },
+      {
+        "code": 1,
+        "site": "BUS32",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970700,
+        "shared_noise_seed": 1070700,
+        "asset": {
+          "bus": 32
+        },
+        "task_index": 14
+      },
+      {
+        "code": 1,
+        "site": "BUS32",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970701,
+        "shared_noise_seed": 1070701,
+        "asset": {
+          "bus": 32
+        },
+        "task_index": 15
+      },
+      {
+        "code": 1,
+        "site": "BUS35",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970800,
+        "shared_noise_seed": 1070800,
+        "asset": {
+          "bus": 35
+        },
+        "task_index": 16
+      },
+      {
+        "code": 1,
+        "site": "BUS35",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 970801,
+        "shared_noise_seed": 1070801,
+        "asset": {
+          "bus": 35
+        },
+        "task_index": 17
+      },
+      {
+        "code": 2,
+        "site": "LINE1-2",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1070900,
+        "shared_noise_seed": 1170900,
+        "asset": {
+          "idx": "Line_1",
+          "source": "LINE1-2",
+          "a": 1,
+          "b": 2
+        },
+        "task_index": 18
+      },
+      {
+        "code": 2,
+        "site": "LINE1-2",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1070901,
+        "shared_noise_seed": 1170901,
+        "asset": {
+          "idx": "Line_1",
+          "source": "LINE1-2",
+          "a": 1,
+          "b": 2
+        },
+        "task_index": 19
+      },
+      {
+        "code": 2,
+        "site": "LINE1-39",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071000,
+        "shared_noise_seed": 1171000,
+        "asset": {
+          "idx": "Line_2",
+          "source": "LINE1-39",
+          "a": 1,
+          "b": 39
+        },
+        "task_index": 20
+      },
+      {
+        "code": 2,
+        "site": "LINE1-39",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071001,
+        "shared_noise_seed": 1171001,
+        "asset": {
+          "idx": "Line_2",
+          "source": "LINE1-39",
+          "a": 1,
+          "b": 39
+        },
+        "task_index": 21
+      },
+      {
+        "code": 2,
+        "site": "LINE2-3",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071100,
+        "shared_noise_seed": 1171100,
+        "asset": {
+          "idx": "Line_3",
+          "source": "LINE2-3",
+          "a": 2,
+          "b": 3
+        },
+        "task_index": 22
+      },
+      {
+        "code": 2,
+        "site": "LINE2-3",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071101,
+        "shared_noise_seed": 1171101,
+        "asset": {
+          "idx": "Line_3",
+          "source": "LINE2-3",
+          "a": 2,
+          "b": 3
+        },
+        "task_index": 23
+      },
+      {
+        "code": 2,
+        "site": "LINE5-6",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071200,
+        "shared_noise_seed": 1171200,
+        "asset": {
+          "idx": "Line_9",
+          "source": "LINE5-6",
+          "a": 5,
+          "b": 6
+        },
+        "task_index": 24
+      },
+      {
+        "code": 2,
+        "site": "LINE5-6",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071201,
+        "shared_noise_seed": 1171201,
+        "asset": {
+          "idx": "Line_9",
+          "source": "LINE5-6",
+          "a": 5,
+          "b": 6
+        },
+        "task_index": 25
+      },
+      {
+        "code": 2,
+        "site": "LINE10-32",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071300,
+        "shared_noise_seed": 1171300,
+        "asset": {
+          "idx": "Line_37",
+          "source": "LINE10-32",
+          "a": 10,
+          "b": 32
+        },
+        "task_index": 26
+      },
+      {
+        "code": 2,
+        "site": "LINE10-32",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071301,
+        "shared_noise_seed": 1171301,
+        "asset": {
+          "idx": "Line_37",
+          "source": "LINE10-32",
+          "a": 10,
+          "b": 32
+        },
+        "task_index": 27
+      },
+      {
+        "code": 2,
+        "site": "LINE16-17",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071400,
+        "shared_noise_seed": 1171400,
+        "asset": {
+          "idx": "Line_21",
+          "source": "LINE16-17",
+          "a": 16,
+          "b": 17
+        },
+        "task_index": 28
+      },
+      {
+        "code": 2,
+        "site": "LINE16-17",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071401,
+        "shared_noise_seed": 1171401,
+        "asset": {
+          "idx": "Line_21",
+          "source": "LINE16-17",
+          "a": 16,
+          "b": 17
+        },
+        "task_index": 29
+      },
+      {
+        "code": 2,
+        "site": "LINE16-21",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071500,
+        "shared_noise_seed": 1171500,
+        "asset": {
+          "idx": "Line_23",
+          "source": "LINE16-21",
+          "a": 16,
+          "b": 21
+        },
+        "task_index": 30
+      },
+      {
+        "code": 2,
+        "site": "LINE16-21",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071501,
+        "shared_noise_seed": 1171501,
+        "asset": {
+          "idx": "Line_23",
+          "source": "LINE16-21",
+          "a": 16,
+          "b": 21
+        },
+        "task_index": 31
+      },
+      {
+        "code": 2,
+        "site": "LINE22-23",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071600,
+        "shared_noise_seed": 1171600,
+        "asset": {
+          "idx": "Line_28",
+          "source": "LINE22-23",
+          "a": 22,
+          "b": 23
+        },
+        "task_index": 32
+      },
+      {
+        "code": 2,
+        "site": "LINE22-23",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071601,
+        "shared_noise_seed": 1171601,
+        "asset": {
+          "idx": "Line_28",
+          "source": "LINE22-23",
+          "a": 22,
+          "b": 23
+        },
+        "task_index": 33
+      },
+      {
+        "code": 2,
+        "site": "LINE29-38",
+        "duration": 8,
+        "onset_report": 300,
+        "return_report": 308,
+        "load_scale": 1.04,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071700,
+        "shared_noise_seed": 1171700,
+        "asset": {
+          "idx": "Line_46",
+          "source": "LINE29-38",
+          "a": 29,
+          "b": 38
+        },
+        "task_index": 34
+      },
+      {
+        "code": 2,
+        "site": "LINE29-38",
+        "duration": 14,
+        "onset_report": 300,
+        "return_report": 314,
+        "load_scale": 0.96,
+        "replicate": 0,
+        "arm_pair": "native_event / matched_quiet",
+        "seed": 1071701,
+        "shared_noise_seed": 1171701,
+        "asset": {
+          "idx": "Line_46",
+          "source": "LINE29-38",
+          "a": 29,
+          "b": 38
+        },
+        "task_index": 35
+      }
+    ],
+    "pair_count": 36,
+    "physical_integrations_planned": 72,
+    "parallelism": {
+      "max_workers": 2,
+      "blas_threads": 1
+    },
+    "coverage_expectation": {
+      "rows": 36,
+      "site_count_by_code": {
+        "1": 9,
+        "2": 9
+      },
+      "each_site_has_all_durations": true,
+      "each_site_spans_both_load_scales": true
+    },
+    "inspected_existing_train": {
+      "datasets": [
+        "output/rival_study/seven/train"
+      ],
+      "note": "Existing training trajectories include BUS32 and LINE1-39 only at 30-report duration; short 8/14-report event and return pairs with a quiet counterfactual were absent. No held panel or prediction data are used."
+    },
+    "not_claimed": "These are physical response templates, not event-classification performance or validation results."
+  },
+  "planned_pairs": 36,
+  "completed_pairs": 36,
+  "successful_pairs": 34,
+  "failures": [
+    {
+      "code": 2,
+      "site": "LINE29-38",
+      "duration": 8,
+      "load_scale": 1.04,
+      "seed": 1071700,
+      "error": "RuntimeError('ANDES DAE run failed or did not reach 24 seconds')"
+    },
+    {
+      "code": 2,
+      "site": "LINE29-38",
+      "duration": 14,
+      "load_scale": 0.96,
+      "seed": 1071701,
+      "error": "RuntimeError('ANDES DAE run failed or did not reach 24 seconds')"
+    }
+  ],
+  "physical_integrations_attempted": 72,
+  "bank_rows": 34,
+  "bank_shape": [
+    34,
+    8,
+    4
+  ],
+  "bank_sha256": "b6825c33c36298d900da5108f5e8e693831571e2c48694dd550b698ae57e36df",
+  "coverage": {
+    "1": {
+      "BUS1": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS10": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS16": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS19": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS2": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS29": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS32": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS35": {
+        "8": 1,
+        "14": 1
+      },
+      "BUS5": {
+        "8": 1,
+        "14": 1
+      }
+    },
+    "2": {
+      "LINE1-2": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE1-39": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE10-32": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE16-17": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE16-21": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE2-3": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE22-23": {
+        "8": 1,
+        "14": 1
+      },
+      "LINE29-38": {
+        "8": 0,
+        "14": 0
+      },
+      "LINE5-6": {
+        "8": 1,
+        "14": 1
+      }
+    }
+  },
+  "audit_receipts": [
+    {
+      "code": 1,
+      "site": "BUS1",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS1",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS10",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS10",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS16",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS16",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS19",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS19",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS2",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS2",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS29",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS29",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS32",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS32",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS35",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS35",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS5",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 1,
+      "site": "BUS5",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE1-2",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE1-2",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE1-39",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU39",
+            "reports": [
+              300,
+              308
+            ],
+            "current_center_A": -0.008079703172569452,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE1-39",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU39",
+            "reports": [
+              300,
+              314
+            ],
+            "current_center_A": -0.008079703172569452,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE10-32",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE10-32",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE16-17",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE16-17",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE16-21",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE16-21",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE2-3",
+      "duration": 8,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU2",
+            "reports": [
+              300,
+              308
+            ],
+            "current_center_A": -0.011809887025378885,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE2-3",
+      "duration": 14,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU2",
+            "reports": [
+              300,
+              314
+            ],
+            "current_center_A": -0.011809887025378885,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE22-23",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE22-23",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE5-6",
+      "duration": 8,
+      "load_scale": 0.96,
+      "event": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU5",
+            "reports": [
+              300,
+              308
+            ],
+            "current_center_A": 0.03889469936905243,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 0.96,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 56.22144,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    },
+    {
+      "code": 2,
+      "site": "LINE5-6",
+      "duration": 14,
+      "load_scale": 1.04,
+      "event": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3079,
+        "report_samples": 720,
+        "event_count": 1,
+        "load_alter_actions": [],
+        "opened_current_channels": [
+          {
+            "pmu": "PMU5",
+            "reports": [
+              300,
+              314
+            ],
+            "current_center_A": 0.03889469936905243,
+            "branch_current_A": 0.0,
+            "uses_tap_and_phase_operator": true
+          }
+        ],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      },
+      "quiet": {
+        "pflow": true,
+        "load_scale": 1.04,
+        "tds_end_s": 24.0,
+        "integrator_step_s": 0.0078125,
+        "integration_samples": 3074,
+        "report_samples": 720,
+        "event_count": 0,
+        "load_alter_actions": [],
+        "opened_current_channels": [],
+        "faults_cleared": true,
+        "branches_reconnected": true,
+        "load_restored": true,
+        "pflow_load_pu_before_tds": 60.90656,
+        "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+        "andes_version": "2.0.0"
+      }
+    }
+  ],
+  "output": "output\\switch_pair\\fit\\bank.npz",
+  "channels": [
+    "log_voltage_magnitude",
+    "voltage_angle_rad",
+    "current_magnitude_A",
+    "current_angle_deg"
+  ],
+  "array_semantics": "on/off are paired physical edge jumps in native channel units; shape (N,8,4)"
+}

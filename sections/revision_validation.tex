@@ -126,61 +126,58 @@ events. Exact requires the correct family and every affected site.}
 \input{tables/generated/rival_elapsed}
 \end{table}
 
-The refitted forest and calibrated profiles both use 316 fitting views
-and 73 separate views for threshold selection. On the held conditions,
-the two readers issue zero unmatched calls. Calibrated profiles locate
-41/50 events, compared with 16/50 for the forest (Table~\ref{tab:rival-elapsed}).
-The calibrated reader locates 3/8 torque pulses and both sites in 5/8
-mixed episodes. Four missed mechanical or mixed events had only two to
-four consecutive above-threshold wins for the correct family. Publication
-requires five. In four other episodes, the delivered family is correct
-but the chosen generator is the rival bus. A second line opening is
-suppressed while the preceding opening is still marked active. These
-repeated arms probe two histories at known sites.
+With 316 fitting views and 73 threshold-selection views, calibrated
+profiles locate 41/50 events and the forest 16/50, both with zero
+extras (Table~\ref{tab:rival-elapsed}). Profiles locate 3/8 torque
+pulses and both sites in 5/8 mixed episodes. Four missed pulses or
+mixed events won two to four successive reports of the five required.
+Four others were assigned to the rival generator. An active opening
+suppressed a second opening. These arms repeat two known-site histories.
 
 \subsection{When Can the Reader Name the Disturbed Generator?}
 \label{sec:asset-commitment}
-An alarm for a shaft input must distinguish continued recovery from
-new forcing and identify which generator was forced. We tested a
-separate stopping rule for these decisions, following the distinction
-between detection and identification in sequential tests~\cite{tartakovsky2021identification}.
-For each proposed onset, the reader extends the conditional fit above
-by one four-report bin at a time, up to seven bins. Each fit uses the
-joint covariance of its prefix. For each generator it retains the best
-score over eligible onsets and shapes, with a penalty for the number of
-shapes. In a mixed episode the candidate must also agree with the
-observed loss onset to within ten reports. The reader publishes a
-mechanical diagnosis when the best generator leads its closest rival by
-at least two score units, the estimated onset is at least nine reports
-old, and the family has enough support. The family criterion compares
-its fitted log score with the log-sum-exp of quiet and competing
-families. The mean of five bounded contrasts must reach four.
-The 73 calibration events selected these settings. Nine unmatched
-calls remained at the best of the 144 operating points examined.
+We tested separate criteria for declaring a shaft input and naming its
+generator~\cite{tartakovsky2021identification}. Each fit uses up to seven
+four-report bins. Publication requires an onset at least nine reports
+old, a two-unit lead over the rival site and a mean family contrast
+of four over five updates. A mixed diagnosis also requires PMU loss
+within ten reports of onset. The best of 144 settings left nine
+extras on 73 calibration events.
 
-We froze the rule and replayed 53 streams with 86 events across five
-scheduled operating histories. Second disturbances occurred both during
-the first intervention and after clearance. ANDES completed 37 of
-45 integrations. One fault history contributed only a quiet trajectory.
-Sixteen additional measurement views share physical trajectories.
-Within 1.5~s elapsed, the prior reader detected 47 events, classified
-47 and located 40 (macro-F1 0.777, two extras). The source-margin
-rule delivered 45, 43 and 30, respectively (0.604, zero extras).
-The refitted forest delivered 56, 56 and 44 (0.636, zero extras).
-The new rule lost ten previously exact diagnoses and gained none.
+We replayed 86 events on 53 streams (37 of 45 integrations completed,
+plus 16 measurement views). Second events occurred during and after the
+first intervention. Within 1.5~s the prior reader detected 47, classified
+47 and located 40 (macro-F1 0.777, two extras). The source-margin rule
+delivered 45, 43 and 30 (0.604, zero extras), and the refitted forest
+56, 56 and 44 (0.636, zero extras). The margin lost ten exact sites.
 
-The loss of ten exact diagnoses arose at publication. Holding the prior alarm
-times and families fixed, changing only the source score moved exact
-torque diagnoses from 4/16 to 5/16 and mixed diagnoses from 6/10 to
-5/10. With the new stopping rule, neither family had an exact
-diagnosis. At 0.9~s after the scheduled onset, the accumulated score
-ranked the correct site first in 8/16 torque episodes and both sites
-first in 6/10 mixed episodes. None of these correct rankings cleared the required margin.
-The correct source can therefore lead during the decision interval
-without accumulating the separation required for publication.
-In a retrospective check we retained the last observed PMU loss edge
-for 45 reports and used it to anchor the mixed-event fit. At 1.3~s
-the correct generator was still a candidate in all ten episodes, yet
-only three pairs ranked first. Five of the six bus-35 pulses ranked
-at bus~36 and one at bus~38. At the original publication times,
-retaining the edge reduced exact mixed diagnoses from six to five.
+At fixed prior alarm times and families the source score gained one
+torque site (5/16) and lost one mixed site pair (5/10). With the
+new stopping rule neither family had an exact diagnosis. At 0.9~s
+the true site led in 8/16 torque and the true pair in 6/10 mixed
+episodes. None cleared the margin. Retaining the PMU loss edge kept
+all ten true generators eligible at 1.3~s, but only three pairs led.
+
+\subsection{Short Faults and Temporary Line Openings}
+\label{sec:paired-switches}
+A short fault can clear before the family score reaches threshold.
+We fitted the two whitened changes in log-voltage magnitude, voltage
+angle and current magnitude to one amplitude at one asset. Each change
+uses three reports on either side. For durations of 6--18 reports the
+paired fit must beat a single unrestricted jump, a common drift, and
+the next asset. Matched ANDES interventions and quiet controls supplied
+both responses at 17 assets. At the other 67 we approximated the
+return by the negative of the onset response.
+
+We froze the reader and replayed 67 events from four new operating
+blocks with 31 completed ANDES trajectories and 12 measurement views.
+One long fault at bus~20 failed to converge. At 1.5~s elapsed,
+the paired reader detected and classified 64/67 and located 55/67.
+The prior reader delivered 43/67 and 34/67, respectively. Macro-F1
+rose from 0.843 to 0.927. All 21 gains were short electrical events
+(11 faults and ten openings) spanning eight distinct PMU histories
+through the deadline. Both readers issued the same three unmatched
+calls after recovery began, exceeding the budget of two. In eight
+views of one bus-20 fault, both routes qualified at report 237. The
+paired response selected bus~20, but the publication rule gave the
+prior route precedence and reported bus~33.
