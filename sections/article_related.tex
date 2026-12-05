@@ -51,8 +51,10 @@ clearance, a candidate torque input competes with motion predicted from
 the accepted history; during PMU loss, surviving channels must distinguish
 which generator produced the torque response. The evaluated observer
 implements these comparisons through network-model response proposals and
-calibrated chronological adjudication. Its advantage over a matched
-physical MHT or generalized likelihood-ratio test (GLRT) remains untested.
+calibrated chronological adjudication. Section~\ref{sec:paired-rivals}
+compares two profile-score readers on matched recoveries. A recursive
+MHT using the same network and instrument hypotheses remains an open
+comparison.
 
 Chevalier \emph{et al.} locate a forced-oscillation source while
 accounting for uncertain generator parameters

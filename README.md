@@ -2,7 +2,20 @@
 
 The article studies four physical disturbances (fault, line opening, shaft-input pulse and load change), PMU loss, PMU magnitude corruption, and a simultaneous shaft-input pulse plus PMU loss on the IEEE 39-bus network. Its input is eight paired voltage/current streams with an explicit [terminal map](docs/terminal_operator_audit_20261203.md). Two current channels use remote terminals: this is not a validated wiring description for eight colocated devices.
 
-[Main article](main.tex) · [Compiled PDF](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/download/reading-audit-20261204/main.pdf) · [Supplementary validation](validation_details.tex) · [Review closure](reproducibility/review_closure.json) · [Earlier evidence](docs/RESULTS_HISTORY_20261203.md)
+[Main article](main.tex) · [Compiled PDF](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases/download/paired-rival-development-20261204/main.pdf) · [Supplementary validation](validation_details.tex) · [Review closure](reproducibility/review_closure.json) · [Earlier evidence](docs/RESULTS_HISTORY_20261203.md)
+
+The [paired intervention study](docs/rival_observer.md) tests whether the
+current and voltage streams distinguish a second shaft input from continued
+recovery at buses 35 and 36. Both buses receive both pulse amplitudes.
+The [channel diagnostic](reproducibility/rival_study/channel_diagnostic_corrected.json)
+uses the scheduled windows. The separate [seven-class comparison](reproducibility/rival_study/observer/comparison.json)
+scores the published alarms at 1.5 seconds elapsed, including the two-site
+diagnosis required for torque with PMU loss.
+On 50 events in two held development conditions, the fitted profile reader
+delivers 45 correct families and 41 exact diagnoses with macro-F1 0.9522
+and zero extras. Refitted ExtraTrees delivers 28 correct families and 16
+exact diagnoses with zero extras. The calibrated reader misses the development
+target, so the independent test remains unused.
 
 The [4 December reading-audit response](docs/REVISION_20261204_RESPONSE.md)
 records the revised derivation, explicit executed algorithm, citation checks

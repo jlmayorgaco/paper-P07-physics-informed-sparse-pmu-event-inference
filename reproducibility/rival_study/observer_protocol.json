@@ -1,0 +1,16 @@
+{
+  "scope": "Paired ANDES development experiment with known source catalogue. No final blind seed is issued.",
+  "physical_design": "v2/protocol.json",
+  "observation": "Eight paired voltage and branch-current phasor streams at 30 Hz. Exclude PMU39 current phase from the candidate likelihood. Include the availability flags.",
+  "labels": [1, 2, 3, 4, 5, 6, 7],
+  "negative_controls": ["undisturbed continuous operation", "same cleared fault or reclosed line without a second intervention"],
+  "training": "Use expanded historical TRAIN blocks with block modulo 5 unequal to 4 and every view of new paired TRAIN parents. Set aside remaining historical TRAIN blocks for calibration. Do not open held-development labels to select weights or thresholds.",
+  "calibration": "Among a fixed grid for each fitted reader maximize 2 times timely correct-family matches divided by events plus declarations, with at most seven extras on the same internal records using publication report time. If infeasible, minimize extras before maximizing this score. The historical bank retains its existing gates.",
+  "models": ["previous response-bank observer with exact cache", "ExtraTrees refitted on the same fitting views", "physical profile scores with fitted continuation covariance and matched TRAIN signatures", "discriminative calibration of the candidate-specific physical scores"],
+  "publication": "For the two successors use a single competing explanation per episode, a three-report evaluation cadence, five winning evaluations and a ten-report duplicate-onset radius. Independent streams start with independent decision histories.",
+  "timing": "Sequential method passes over all held development streams. Four fixed logical CPUs 13,18,17,14. The causal FIFO charges observation time, queue and compute. Loading the fixed model before the first report is excluded and recorded.",
+  "endpoints": ["detection", "macro_f1", "family", "joint location including both sites for label 6", "all unmatched declarations", "failed records"],
+  "development_gate": {"minimum_each_of_four": 0.96, "maximum_extras": 7, "failed_records": 0},
+  "inference_unit": "Two held operating blocks, each with correlated physical arms and derived sensor views. Descriptive counts and denominators, no population confidence claim.",
+  "failure_policy": "Retain every scheduled record, miss, late declaration, duplicate and failure. If the development gate fails, preserve the primary reader and do not draw an independent test. A pass still requires extended development qualification followed by independent validation."
+}

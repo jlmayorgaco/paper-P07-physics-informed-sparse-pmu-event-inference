@@ -6,9 +6,8 @@ the separate calibration set contains 120 views of 81 parents, with
 same split. Assets may recur between development splits. The CNN-F
 control uses 248 physical fitting windows, compared with 40 in the
 primary comparison. The observer's response banks and gates are unchanged.
-These checks replay every calibration record using report timestamps;
-they exclude computation and queueing from eligibility and are
-exploratory development results, rather than another independent test.
+These development checks use PMU report timestamps. Section~\ref{sec:expanded-elapsed}
+charges the computation and queueing time for the same records.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Complete calibration replay: 121 events, 120 records.
@@ -20,51 +19,30 @@ capability.}
 \input{tables/generated/development_revision_comparison}
 \end{table}
 
-With the expanded controls, ExtraTrees reaches macro-F1 0.903 and one
-extra, versus 0.820 and 20 for the observer
-(Table~\ref{tab:expanded-development}). The observer locates 100/121
-events and ExtraTrees 94/121; the additional exact diagnoses accompany
-more unmatched calls. Thus the large gain over the primary small-data
-control does not establish a general advantage over a well-trained
-forest. The expanded CNN-F attains 92/121 exact diagnoses and macro-F1
-0.832; its generator labels use the mechanical-response catalogue.
+On report timestamps, the observer locates 100/121 events, ExtraTrees 94
+and CNN-F 92 (Table~\ref{tab:expanded-development}). ExtraTrees has
+the highest macro-F1 (0.903) and one extra. Removing the parallel route
+drops all 13 correct bias diagnoses and reduces extras from 20 to nine.
+In nine records it also eliminates an early wrong electrical declaration
+that took precedence over a correct torque or mixed diagnosis.
+Eight post-clearance torque extras persist with either route.
+The ten quiet records cover 0.0667~h.
 
-Removing the complete parallel proposal route reduces extras from
-20 to nine but also removes all 13 correct bias diagnoses, leaving
-92/121 exact overall. In nine records, the full observer publishes an
-incorrect electrical family before a later exact torque or mixed
-diagnosis. Without that competing proposal the later call receives the
-first eligible match. This is a change in the delivered decision and
-its chronological association, not added physical source information.
-Eight torque extras after electrical clearance remain in both variants.
-Their timing identifies a recovery regime for further testing without
-establishing the cause of each extra. The ten wholly quiet records
-provide only 0.0667~h of exposure.
-
-Removing only the recovery projection increases detections from 112 to
-118 and exact diagnoses from 100 to 101, while extras rise from 20 to
-132. Macro-F1 falls to 0.785. All gates and onset alternatives remain
-fixed. Thus the projection controls a substantial alarm burden on this
-cohort, but its retained-energy loss in
-Fig.~\ref{fig:projection-retention} motivates a calibrated recovery-state
-alternative rather than simply discarding it.
+With the recovery projection removed and all gates fixed, detections
+increase from 112 to 118. One more event is located, but extras rise
+from 20 to 132 and macro-F1 falls to 0.785. Figure~\ref{fig:projection-retention}
+quantifies how much torque information this projection removes.
 
 \subsection{Common-Input Elapsed Delivery}
 \label{sec:expanded-elapsed}
-We replay the same complete calibration panel with one report arriving
-every $1/30$~s and FIFO processing, including queueing and online
-computation in the 1.5-s deadline. The three methods run sequentially
-on the same four pinned CPU lanes of an Intel Core Ultra 9 185H host,
-with single-threaded BLAS. Dated host samples record no other Python
-workload during these passes; no compilation or other experiment runs
-concurrently. Model construction and asset loading precede the stream
-and are excluded. Workers retire after four complete records.
-
-The observer reuses exactly keyed initialization fits within each record.
-On all 120 nominal report-clock replays, this bounded cache reproduces
-every alarm dictionary and publication report of the original observer.
-It changes computation reuse rather than response templates or gates.
-The 128-MiB serialized-payload cap is not a bound on total process memory.
+Reports arrive every $1/30$~s. Each reader runs in a separate pass on
+the same four pinned CPU lanes (Intel Core Ultra 9 185H, single-threaded
+BLAS). Delivery includes FIFO queueing and computation after model
+loading. Workers retire after four records. No competing Python
+workload was observed during these three expanded-panel passes.
+The observer caches initialization fits within each record. This
+reproduces every original alarm and publication report on the 120
+report-clock streams. The 128-MiB cap applies to serialized cache entries.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Complete common-input calibration comparison at 1.5~s elapsed
@@ -74,48 +52,27 @@ CPU lanes and FIFO schedule, in separate passes.}
 \input{tables/generated/elapsed_revision_comparison}
 \end{table}
 
-The observer delivers \RevisionElapsedBankExactN/\RevisionElapsedBankEvents{}
-exact diagnoses, compared with \RevisionElapsedTreesExactN{} for
-ExtraTrees and \RevisionElapsedCnnExactN{} for CNN-F
-(Table~\ref{tab:expanded-elapsed}). Its macro-F1 is
-\RevisionElapsedBankFOne{}, with \RevisionElapsedBankExtras{} extras;
-the forest reaches \RevisionElapsedTreesFOne{} with
-\RevisionElapsedTreesExtras{} extra. Thus its additional exact locations
-do not establish better overall classification or alarm precision.
-The observer already misses the accuracy/alarm target when computation
-is excluded, so latency alone cannot explain the shortfall. These
-explored calibration records are not an independent confirmation;
-the primary panel and this expanded-control comparison remain distinct.
-The additional missed torque at bus~36 has a 0.80-s observation
-horizon but 5.27~s of queueing, reaching delivery at 6.14~s.
-The CNN-F's additional torque miss arrives at 1.53~s after a 1.47-s
-observation horizon. These are delivery losses of otherwise unchanged
-class and site declarations.
+Under elapsed delivery the observer locates \RevisionElapsedBankExactN/\RevisionElapsedBankEvents{}
+events, ExtraTrees \RevisionElapsedTreesExactN{} and CNN-F \RevisionElapsedCnnExactN{}
+(Table~\ref{tab:expanded-elapsed}). The observer's additional bus-36 miss
+reaches delivery at 6.14~s, including 5.27~s of queueing after a 0.80-s
+observation window. CNN-F's additional torque miss arrives at 1.53~s.
 
-For the observer, aggregate online computation per 24-s record has
-median 16.01~s and 95th percentile 42.81~s; its 95th-percentile maximum
-backlog is 216 reports. ExtraTrees and CNN-F require 3.31 and 4.00~s
-at that compute percentile, with backlog percentiles of two and three
-reports. The largest recorded worker working-set peaks are 2.73,
-0.48 and 0.70~GiB, respectively. These finite-record measurements expose
-both the observer's burst cost and the remaining sustained-service requirement.
+Online computation per 24-s record has 95th percentiles of 42.81, 3.31
+and 4.00~s for the observer, ExtraTrees and CNN-F, respectively. The
+corresponding 95th-percentile maximum backlogs are 216, two and three
+reports. Peak worker memory is 2.73, 0.48 and 0.70~GiB.
 
 \subsection{Paired Software Measurement Perturbations}
 \label{sec:software-measurement}
-We retain the same saved physical parents and add stationary complex
-relative-voltage error with RMS magnitude $\rho$. Its real and imaginary
-parts are independent AR(1) processes with coefficient 0.65, initialized
-from their stationary law; different PMUs use independent draws.
-The current readout receives the same complex draw at half amplitude.
-The existing simulated noise remains present. Integrity overlays are
-applied afterward, with each parent's views sharing one noise realization.
-This is a software readout perturbation, rather than a new power-system
-simulation or a PMU standards-compliance test. RMS refers to the added
-voltage error before any filtering, not total TVE.
-The separate filter-only check adds no noise and applies
-$\bar z_t=0.65z_t+0.35\bar z_{t-1}$ to each complex voltage and
-current readout, initialized at $\bar z_0=z_0$, before the integrity
-overlays. The observer retains its unfiltered response bank.
+For each physical parent we add stationary complex relative-voltage error
+with RMS magnitude $\rho$. Real and imaginary parts are independent AR(1)
+draws with coefficient 0.65, independent across PMUs. Current receives
+the same error at half amplitude. We retain the original noise and apply
+each parent's integrity overlays after the perturbation. Thus $\rho$
+measures added voltage error before filtering. A separate filter-only
+test uses $\bar z_t=0.65z_t+0.35\bar z_{t-1}$ with $\bar z_0=z_0$ for
+each voltage and current, retaining the original response bank.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Paired measurement-clock checks on all 120 development records
@@ -125,22 +82,60 @@ are excluded from eligibility.}
 \input{tables/generated/measurement_revision_comparison}
 \end{table}
 
-With $\rho=0.001$, exact diagnoses fall from 100 to 80/121,
-macro-F1 from 0.820 to 0.623, and extras rise from 20 to 126.
-Faults and openings remain exact in all 39 cases, while corruption
-detections fall from 13 to zero. This separates the nominal electrical
-result from measurement-integrity and mechanical attribution under
-the specified perturbation; it does not establish field robustness.
-At $\rho=0.01$, exact diagnoses fall to
-\RevisionMeasureNoiseHighExactN/\RevisionMeasureNoiseHighEvents{},
-macro-F1 to \RevisionMeasureNoiseHighFOne{}, and extras rise to
-\RevisionMeasureNoiseHighExtras{}, including 59 on the ten wholly quiet
-records. Only two of 23 torque events are exact, compared with 38 of
-39 faults and openings. The fixed observer does not sustain its nominal
-performance under this added-error model.
-Filtering alone preserves 112/121 detections and raises correct families
-from 101 to 104, but exact diagnoses fall from 100 to 92 and extras
-increase to 27. Faults and openings retain all 39 family decisions while
-their exact sites fall from 39 to 31. Thus preserving detection and
-family accuracy does not establish invariance of source localization to
-this measurement operator.
+At $\rho=0.001$ the observer retains all 39 fault and opening locations
+but loses all 13 bias detections (Table~\ref{tab:software-measurement}).
+At $\rho=0.01$ it locates 38/39 faults and openings and 2/23 torque
+events, with 59 extras on ten wholly quiet records. Filtering alone
+preserves all 39 electrical families but reduces their exact sites
+from 39 to 31.
+
+\subsection{Does the Current Signal Distinguish a Second Torque Input?}
+\label{sec:paired-rivals}
+We paired each second intervention with a continuation of the same
+cleared fault or reclosed line. The operating point, initial disturbance
+and noise realization match within each group. Both generator buses
+receive both pulse strengths (0.089 and 0.110~p.u.). The 36 ANDES runs
+span two training and two held development conditions. In the latter,
+the recovery projection retains a median 0.78\% of the detrended
+response energy for bus~35 and 0.74\% for bus~36. Nevertheless, given
+the scheduled window, a training-fitted logistic discriminant using
+current angles separates all four bus-35 pulses, four bus-36 pulses
+and four quiet or continuation controls. The same discriminant with
+voltage alone separates six of the twelve after projection. These
+counts measure source information when the decision window is supplied.
+
+For the autonomous comparison, we fitted a Gaussian continuation of the
+voltage and current increments conditional on the preceding reports.
+Let $r$ be its forecast error, $S$ its conditional covariance and $g$
+the response of one family, site and onset on the available channels.
+The fitted multiplier $\hat a=\operatorname{clip}_{[0,2]}
+[(g^\top S^{-1}r)/(g^\top S^{-1}g)]$ maximizes the working Gaussian
+likelihood for that fixed, nonzero response. Training pairs supply an
+additional response shape at each simulated intervention site.
+The first reader ranks the resulting physical and instrument scores.
+The second learns a logistic score for each family from those scores,
+the fitted amplitudes and the margins between sites. Both search over
+onsets online. Neither reader is given the paired control or event time.
+
+\input{tables/generated/rival_metrics}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Matched development comparison at 1.5~s elapsed. All four
+readers process the same \RivalRecordCount{} records and \RivalEventCount{}
+events. Exact requires the correct family and every affected site.}
+\label{tab:rival-elapsed}
+\input{tables/generated/rival_elapsed}
+\end{table}
+
+The refitted forest and calibrated profiles both use 316 fitting views
+and 73 separate views for threshold selection. On the held conditions,
+the two readers issue zero unmatched calls. Calibrated profiles locate
+41/50 events, compared with 16/50 for the forest (Table~\ref{tab:rival-elapsed}).
+The calibrated reader locates 3/8 torque pulses and both sites in 5/8
+mixed episodes. Four missed mechanical or mixed events had only two to
+four consecutive above-threshold wins for the correct family. Publication
+requires five. In four other episodes, the delivered family is correct
+but the chosen generator is the rival bus. A second line opening is
+suppressed while the preceding opening is still marked active. These
+repeated arms probe two histories at known sites. They support a
+diagnosis of the decision rule within this panel. Independent performance
+at new sites remains unmeasured.

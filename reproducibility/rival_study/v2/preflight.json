@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "split": "cal",
+  "block": 0,
+  "arm": "no_second",
+  "primary_truth": [
+    {
+      "code": 1,
+      "source": "BUS32",
+      "bus": 32,
+      "onset": 165,
+      "end": 210,
+      "strength": 1.0
+    }
+  ],
+  "condition": {
+    "load_scale": 1.02
+  },
+  "audit": {
+    "pflow": true,
+    "load_scale": 1.02,
+    "tds_end_s": 24.0,
+    "integrator_step_s": 0.0078125,
+    "integration_samples": 3078,
+    "report_samples": 720,
+    "event_count": 1,
+    "load_alter_actions": [],
+    "opened_current_channels": [],
+    "faults_cleared": true,
+    "branches_reconnected": true,
+    "load_restored": true,
+    "pflow_load_pu_before_tds": 59.73528,
+    "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+    "andes_version": "2.0.0"
+  },
+  "array_sha256": "cb361008e6bcb2dd0a959dccc939729b8ccaa77ca15b22db2808ae0388a3789b",
+  "purpose": "one CAL fault-history integration preflight before full run; exact case/load/event later reused via checkpoint"
+}

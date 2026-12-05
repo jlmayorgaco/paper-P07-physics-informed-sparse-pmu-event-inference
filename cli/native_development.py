@@ -302,6 +302,10 @@ def _prediction_task(task):
         elif method == 'trees':
             from models.review_controls import build
             model = build(weights_path, kind='trees')
+        elif method in ('rival-hybrid', 'rival-physical'):
+            import joblib
+            fitted = joblib.load(Path(weights_path) / 'rival.joblib')
+            model = fitted.new_stream(mode=method.split('-', 1)[1])
         elif method == 'cnnf':
             from models.andes_controls import build
             model = build('cnnf', Path(weights_path)/'adapted_cnn')
@@ -479,7 +483,7 @@ def main():
                    help='fixed CPU lanes (1-4); each lane owns a spawned worker')
     p.add_argument('--cpus', default=None,
                    help='optional comma-separated logical CPU IDs, one per worker')
-    p.add_argument('--method', choices=('native', 'trees', 'cnnf', 'bank', 'bank-no-parallel',
+    p.add_argument('--method', choices=('native', 'trees', 'cnnf', 'rival-hybrid', 'rival-physical', 'bank', 'bank-no-parallel',
                                        'bank-no-projection', 'bank-cached'), default='native')
     p.add_argument('--control-weights', type=Path,
                    default=ROOT/'output/review_campaign_20261203_changepoint/weights')
@@ -526,7 +530,7 @@ def main():
         raise ValueError('requested CPU lanes are unavailable under the current affinity')
     weights_path = None
     weight_hashes = {}
-    if a.method in ('trees', 'cnnf'):
+    if a.method in ('trees', 'cnnf', 'rival-hybrid', 'rival-physical'):
         weights_path = a.control_weights.resolve()
         weight_hashes = _bundle_hashes(weights_path)
     a.output.mkdir(parents=True)

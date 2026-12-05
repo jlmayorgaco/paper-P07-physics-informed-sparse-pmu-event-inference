@@ -1,0 +1,28 @@
+{
+  "study": "Mechanistic separation of ANDES bus-35 and bus-36 torque alternatives",
+  "scope": "Development only; no article edits, commits, or blind event-reader accuracy claim",
+  "input": {
+    "simulator": "ANDES IEEE-39 full model, paired same-history randomized development families",
+    "records": "output/rival_study/v2/{train,cal}/pmu.npy and pmu_views.npy",
+    "paired_design": "output/rival_study/v2/pair_design.json",
+    "arms": ["quiet", "no_second", "torque35_089", "torque35_110", "torque36_089", "torque36_110", "load_step", "second_fault", "second_opening"],
+    "measurement_order": ["log voltage magnitude", "voltage angle rad", "terminal current magnitude A", "terminal current angle deg", "availability"],
+    "pmus": [2, 5, 6, 10, 19, 22, 29, 39],
+    "views": ["native calibrated noise", "PMU-wide dropout", "angle/current bias", "mixed dropout and bias"]
+  },
+  "analysis": {
+    "target": "quiet/no second torque vs bus 35 torque vs bus 36 torque",
+    "channel_ablation": ["voltage magnitude and angle", "current angle across PMUs", "current angle at PMU bus 22 only", "current magnitude and angle", "all channels"],
+    "window": "12 reports before to 24 reports after the simulated intervention, 30 Hz",
+    "preprocessing": "Frozen bayes_v3 torque_innovation temporal detrend P; train-only Ledoit-Wolf channel covariance from no-second post-event first differences",
+    "recovery_projection": "Frozen torque_innovation operators(bits, True) subspace U built from torque_history and recovery_training, then restricted and orthogonalized for each channel subset",
+    "models": ["frozen physical Gaussian likelihood with source/onset templates and profiled nonnegative amplitude", "train-fitted logistic discriminant", "train-fitted shrinkage Gaussian discriminant"],
+    "evaluation": "Fit only on TRAIN; report once on parent-disjoint CAL; nuisance check shifts conditional window center by -15, 0, +15 reports",
+    "amplitude_identifiability": "Both sites are simulated at both 0.089 and 0.110 pu in crossed arms; strength is not fixed to site",
+    "oracle_limit": "Event-window analyses receive the simulated intervention onset; they are conditional rival diagnostics, not blind onset or source detection performance"
+  },
+  "artifact_scope": {
+    "tracked": ["scripts/rival_separation.py", "reproducibility/rival_study/protocol.json", "reproducibility/rival_study/channel_diagnostic_corrected.json"],
+    "ignored_bulk": "output/rival_study/"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "attempt": "v2 early CAL fault preflight before BUS32 duration adjustment",
+  "status": "failed-and-retained",
+  "conditions": {
+    "split": "cal",
+    "planned_block": 0,
+    "fault_bus": 34,
+    "fault_reports": [180, 210],
+    "total_load_scale": 1.02,
+    "solver_reached_s": 7.1043,
+    "failure": "ANDES TDS reported time step reduced to zero; simulate_andes_record raised DAE run failed or did not reach 24 seconds"
+  },
+  "attempt_denominator": {
+    "train_records_completed_before_failure": 18,
+    "train_records_persisted": 0,
+    "cal_block_zero": "scheduled, with multiple arm integrations terminating at the same numerical failure; exact completion count was not checkpointed",
+    "published_as_data": false
+  },
+  "replacement": {
+    "fault_bus": 32,
+    "fault_reports": [165, 210],
+    "operating_point": 1.02,
+    "preflight_required": true
+  },
+  "interpretation": "Failed integration is retained as a development condition and is not counted as a successful observation or as support for generalization."
+}
