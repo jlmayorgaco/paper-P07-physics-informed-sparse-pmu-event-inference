@@ -1,30 +1,30 @@
-\section{Conclusion}
+\section{Conclusion and Future Work}
 \label{sec:conclusion}
-The seven-class observer compares candidate network interventions with
-the motion that persists after clearance. It can also identify a lost
-or biased instrument and report both sites of a mixed event. On the
-nominal ANDES panel it delivers 413/510 exact diagnoses within 1.5~s,
-including 236/240 faults and openings, with 100 unmatched declarations.
-On the separate expanded development panel, a refitted forest achieves
-higher macro-F1 and fewer unmatched calls.
+Eight paired voltage and current streams were sufficient to locate
+236 of 240 bus faults and line openings in the nominal IEEE 39-bus
+simulations. Across all seven classes the observer returned 413 exact
+diagnoses in 510 events within 1.5~s and issued 100 unmatched alarms.
+The harder physical decision came after fault clearance or line
+reclosure: only 40 of 90 subsequent torque pulses were located in time.
 
-Recovery matters because its measured motion can resemble a new torque
-input. Omitting the projection in a paired development check adds 112
-unmatched calls for one additional exact diagnosis. The matched pulse
-experiments show that source information survives in the measured
-currents even after projection. An operational observer must identify
-when to use that information from the arriving reports. Plant mismatch
-and PMU measurement error remain important tests for transfer.
+Recovery changes what the measurements reveal. In a paired development
+test, removing the recovery projection bought one additional exact
+diagnosis at the cost of 112 additional alarms. The branch-current angles
+still distinguished two competing generators when the event window was
+supplied. The practical target is to recognize that informative window
+from arriving reports. A prospective test should freeze the observer, a
+multiple-hypothesis filter, and the retrained tree ensemble at a common
+calibration alarm budget, then compare both sites of mixed events and
+second-event locations under independent plant and measurement conditions.
 
 \section*{Data and Code Availability}
-The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference}{public repository}
-and its versioned release assets contain the predictions, scores, protocols, fitted controls,
-parameter and cohort registers, and commands for reconstruction.
-The versioned runtime supplies the response banks and event generator.
-Supplementary validation preserves earlier observer implementations,
-distinct cohorts, and both measurement-time and elapsed-time results.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/32a9e1f3dbda656bd3afa18ccc21eb69caeec7cf}{versioned research repository}
+contains the protocols, prediction records, scores, reconstruction
+commands, and supplementary validation source. Its
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases}{release archives}
+provide the corresponding runtime and experiment files.
 
 \section*{Acknowledgment}
-OpenAI Codex assisted with manuscript editing, research software and
-source-ranking analyses. The authors also received editorial comments
-generated with ChatGPT and Claude.
+OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting and
+revising Sections~I--V, research software, and source-ranking analyses.
+ChatGPT and Claude provided editorial comments.

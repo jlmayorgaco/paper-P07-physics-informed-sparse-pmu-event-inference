@@ -1,7 +1,9 @@
 \subsubsection{From the Network Response to the Executed Score}
-The response-bank routes implement local inverse problems. On a window,
-let $y_o$ stack the available coordinates, $D_s$ contain their stated
-channel scales, and $\mathsf T$ contain the temporal nuisance terms.
+The response-bank routes implement local inverse problems on each received
+window. Let $y_o\in\mathbb R^{Ln_o}$ stack its $L$ reports and $n_o$
+available channel coordinates, $D_s$ be the diagonal matrix of their
+channel scales repeated over time, and $\mathsf T$ contain the temporal
+nuisance terms (constant/linear/quadratic trends, as specified below).
 The electrical route uses seven pre-onset and four post-onset reports
 with a quadratic trend. The torque route uses twelve pre-onset and
 24 post-onset reports with a linear trend and the free-motion basis $U$.
@@ -25,11 +27,14 @@ electrical route, define
  P_{\mathsf T}&=I-\mathsf T(\mathsf T^\top\mathsf T)^{-1}\mathsf T^\top.
  \label{eq:executed-coordinates}
 \end{align}
-Here $\mu_h$ is a native response at the candidate asset and onset.
-The selected channels are fixed over that window, and the recovery
-columns are orthonormal in the detrended coordinates. Minimizing over
-the nuisance coefficients leaves a scalar constrained least-squares
-problem for the response scale:
+In these equations, $P_{\mathsf T}$ removes the fitted temporal trend.
+$K_o$ then applies channel scaling, detrending, and (for the torque
+route) projection away from the orthonormal recovery basis $U$. Thus
+$r=K_oy_o$ is the observed residual after those nuisance directions are
+removed, while $s_h=K_o\mu_h$ is the candidate's native response in the
+same coordinates. The selected channels are fixed over the window. With
+$U$ empty for electrical events, or retained for torque, the remaining
+fit is a single constrained response amplitude:
 \begin{align}
  \widehat a_h&\in\argmin_{a\in\mathcal A_h}\|r-a s_h\|_2^2,\nonumber\\
  \mathcal G_h&=2\widehat a_hs_h^\top r-\widehat a_h^2s_h^\top s_h,\qquad

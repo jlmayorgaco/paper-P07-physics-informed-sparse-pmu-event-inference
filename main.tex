@@ -31,46 +31,34 @@
 \begin{document}
 \input{metadata}
 \hypersetup{
-  pdftitle={Detection, Classification, and Localization of Seven Grid and Measurement Events With Sparse PMUs},
+  pdftitle={Diagnosing Grid Disturbances and Measurement Failures With Sparse PMUs},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez},
   pdfsubject={Causal physical event attribution, recovery, and source resolution from sparse PMUs},
   pdfkeywords={change detection and isolation, differential-algebraic equations, event attribution, phasor measurement units, physics-informed inference}
 }
 
 \begin{abstract}
-Sparse phasor measurements must distinguish a new grid disturbance
-from recovery after an earlier event, including episodes with a failed
-instrument. We present a network-constrained observer for detection,
-classification and localization of seven physical and measurement event
-classes. It compares measured voltage and branch-current responses
-with simulated network interventions, tests mechanical forcing against
-recovery, and combines physical proposals with instrument-integrity
-proposals while retaining the accepted event history. The derivation
-relates topology changes and internal-source motion to PMU residuals;
-conditional quadratic fits yield closed-form amplitude estimates.
-The complete monitor also uses calibrated proposal and publication
-rules, whose decisions are specified separately from a Bayesian
-trajectory-estimation reference. With eight paired phasor streams on
-the nominal IEEE 39-bus ANDES plant, it delivers 413/510 exact diagnoses
-within 1.5~s of elapsed delivery, including 236/240 faults and openings.
-On this primary panel, macro-F1 is 0.794, with 100 unmatched declarations
-and none on 165 wholly quiet streams.
-Small-data ExtraTrees and adapted spectral-CNN pipelines deliver
-98/510 and 97/510. On a separate 121-event development panel with elapsed
-delivery, expanded ExtraTrees reaches macro-F1 \RevisionElapsedTreesFOne{}
-with \RevisionElapsedTreesExtras{} extra, compared with
-\RevisionElapsedBankFOne{} and \RevisionElapsedBankExtras{} for the observer.
-Report-clock software checks with 0.1\% and 1\% added voltage RMS error
-and coupled current error reduce macro-F1 to
-\RevisionMeasureNoiseLowFOne{} and \RevisionMeasureNoiseHighFOne{}, with
-\RevisionMeasureNoiseLowExtras{} and \RevisionMeasureNoiseHighExtras{} extras.
-Recovery projection
-retains only 1.55\% of one difficult generator's detrended response
-energy, identifying a mechanism that limits successive-event diagnosis.
+After a fault clears, generators can continue to oscillate. A monitoring
+system must decide whether a change in the next few measurements comes
+from that motion, a second disturbance, or a failing instrument. We
+present an observer that detects, classifies, and locates four grid
+disturbances, two phasor measurement unit failures, and a simultaneous
+generator disturbance and instrument outage. At each report, it compares
+the available voltage and branch-current measurements with responses
+predicted for candidate buses and lines. It retains previously diagnosed
+events so that a new mechanical input must explain motion beyond the
+expected recovery. On the simulated IEEE 39-bus system, eight paired
+measurement streams yielded an exact diagnosis within 1.5 seconds for
+81 percent of 510 events. The observer located 236 of 240 faults and
+line openings but issued 100 unmatched alarms. On a separate development
+set, a retrained tree ensemble issued fewer alarms and achieved higher
+macro-averaged F1. The recovery analysis explains the principal trade-off:
+suppressing residual oscillations also removes part of the signal that
+distinguishes a second generator disturbance.
 \end{abstract}
 
 \begin{keywords}
-event detection and localization, measurement integrity, phasor measurement units, physics-informed inference, power system dynamics.
+Event localization, measurement integrity, phasor measurement units, power system dynamics, sparse sensing.
 \end{keywords}
 
 \titlepgskip=-21pt
@@ -82,6 +70,7 @@ event detection and localization, measurement integrity, phasor measurement unit
 \input{sections/narrative_problem}
 \input{sections/nomenclature}
 \input{sections/atlas_method}
+\input{sections/comparison_methods}
 \FloatBarrier
 \input{sections/primary_results}
 \input{sections/closing_discussion}

@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\title{Supplementary Derivation: Rotor Motion and Source Distinguishability}
+\author{Companion to \emph{Diagnosing Grid Disturbances and Measurement Failures With Sparse PMUs}}
+\date{}
+\begin{document}
+\maketitle
+Two identities explain why sparse phasors carry different amounts of
+information about a line opening and a torque pulse. The first separates
+a change in the network from a change in rotor motion. The second states
+which of those changes can disappear when the measurements are projected
+away from the generator-source subspace. Both use a classical network
+with fixed internal voltage magnitudes and fixed load admittances.
+The online diagnosis in the article uses simulated ANDES responses.
+
+Let $J$ map generators to their host buses, $Y_q$ be the invertible
+bus admittance in mode $q$ including generator shunts and fixed loads,
+$B_q$ map bus voltages to oriented terminal currents, and $S_v$ select
+instrumented voltage buses. Write $x=(\delta,\omega,p_m)$ for electrical
+rotor angles, per-unit speed deviations, and mechanical powers.
+The swing and governor equations use synchronous speed $\omega_s$,
+diagonal inertia $\mathsf M$, damping $\mathsf D$, governor constants
+$\mathsf T_g$, and governor gains $\mathsf K_R$. The external torque
+perturbation on the power base is $u_T$.
+
+\section{Finite rotor-angle differences}
+Let $\mathcal E_i$ be fixed internal voltage magnitudes and $D_G$ the
+diagonal generator Norton admittance. Eliminating the bus voltages
+from the classical fixed-admittance network gives
+\begin{align*}
+ I_s(\delta)&=D_G(\mathcal E\odot e^{\mathrm i\delta}),\\
+ \mathcal K_q&=D_G-D_GJ^\top Y_q^{-1}JD_G\in\mathbb C^{10\times10}.
+\end{align*}
+This Schur complement maps internal voltage phasors to generator currents.
+Then
+$P_{e,i}=\Re\{\mathcal E_i e^{\mathrm{i}\delta_i}
+\overline{[\mathcal K_q(\mathcal E\odot e^{\mathrm{i}\delta})]_i}\}$.
+For each directed pair $e=(i,j)$, $i\ne j$, set
+$c_e=\mathcal E_i\mathcal E_j(\mathcal K_q)_{ij}$.
+The rows of $\Gamma$ are $(e_i-e_j)^\top$, and $\mathsf T_\Gamma$ assigns
+pair $(i,j)$ to generator $i$'s power equation. The self term is
+$(p_{\rm self})_i=\mathcal E_i^2\Re(\mathcal K_q)_{ii}$. Thus
+\begin{equation}
+ P_e=p_{\rm self}+\mathsf T_\Gamma
+ [c^{\rm R}\odot\cos(\Gamma\delta)+c^{\rm I}\odot\sin(\Gamma\delta)].
+ \label{eq:atlas-power}
+\end{equation}
+
+\begin{lemma}[Finite-angle secant]
+For two angle vectors in the same fixed-emf network mode,
+let $\bar\delta=(\delta_1+\delta_0)/2$ and
+$\vartheta=\Gamma(\delta_1-\delta_0)$. With $\operatorname{sinc}(s)=\sin(s)/s$,
+\begin{align}
+ P_e(\delta_1,q)-P_e(\delta_0,q)&=\mathsf S_q(\delta_1-\delta_0),\nonumber\\
+ \mathsf S_q&=\mathsf T_\Gamma\operatorname{diag}(s_e)\Gamma,\nonumber\\
+ s_e&=\big[-c_e^{\rm R}\sin(\Gamma\bar\delta)_e\nonumber\\
+    &\qquad+c_e^{\rm I}\cos(\Gamma\bar\delta)_e\big]
+        \operatorname{sinc}(\vartheta_e/2).
+ \label{eq:atlas-secant}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply the sine and cosine sum-and-difference identities to each pair
+in \eqref{eq:atlas-power}. Diagonal self terms are angle invariant.
+The secant tends to the power Jacobian as $\delta_1\to\delta_0$.
+\end{proof}
+
+The secant is useful because it converts the finite power difference
+between two rotor-angle trajectories into a linear map of their angle
+difference. This gives an exact increment model for tracking recovery
+over a window, whereas a Jacobian alone is only a local approximation.
+For trajectories sharing machine parameters, define
+$\Delta P_{\rm top}=P_e(\delta_0,q_1)-P_e(\delta_0,q_0)$.
+Between switches their exact classical-model increment obeys
+\begin{align}
+ \Delta\dot x&=\mathsf A_{\rm sec}\Delta x+
+ \mathsf B(\Delta u_T-\Delta P_{\rm top}),\nonumber\\
+ \mathsf A_{\rm sec}&=
+ \begin{bmatrix}
+ 0&\omega_s I&0\\
+ -\mathsf M^{-1}\mathsf S_{q_1}&-\mathsf M^{-1}\mathsf D&\mathsf M^{-1}\\
+ 0&-\mathsf T_g^{-1}\mathsf K_R&-\mathsf T_g^{-1}
+ \end{bmatrix},\quad
+ \mathsf B=\begin{bmatrix}0\\\mathsf M^{-1}\\0\end{bmatrix}.
+ \label{eq:atlas-increment}
+\end{align}
+The identity expresses the electrical power increment without Taylor
+truncation within the classical fixed-emf model. Since the secant depends on both trajectories, an unknown trajectory
+requires iteration. The full ANDES machine and controller dynamics are supplied
+by the native response bank.
+
+\section{What the terminal measurements can distinguish}
+For calibrated absolute phasors in the classical fixed-admittance mode, let
+$S_I\in\{0,1\}^{8\times n_{\rm term}}$ select the eight reported
+branch-terminal rows of $B_q$ and define
+$C_q=\begin{bmatrix}S_v\\S_IB_q\end{bmatrix}\in\mathbb C^{16\times39}$,
+including fixed terminal orientation and calibration. Then
+$\zeta=C_qY_q^{-1}JI_s=A_qI_s\in\mathbb C^{16}$ contains the
+complex voltage and current phasors. In these complex coordinates,
+let $S_k^{\rm c}$ select available phasor rows and $W_k^{\rm c}$ whiten
+their noise. Set $\widetilde A_k^{\rm c}=W_k^{\rm c}S_k^{\rm c}A_q$
+and $\Pi_k^{\rm c}=I-\widetilde A_k^{\rm c}
+(\widetilde A_k^{\rm c})^\dagger$.
+
+\begin{lemma}[Source-subspace invariance]
+Here $Y^{\rm net}\in\mathbb C^{39\times39}$ includes the network and
+fixed load admittances, excluding the Norton generator shunts, and
+$D_G\in\mathbb C^{10\times10}$ is diagonal, so
+$JD_GJ^\top\in\mathbb C^{39\times39}$. If $Y^{\rm net}$ and
+$Y^{\rm net}+JD_GJ^\top$ are invertible, then
+\begin{equation}
+ \operatorname{range}\{C_q(Y^{\rm net}+JD_GJ^\top)^{-1}J\}
+ =\operatorname{range}\{C_q(Y^{\rm net})^{-1}J\}.
+ \label{eq:atlas-parity-invariance}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Woodbury factors the operator before $C_q$ as
+$(Y^{\rm net})^{-1}J[I+D_GJ^\top(Y^{\rm net})^{-1}J]^{-1}$.
+The right factor is invertible and does not change its column space.
+\end{proof}
+
+Consequently $\Pi_k^{\rm c}W_k^{\rm c}S_k^{\rm c}\zeta$ removes changes produced solely by
+the internal sources, including recovery, under that network model.
+The mechanical-input response lies in that same source space.
+Electrical changes outside that source space can be tested in parity
+coordinates; source-overlapping changes require the retained coordinates
+and their dynamics. In particular, a shunt at a generator bus adds
+$J\Delta D J^\top$ without changing $B_q$ and preserves the aggregate
+source space by the same identity. Spatial parity alone is blind to that
+case; the source-continuity constraint and fault response carry the
+distinction. The lemma preserves the aggregate source space;
+individual columns and finite-horizon source distinguishability still
+depend on the model. It assumes the specified network, load law and
+terminal calibration.
+
+Magnitude/angle coordinates are nonlinear. Writing
+\begin{equation*}
+ A_q^{\mathbb R}=\begin{bmatrix}\Re A_q&-\Im A_q\\
+                              \Im A_q&\Re A_q\end{bmatrix}
+ \in\mathbb R^{32\times20},
+\end{equation*}
+their local source map is $W_kM_kD\mathcal R_{\bar\zeta}A_q^{\mathbb R}$,
+where $D\mathcal R_{\bar\zeta}$ is the real readout Jacobian at the
+reference phasors. This gives local parity where the map is differentiable,
+rather than exact annihilation of finite polar-coordinate changes.
+The real selector can omit the unverified current phase at PMU~39 alone.
+Zero-current angle rows require the producer's fixed-readout convention.
+
+
+\end{document}

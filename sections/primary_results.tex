@@ -1,10 +1,9 @@
-\section{Seven-Class Evaluation}
+\section{Experimental Results and Discussion}
 \label{sec:seven-comparison}
 
-\subsection{Common Cohort and Delivery Contract}
-The primary comparison uses the released ANDES study: the response-bank
-observer, an ANDES-trained ExtraTrees pipeline and an adapted spectral
-CNN-F process the same 555 streams in 30 independent operating blocks.
+\subsection{Simulation design and scoring}
+We compared the network observer, ExtraTrees, and the spectral convolutional
+network on the same 555 simulated streams in 30 independent operating blocks.
 Each record lasts 24~s and contains eight paired phasor streams at
 30 reports/s, with the terminal map in Table~\ref{tab:main-terminal-map}.
 There are 510 events and 165 wholly quiet streams, giving 1.10~h of
@@ -43,19 +42,18 @@ independent simulation replicates remains 30; the comparisons have
 no multiplicity adjustment.
 
 \begin{table}[t]\centering\small
-\caption{Evaluation map. Each row is a distinct cohort; counts and
-clocks must not be pooled. The companion register separates the
-primary, diagnostic and earlier cohorts.}
+\caption{Simulation cohorts. Elapsed time includes computation and
+queueing; report time counts the measurements consumed.}
 \label{tab:cohort-map}
-\begin{tabularx}{\columnwidth}{@{}lrrX@{}}\toprule
-Purpose & Blocks & Events & Plant and clock\\\midrule
-Primary comparison & 30 & 510 & Nominal ANDES; elapsed delivery\\
-Expanded development & 6 & 121 & Nominal ANDES; report and elapsed clocks\\
-Paired interventions & 2 & 50 & ANDES, held development conditions; elapsed\\
-Conditional ablation & 30 & 510 & Nominal ANDES, new draw; elapsed\\
-Transfer control & 30/plant & 510/plant & Reduced and ANDES; elapsed\\
-History controls & 15/cohort & 510/cohort & Reduced, paired governors; two clocks\\
-Noise diagnostic & --- & 60 & Supplied onset/family; source ranking\\\bottomrule
+\begin{tabularx}{\columnwidth}{@{}Xrl@{}}\toprule
+Cohort & Events & Evaluation\\\midrule
+Primary ANDES (30 blocks) & 510 & Elapsed time\\
+Expanded training (6 blocks) & 121 & Both clocks\\
+Paired interventions (2 blocks) & 50 & Elapsed time\\
+Observer ablation (30 new blocks) & 510 & Elapsed time\\
+Plant transfer (30 blocks per plant) & 510 each & Elapsed time\\
+Governor pairs (15 blocks per cohort) & 510 each & Both clocks\\
+Noise, known onset and family & 60 & Site ranking\\\bottomrule
 \end{tabularx}\end{table}
 
 \input{tables/generated/seven_class_protocol}
@@ -87,7 +85,7 @@ records each and the remaining blocks have six. The 90 following torque
 pulses are therefore responses after faults or openings, rather than
 two consecutive torque pulses on the same trajectory.
 
-\subsection{Development Data and Learned Controls}
+\subsubsection{Training data and alarm thresholds}
 The two learned controls use the same 44 physical development parents:
 22 for fitting and 22 for calibration at separate operating conditions.
 Instrument overlays yield 62 fitting and 70 calibration streams, with
@@ -121,7 +119,7 @@ Macro-F1 includes misses and every unmatched declaration.}
 \input{tables/generated/primary_native_comparison}
 \end{table}
 
-\subsection{Diagnosis Accuracy at the Delivery Deadline}
+\subsection{Seven-class diagnosis within 1.5 seconds}
 The observer delivers 413/510 exact diagnoses, compared with 98/510
 for ExtraTrees and 97/510 for the adapted CNN-F. Its paired gain over
 ExtraTrees is 61.8 percentage points (95\% block-bootstrap interval,
@@ -174,65 +172,9 @@ streams as late gives 412/510 exact and 102 extras. Sustained deployment
 requires bounded worker memory under the same delivery contract.
 
 \input{sections/primary_latency}
+\input{sections/revision_validation}
 
-\subsection{Alarm Exposure During Recovery}
-The alarm ledger permits a separate reconstruction of post-clearance
-exposure. For each event we take the interval from its recorded end
-to the next onset or the 24-s record boundary. Intervals are unioned
-within a record before summing duration. Membership uses the last
-received report at publication, not an absolute workstation timestamp.
-Each alarm is counted once within a given family of intervals. The
-different families may overlap, so their counts must not be summed.
-
-The primary panel supplies \RecoveryElectricalHours{}~h after electrical
-clearance and \RecoveryInputHours{}~h after torque ends. Including
-instrument restoration, their union supplies \RecoveryAllHours{}~h.
-Of the observer's 100 extras, 32 describe correct events delivered
-late, 15 repeat a correct diagnosis, and 53 have wrong class/site or
-no corresponding event. These categories remain extras in the primary
-score. Temporal association with recovery is descriptive, not proof
-of the cause of each alarm.
-
-\begin{table}[t]\centering\small
-\caption{Unmatched declarations per hour of specified post-clearance
-exposure on the primary panel. Electrical denotes fault, opening or
-load clearance. Input end denotes torque cessation. All ends also
-includes instrument restoration. Rates use separate unions of
-intervals; no Poisson assumption is imposed.}
-\label{tab:recovery-exposure}
-\input{tables/generated/recovery_exposure_table}
-\end{table}
-
-The observer has \RecoveryElectricalCount{} extras during electrical
-recovery and \RecoveryInputCount{} after torque ends. Its
-\RecoveryAllCount{} extras in the all-ends union identify recovery as
-a necessary evaluation regime alongside wholly quiet operation.
-A post-hoc paired-block
-BCa analysis of the observer-minus-forest extra count gives a 95\%
-interval of 70--111 per cohort, alongside the archived percentile
-interval. Both analyses and their estimands are retained in the
-supplementary evidence; the 30-block sample limits interval precision.
-
-\subsection{Recovery-Model Ablation and Plant Transfer}
-On another 30-block draw, a conditional Gaussian recovery prior
-reduces extras from 63 to 34 while exact diagnoses fall from 434/510
-to 414/510. Exact torques following a fault or opening fall from 46/90 to 41/90.
-Threshold selection used only four calibration pulses. Removing
-computation time from a post-hoc recount recovers one exact diagnosis,
-so most lost sensitivity arises before the delivery-time check. The
-response bank is the primary operating point. The tested finite prior
-trades sensitivity for fewer alarms and does not resolve both goals.
-
-A separate plant-transfer control in the supplementary validation
-quantifies model mismatch: the reduced-model reader locates
-477/510 on its own plant with 55 extras, but 204/510 on ANDES with
-254 extras. It calls 95/120 ANDES faults openings. That control
-changes machine dynamics, operating point and event parameterization
-together, including a real-conductance approximation to a complex
-fault. The primary observer instead uses ANDES responses to complex faults. Their individual contributions to
-transfer error require controlled mismatch tests.
-
-\subsection{Signal Retention and Measurement-Error Boundaries}
+\subsection{Sensitivity to PMU coverage and measurement error}
 \label{sec:source-ranking}
 Reconstructing the frozen torque templates verifies the projection in
 \eqref{eq:atlas-information-loss}. After detrending and post-electrical
@@ -255,10 +197,8 @@ measured separately in Fig.~\ref{fig:primary-native-summary}.}
 Known-onset development diagnostics quantify measurement sensitivity:
 0.1\% added RMS phasor error reduces correct generator rankings from
 48/60 to 26/60, and 1\% gives 7/60. A separate 0.7-Hz timing error
-with 10~$\mu$s RMS deviation gives 16/60. These are supplied-onset
-source tests with prescribed timing and class. End-to-end measurement
-robustness, including PMU filtering, is discussed in
-Section~\ref{sec:discussion}.
+with 10~$\mu$s RMS deviation gives 16/60. These tests supply the onset and class to isolate errors in source ranking.
+The next experiment also requires the observer to detect the event.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/source_resolution.pdf}
@@ -268,4 +208,28 @@ phasor error on the same 60 development cases. Both panels assess
 source ranking under those prescribed conditions.}
 \label{fig:source-resolution}\end{figure}
 
-\input{sections/revision_validation}
+\subsubsection{End-to-end sensitivity to phasor error}
+\label{sec:software-measurement}
+For each physical parent we add stationary complex relative-voltage error
+with RMS magnitude $\rho$. Real and imaginary parts are independent AR(1)
+draws with coefficient 0.65, independent across PMUs. Current receives
+the same error at half amplitude. We retain the original noise and apply
+each parent's integrity overlays after the perturbation. Thus $\rho$
+measures added voltage error before filtering. A separate filter-only
+test uses $\bar z_t=0.65z_t+0.35\bar z_{t-1}$ with $\bar z_0=z_0$ for
+each voltage and current, retaining the original response bank.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Paired measurement-perturbation checks on all 120 development records
+and 121 events, with fixed observer parameters. Computation and queueing
+are excluded from eligibility.}
+\label{tab:software-measurement}
+\input{tables/generated/measurement_revision_comparison}
+\end{table}
+
+At $\rho=0.001$ the observer retains all 39 fault and opening locations
+but loses all 13 bias detections (Table~\ref{tab:software-measurement}).
+At $\rho=0.01$ it locates 38/39 faults and openings and 2/23 torque
+events, with 59 extras on ten wholly quiet records. Filtering alone
+preserves all 39 electrical families but reduces their exact sites
+from 39 to 31.

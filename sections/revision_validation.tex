@@ -1,4 +1,4 @@
-\subsection{Expanded-Development Comparisons}
+\subsection{Does training coverage change the comparison?}
 \label{sec:expanded-development}
 An expanded training set contains 359 views of 259 physical parents;
 the separate calibration set contains 120 views of 81 parents, with
@@ -33,19 +33,19 @@ increase from 112 to 118. One more event is located, but extras rise
 from 20 to 132 and macro-F1 falls to 0.785. Figure~\ref{fig:projection-retention}
 quantifies how much torque information this projection removes.
 
-\subsection{Common-Input Elapsed Delivery}
+\subsubsection{Elapsed delivery on the same reports}
 \label{sec:expanded-elapsed}
-Reports arrive every $1/30$~s. Each reader runs in a separate pass on
+Reports arrive every $1/30$~s. Each pipeline runs in a separate pass on
 the same four pinned CPU lanes (Intel Core Ultra 9 185H, single-threaded
 BLAS). Delivery includes FIFO queueing and computation after model
 loading. Workers retire after four records. No competing Python
 workload was observed during these three expanded-panel passes.
 The observer caches initialization fits within each record. This
 reproduces every original alarm and publication report on the 120
-report-clock streams. The 128-MiB cap applies to serialized cache entries.
+report-time streams. The 128-MiB cap applies to serialized cache entries.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Complete common-input calibration comparison at 1.5~s elapsed
+\caption{Expanded-development comparison under the shared input schedule at 1.5~s elapsed
 delivery: 120 records and 121 events. All methods use the same four
 CPU lanes and FIFO schedule, in separate passes.}
 \label{tab:expanded-elapsed}
@@ -63,33 +63,65 @@ and 4.00~s for the observer, ExtraTrees and CNN-F, respectively. The
 corresponding 95th-percentile maximum backlogs are 216, two and three
 reports. Peak worker memory is 2.73, 0.48 and 0.70~GiB.
 
-\subsection{Paired Software Measurement Perturbations}
-\label{sec:software-measurement}
-For each physical parent we add stationary complex relative-voltage error
-with RMS magnitude $\rho$. Real and imaginary parts are independent AR(1)
-draws with coefficient 0.65, independent across PMUs. Current receives
-the same error at half amplitude. We retain the original noise and apply
-each parent's integrity overlays after the perturbation. Thus $\rho$
-measures added voltage error before filtering. A separate filter-only
-test uses $\bar z_t=0.65z_t+0.35\bar z_{t-1}$ with $\bar z_0=z_0$ for
-each voltage and current, retaining the original response bank.
+\subsection{What happens after the first disturbance ends?}
+\subsubsection{Alarms during recovery}
+The alarm ledger permits a separate reconstruction of post-clearance
+exposure. For each event we take the interval from its recorded end
+to the next onset or the 24-s record boundary. Intervals are unioned
+within a record before summing duration. Membership uses the last
+received report at publication, not an absolute workstation timestamp.
+Each alarm is counted once within a given family of intervals. The
+different families may overlap, so their counts must not be summed.
 
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Paired measurement-clock checks on all 120 development records
-and 121 events, with fixed observer parameters. Computation and queueing
-are excluded from eligibility.}
-\label{tab:software-measurement}
-\input{tables/generated/measurement_revision_comparison}
+The primary panel supplies \RecoveryElectricalHours{}~h after electrical
+clearance and \RecoveryInputHours{}~h after torque ends. Including
+instrument restoration, their union supplies \RecoveryAllHours{}~h.
+Of the observer's 100 extras, 32 describe correct events delivered
+late, 15 repeat a correct diagnosis, and 53 have wrong class/site or
+no corresponding event. These categories remain extras in the primary
+score. Temporal association with recovery is descriptive, not proof
+of the cause of each alarm.
+
+\begin{table}[t]\centering\small
+\caption{Unmatched declarations per hour of specified post-clearance
+exposure on the primary panel. Electrical denotes fault, opening or
+load clearance. Input end denotes torque cessation. All ends also
+includes instrument restoration. Rates use separate unions of
+intervals; no Poisson assumption is imposed.}
+\label{tab:recovery-exposure}
+\input{tables/generated/recovery_exposure_table}
 \end{table}
 
-At $\rho=0.001$ the observer retains all 39 fault and opening locations
-but loses all 13 bias detections (Table~\ref{tab:software-measurement}).
-At $\rho=0.01$ it locates 38/39 faults and openings and 2/23 torque
-events, with 59 extras on ten wholly quiet records. Filtering alone
-preserves all 39 electrical families but reduces their exact sites
-from 39 to 31.
+The observer has \RecoveryElectricalCount{} extras during electrical
+recovery and \RecoveryInputCount{} after torque ends. Its
+\RecoveryAllCount{} extras in the all-ends union identify recovery as
+a necessary evaluation regime alongside wholly quiet operation.
+A post-hoc paired-block
+BCa analysis of the observer-minus-forest extra count gives a 95\%
+interval of 70--111 per cohort, alongside the archived percentile
+interval. Both analyses and their estimands are retained in the
+supplementary evidence; the 30-block sample limits interval precision.
 
-\subsection{Does the Current Signal Distinguish a Second Torque Input?}
+\subsubsection{Changing the recovery model and the simulated plant}
+On another 30-block draw, a conditional Gaussian recovery prior
+reduces extras from 63 to 34 while exact diagnoses fall from 434/510
+to 414/510. Exact torques following a fault or opening fall from 46/90 to 41/90.
+Threshold selection used only four calibration pulses. Removing
+computation time from a post-hoc recount recovers one exact diagnosis,
+so most lost sensitivity arises before the delivery-time check. The
+response bank is the primary operating point. The tested finite prior
+trades sensitivity for fewer alarms and does not resolve both goals.
+
+A separate plant-transfer control in the supplementary validation
+quantifies model mismatch: the reduced-model observer locates
+477/510 on its own plant with 55 extras, but 204/510 on ANDES with
+254 extras. It calls 95/120 ANDES faults openings. That control
+changes machine dynamics, operating point and event parameterization
+together, including a real-conductance approximation to a complex
+fault. The primary observer instead uses ANDES responses to complex faults. Their individual contributions to
+transfer error require controlled mismatch tests.
+
+\subsubsection{Can current angles distinguish the second torque pulse?}
 \label{sec:paired-rivals}
 We paired each second intervention with a continuation of the same
 cleared fault or reclosed line. The operating point, initial disturbance
@@ -112,15 +144,15 @@ The fitted multiplier $\hat a=\operatorname{clip}_{[0,2]}
 [(g^\top S^{-1}r)/(g^\top S^{-1}g)]$ maximizes the working Gaussian
 likelihood for that fixed, nonzero response. Training pairs supply an
 additional response shape at each simulated intervention site.
-The first reader ranks the resulting physical and instrument scores.
+The first profile pipeline ranks the resulting physical and instrument scores.
 The second learns a logistic score for each family from those scores,
 the fitted amplitudes and the margins between sites. Both search over
-onsets online. Neither reader is given the paired control or event time.
+onsets online. Neither pipeline is given the paired control or event time.
 
 \input{tables/generated/rival_metrics}
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Matched development comparison at 1.5~s elapsed. All four
-readers process the same \RivalRecordCount{} records and \RivalEventCount{}
+pipelines process the same \RivalRecordCount{} records and \RivalEventCount{}
 events. Exact requires the correct family and every affected site.}
 \label{tab:rival-elapsed}
 \input{tables/generated/rival_elapsed}
@@ -134,64 +166,30 @@ mixed events won two to four successive reports of the five required.
 Four others were assigned to the rival generator. An active opening
 suppressed a second opening. These arms repeat two known-site histories.
 
-\subsection{When Can the Reader Name the Disturbed Generator?}
+\subsubsection{Separating event detection from location}
 \label{sec:asset-commitment}
-We tested separate criteria for declaring a shaft input and naming its
-generator~\cite{tartakovsky2021identification}. Each fit uses up to seven
-four-report bins. Publication requires an onset at least nine reports
-old, a two-unit lead over the rival site and a mean family contrast
-of four over five updates. A mixed diagnosis also requires PMU loss
-within ten reports of onset. The best of 144 settings left nine
-extras on 73 calibration events.
+In a further development test we required more evidence to name a generator
+than to declare a new torque input \cite{tartakovsky2021identification}.
+On 86 events, the original rule located 40 events with two unmatched calls.
+Requiring a margin over the second-ranked site removed those two calls
+but reduced exact diagnoses to 30. The forest located 44 events with zero
+unmatched calls. Waiting for stronger evidence can spend the time needed
+to report the correct site.
 
-We replayed 86 events on 53 streams (37 of 45 integrations completed,
-plus 16 measurement views). Second events occurred during and after the
-first intervention. Within 1.5~s the prior reader detected 47, classified
-47 and located 40 (macro-F1 0.777, two extras). The source-margin rule
-delivered 45, 43 and 30 (0.604, zero extras), and the refitted forest
-56, 56 and 44 (0.636, zero extras). The margin lost ten exact sites.
-
-At fixed prior alarm times and families the source score gained one
-torque site (5/16) and lost one mixed site pair (5/10). With the
-new stopping rule neither family had an exact diagnosis. At 0.9~s
-the true site led in 8/16 torque and the true pair in 6/10 mixed
-episodes. None cleared the margin. Retaining the PMU loss edge kept
-all ten true generators eligible at 1.3~s, but only three pairs led.
-
-\subsection{Short Faults and Temporary Line Openings}
+\subsubsection{Evidence from fault clearance and line reclosure}
 \label{sec:paired-switches}
-A short fault can clear before the family score reaches threshold.
-We fitted the two whitened changes in log-voltage magnitude, voltage
-angle and current magnitude to one amplitude at one asset. Each change
-uses three reports on either side. For durations of 6--18 reports the
-paired fit must beat a single unrestricted jump, a common drift, and
-the next asset. Matched ANDES interventions and quiet controls supplied
-both responses at 17 assets. At the other 67 we approximated the
-return by the negative of the onset response.
+A short fault can clear before the onset alone supports a diagnosis.
+Fitting the onset and its reversal to one candidate site increased timely
+exact diagnoses from 34 to 55 among 67 events on four new development
+blocks. Both methods issued three unmatched alarms. The 21 added exact
+decisions came from eight distinct PMU histories.
 
-Across four development blocks (31 ANDES trajectories and 12 measurement
-views), the paired reader detected and classified 64/67 events and
-located 55/67 within 1.5~s. Its predecessor delivered 43/67 and 34/67,
-respectively. One long fault at bus~20 failed to converge. Macro-F1
-rose from 0.843 to 0.927. The 21 gains (11 faults and ten openings)
-span eight distinct PMU histories. Both readers issued the same three
-extras during recovery. In eight views of one bus-20 fault the paired
-fit selected bus~20 at report 237, but the earlier publication rule
-gave precedence to the simultaneous bus-33 decision.
-
-We then used the paired fit to break same-report site disagreements
-within a family. For a subsequent fault, opening or bias alarm, we
-fitted its whitened change to the reversal of the last measured onset,
-to a new step at the proposed site, and to both together.
-The joint fit allows a new disturbance during recovery. We withhold the
-alarm only if reversal beats the new step and adding the step to the
-reversal gives little further improvement.
-
-On 72 events in four new operating blocks, both frozen readers
-detected the same 67 events and correctly classified 65 by 1.5~s.
-Exact locations fell from 52 to 45. The tie-break corrected one
-bus-20 fault but reassigned eight correct bus-33 diagnoses to bus~34
-across two distinct measurement histories. The recovery test removed
-one false PMU-39 bias alarm. Both readers issued 21 false torque
-alarms at the 0.92 load scale, including one on a quiet stream.
-The budget was two extras over all 44 streams.
+A further test asked whether this paired fit should overrule a conflicting
+single-step location at the same report. On 72 events in four new operating
+blocks both methods detected 67 and classified 65 within 1.5~s. Exact
+diagnoses fell from 52 to 45: the rule corrected one bus-20 fault but
+reassigned eight correct bus-33 diagnoses to bus~34 across two measurement
+histories. The recovery check removed one false instrument-bias alarm.
+Both methods still issued 21 false torque alarms at the lowest load
+scale (0.92). Evidence from clearance can reveal a short event while
+remaining insufficient to settle a dispute between nearby source signatures.

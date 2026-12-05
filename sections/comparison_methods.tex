@@ -1,0 +1,39 @@
+\subsection{How the comparison methods make a diagnosis}
+\label{sec:comparison-methods}
+
+\emph{Extremely randomized trees (ExtraTrees).}
+Each tree splits the training examples on randomly proposed features and
+cut points; the ensemble averages the resulting class scores
+\cite{geurts2006extremely}. Our comparator summarizes windows of PMU
+measurements ending at the current report. A sustained family score
+triggers a declaration. A separate classifier identifies the affected PMU,
+and the same native response catalogue used by the observer ranks physical
+sites. The forest can recognize signatures represented in its training
+windows without integrating the network equations online. Sparse examples
+of a family or a window containing the recovery from an earlier event
+can yield a weak or misleading family score. Section~\ref{sec:seven-comparison}
+tests how the result changes when the training set is expanded.
+
+\emph{Spectral convolutional neural network (CNN-F).}
+This adaptation of Li and Wang's successive-event classifier uses the
+tree pipeline to trigger a physical window and to handle instrument
+failures \cite{liwang2019successive}. The network classifies the spectrum
+of 30 reports following the estimated onset. When an earlier trigger is
+available, its predicted response is subtracted before the spectrum is
+formed. The physical catalogue then ranks sites for the chosen family.
+The classifier can exploit frequency content across the window. A missed
+trigger prevents classification, and collecting the window consumes part
+of the 1.5-s deadline.
+
+\emph{Graph neural networks (GNNs).}
+A GNN learns how to combine phasor features from buses connected by the
+grid, for example through graph convolution \cite{lakouraj2022graph}.
+This can exploit a voltage or current pattern shared by several electrical
+neighbors. An outage changes connectivity, and a missing PMU removes
+one of the observations that might distinguish two nearby sources.
+Performance then depends on how topology, availability and these
+conditions are represented during training. We include graph learning
+as a related approach. The quantitative comparisons here use ExtraTrees
+and CNN-F. The proposed observer uses the graph through its admittance
+and branch-current maps, and scores each candidate against the motion
+expected from its own event history.

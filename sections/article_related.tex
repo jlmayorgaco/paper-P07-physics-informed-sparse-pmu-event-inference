@@ -1,90 +1,60 @@
-\subsection{Related Work}
+\section{Related Work and Background}
 \label{sec:narrative-related}
 
-Sparse PMUs can locate an event when different candidate sources predict
-different changes at the measured terminals. Tate and Overbye used bus
-voltage angles to identify a line outage \cite{tate2008outage}.
-Rovatsos \emph{et al.} modeled the transient that follows the outage,
-and Yang \emph{et al.} tracked machine states with a particle filter
-\cite{rovatsos2017outage,yang2021particle}. Warner \emph{et al.}
-compared measured voltage and current trajectories against candidate
-faults \cite{warner2023highfidelity}. Azizi \emph{et al.} used the bus
-impedance matrix to locate a generator disconnection \cite{azizi2021log}.
-A finite torque pulse presents a different localization problem. The
-generator stays connected, and the first few reports reflect both the
-source of the input and the motion already present at onset. The
-requested spatial resolution also matters. Kim \emph{et al.} estimated
-an electrical zone and then a section within it under sparse coverage
-\cite{kim2018widearea}. Here two generators in the same area count as
-different sites.
+Sparse-PMU event diagnosis has used steady-state voltage angles for line
+outages, transient models and particle filters for dynamic disturbances,
+and voltage/current trajectories for fault localization
+\cite{tate2008outage,rovatsos2017outage,yang2021particle,warner2023highfidelity,azizi2021log}.
+Finite mechanical pulses pose a distinct problem: the generator remains
+connected, and its response depends on machine motion at onset. The task
+also asks for generator-level resolution, including both affected assets
+when an event coincides with instrument loss. Earlier work has estimated
+zones and then sections under sparse coverage
+\cite{kim2018widearea}; neighboring PMUs have also supported recovery of
+missing measurements and disturbance localization
+\cite{wang2015pmulowrank,som2022dpmu}.
 
-Measurements at neighboring sites also carry information about an
-instrument that stops reporting. Wang \emph{et al.} used low-rank
-structure across PMUs for missing-data recovery, substitution detection
-and disturbance localization \cite{wang2015pmulowrank}. Liu \emph{et al.}
-classified events in imperfect Western Interconnection PMU records,
-and Pandey \emph{et al.} developed a real-time pipeline for grid
-event detection, classification and localization
-\cite{liu2023imperfectpmu,pandey2020realtime}. In a microgrid, Som
-\emph{et al.} used the other instruments to predict each measured voltage
-change, identify bad readings and distinguish them from grid disturbances
-\cite{som2022dpmu}. Overlapping labels also
-occur in field data. Lopes \emph{et al.} used 11,205 Brazilian system
-records and evaluated their classifier over six months of operation
-\cite{lopes2025multilabel}. We study a specific overlap in which an
-instrument failure removes some of the very observations needed to
-locate a generator. A mixed diagnosis must identify both sites.
+Graph neural networks (GNNs) encode the grid through nodes and electrical edges.
+Message passing aggregates a bus representation from its neighbors,
+allowing measurements at one PMU to inform estimates at electrically
+connected buses. A spectral graph network has been applied to PMU event
+classification in active distribution grids
+\cite{lakouraj2022graph}, and a graph neural operator has estimated
+machine trajectories from intermittent PMUs \cite{le2026sparseoperator}.
+Such aggregation can help when informative response patterns extend
+across the network and the topology and edge features are represented
+well. It can be ambiguous when candidate sources have similar responses
+at instrumented terminals, when PMUs are missing, or when an event changes
+the measurements used to construct the graph representation. A GNN
+trajectory or class estimate does not by itself establish a calibrated
+seven-class diagnosis, simultaneous source and PMU identity, or recovery
+of the accepted event history. No matched GNN evaluation is reported here.
 
-Generalized likelihood-ratio (GLR) detection of jumps in linear systems
-\cite{willsky1976glr} and multiple-model multiple-hypothesis filtering
-for Markovian switching systems \cite{boers2005m3h} are established
-methods. Törnqvist and Gustafsson
-relate parity-space tests to GLR while accounting for prior information
-about the initial state and linearizing nonlinear trajectories
-\cite{tornqvist2008parity}. Li and Wang also predicted and subtracted an
-initial disturbance response before classifying a later event
-\cite{liwang2019successive}. These results provide the foundations in
-multiple-hypothesis tracking (MHT), GLR testing, parity and response
-subtraction. Our contribution is the task-specific formulation
-of physical and instrument hypotheses for all seven event classes. After
-clearance, a candidate torque input competes with motion predicted from
-the accepted history; during PMU loss, surviving channels must distinguish
-which generator produced the torque response. The evaluated observer
-implements these comparisons through network-model response proposals and
-calibrated chronological adjudication. Section~\ref{sec:paired-rivals}
-compares two profile-score readers on matched recoveries. A recursive
-MHT using the same network and instrument hypotheses remains an open
-comparison.
+Generalized likelihood-ratio detection, multiple-model hypothesis
+filtering, and parity-space tests provide established approaches to
+change detection and uncertain initial conditions
+\cite{willsky1976glr,boers2005m3h,tornqvist2008parity}. Li and Wang
+subtract a predicted response to an earlier disturbance before classifying
+a later event \cite{liwang2019successive}. The present task extends this
+setting to explicit physical and instrument hypotheses across seven
+classes: after clearance, a candidate torque competes with continuation
+of the accepted history; during PMU loss, surviving channels must
+separate the generator response from the measurement change. The evaluated
+network observer implements these comparisons with response proposals
+and chronological adjudication. A recursive multiple-hypothesis tracker using the same network
+and instrument hypotheses remains an open comparison.
 
-Chevalier \emph{et al.} locate a forced-oscillation source while
-accounting for uncertain generator parameters
-\cite{chevalier2018forced}. Our task includes a finite mechanical pulse
-that can end while machine motion continues; it also requires the event
-class and asset, and both affected locations for a mixed event with a
-missing PMU. Le \emph{et al.} estimate machine trajectories from
-intermittent PMUs with a graph neural operator
-\cite{le2026sparseoperator}; such a trajectory can inform source
-attribution, but does not itself provide the seven-class label and
-required locations. Here network topology enters explicitly through
-admittance and terminal-current operators; the method does not depend on
-a graph neural network.
-
-Unknown-input state estimation addresses a closely related inverse
-problem. Nguyen \emph{et al.} jointly estimate inputs and dynamic
-states in microgrid and distribution networks \cite{nguyen2021unknown}.
-Here an inferred input must additionally select a physical family,
-asset and onset while competing with a changed instrument condition.
-The finite-horizon formulation retains these distinctions rather than
-identifying a state estimate with an event diagnosis.
-
-Instrument corruption also requires a defined threat model. Chauhan
-and Gao detect and correct spoofed PMU data using state-estimation
-residuals \cite{chauhan2021spoofing}. Commercial-PMU experiments by
-Kim \emph{et al.} show that time manipulation can cause holdover or
-invalid data, and that stealthy phase manipulation has additional
-conditions \cite{kim2025spoofing}. The corruption class evaluated here
-models an available instrument with biased magnitudes. Timing attacks
-require a separate observation and threat model.
+Unknown-input state estimation jointly infers disturbances and dynamic
+states \cite{nguyen2021unknown}; here an inferred input must also select
+a family, asset, and onset while competing with an instrument change.
+Forced-oscillation source estimation under uncertain generator parameters
+is related, but does not address this combined seven-class diagnosis
+\cite{chevalier2018forced}. The method uses network admittance and
+terminal-current operators explicitly; it does not require a graph neural
+network. Measurement corruption also depends on a defined threat model:
+the evaluated instrument class represents an available PMU with biased
+magnitudes. Timing attacks, which can produce holdover or invalid data,
+require a separate observation model \cite{chauhan2021spoofing,kim2025spoofing}.
 
 Table~\ref{tab:literature-scope} summarizes the estimated quantities
 and their relation to the seven-class task.

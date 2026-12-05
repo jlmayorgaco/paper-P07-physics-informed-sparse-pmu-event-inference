@@ -1,62 +1,62 @@
 \section{Introduction}
 \label{sec:introduction}
+\PARstart{A}{s} inverter-based resources become more common, transmission
+grids exhibit interactions between fast electronic controls and the slower
+electromechanical motion of generators \cite{hatziargyriou2021stability}.
+For operators this raises a practical question after a disturbance: does
+a second change in the measurements require a new alarm, or is the grid
+still responding to the first event? We study this question on the
+electromechanical time scale of the IEEE 39-bus system. Converter-control
+transients are outside the simulated plant.
 
-\PARstart{A}{t} a control center, reports from a few phasor measurement
-units (PMUs) must answer three questions. Has a disturbance begun?
-What changed? Which bus, branch or instrument was affected? A failed
-instrument can remove channels needed to distinguish candidate sources.
-The coincident torque pulse and PMU loss in
-Fig.~\ref{fig:problem-method}(A) require two locations, with the
-generator inferred from the surviving phasors.
+A frequency excursion at one bus shows when the response reaches that
+instrument, but several disturbances can produce a similar excursion
+there. Synchronized phasor measurement units (PMUs) provide a spatial
+signature: a line opening redistributes branch currents, while a change
+in generator torque appears in voltage and current angles as the rotor
+accelerates. A control center with only a few instrumented terminals
+sees part of either signature. If one PMU drops out during the event,
+the remaining measurements must identify the grid disturbance and the
+monitor must also identify the missing instrument.
+
+The question we address is whether those surviving voltage and current
+measurements can identify the affected bus, line, or PMU within
+1.5~s of onset, even during recovery from an earlier disturbance.
+Figure~\ref{fig:problem-method} illustrates two decisions this requires.
+In one case the operator needs two locations from one alarm. In the
+other, a continuing oscillation is consistent with two events already
+observed, so another alarm would be redundant.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
-\caption{Two simulated examples of event attribution, drawn outside the scored cohorts. (A) PMU~19
-stops reporting while PMU~22 measures the voltage-angle response to a torque
-pulse at bus~30. The circular marker gives the PMU timestamp of the joint diagnosis.
-The square marks the first report received from PMU~19 after the outage.
-(B) A fault at bus~37 clears and a torque pulse follows at bus~31.
-Points show every seventh voltage-angle report at PMU~22. The curve
-fits the two declared interventions using observations through the
-dashed line, when a further fault was proposed. The oscillation is
-consistent with that history. (C) The sites required for each diagnosis.}
+\caption{Two diagnostic decisions on simulated records outside the scored cohorts.
+(A) When PMU~19 stops reporting, PMU~22 still records a change in voltage
+angle. Using all available channels, the observer identifies generator bus~30
+and the missing PMU at the circle, before the first returning report (square).
+(B) After a fault at bus~37 and a torque pulse at bus~31, the measured angle
+(dots) continues to follow the fitted history (line). At the dashed marker
+the observer rejects a third event. (C) Required outputs for a grid event,
+an instrument failure, and their coincidence.}
 \label{fig:problem-method}\end{figure*}
 
-The same measurements pose a second problem after a fault clears. The
-network can return to its original configuration while the machines
-are still swinging. An estimator that compares each new report with
-the steady operating point can then declare another event during the
-recovery from the first. Figure~\ref{fig:problem-method}(B) shows a
-case in which a fresh fault appeared plausible until the observed
-voltages were compared with the motion predicted from the declared events.
+We develop a physics-informed observer for seven grid and measurement
+event classes. Given the known network and the history of accepted events,
+it predicts the terminal response for each candidate disturbance, fits
+its amplitude to the arriving reports, and tests the instrument channels
+for loss or bias. The network model links each candidate to a physical
+asset. Simulated development records supply response templates and help
+calibrate the decision thresholds.
 
-Our observer uses the bus admittance and branch-current operators to map
-each proposed disturbance to the measured terminals. Swing and governor
-equations describe the motion that continues when an input ends. At each
-decision the observer compares the received phasors with responses to
-network interventions simulated in ANDES. It considers PMU loss or bias
-and checks whether the previously declared events already explain the
-measurements (Fig.~\ref{fig:method-overview}).
+This work makes two contributions. First, it specifies how to associate
+physical and instrument evidence in an online diagnosis, including a
+joint report of the generator bus and the lost PMU. Second, it measures
+what is gained and lost by accounting for recovery: the same operation
+that suppresses an old oscillation can attenuate the response of a new
+torque pulse. We examine that trade-off with paired interventions and
+compare complete pipelines on the same incoming reports.
 
-The contributions are:
-\begin{enumerate}
-\item A seven-class diagnosis formulation that keeps physical event and
-asset, instrument condition, and accepted history explicit. Mixed events
-require both the physical and instrument locations. The evaluated
-observer implements these labels through chronological physical and
-instrument proposals on the available PMU channels.
-\item A derivation of the network and machine relations used to reason
-about source motion, including an exact finite-angle secant for the
-classical fixed-emf model, and a finite-horizon Bayesian formulation.
-The linear-Gaussian solution is a property of that formulation, not an
-optimality claim for the evaluated observer.
-\item A common-clock evaluation of the observer on 510 events,
-including paired comparisons and unmatched alarms. It locates 236/240
-faults and openings; the recovery analysis quantifies how its projection
-suppresses torque information.
-\end{enumerate}
-
-Sections~\ref{sec:narrative-problem} and~\ref{sec:seven-method} define the
-task and observer. Section~\ref{sec:seven-comparison} evaluates diagnosis
-and alarm rates, and Section~\ref{sec:discussion} examines transfer and
-measurement uncertainty.
+Section~\ref{sec:narrative-related} reviews event identification from
+sparse PMUs. Section~\ref{sec:narrative-problem} develops the observer
+and describes the comparison methods. Section~\ref{sec:seven-comparison}
+reports accuracy, processing time, and unmatched alarms.
+Section~\ref{sec:conclusion} summarizes the findings and next steps.

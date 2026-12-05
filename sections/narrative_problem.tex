@@ -1,5 +1,13 @@
-\section{Interventions and PMU Observations}
+\section{Proposed Methodology}
 \label{sec:narrative-problem}
+
+Every new report poses two questions. Which channels still carry a valid
+measurement? Of the candidate disturbances in the known network, which
+one best explains the change at those terminals given the events already
+observed? We first define the seven outputs and the terminal model, then
+derive the response scores and the decision that reaches the operator.
+
+\subsection{Events, measurements, and the delivery deadline}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/event_taxonomy_grid.pdf}
@@ -34,18 +42,15 @@ requires the correct class and every required site. Unmatched declarations
 count as extras. We distinguish the timestamp of the last PMU report used
 from the time the computation returns the decision to an operator.
 
-\subsection{Switched Network Model}
+\subsubsection{What changes at onset and clearance?}
 
-A shunt changes the bus admittance, a line opening removes a branch
-stamp, and a torque pulse adds mechanical input at one machine.
-In the native ANDES plant, a load event changes the specified active
-and reactive powers in proportion to their base demand. The nominal
-dynamic load is constant power; the fixed-admittance representation
-used for the closed-form network identities is a separate classical
-model. Line candidates use the response horizons supported by the
-native catalogue. A complete scored record requires a solved trajectory
-over the observation interval. An intervention can end well before the resulting rotor
-oscillation has decayed.
+Each physical event changes a different part of the model. A bus fault
+adds a shunt to ground. Opening a line removes its contribution to network
+admittance. A torque pulse changes the mechanical input to one generator
+while it remains connected. A load event changes active and reactive
+demand in proportion to their initial values. The ANDES simulation uses
+constant-power loads; a fixed-admittance approximation is used below to
+derive the closed-form network response.
 
 For network mode $q$, differential states $x$ include the machines and
 their controls, algebraic variables $z$ include the bus voltages, $u$
@@ -63,29 +68,25 @@ is continuous and the post-switch network determines $z(s^+)$,
  g_{q^+}\big(x(s^-),z(s^+),u(s^+);\theta\big)=0.
  \label{eq:narrative-switch}
 \end{equation}
-We fix the angle reference and work on local solutions with nonsingular
-algebraic Jacobian. The continuous-time model distinguishes the two
-one-sided solutions at a switch. The archived ANDES producer stores the
-coincident DAE point before applying the timed switch. Branch-current
-postprocessing uses that sampled voltage, but forces the affected
-terminal current to zero on the tagged half-open line-opening interval.
-At a boundary, the voltage-state side and the branch-status tag can
-therefore differ. This is a composition of a sampled voltage and a
-branch-status readout, not a second solved post-switch DAE point.
-The archived responses preserve this convention. The additional onset
-alignments searched by the observer do not replace that readout;
-Section~\ref{sec:seven-method} specifies its operator. The reporting
-convention does not imply a jump in the machine state.
-Reclosing a branch restores its admittance. The machine angles and speeds
-take their values from the immediately preceding instant, so the same
-admittance can produce a different terminal current after reclosure.
+We fix the angle reference and assume a locally nonsingular algebraic
+Jacobian. Equation~\eqref{eq:narrative-switch} explains why a second
+event needs a history: reclosing a line restores its admittance, while
+the rotor speeds and angles at that instant still reflect the earlier
+opening. The same topology can therefore give a different terminal
+current. At a switching report the simulator stores the voltage before
+the switch and applies the tagged branch status when exporting current.
+The templates use that same reporting convention.
 
-\subsection{Measurement Model}
+\subsubsection{What each PMU channel measures}
 
 % PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/generated/narrative_topology.pdf}
-\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage channels. Orange branches and load arrows mark the nine line and nine load candidates in the separate two-family recovery study. Gray arrows denote other loads. Table~\ref{tab:main-terminal-map} identifies the branch terminal used for each current measurement.}
+\caption{IEEE 39-bus single-line diagram with 46 branches, 12 transformers and 10 generators. Blue bars and P marks locate the eight voltage channels.
+Read the current terminal for each channel from Table~\ref{tab:main-terminal-map}.
+Orange branches and load arrows mark the nine line and nine load candidates
+in the separate two-family study; gray arrows denote other loads.
+The seven-class experiment uses the asset pools in Table~\ref{tab:seven-class-protocol}.}
 \label{fig:narrative-topology}\end{figure}
 
 The eight voltage channels sample the buses marked in
@@ -117,7 +118,10 @@ observation model. A corrupted packet remains available. Its location
 must be inferred from discrepancies in the measurements.
 Voltage angles are stored in radians and current-angle deviations in
 degrees; each inference route converts or scales them explicitly.
-Before measurement noise is added, the normalization is
+The voltage ratio below removes the nominal voltage level, and the angle
+of a phasor ratio measures rotation from its pre-event direction. Current
+magnitude retains its calibrated scale because it also carries evidence
+of sensor bias. Before adding measurement noise, the four coordinates are
 \begin{align}
  y^V_j&=\big(\log|V_j/V_j^0|,\arg(V_j/V_j^0)\big),\nonumber\\
  y^I_j&=\big(|c_j I_{e_j}|+\mu_j,
