@@ -135,3 +135,21 @@ the normalized records therefore cannot verify those calibration
 constants. Absolute-phasor consistency tests require their reference
 phasors as additional calibration information. The synthetic study
 fixes the terminal map rather than inferring the producer wiring.
+
+Together these conventions give a receiver model for all seven classes.
+Let $\bar y_k(h)$ stack the predicted phasor coordinates for a grid
+history $h$, let $M_k$ select the available coordinates, and let
+$E_j b_k$ add a bias to the voltage and current magnitudes of stream
+$j$ in the full coordinate vector. The receiver observes
+\begin{equation}
+ y_k^{\rm obs}=M_k\bigl[\bar y_k(h)+E_j b_k\bigr]+\epsilon_k ,
+ \label{eq:receiver-observation}
+\end{equation}
+where $\epsilon_k$ is measurement error on the retained coordinates.
+A fault or load step changes $\bar y_k(h)$. A dropout removes rows
+through $M_k$. A biased stream keeps its rows and has $b_k\ne0$.
+In the tested mixed event a torque pulse changes $\bar y_k(h)$ while
+the loss of a possibly remote PMU changes $M_k$; $b_k=0$.
+The two changes can begin at different reports. The next subsections
+derive the physical responses and the receiver's tests from these
+distinct effects on the measurements.

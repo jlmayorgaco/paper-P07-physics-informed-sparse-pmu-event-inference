@@ -1,15 +1,17 @@
 \subsection{Overview of the network observer}
 \label{sec:seven-method}
 
-At each report, the observer compares the new measurements with stored
-voltage and current responses to candidate grid disturbances. In parallel
-it checks which instruments report and which return biased magnitudes.
-It then tests whether the available evidence supports a single event or a
-torque pulse coincident with PMU loss. An accepted decision updates the
-active events and the network topology used at the next report.
-Figure~\ref{fig:method-overview} follows this sequence. Table~\ref{tab:reference-implementation-map} distinguishes the
-reference inference problem from its evaluated approximation, while
-Table~\ref{tab:seven-route-map} summarizes the seven emitted labels.
+Figure~\ref{fig:method-overview} follows one report from the receiver to
+the operator. Two paths share the timestamp. The physical path uses the
+available phasors to fit the response of each candidate bus or line.
+The integrity path records which PMU stopped reporting and tests whether
+a change in reported magnitudes is confined to one instrument.
+A decision stage associates the two paths in time. It can publish a
+physical site, a PMU, or both sites in one alarm. A clearance updates the
+accepted history so that the next report is compared with a grid still in
+recovery. Table~\ref{tab:seven-route-map} gives the decision for each class.
+Table~\ref{tab:reference-implementation-map} relates the implemented
+scores to the Bayesian reference derived below.
 
 
 \input{tables/generated/reference_implementation_map}
@@ -137,9 +139,9 @@ and continues with bounded readers rather than repeatedly refitting the
 same full history. The outer observer also runs the native electrical
 and torque routes on the raw prefix, maintains availability and alarm
 ledgers, and reconciles their proposals with the auxiliary outputs.
-These channels are complementary deterministic proposal routes. Their
-gates and precedence do not compute the marginal posterior in
-\eqref{eq:atlas-joint-posterior}.
+The reported alarms come from these decisions in time order.
+Equation~\eqref{eq:atlas-joint-posterior} gives the posterior that would
+result from integrating the corresponding state and input uncertainties.
 
 \input{sections/executed_observer}
 

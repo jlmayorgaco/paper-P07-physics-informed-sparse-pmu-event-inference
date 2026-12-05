@@ -41,18 +41,38 @@ fit is a single constrained response amplitude:
  \widehat h\in\argmax_h \mathcal G_h .
  \label{eq:executed-profile}
 \end{align}
-For a positive interval $[a_-,a_+]$, the solution is
-$\widehat a_h=\operatorname{clip}(s_h^\top r/\|s_h\|^2,a_-,a_+)$. It
-presumes $\|s_h\|_2>0$. If projection makes $s_h=0$, every amplitude has
-the same loss and that candidate is unidentifiable on this window. The
-runtime's small denominator guard prevents a division fault; it does not
-create source evidence.
+The continuation has residual energy $\|r\|^2$. Adding candidate $h$
+reduces that energy by $\mathcal G_h=\|r\|^2-\|r-\widehat a_hs_h\|^2$.
+Differentiating the second squared norm with respect to $a$ gives
+$2(a\,s_h^\top s_h-s_h^\top r)$. For $s_h\ne0$, the minimizing
+amplitude on $[a_-,a_+]$ is therefore the projection of
+$s_h^\top r/\|s_h\|^2$ onto that interval. This gives the improvement
+attributable to the proposed event after fitting recovery.
 The coefficient rescales a bank response. For faults and openings it
 is neither a fitted fault impedance nor a partial opening fraction.
 The torque route compares both signs. For a fixed window, observation
 map and candidate bank, these are the minimizing amplitude and source
 of the stated constrained quadratic loss. Publication additionally
 requires the temporal and physical checks below.
+
+This fit also gives a test of what sparse coverage can resolve. For two
+candidate sites $i,j$ on the same window and the same selected channels,
+their closest allowed responses are separated by
+\begin{equation}
+ d_{ij}=\min_{a\in\mathcal A_i,\,b\in\mathcal A_j}
+              \|a s_i-b s_j\|_2 .
+ \label{eq:site-separation}
+\end{equation}
+The amplitude ranges are closed and bounded. If $d_{ij}=0$, at least
+one allowed pair of inputs gives identical projected data. No decision
+based on those coordinates can always distinguish that pair. Even when
+$d_{ij}>0$, an observation halfway between the closest responses is
+consistent with either site under an error bound of $d_{ij}/2$.
+A new terminal helps if it measures a difference that survives the
+window processing. A zero signature $s_h$ also makes the event
+indistinguishable from continuation in this fit.
+Equation~\eqref{eq:site-separation} explains the limit of the source
+score; the implementation ranks candidates using \eqref{eq:executed-profile}.
 
 Electrical proposals use $\mathcal G_{\widehat h}$ and its explained-energy
 fraction. Torque proposals use the variance-normalized gain
@@ -76,15 +96,58 @@ intermediate score subject to this onset-confusion veto. The publication
 thresholds and local peak rule are calibrated decisions, separate from
 the marginal posterior in \eqref{eq:atlas-joint-posterior}.
 
-\subsubsection{Event and Instrument State Updates}
-The frozen implementation expects the growing raw prefix of one
-24-s record, with at most 720 reports. Its prefix adapter resets if the
-record identity or an already received boundary frame changes. The
-auxiliary path reconstructs corrupted magnitudes and conditionally fills
-missing channels for physical scoring, while retaining the original
-availability mask. The outer electrical and torque routes use raw
-reports and omit unavailable coordinates. Thus filled values do not
-enter a masked likelihood as observed data.
+\subsubsection{Cyber layer: loss, magnitude corruption, and mixed events}
+\label{sec:cyber-integrity}
+The receiver gets an availability bit $A_{jk}$ with the phasors from
+stream $j$ at report $k$. A transition from one to zero identifies the
+lost stream directly. The physical banks omit its unavailable channels.
+Only the auxiliary physical reader fills them conditionally from the live
+channels. The receiver retains the original mask and reuses the measured
+phasors when reporting resumes. The reports can identify the affected
+stream, but a communications failure and intentional interruption with
+the same mask have the same observable effect.
+
+Corruption requires a different test because the packet still arrives.
+With all eight streams present at two successive reports, let $\nu_k$ be
+the vector of 31 measured coordinates: eight voltage magnitudes (in log
+units), eight voltage angles, eight current magnitudes, and seven current
+angles. The bus~39 current angle is excluded. Form the difference
+$w=W(\nu_k-\nu_{k-1})$. The transform $W$ divides each difference by its
+standard deviation on quiet training records and whitens the result
+using its correlation matrix shrunk 5\% toward the identity.
+In these 31 coordinates $E_j$ again embeds the two magnitude shifts
+of stream $j$ as in \eqref{eq:receiver-observation}. A local offset has whitened signature
+$H_jb$, with $H_j=WE_j$ and $b$ the pair of magnitude shifts. The
+least-squares fit separates the change into two energies:
+\begin{align}
+ \widehat b_j&=H_j^\dagger w,\qquad P_j=H_jH_j^\dagger,\nonumber\\
+ L_j&=\|P_jw\|^2,\qquad N_j=\|(I-P_j)w\|^2 .
+ \label{eq:cyber-local-fit}
+\end{align}
+Here $\dagger$ denotes the pseudoinverse. A large $L_j$ supports a step
+in the two magnitudes. A large $N_j$ means that a shift at that PMU
+leaves substantial change elsewhere unexplained. Class~7 requires both
+raw magnitude changes to be positive, $L_j$ above the
+$1-10^{-4}/(8\cdot720)$ quantile of $\chi^2_2$, and $N_j$ below
+the 0.999 quantile of $\chi^2_{29}$. A qualifying negative step in
+both magnitudes ends the episode. While it is active the auxiliary
+reader subtracts $\widehat b_j$ from only those two channels. The raw
+physical banks still receive the original measurements.
+
+For a mixed event, the lost instrument and the disturbed generator are
+two different unknowns. The receiver supplies the first from the mask.
+The second comes from scoring generator responses on the surviving
+channels. The direct route joins the two sites in one class~6 alarm if
+exactly one loss onset falls within ten reports of the inferred torque
+onset in the received prefix. An unresolved loss waits 34 reports to
+allow time for physical evidence. At release, a matching auxiliary
+mixed proposal takes precedence over standalone class~5. Resolving the
+loss entry prevents a second standalone declaration for that entry.
+
+\subsubsection{Event state updates}
+The implementation receives a growing prefix of up to 720 reports per
+24-s record. Algorithm~\ref{alg:executed-observer} gives the order in
+which the receiver updates the active events.
 
 The auxiliary observer combines stateful trajectory and history tests. It runs its
 AC-mode filter on each prefix; an initial fault/opening or mixed-event
@@ -147,25 +210,12 @@ The outer pending handler discards auxiliary class-3 proposals; published
 direct class-3 proposals instead face the global ten-report class-3/6 history
 suppression described in Algorithm~\ref{alg:executed-observer}.
 
-For a PMU loss, availability drives the outer ledger and the declaration is
-released at loss report $+34$, with a matching auxiliary class~6 used only as
-a fallback. That auxiliary masked-torque route omits each candidate PMU from
+The auxiliary mixed-event route omits each candidate PMU from
 the likelihood, uses a 45-report baseline and a 36-report response horizon,
 requires 12 post-onset reports, and checks every three reports. Its log
 evidence threshold is $\log(30\cdot86400/0.01)$ and the selected source must
-have posterior probability at least 0.99. The outer direct mixed label is
-formed only when exactly one loss lies within $\pm10$ reports of the torque;
-otherwise a multi-loss window is not assigned class~6.
-
-The integrity route uses a 31-coordinate contrast: the local two-coordinate
-shift must exceed the $1-10^{-4}/(8\cdot720)$ quantile of $\chi^2_2$, while
-the remaining 29-coordinate lack-of-fit must be below the 0.999 quantile of
-$\chi^2_{29}$. It requires all eight PMUs available over the contrast and
-detects paired positive voltage- and current-magnitude shifts. Each contiguous
-episode is labeled at its first report; only those two fitted magnitude
-offsets are corrected on the auxiliary physical path. Phase and availability
-remain as measured. Table~\ref{tab:seven-route-map} summarizes the
-class-to-route and state-update map.
+have posterior probability at least 0.99. At release the auxiliary proposal
+must name the lost PMU and place onset within eleven reports of the loss.
 
 \begin{algorithm}[t]
 \caption{Evaluated composition on received PMU prefixes}

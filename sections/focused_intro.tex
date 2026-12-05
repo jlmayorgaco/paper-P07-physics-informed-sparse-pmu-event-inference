@@ -9,23 +9,33 @@ still responding to the first event? We study this question on the
 electromechanical time scale of the IEEE 39-bus system. Converter-control
 transients are outside the simulated plant.
 
-A frequency excursion at one bus shows when the response reaches that
-instrument, but several disturbances can produce a similar excursion
-there. Synchronized phasor measurement units (PMUs) provide a spatial
-signature: a line opening redistributes branch currents, while a change
-in generator torque appears in voltage and current angles as the rotor
-accelerates. A control center with only a few instrumented terminals
-sees part of either signature. If one PMU drops out during the event,
-the remaining measurements must identify the grid disturbance and the
-monitor must also identify the missing instrument.
+A phasor measurement unit (PMU) measures the voltage at its bus and the
+currents on its instrumented branches. A frequency excursion there can
+reveal a disturbance elsewhere on the grid. Locating its source is a
+different question. Two generators can produce similar motion at the
+observed bus, even when their responses differ at another terminal.
+Reporting for longer helps only if a distinguishing feature reaches
+the instrument before the decision is due.
 
-The question we address is whether those surviving voltage and current
-measurements can identify the affected bus, line, or PMU within
-1.5~s of onset, even during recovery from an earlier disturbance.
-Figure~\ref{fig:problem-method} illustrates two decisions this requires.
-In one case the operator needs two locations from one alarm. In the
-other, a continuing oscillation is consistent with two events already
-observed, so another alarm would be redundant.
+Each additional PMU site requires instrumentation and a communications
+link. With a fixed deployment, the operator has to use the terminals
+already reporting. Their placement affects which states can be
+reconstructed \cite{qi2015placement}. Here the narrower task is to
+distinguish event sources. Synchronized voltage angles and branch
+currents offer several views of the same disturbance. If two candidate
+sources give the same history at every surviving terminal, even a
+perfect network model cannot tell them apart from those reports alone.
+Our eight-stream experiment therefore asks which diagnoses are possible
+by the deadline with this particular coverage.
+
+An operator must also decide whether the measurement system itself has
+changed. A lost stream removes evidence. A stream that continues to
+report biased magnitudes supplies misleading evidence. We treat these
+as cyber-layer events at the PMU receiver and diagnose their observable
+effects. Figure~\ref{fig:problem-method}(A) shows why the distinction
+matters: one alarm must name both a generator and a missing PMU within
+1.5~s of the first onset. In panel~(B), the same operator should let
+an oscillation continue without issuing a third alarm.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}

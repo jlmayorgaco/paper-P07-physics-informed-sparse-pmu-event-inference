@@ -137,6 +137,14 @@ where the pipeline loses events; it does not replace accuracy over all
 510 events. Torque still has a spatial limitation: six of its seven
 site errors confuse bus~35 with bus~36.
 
+The instrument rows in Table~\ref{tab:primary-class-audit} measure
+three different receiver decisions. Every simulated magnitude-bias
+episode was correctly located. For standalone losses, every timely
+detection named the right PMU, yet some losses missed the delivery
+deadline. For torque coincident with loss, a timely detection could
+still fail to identify both sites. Knowing which stream disappeared
+settles only one part of the mixed diagnosis.
+
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Primary response-bank observer by class. Every column retains
 all scheduled events of its class; Exact requires both sites for a
