@@ -1,0 +1,205 @@
+{
+  "study": "Asset decision held development panel; generation only",
+  "source": "native ANDES IEEE-39 full workbook; bayes_v2.plants.simulate_andes_record",
+  "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "generator_sha256": "afad3c5d26d065778d73b6f543cb35922beaca9a9ae33b6e38bc027024f6c859",
+  "andes_version": "2.0.0",
+  "pmus": [
+    2,
+    5,
+    6,
+    10,
+    19,
+    22,
+    29,
+    39
+  ],
+  "sample_rate_hz": 30,
+  "reports": 720,
+  "classes": {
+    "1": "cleared fault",
+    "2": "line opening cleared/reconnected",
+    "3": "generator torque disturbance",
+    "4": "load increment",
+    "5": "PMU dropout overlay",
+    "6": "torque plus integrity overlay",
+    "7": "measurement bias overlay"
+  },
+  "design": {
+    "families": [
+      {
+        "name": "cal-a",
+        "primary": "fault",
+        "asset": 32,
+        "load_scale": 0.93,
+        "primary_onset": 280,
+        "torque_onset": 300,
+        "noise_seed": 470
+      },
+      {
+        "name": "cal-b",
+        "primary": "line",
+        "asset": {
+          "line": "Line_21",
+          "source": "LINE16-17"
+        },
+        "load_scale": 0.99,
+        "primary_onset": 320,
+        "torque_onset": 345,
+        "noise_seed": 530
+      },
+      {
+        "name": "cal-c",
+        "primary": "fault",
+        "asset": 34,
+        "load_scale": 1.05,
+        "primary_onset": 260,
+        "torque_onset": 315,
+        "noise_seed": 590
+      }
+    ],
+    "paired_arms": [
+      "quiet",
+      "no_second",
+      "torque35_lo",
+      "torque35_hi",
+      "torque36_lo",
+      "torque36_hi",
+      "load_step",
+      "second_fault",
+      "second_opening"
+    ],
+    "torque_strengths": [
+      0.089,
+      0.11
+    ],
+    "sites": [
+      35,
+      36
+    ],
+    "secondary_fault_bus": 29,
+    "secondary_line": {
+      "line": "Line_1",
+      "source": "LINE1-2"
+    },
+    "load": {
+      "idx": "PQ_1",
+      "bus": 3
+    }
+  },
+  "fresh_seeds": [
+    {
+      "arm_seed": 470,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 471,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 472,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 473,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 474,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 475,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 476,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 477,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 478,
+      "noise_seed": 470
+    },
+    {
+      "arm_seed": 630,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 631,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 632,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 633,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 634,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 635,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 636,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 637,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 638,
+      "noise_seed": 530
+    },
+    {
+      "arm_seed": 790,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 791,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 792,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 793,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 794,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 795,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 796,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 797,
+      "noise_seed": 590
+    },
+    {
+      "arm_seed": 798,
+      "noise_seed": 590
+    }
+  ],
+  "parallelism": {
+    "workers": 2,
+    "BLAS_threads": 1
+  },
+  "scores_access": "No classifier, estimator, fitting, prediction, or scores imported/read."
+}

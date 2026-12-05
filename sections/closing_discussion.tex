@@ -1,19 +1,12 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The primary comparison evaluates the seven-class observer, which
-combines physical and instrument proposals, calibrated gates, and
-adjudication against the accepted event history. Its local fits approximate
-parts of the finite-horizon maximum-a-posteriori (MAP) problem.
-On the nominal ANDES panel, this observer exactly locates 236/240 faults
-and openings. Its harder case is a torque input during electrical recovery,
-when the projection may discard motion that distinguishes the new source.
-The 100 unmatched declarations also indicate an alarm-precision cost.
-These results support explicit treatment
-of event history, machine motion, and instrument availability in the
-seven-class task; they do not establish optimality of the combined
-observer or superiority to a matched multiple-hypothesis or
-likelihood-ratio implementation.
+The observer locates 236/240 faults and openings on the nominal ANDES
+plant. During recovery the projection can discard the motion that
+distinguishes one generator's torque from another's. Closed-form local fits
+justify the amplitude estimates. The calibrated gates and history rules
+have empirical error rates, including 100 unmatched declarations.
+Superiority to a matched multiple-hypothesis filter remains untested.
 
 \subsection{Source Information and Model Uncertainty}
 For two fixed Gaussian hypotheses with shared observed covariance,
@@ -23,58 +16,34 @@ their minimum equal-prior error is
  \|R_o^{-1/2}M(\mu_i-\mu_j)\|_2\right].
  \label{eq:seven-separation}
 \end{equation}
-The Euclidean norm applies to the whitened observations. This is a
-two-simple-hypothesis result. Unknown amplitude, onset, state and
-machine parameters change the relevant trajectory sets. Absolute
-complex cosine also removes relative phase and is not a sufficient
-criterion for physical-event equivalence with real amplitudes.
-Static collinearity must not merge generator labels before checking
-their finite-horizon dynamics.
+Unknown amplitudes, onsets and machine states turn these two responses
+into sets of trajectories. Absolute complex cosine discards relative
+phase, and even collinear static responses can have different dynamics.
 
-Exploratory profiled distances had rank correlation $-0.38$ with pair
-errors, and a calibrated source set retained nine of ten generators.
-These are exploratory diagnostics of source resolution. Using an atlas
-to prune candidates requires checking it against all recorded
-confusions and control pairs, with block-level uncertainty and a
-separate assessment after plant transfer.
+Profiled distances had rank correlation $-0.38$ with pair errors,
+and a calibrated source set retained nine of ten generators. Pruning the
+catalogue would require validation across operating blocks and plants.
 
-The finite prior in \eqref{eq:atlas-marginal} offers a specific way to
-retain directions lost in hard projection. The conditional ablation
-shows the associated tradeoff: fewer alarms accompanied lower torque
-sensitivity. Both the state mean and its uncertainty must follow the
-accepted physical history, topology and input removal. A covariance
-for typical free motion does not supply the trajectory-specific state
-reached after a fault. That state must be estimated from the received
-phasors, while generic motion modes can absorb genuine inputs. If an unknown
-input and model discrepancy enter the same equation additively,
-observations identify their sum unless further restrictions separate them.
+The finite prior in \eqref{eq:atlas-marginal} retains directions
+lost in hard projection. In the conditional ablation, fewer alarms
+accompanied lower torque sensitivity. The mean and uncertainty of the
+post-fault state must follow the accepted topology and input history.
+If model error and unknown forcing enter additively, the phasors
+identify their sum unless separate constraints distinguish them.
 
 \subsection{Operating Conditions and Validation Scope}
-The primary result varies demand, not inertia, exciter/governor
-parameters or load law. The paired software checks in
-Section~\ref{sec:software-measurement} test the frozen observation model
-under added error and filtering. Controlled parameter-mismatch sweeps,
-ZIP loads and independently justified PMU models remain necessary.
-A TVE specification limit is not
-the standard deviation of an independent Gaussian noise model.
-Four-report step tests can change source rankings when filtering spreads
-the transition. The known-onset noise curves and full-stream software
-checks answer different questions; both require a separate elapsed-time
-assessment under their specified measurement models.
+The primary panel varies demand with fixed inertia, controls and load
+law. Transfer tests must vary these parameters and include ZIP loads.
+Section~\ref{sec:software-measurement} measures sensitivity to phasor error
+and filtering on the report clock. Filters can spread a transition
+beyond a four-report step. An instrument's TVE limit alone supplies
+neither a noise distribution nor an elapsed-time robustness test.
 
-The score and covariance settings are versioned, but a $\pm20\%$
-sensitivity experiment remains necessary. The complete development replay
-in Section~\ref{sec:expanded-development} shows that stronger fitted
-controls substantially change the comparison: the expanded forest has
-higher macro-F1 and fewer extras than the observer under both report
-timestamps and elapsed delivery (Section~\ref{sec:expanded-elapsed}).
-An independent held-out comparison of those controls remains necessary.
-The primary tree and CNN results use the smaller training sets described
-in Section~\ref{sec:seven-comparison}.
-More hours of quiet
-and post-event exposure are also needed. Zero alarms over 1.10~h
-gives a one-sided 95\% Poisson upper bound of 2.72/h only if that
-arrival model is appropriate; it does not constrain recovery alarms.
+The expanded forest improves on the observer's macro-F1 and extras under
+both clocks (Section~\ref{sec:expanded-elapsed}). An independent comparison
+and a $\pm20\%$ score and covariance sensitivity study remain open.
+Zero calls during 1.10~h of quiet yield a one-sided 95\% upper bound
+of 2.72/h under a Poisson model. Recovery requires its own exposure.
 
 Only one PMU fails at a time. Corruption changes magnitudes while
 preserving availability and angles. Clock spoofing, unflagged held

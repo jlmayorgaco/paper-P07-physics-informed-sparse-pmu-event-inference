@@ -136,6 +136,51 @@ four consecutive above-threshold wins for the correct family. Publication
 requires five. In four other episodes, the delivered family is correct
 but the chosen generator is the rival bus. A second line opening is
 suppressed while the preceding opening is still marked active. These
-repeated arms probe two histories at known sites. They support a
-diagnosis of the decision rule within this panel. Independent performance
-at new sites remains unmeasured.
+repeated arms probe two histories at known sites.
+
+\subsection{When Can the Reader Name the Disturbed Generator?}
+\label{sec:asset-commitment}
+An alarm for a shaft input must distinguish continued recovery from
+new forcing and identify which generator was forced. We tested a
+separate stopping rule for these decisions, following the distinction
+between detection and identification in sequential tests~\cite{tartakovsky2021identification}.
+For each proposed onset, the reader extends the conditional fit above
+by one four-report bin at a time, up to seven bins. Each fit uses the
+joint covariance of its prefix. For each generator it retains the best
+score over eligible onsets and shapes, with a penalty for the number of
+shapes. In a mixed episode the candidate must also agree with the
+observed loss onset to within ten reports. The reader publishes a
+mechanical diagnosis when the best generator leads its closest rival by
+at least two score units, the estimated onset is at least nine reports
+old, and the family has enough support. The family criterion compares
+its fitted log score with the log-sum-exp of quiet and competing
+families. The mean of five bounded contrasts must reach four.
+The 73 calibration events selected these settings. Nine unmatched
+calls remained at the best of the 144 operating points examined.
+
+We froze the rule and replayed 53 streams with 86 events across five
+scheduled operating histories. Second disturbances occurred both during
+the first intervention and after clearance. ANDES completed 37 of
+45 integrations. One fault history contributed only a quiet trajectory.
+Sixteen additional measurement views share physical trajectories.
+Within 1.5~s elapsed, the prior reader detected 47 events, classified
+47 and located 40 (macro-F1 0.777, two extras). The source-margin
+rule delivered 45, 43 and 30, respectively (0.604, zero extras).
+The refitted forest delivered 56, 56 and 44 (0.636, zero extras).
+The new rule lost ten previously exact diagnoses and gained none.
+
+The loss of ten exact diagnoses arose at publication. Holding the prior alarm
+times and families fixed, changing only the source score moved exact
+torque diagnoses from 4/16 to 5/16 and mixed diagnoses from 6/10 to
+5/10. With the new stopping rule, neither family had an exact
+diagnosis. At 0.9~s after the scheduled onset, the accumulated score
+ranked the correct site first in 8/16 torque episodes and both sites
+first in 6/10 mixed episodes. None of these correct rankings cleared the required margin.
+The correct source can therefore lead during the decision interval
+without accumulating the separation required for publication.
+In a retrospective check we retained the last observed PMU loss edge
+for 45 reports and used it to anchor the mixed-event fit. At 1.3~s
+the correct generator was still a candidate in all ten episodes, yet
+only three pairs ranked first. Five of the six bus-35 pulses ranked
+at bus~36 and one at bus~38. At the original publication times,
+retaining the edge reduced exact mixed diagnoses from six to five.

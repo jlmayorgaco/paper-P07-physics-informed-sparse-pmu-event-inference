@@ -1,0 +1,1046 @@
+{
+  "scope": "Report-clock diagnostic. Each stop row keeps identical family declarations and publication times when swapping source rankers. New-panel elapsed endpoints are scored separately.",
+  "panel": "expanded",
+  "inputs": {
+    "pmu.npy": "e841607f06e6341150c1f8d47d6483d84208b292f5f43d702722c60b8a51c41b",
+    "design.json": "3f25d022ae5569cb8db2108dea6791c6459946df59862c080b562d62f6cda3a5"
+  },
+  "policy_sha256": "2c6277443e4e17d83bec3f5d1d2e36fec45d2fa8bd91ec8b31c1233b5a97aa26",
+  "example": {
+    "rule": "First mixed record in stored order",
+    "record": 3,
+    "truth": {
+      "code": 6,
+      "end": 276,
+      "onset": 221,
+      "pmu": "PMU10",
+      "source": "BUS31",
+      "strength": 0.08701382353549329
+    },
+    "prior_calls": [
+      {
+        "code": 6,
+        "source": "BUS31",
+        "detected": 237,
+        "published": 237,
+        "onset_est": 222,
+        "estimated_log_score": 20.1633358001709,
+        "pmu": "PMU10"
+      }
+    ],
+    "proposed_calls": [],
+    "reports": [
+      {
+        "offset": -5,
+        "family_support": -12.0,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": -2,
+        "family_support": -12.0,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 1,
+        "family_support": -12.0,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 4,
+        "family_support": -8.830831527709961,
+        "leader": "BUS31",
+        "gap": 0.07455003914781644,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 7,
+        "family_support": -4.397891044616699,
+        "leader": "BUS31",
+        "gap": 0.27048515875489354,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 10,
+        "family_support": 0.40210896730422974,
+        "leader": "BUS31",
+        "gap": 0.287882899139978,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 13,
+        "family_support": 5.202108860015869,
+        "leader": "BUS31",
+        "gap": 0.42047357505262295,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 16,
+        "family_support": 10.002108573913574,
+        "leader": "BUS31",
+        "gap": 0.21548689143844935,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 19,
+        "family_support": 11.632940292358398,
+        "leader": "BUS31",
+        "gap": 0.09222193934532186,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 22,
+        "family_support": 12.0,
+        "leader": "BUS31",
+        "gap": 0.20905498399545408,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 25,
+        "family_support": 12.0,
+        "leader": "BUS31",
+        "gap": 0.45143652055443084,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 28,
+        "family_support": 12.0,
+        "leader": "BUS31",
+        "gap": 0.47240160247891083,
+        "pmu": "PMU10"
+      },
+      {
+        "offset": 31,
+        "family_support": 7.199999809265137,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 34,
+        "family_support": 2.4000000953674316,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 37,
+        "family_support": -2.4000000953674316,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 40,
+        "family_support": -7.199999809265137,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      },
+      {
+        "offset": 43,
+        "family_support": -12.0,
+        "leader": "",
+        "gap": 0.0,
+        "pmu": ""
+      }
+    ]
+  },
+  "scheduled_offset_diagnostic": [
+    {
+      "code": 3,
+      "offset_reports": 9,
+      "events": 23,
+      "old_exact": 12,
+      "new_exact": 10,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 3,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 3,
+      "offset_reports": 15,
+      "events": 23,
+      "old_exact": 18,
+      "new_exact": 14,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 5,
+      "correct_source_with_family_and_age": 1
+    },
+    {
+      "code": 3,
+      "offset_reports": 21,
+      "events": 23,
+      "old_exact": 20,
+      "new_exact": 17,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 5,
+      "correct_source_with_family_and_age": 5
+    },
+    {
+      "code": 3,
+      "offset_reports": 27,
+      "events": 23,
+      "old_exact": 17,
+      "new_exact": 17,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 5,
+      "correct_source_with_family_and_age": 5
+    },
+    {
+      "code": 3,
+      "offset_reports": 33,
+      "events": 23,
+      "old_exact": 13,
+      "new_exact": 17,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 5,
+      "correct_source_with_family_and_age": 5
+    },
+    {
+      "code": 3,
+      "offset_reports": 39,
+      "events": 23,
+      "old_exact": 3,
+      "new_exact": 9,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 3,
+      "offset_reports": 45,
+      "events": 23,
+      "old_exact": 4,
+      "new_exact": 3,
+      "proposed_site_available": 23,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 6,
+      "offset_reports": 9,
+      "events": 17,
+      "old_exact": 7,
+      "new_exact": 8,
+      "proposed_site_available": 15,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 6,
+      "offset_reports": 15,
+      "events": 17,
+      "old_exact": 12,
+      "new_exact": 10,
+      "proposed_site_available": 17,
+      "correct_source_with_margin": 3,
+      "correct_source_with_family_and_age": 2
+    },
+    {
+      "code": 6,
+      "offset_reports": 21,
+      "events": 17,
+      "old_exact": 16,
+      "new_exact": 13,
+      "proposed_site_available": 17,
+      "correct_source_with_margin": 4,
+      "correct_source_with_family_and_age": 4
+    },
+    {
+      "code": 6,
+      "offset_reports": 27,
+      "events": 17,
+      "old_exact": 16,
+      "new_exact": 12,
+      "proposed_site_available": 17,
+      "correct_source_with_margin": 4,
+      "correct_source_with_family_and_age": 4
+    },
+    {
+      "code": 6,
+      "offset_reports": 33,
+      "events": 17,
+      "old_exact": 0,
+      "new_exact": 0,
+      "proposed_site_available": 0,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 6,
+      "offset_reports": 39,
+      "events": 17,
+      "old_exact": 0,
+      "new_exact": 0,
+      "proposed_site_available": 0,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    },
+    {
+      "code": 6,
+      "offset_reports": 45,
+      "events": 17,
+      "old_exact": 0,
+      "new_exact": 0,
+      "proposed_site_available": 0,
+      "correct_source_with_margin": 0,
+      "correct_source_with_family_and_age": 0
+    }
+  ],
+  "scores": {
+    "old_stop_old_source": {
+      "counts": {
+        "events": 121,
+        "detected": 109,
+        "family": 106,
+        "joint": 104,
+        "extras": 8,
+        "quiet_extras": 0
+      },
+      "point_metrics": {
+        "detection": 0.9008264462809917,
+        "family": 0.8760330578512396,
+        "joint": 0.859504132231405,
+        "macro_f1": 0.8999379823383998,
+        "extras": 8.0
+      },
+      "by_class": {
+        "1": {
+          "events": 22,
+          "detected": 21,
+          "family": 21,
+          "joint": 21
+        },
+        "2": {
+          "events": 17,
+          "detected": 16,
+          "family": 16,
+          "joint": 16
+        },
+        "3": {
+          "events": 23,
+          "detected": 14,
+          "family": 14,
+          "joint": 13
+        },
+        "4": {
+          "events": 16,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "5": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        },
+        "6": {
+          "events": 17,
+          "detected": 17,
+          "family": 14,
+          "joint": 13
+        },
+        "7": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        }
+      },
+      "block_counts": [
+        [
+          23,
+          20,
+          19,
+          19,
+          3
+        ],
+        [
+          23,
+          20,
+          19,
+          17,
+          1
+        ],
+        [
+          23,
+          20,
+          19,
+          19,
+          1
+        ],
+        [
+          23,
+          20,
+          20,
+          20,
+          3
+        ],
+        [
+          15,
+          15,
+          15,
+          15,
+          0
+        ],
+        [
+          14,
+          14,
+          14,
+          14,
+          0
+        ]
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          1,
+          6,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ]
+    },
+    "old_stop_new_source": {
+      "counts": {
+        "events": 121,
+        "detected": 109,
+        "family": 106,
+        "joint": 101,
+        "extras": 8,
+        "quiet_extras": 0
+      },
+      "point_metrics": {
+        "detection": 0.9008264462809917,
+        "family": 0.8760330578512396,
+        "joint": 0.8347107438016529,
+        "macro_f1": 0.8999379823383998,
+        "extras": 8.0
+      },
+      "by_class": {
+        "1": {
+          "events": 22,
+          "detected": 21,
+          "family": 21,
+          "joint": 21
+        },
+        "2": {
+          "events": 17,
+          "detected": 16,
+          "family": 16,
+          "joint": 16
+        },
+        "3": {
+          "events": 23,
+          "detected": 14,
+          "family": 14,
+          "joint": 13
+        },
+        "4": {
+          "events": 16,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "5": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        },
+        "6": {
+          "events": 17,
+          "detected": 17,
+          "family": 14,
+          "joint": 10
+        },
+        "7": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        }
+      },
+      "block_counts": [
+        [
+          23,
+          20,
+          19,
+          19,
+          3
+        ],
+        [
+          23,
+          20,
+          19,
+          18,
+          1
+        ],
+        [
+          23,
+          20,
+          19,
+          19,
+          1
+        ],
+        [
+          23,
+          20,
+          20,
+          19,
+          3
+        ],
+        [
+          15,
+          15,
+          15,
+          13,
+          0
+        ],
+        [
+          14,
+          14,
+          14,
+          13,
+          0
+        ]
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          1,
+          6,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ]
+    },
+    "new_stop_old_source": {
+      "counts": {
+        "events": 121,
+        "detected": 90,
+        "family": 87,
+        "joint": 86,
+        "extras": 11,
+        "quiet_extras": 0
+      },
+      "point_metrics": {
+        "detection": 0.743801652892562,
+        "family": 0.71900826446281,
+        "joint": 0.7107438016528925,
+        "macro_f1": 0.7549727571279296,
+        "extras": 11.0
+      },
+      "by_class": {
+        "1": {
+          "events": 22,
+          "detected": 22,
+          "family": 22,
+          "joint": 21
+        },
+        "2": {
+          "events": 17,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "3": {
+          "events": 23,
+          "detected": 5,
+          "family": 5,
+          "joint": 5
+        },
+        "4": {
+          "events": 16,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "5": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        },
+        "6": {
+          "events": 17,
+          "detected": 7,
+          "family": 4,
+          "joint": 4
+        },
+        "7": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        }
+      },
+      "block_counts": [
+        [
+          23,
+          18,
+          17,
+          17,
+          3
+        ],
+        [
+          23,
+          17,
+          16,
+          15,
+          0
+        ],
+        [
+          23,
+          17,
+          16,
+          16,
+          1
+        ],
+        [
+          23,
+          15,
+          15,
+          15,
+          4
+        ],
+        [
+          15,
+          13,
+          13,
+          13,
+          1
+        ],
+        [
+          14,
+          10,
+          10,
+          10,
+          2
+        ]
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          3,
+          4,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ]
+    },
+    "new_stop_new_source": {
+      "counts": {
+        "events": 121,
+        "detected": 90,
+        "family": 87,
+        "joint": 86,
+        "extras": 11,
+        "quiet_extras": 0
+      },
+      "point_metrics": {
+        "detection": 0.743801652892562,
+        "family": 0.71900826446281,
+        "joint": 0.7107438016528925,
+        "macro_f1": 0.7549727571279296,
+        "extras": 11.0
+      },
+      "by_class": {
+        "1": {
+          "events": 22,
+          "detected": 22,
+          "family": 22,
+          "joint": 21
+        },
+        "2": {
+          "events": 17,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "3": {
+          "events": 23,
+          "detected": 5,
+          "family": 5,
+          "joint": 5
+        },
+        "4": {
+          "events": 16,
+          "detected": 15,
+          "family": 15,
+          "joint": 15
+        },
+        "5": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        },
+        "6": {
+          "events": 17,
+          "detected": 7,
+          "family": 4,
+          "joint": 4
+        },
+        "7": {
+          "events": 13,
+          "detected": 13,
+          "family": 13,
+          "joint": 13
+        }
+      },
+      "block_counts": [
+        [
+          23,
+          18,
+          17,
+          17,
+          3
+        ],
+        [
+          23,
+          17,
+          16,
+          15,
+          0
+        ],
+        [
+          23,
+          17,
+          16,
+          16,
+          1
+        ],
+        [
+          23,
+          15,
+          15,
+          15,
+          4
+        ],
+        [
+          15,
+          13,
+          13,
+          13,
+          1
+        ],
+        [
+          14,
+          10,
+          10,
+          10,
+          2
+        ]
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          3,
+          4,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ]
+    }
+  }
+}
