@@ -1,12 +1,11 @@
 \subsection{Learned comparators and shared source localization}
 \label{sec:comparison-methods}
 
-Figure~\ref{fig:three-methods} compares where the three designs make
-their first decision. The GNN assigns an event class to a supplied
-window. ExtraTrees must first declare a class on a live stream before it
-can return a source. The proposed observer tests a family and a site
-together against continued recovery. Its receiver can identify an
-instrument even when the grid source is unresolved.
+Figure~\ref{fig:three-methods} shows where each method makes its first
+decision. The GNN classifies a supplied window (A). ExtraTrees must
+confirm a class before it can locate a source (B). The proposed observer
+tests a family and a site together against continued recovery (C).
+The adapted CNN-F uses the ExtraTrees trigger to select its input (D).
 
 Both evaluated learned comparators consume the same arriving reports as the proposed
 observer. They learn to recognize an event family from labeled windows.

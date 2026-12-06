@@ -1,0 +1,171 @@
+% Compile in this directory with pdflatex. voltage_window.csv is the
+% event=1, BUS{39,5,19}_VA_MAG subset of legacy_raw_event_figure_values.csv,
+% pivoted on time_from_label_s with the original plotted_value strings.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\input{../inference_artwork}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt,anchor=west,text=figInk},
+  title/.style={font=\rmfamily\bfseries\fontsize{10.8}{12}\selectfont},
+  stage/.style={font=\rmfamily\bfseries\fontsize{8.2}{9}\selectfont},
+  body/.style={font=\rmfamily\fontsize{8}{9.2}\selectfont,align=left},
+  key/.style={font=\rmfamily\fontsize{7.3}{8.2}\selectfont},
+  wire/.style={draw=figGray,line width=.45pt},
+  guide/.style={draw=figRule,line width=.35pt},
+  axis/.style={wire,-{Stealth[length=1.2mm]}},
+  flow/.style={draw=figGray,-{Stealth[length=1.5mm]},line width=.7pt},
+  trace/.style={line width=.85pt,line cap=round,line join=round}]
+% Each panel spans 86 mm, approximately one printed column.
+\newcommand{\panel}[2]{%
+  \node[title,text=figBlue] at (0,0) {#1};
+  \node[title] at (6.3,0) {#2};
+  \draw[guide] (0,4)--(85,4);}
+\newcommand{\outcome}[1]{%
+  \draw[guide] (0,48.5)--(85,48.5);
+  \node[body,anchor=north west] at (0,50.5) {#1};}
+
+% A. The voltage example is from Fig. 2. The links illustrate the encoder.
+\begin{scope}
+  \panel{A}{PMU interaction graph (GNN)}
+  \node[stage] at (0,8.6) {Supplied event window};
+  \node[stage] at (47,8.6) {Learn links between PMUs};
+  \begin{axis}[at={(5mm,-31mm)},anchor=south west,width=32mm,height=16mm,
+    scale only axis,xmin=-.24,xmax=1.5,ymin=.2,ymax=1.16,
+    axis lines=left,axis line style={figGray,thin,-},tick align=outside,
+    xtick={0,1},xticklabels={0,1 s},ytick={.25,1},yticklabels={0.25,1},
+    tick label style={font=\rmfamily\fontsize{7}{7.5}\selectfont},
+    yticklabel style={anchor=east,xshift=-.65mm},
+    xticklabel style={anchor=north,yshift=-.5mm},
+    major tick length=1.7pt]
+    \draw[figGray,densely dotted,thin] (axis cs:0,.2)--(axis cs:0,1.16);
+    \addplot[figBlue,line width=.72pt,no marks] table[x=seconds,y=bus39,col sep=comma]{voltage_window.csv};
+    \addplot[figCopper,line width=.66pt,no marks] table[x=seconds,y=bus5,col sep=comma]{voltage_window.csv};
+    \addplot[figGreen,line width=.62pt,no marks] table[x=seconds,y=bus19,col sep=comma]{voltage_window.csv};
+  \end{axis}
+  \foreach \x/\col/\lab in {2/figBlue/39,15/figCopper/5,26/figGreen/19}{
+    \draw[\col,line width=.85pt] (\x,12.6)--++(3,0);
+    \node[key] at ({\x+3.8},12.6) {\lab};}
+  \draw[flow] (39,23)--(44,23);
+  \coordinate (p) at (52,23);
+  \coordinate (q) at (73,15.5);
+  \coordinate (r) at (73,30.5);
+  \foreach \from/\to in {p/q,p/r,q/r}
+    \draw[figGray,line width=.6pt,-{Stealth[length=1.5mm]},shorten >=3mm,shorten <=3mm]
+      (\from)--(\to);
+  \foreach \point/\col/\lab in {p/figBlue/39,q/figCopper/5,r/figGreen/19}{
+    \filldraw[draw=\col,fill=\col!8,line width=.8pt] (\point) circle (2.9mm);
+    \node[key,anchor=center] at (\point) {\lab};}
+  \node[body] at (0,42) {Voltage magnitude relative\\to the pre-event baseline.};
+  \node[body] at (47,42) {Combine features at several\\time scales across the links.};
+  \outcome{\textbf{Output}\quad One event class for the supplied window.}
+\end{scope}
+
+% B. Window widths are in the 30:45 ratio. The score line is illustrative.
+\begin{scope}[xshift=93mm]
+  \panel{B}{ExtraTrees}
+  \node[stage] at (0,8.6) {Compare windows};
+  \node[stage] at (31,8.6) {Average scores};
+  \node[stage] at (57,8.6) {Confirm class};
+  \begin{scope}[xscale=.68]
+  \fill[figBlue!8] (1,14) rectangle (15.4,29);
+  \fill[figCopper!9] (15.4,14) rectangle (37,29);
+  \draw[wire,densely dotted] (15.4,14)--(15.4,29);
+  \draw[trace,figBlue] (1,24)--(3,23.4)--(5,24.2)--(7,23.6)--(9,24.4)
+    --(10.5,23.4)--(13,24)--(15.4,23.8)--(17.3,24.2)--(19,23.4)
+    --(20,16.3)--(21.2,21)--(23,18.2)--(25,20.3)--(28,19.2)
+    --(30,20)--(32,19.5)--(34,20)--(37,19.6);
+  \draw[axis] (1,29)--(38,29);
+  \node[key,anchor=center] at (8,32) {30 prior};
+  \node[key,anchor=center] at (26,32) {45 recent};
+  \end{scope}
+  \draw[flow] (26,22)--(30,22);
+  \foreach \x/\col in {31/figBlue,42.5/figGreen}{
+    \begin{scope}[shift={(\x,16)}]
+      \draw[wire] (4,0)--(1.8,4)--(0,8) (1.8,4)--(3.4,8)
+        (4,0)--(6.3,4)--(4.9,8) (6.3,4)--(8.1,8);
+      \ifdim\x pt<40pt \draw[\col,trace] (4,0)--(1.8,4)--(3.4,8);
+      \else \draw[\col,trace] (4,0)--(6.3,4)--(4.9,8);\fi
+      \foreach \xx in {0,3.4,4.9,8.1} \fill[\col] (\xx,8) circle (.6mm);
+    \end{scope}}
+  \node[key,anchor=center] at (40.7,29.8) {leaf scores};
+  \draw[flow] (51.6,22)--(55,22);
+  \draw[axis] (56.5,30)--(84.5,30);
+  \draw[wire,dashed] (56.5,23)--(84,23);
+  \node[key,anchor=east,text=figGray] at (84,25.4) {threshold};
+  \draw[trace,figCopper] (56.8,28)--(59.5,25.8)--(62,26)--(65,20.3)
+    --(69.2,18.3)--(73.4,19)--(77.6,16.8)--(81.8,16);
+  \foreach \x/\y in {65/20.3,69.2/18.3,73.4/19,77.6/16.8,81.8/16}
+    \fill[figCopper] (\x,\y) circle (.8mm);
+  \node[key,anchor=center] at (70.4,33) {5 successive checks};
+  \node[body] at (0,41.2) {Phasor medians, variation\\and availability feed the trees.};
+  \node[body] at (46,41.2) {Every third report, the winning\\class must beat the quiet score.};
+  \outcome{\textbf{After a trigger}\quad Rank physical sites by network fit.\\A second forest identifies the affected PMU when needed.}
+\end{scope}
+
+% C. Projection geometry for an interior response amplitude. The mixed
+% alarm refers to the archived example already illustrated in Figure 4.
+  \begin{scope}[yshift=-61mm]
+  \panel{C}{Network observer}
+  \node[stage] at (0,8.6) {Fit the surviving phasors};
+  \node[stage] at (47,8.6) {Check instrument integrity};
+  \coordinate (origin) at (2,32);
+  \coordinate (obs) at (28,14);
+  \coordinate (fit) at (30.8,22.4);
+  \draw[figGray!65,line width=.55pt,dash pattern=on 2pt off 1.4pt] (origin)--(38,32.8);
+  \draw[wire,dashed] (origin)--(37,20.33);
+  \draw[figCopper,trace,-{Stealth[length=1.7mm]}] (origin)--(fit);
+  \draw[figBlue,trace,-{Stealth[length=1.7mm]}] (origin)--(obs);
+  \draw[figGreen,line width=1pt,densely dotted] (fit)--(obs);
+  \node[key,text=figBlue] at (1.5,18) {observed $r$};
+  \node[key,text=figCopper] at (22.3,27.3) {fit $\hat a s_h$};
+  \node[key,text=figGray] at (26,35) {rival site};
+  \node[key,text=figGreen] at (32,16.8) {error};
+  \node[key] at (47,16.8) {PMU 5};
+  \node[key] at (47,26.5) {Other PMUs};
+  \draw[trace,figCopper] (61.5,15.5)--(68,15.5)--(68,20.8)--(77.4,20.8)--(77.4,15.5)--(84,15.5);
+  \node[key,anchor=center,text=figCopper] at (72.7,24) {loss};
+  \draw[trace,figBlue] (61.5,30.3)--(66,30.3)--(67.5,29.3)--(69,31.7)
+    --(71,27.6)--(73.5,31.1)--(76,28.7)--(79,30.8)--(81.5,29.7)--(84,30.1);
+  \node[body] at (0,41.2) {Remove expected recovery.\\Rank sites by residual reduction.};
+  \node[body] at (47,41.2) {Flag identifies loss. Paired\\magnitude shifts suggest bias.};
+  \outcome{\textbf{Mixed alarm in Fig.\ 4}\quad Torque at bus 32 and loss of PMU 5.\\The two routes identify the generator and instrument separately.}
+\end{scope}
+
+% D. The two matrices show feature-array dimensions, not fitted weights
+% or feature values. Only the physical classification branch uses the CNN.
+\begin{scope}[xshift=93mm,yshift=-61mm]
+  \panel{D}{Spectral CNN-F}
+  \node[stage] at (0,8.6) {Window after a tree trigger};
+  \node[stage] at (46,8.6) {Convolve spectral features};
+  \draw[guide] (1,29)--(38,29);
+  \draw[trace,figCopper,dashed] plot[domain=0:35,samples=60,variable=\t]
+    ({1+\t},{22-4.4*exp(-.045*\t)*sin(22*\t)});
+  \draw[trace,figBlue] plot[domain=0:35,samples=70,variable=\t]
+    ({1+\t},{22-4.4*exp(-.045*\t)*sin(22*\t)-5*(1-exp(-.21*\t))});
+  \draw[wire] (1,30)--(1,31.5)--(36,31.5)--(36,30);
+  \node[key,anchor=center] at (18.5,34) {30 reports from estimated onset};
+  \node[key,text=figBlue] at (1.2,13.6) {signal};
+  \node[key,text=figCopper] at (21,26.1) {forecast};
+  \draw[flow] (39.5,23)--(44,23);
+  \foreach \x/\n/\col in {47/3/figBlue,62/2/figGreen}{
+    \begin{scope}[shift={(\x,13.6)}]
+      \fill[\col!9] (0,0) rectangle ({\n*2.3},16.2);
+      \foreach \i in {0,...,\n} \draw[\col!75,thin] ({\i*2.3},0)--({\i*2.3},16.2);
+      \foreach \i in {0,...,9} \draw[\col!75,thin] (0,{\i*1.8})--({\n*2.3},{\i*1.8});
+      \draw[\col,line width=.85pt] (0,3.6) rectangle ({\n*2.3},9);
+    \end{scope}}
+  \node[key,anchor=center] at (50.5,33) {$9\times3$};
+  \node[key,anchor=center] at (64.3,33) {$9\times2$};
+  \draw[flow] (69.4,22)--(73,22);
+  \node[key,align=center,anchor=center] at (79.5,22) {4 class\\scores};
+  \node[body] at (0,41.2) {Subtract the earlier response\\when a forecast is available.};
+  \node[body] at (46,41.2) {Modal eigenvalues and singular\\values encode the transient.};
+  \outcome{\textbf{Physical alarm}\quad Classify the family, then rank its sites.\\Instrument decisions come from the tree pipeline.}
+\end{scope}
+\end{tikzpicture}
+\end{document}

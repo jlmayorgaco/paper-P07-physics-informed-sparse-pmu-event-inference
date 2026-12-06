@@ -150,13 +150,15 @@ gives the settings used in the comparison.
 \end{center}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.99\textwidth]{figures/generated/three_methods.pdf}
-\caption{Inputs, decisions, outputs and limits of three approaches.
-(A) Schematic of the PMU interaction classifier of Yuan et al.~\cite{yuan2023gnn}, shown as a literature reference.
-(B) Evaluated ExtraTrees pipeline, including its source and instrument
-decisions. (C) Evaluated network observer, detailed in
-Fig.~\ref{fig:method-overview}. Only (B) and (C) enter the timed
-comparison alongside the adapted CNN-F.}
+\includegraphics[width=\textwidth]{figures/generated/method_comparison.pdf}
+\caption{How PMU measurements enter each diagnosis. (A) The published
+GNN of Yuan et al.~\cite{yuan2023gnn} classifies a supplied window.
+(B--D) The three methods evaluated on arriving reports. Dots in (B)
+mark successive decisions above threshold. The dotted segment in (C)
+is the residual after fitting a candidate response. The two arrays in
+(D) show the dimensions of the spectral inputs. Voltage traces in (A)
+come from the bus-39 fault in Fig.~\ref{fig:reference-event-types}.
+Graph links, scores, and the signals in (B--D) are schematic.}
 \label{fig:three-methods}\end{figure*}
 
 \input{sections/executed_observer}

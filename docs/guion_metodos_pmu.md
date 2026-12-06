@@ -1,4 +1,4 @@
-# Tres formas de diagnosticar un evento con PMU dispersas
+# Métodos de diagnóstico con PMU dispersas
 
 ## Cómo explicar el observador con la figura 4
 
@@ -17,5 +17,6 @@
 | GNN de Yuan y colaboradores | Recibe una ventana de magnitudes de tensión. Estima qué PMU se relacionan entre sí en esa ventana, combina su información a varias escalas temporales y asigna una clase al evento. | Su salida publicada es una etiqueta de clase. Para identificar la barra de origen o la PMU afectada necesitaría otra salida y una evaluación específica. En este artículo sirve de referencia arquitectónica. |
 | ExtraTrees evaluado en el artículo | Resume las magnitudes fasoriales, su variación y la disponibilidad en ventanas consecutivas. Los árboles promedian sus puntuaciones por clase. Después de confirmar la clase, el comparador busca el sitio físico mediante las respuestas de la red o identifica el instrumento con un segundo bosque, según corresponda. | Cinco decisiones favorables consecutivas, separadas por tres reportes, abarcan 0,40 s desde la primera hasta la quinta a 30 reportes/s. Si falla la confirmación de la clase, el localizador no llega a actuar. |
 | Observador de red propuesto | Contrasta cada evento físico en un sitio concreto con la continuación de la trayectoria. En paralelo, evalúa la integridad de los canales. Puede devolver clase, instante estimado y ubicación física, instrumental o ambas para el caso mixto estudiado. | La cobertura y la recuperación limitan la distinción entre activos. El error de ajuste y el historial intervienen antes de que se publique una alarma. |
+| CNN-F adaptada | La alarma física de ExtraTrees proporciona el inicio estimado. La CNN usa 30 reportes y, si hay historia suficiente, descuenta la recuperación prevista. Clasifica la familia a partir de autovalores modales y valores singulares. El catálogo físico ordena los sitios candidatos. | Depende del disparo de ExtraTrees y de que la ventana llegue a tiempo. La ruta del instrumento se conserva del comparador de árboles. |
 
-[Figura 5 en PDF](../figures/generated/three_methods.pdf) · [Artículo de Yuan y colaboradores](https://arxiv.org/abs/2010.01616)
+[Figura 5 en PDF](../figures/generated/method_comparison.pdf) · [Artículo de Yuan y colaboradores](https://arxiv.org/abs/2010.01616)
