@@ -1,12 +1,17 @@
 \subsection{Interpretation and limits of transfer}
 \label{sec:discussion}
 
-The observer locates 236/240 faults and openings on the nominal ANDES
-plant. During recovery the projection can discard the motion that
-distinguishes one generator's torque from another's. Closed-form local fits
-justify the amplitude estimates. The calibrated gates and history rules
-have empirical error rates, including 100 unmatched declarations.
-Superiority to a matched multiple-hypothesis filter remains untested.
+The strongest result for the network observer is its localization of
+faults and line openings with few labeled examples. The choice between
+the observer and the forest depends on what an operator counts as an
+error. On the expanded development panel the observer delivered
+\RevisionElapsedBankExactN{} exact diagnoses and the forest
+\RevisionElapsedTreesExactN{}. The forest achieved the higher macro-F1
+and issued only \RevisionElapsedTreesExtras{} unmatched alarm, compared
+with \RevisionElapsedBankExtras{} for the observer
+(Table~\ref{tab:expanded-elapsed}). A comparison at a common calibration
+alarm budget on independent sites would test whether the additional
+locations justify that cost.
 
 \subsubsection{Source information and model uncertainty}
 For two fixed Gaussian hypotheses with shared observed covariance,
@@ -39,19 +44,18 @@ and filtering with report-time scoring. Filters can spread a transition
 beyond a four-report step. An instrument's TVE limit alone supplies
 neither a noise distribution nor an elapsed-time robustness test.
 
-The expanded forest improves on the observer's macro-F1 and extras under
-both report-time scoring and elapsed delivery (Section~\ref{sec:expanded-elapsed}). An independent comparison
-and a $\pm20\%$ score and covariance sensitivity study remain open.
-Zero calls during 1.10~h of quiet yield a one-sided 95\% upper bound
-of 2.72/h under a Poisson model. Recovery requires its own exposure.
+Zero calls during 1.10~h of quiet give a one-sided 95\% upper bound
+of 2.72/h under a Poisson model. The calls following a real event
+have a separate exposure (Table~\ref{tab:recovery-exposure}).
+A $\pm20\%$ score and covariance sensitivity study remains open.
 
-Only one PMU fails at a time. Corruption changes magnitudes while
-preserving availability and angles. Clock spoofing, unflagged held
-values, multiple failures and generation trips are different models.
-The finite shaft-input pulse is a controlled generation-input change,
-not a validated substitute for every generation event. RAW0001 has
-already informed calibration and retrospective work, so a further
-replay cannot be called an untouched final test.
+The receiver tests cover one missing stream, a positive paired magnitude
+bias at one available PMU, and a torque pulse during one outage. An
+equipment failure and a deliberate interruption with the same flags and
+phasors are indistinguishable here. Clock error, unflagged held values,
+multiple simultaneous losses and generator trips require separate tests.
+RAW0001 served in retrospective development. An independent external
+test requires a different record.
 
 The synthetic experiment fixes a known observation operator. Its
 current assignments are calibration hypotheses, with remote terminals

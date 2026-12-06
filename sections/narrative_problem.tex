@@ -1,11 +1,10 @@
 \section{Proposed Methodology}
 \label{sec:narrative-problem}
 
-Every new report poses two questions. Which channels still carry a valid
-measurement? Of the candidate disturbances in the known network, which
-one best explains the change at those terminals given the events already
-observed? We first define the seven outputs and the terminal model, then
-derive the response scores and the decision that reaches the operator.
+The input is a sequence of timestamped voltage and terminal-current
+reports with an availability flag for each stream. The output is an
+alarm naming the event and its site, or continued monitoring when the
+measurements support the accepted history.
 
 \subsection{Events, measurements, and the delivery deadline}
 

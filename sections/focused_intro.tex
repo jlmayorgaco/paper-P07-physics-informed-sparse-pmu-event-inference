@@ -3,39 +3,28 @@
 \PARstart{A}{s} inverter-based resources become more common, transmission
 grids exhibit interactions between fast electronic controls and the slower
 electromechanical motion of generators \cite{hatziargyriou2021stability}.
-For operators this raises a practical question after a disturbance: does
-a second change in the measurements require a new alarm, or is the grid
-still responding to the first event? We study this question on the
-electromechanical time scale of the IEEE 39-bus system. Converter-control
-transients are outside the simulated plant.
+We study the electromechanical time scale. After a fault clears or a
+line recloses, generators can keep swinging. An operator who sees
+another change must decide whether a new disturbance has begun. Our
+IEEE 39-bus simulations represent the machines and their controls.
+They do not model converter transients.
 
-A phasor measurement unit (PMU) measures the voltage at its bus and the
-currents on its instrumented branches. A frequency excursion there can
-reveal a disturbance elsewhere on the grid. Locating its source is a
-different question. Two generators can produce similar motion at the
-observed bus, even when their responses differ at another terminal.
-Reporting for longer helps only if a distinguishing feature reaches
-the instrument before the decision is due.
+A phasor measurement unit (PMU) measures voltage at its bus and current
+on its instrumented branches. One PMU may register a frequency excursion
+from either of two generators. A second terminal helps locate the source
+if the generators produce different voltage or current trajectories there
+before the deadline. Installing instruments and communications links at
+every bus is costly, and placement affects what can be observed
+\cite{qi2015placement}. With a fixed deployment, two events that give
+identical measurements at all surviving terminals admit the same fit,
+even with an exact grid model.
 
-Each additional PMU site requires instrumentation and a communications
-link. With a fixed deployment, the operator has to use the terminals
-already reporting. Their placement affects which states can be
-reconstructed \cite{qi2015placement}. Here the narrower task is to
-distinguish event sources. Synchronized voltage angles and branch
-currents offer several views of the same disturbance. If two candidate
-sources give the same history at every surviving terminal, even a
-perfect network model cannot tell them apart from those reports alone.
-Our eight-stream experiment therefore asks which diagnoses are possible
-by the deadline with this particular coverage.
-
-An operator must also decide whether the measurement system itself has
-changed. A lost stream removes evidence. A stream that continues to
-report biased magnitudes supplies misleading evidence. We treat these
-as cyber-layer events at the PMU receiver and diagnose their observable
-effects. Figure~\ref{fig:problem-method}(A) shows why the distinction
-matters: one alarm must name both a generator and a missing PMU within
-1.5~s of the first onset. In panel~(B), the same operator should let
-an oscillation continue without issuing a third alarm.
+A second ambiguity arises at the receiver. A lost stream removes a
+measurement. A biased stream still arrives and can resemble a change in
+the grid. In Fig.~\ref{fig:problem-method}(A), the operator needs one
+alarm identifying both a generator and a missing PMU within 1.5~s of
+the first onset. In panel~(B), the two events already reported explain
+the later oscillation.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
@@ -49,21 +38,14 @@ the observer rejects a third event. (C) Required outputs for a grid event,
 an instrument failure, and their coincidence.}
 \label{fig:problem-method}\end{figure*}
 
-We develop a physics-informed observer for seven grid and measurement
-event classes. Given the known network and the history of accepted events,
-it predicts the terminal response for each candidate disturbance, fits
-its amplitude to the arriving reports, and tests the instrument channels
-for loss or bias. The network model links each candidate to a physical
-asset. Simulated development records supply response templates and help
-calibrate the decision thresholds.
-
-This work makes two contributions. First, it specifies how to associate
-physical and instrument evidence in an online diagnosis, including a
-joint report of the generator bus and the lost PMU. Second, it measures
-what is gained and lost by accounting for recovery: the same operation
-that suppresses an old oscillation can attenuate the response of a new
-torque pulse. We examine that trade-off with paired interventions and
-compare complete pipelines on the same incoming reports.
+Our contribution is a seven-class observer that makes these decisions
+from the reports available at the time of each alarm. It fits a
+network-predicted response for each candidate asset and combines that
+fit with evidence of loss or bias at the receiver. The physical and
+instrument locations may differ. Paired simulations then isolate
+what recovery costs in source information. Removing motion expected
+after an earlier disturbance reduces false alarms, but it can also
+remove the part of a second torque pulse that identifies its generator.
 
 Section~\ref{sec:narrative-related} reviews event identification from
 sparse PMUs. Section~\ref{sec:narrative-problem} develops the observer

@@ -96,18 +96,16 @@ intermediate score subject to this onset-confusion veto. The publication
 thresholds and local peak rule are calibrated decisions, separate from
 the marginal posterior in \eqref{eq:atlas-joint-posterior}.
 
-\subsubsection{Cyber layer: loss, magnitude corruption, and mixed events}
+\subsubsection{Cyber layer at the PMU receiver}
 \label{sec:cyber-integrity}
-The receiver gets an availability bit $A_{jk}$ with the phasors from
-stream $j$ at report $k$. A transition from one to zero identifies the
-lost stream directly. The physical banks omit its unavailable channels.
-Only the auxiliary physical reader fills them conditionally from the live
-channels. The receiver retains the original mask and reuses the measured
-phasors when reporting resumes. The reports can identify the affected
-stream, but a communications failure and intentional interruption with
-the same mask have the same observable effect.
+\emph{Missing stream.} The receiver records an availability bit $A_{jk}$
+for each expected stream $j$ at report $k$. A change from one to zero
+identifies which stream was lost. The physical banks drop its rows. An
+auxiliary reader can estimate missing values from the live channels for
+its own physical fit. The receiver preserves the mask and uses the
+measured phasors again when reports resume.
 
-Corruption requires a different test because the packet still arrives.
+\emph{Biased stream.} A packet can arrive on time with incorrect values.
 With all eight streams present at two successive reports, let $\nu_k$ be
 the vector of 31 measured coordinates: eight voltage magnitudes (in log
 units), eight voltage angles, eight current magnitudes, and seven current
@@ -134,29 +132,21 @@ both magnitudes ends the episode. While it is active the auxiliary
 reader subtracts $\widehat b_j$ from only those two channels. The raw
 physical banks still receive the original measurements.
 
-For a mixed event, the lost instrument and the disturbed generator are
-two different unknowns. The receiver supplies the first from the mask.
-The second comes from scoring generator responses on the surviving
-channels. The direct route joins the two sites in one class~6 alarm if
-exactly one loss onset falls within ten reports of the inferred torque
-onset in the received prefix. An unresolved loss waits 34 reports to
-allow time for physical evidence. At release, a matching auxiliary
-mixed proposal takes precedence over standalone class~5. Resolving the
-loss entry prevents a second standalone declaration for that entry.
+\emph{Mixed event.} The mask gives the missing PMU. Generator identity
+comes from the torque fit on the surviving channels. The direct route
+joins the two sites in one class~6 alarm if exactly one loss onset falls
+within ten reports of the inferred torque onset on the received prefix.
+An unresolved loss waits 34 reports for physical evidence. A matching
+auxiliary mixed proposal takes precedence over standalone class~5 at
+release. The observer then closes that loss entry.
 
 \subsubsection{Event state updates}
-The implementation receives a growing prefix of up to 720 reports per
-24-s record. Algorithm~\ref{alg:executed-observer} gives the order in
-which the receiver updates the active events.
-
-The auxiliary observer combines stateful trajectory and history tests. It runs its
-AC-mode filter on each prefix; an initial fault/opening or mixed-event
-proposal switches it to its bounded successor route, preserving alarms
-available through that trigger. Its own physical and integrity streams
-remain live. The outer observer independently advances the short
-electrical bank, torque innovation, and availability ledger, then
-resolves the auxiliary proposals in publication order. Algorithm
-~\ref{alg:executed-observer} specifies this precedence.
+Algorithm~\ref{alg:executed-observer} processes up to 720 reports per
+record. Alongside the electrical and torque tests on raw phasors, an
+auxiliary filter tracks trajectories and proposes physical or instrument
+events. After its first fault, opening, or mixed-event trigger it retains
+its alarms and switches to bounded windows. The observer reconciles the
+proposals in publication order and keeps the accepted event history.
 The line test also uses the zero terminal current implied by an open
 branch. Reclosure has an additional two-coefficient fit: with the open
 and quadrature templates in $H=[s_h,q_h]$, it computes

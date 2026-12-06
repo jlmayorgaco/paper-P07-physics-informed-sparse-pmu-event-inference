@@ -1,14 +1,15 @@
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
-Eight paired voltage and current streams were sufficient to locate
-236 of 240 bus faults and line openings in the nominal IEEE 39-bus
-simulations. Across all seven classes the observer returned 413 exact
-diagnoses in 510 events within 1.5~s and issued 100 unmatched alarms.
-The harder physical decision came after fault clearance or line
-reclosure: only 40 of 90 subsequent torque pulses were located in time.
+Eight paired voltage and current streams located
+\RevisionPrimaryBankElectricalExactN{} of \RevisionPrimaryBankElectricalEvents{}
+faults and line openings on the simulated IEEE 39-bus system. A lost
+instrument required a different decision. The mask identified the PMU,
+and the remaining phasors identified the generator in time in 20 of 30
+mixed episodes. After fault clearance or line reclosure, the observer
+located 40 of 90 subsequent torque pulses within 1.5~s.
 
 Recovery changes what the measurements reveal. In a paired development
-test, removing the recovery projection bought one additional exact
+test, removing the recovery projection yielded one additional exact
 diagnosis at the cost of 112 additional alarms. The branch-current angles
 still distinguished two competing generators when the event window was
 supplied. The practical target is to recognize that informative window

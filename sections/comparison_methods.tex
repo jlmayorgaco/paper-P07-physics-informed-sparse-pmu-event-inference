@@ -1,39 +1,33 @@
-\subsection{How the comparison methods make a diagnosis}
+\subsection{Learned comparators and shared source localization}
 \label{sec:comparison-methods}
 
+Both comparators consume the same arriving reports as the proposed
+observer. They learn to recognize an event family from labeled windows.
+Once they have a physical family, both use the native network-response
+catalogue to rank candidate sites. This shared step gives a learned
+classifier access to physical sites absent from its labeled training set.
+
 \emph{Extremely randomized trees (ExtraTrees).}
-Each tree splits the training examples on randomly proposed features and
-cut points; the ensemble averages the resulting class scores
-\cite{geurts2006extremely}. Our comparator summarizes windows of PMU
-measurements ending at the current report. A sustained family score
-triggers a declaration. A separate classifier identifies the affected PMU,
-and the same native response catalogue used by the observer ranks physical
-sites. The forest can recognize signatures represented in its training
-windows without integrating the network equations online. Sparse examples
-of a family or a window containing the recovery from an earlier event
-can yield a weak or misleading family score. Section~\ref{sec:seven-comparison}
-tests how the result changes when the training set is expanded.
+For each stream the classifier compares a window of 45 reports with the
+preceding 30. Features include changes in phasor medians, variation
+within a window, and report availability. During training each tree
+chooses among random feature thresholds to separate labeled examples
+\cite{geurts2006extremely}. At inference the forest averages the class
+scores at its leaves. The primary pipeline evaluates every third report.
+Five successive decisions for the same event class above both the
+calibrated threshold and the quiet score trigger an alarm. A second
+forest identifies the instrument for loss, bias, or a mixed event.
+The first forest must trigger before either a PMU or a physical source
+can be reported. Section~\ref{sec:expanded-development} tests how this
+operating point changes with more labeled trajectories.
 
 \emph{Spectral convolutional neural network (CNN-F).}
-This adaptation of Li and Wang's successive-event classifier uses the
-tree pipeline to trigger a physical window and to handle instrument
-failures \cite{liwang2019successive}. The network classifies the spectrum
-of 30 reports following the estimated onset. When an earlier trigger is
-available, its predicted response is subtracted before the spectrum is
-formed. The physical catalogue then ranks sites for the chosen family.
-The classifier can exploit frequency content across the window. A missed
-trigger prevents classification, and collecting the window consumes part
-of the 1.5-s deadline.
-
-\emph{Graph neural networks (GNNs).}
-A GNN learns how to combine phasor features from buses connected by the
-grid, for example through graph convolution \cite{lakouraj2022graph}.
-This can exploit a voltage or current pattern shared by several electrical
-neighbors. An outage changes connectivity, and a missing PMU removes
-one of the observations that might distinguish two nearby sources.
-Performance then depends on how topology, availability and these
-conditions are represented during training. We include graph learning
-as a related approach. The quantitative comparisons here use ExtraTrees
-and CNN-F. The proposed observer uses the graph through its admittance
-and branch-current maps, and scores each candidate against the motion
-expected from its own event history.
+Our adaptation of Li and Wang \cite{liwang2019successive} retains the
+tree pipeline's trigger and instrument decisions. For a physical alarm,
+it collects 30 reports from the estimated onset. When enough earlier
+reports support a forecast, it subtracts the predicted continuation of
+the preceding disturbance. A convolutional classifier uses modal
+eigenvalue and singular-value features of the remaining signal to
+choose among the four physical
+families. A missed trigger leaves no window to classify. Waiting for a
+full window also consumes part of the 1.5-s delivery budget.

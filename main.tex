@@ -38,23 +38,25 @@
 }
 
 \begin{abstract}
-After a fault clears, generators can continue to oscillate. A monitoring
-system must decide whether a change in the next few measurements comes
-from that motion, a second disturbance, or a failing instrument. We
-present an observer that detects, classifies, and locates four grid
-disturbances, two phasor measurement unit failures, and a simultaneous
-generator disturbance and instrument outage. At each report, it compares
-the available voltage and branch-current measurements with responses
-predicted for candidate buses and lines. It retains previously diagnosed
-events so that a new mechanical input must explain motion beyond the
-expected recovery. On the simulated IEEE 39-bus system, eight paired
-measurement streams yielded an exact diagnosis within 1.5 seconds for
-81 percent of 510 events. The observer located 236 of 240 faults and
-line openings but issued 100 unmatched alarms. On a separate development
-set, a retrained tree ensemble issued fewer alarms and achieved higher
-macro-averaged F1. The recovery analysis explains the principal trade-off:
-suppressing residual oscillations also removes part of the signal that
-distinguishes a second generator disturbance.
+When a phasor measurement unit stops reporting during a disturbance,
+operators need to know which instrument failed and where the disturbance
+began. A second disturbance is harder to locate while generators are
+still responding to the first. We develop a network observer for seven
+classes covering grid disturbances, measurement loss or bias, and a
+generator torque pulse coincident with measurement loss. The observer fits
+the available voltage and branch-current phasors to predicted responses
+at candidate buses and lines. It tests for a local instrument bias and
+uses the surviving channels to locate the physical source. On the simulated
+IEEE 39-bus system, eight measurement streams yielded
+\RevisionPrimaryBankExactN{} exact diagnoses in \RevisionPrimaryBankEvents{}
+events within 1.5 seconds, with \RevisionPrimaryBankExtras{} unmatched
+alarms. The observer located \RevisionPrimaryBankElectricalExactN{} of
+\RevisionPrimaryBankElectricalEvents{} faults and line openings.
+Generator torque during recovery was harder to identify because removing
+residual oscillations also attenuated the new input. On a separate
+development set, a retrained tree ensemble issued one unmatched alarm
+and obtained a higher macro-averaged F1 score. These results identify
+when sparse phasors support source attribution and where recovery limits it.
 \end{abstract}
 
 \begin{keywords}

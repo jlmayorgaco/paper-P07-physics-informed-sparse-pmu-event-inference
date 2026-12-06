@@ -26,8 +26,6 @@ the class and every affected site, including both sites of a mixed
 event. Unmatched declarations count as extras even if they describe
 a real event delivered too late. All four accuracy point estimates
 must reach 0.96 with at most seven extras to meet the study criterion.
-This is a criterion on the observed point estimates; the intervals
-describe sampling uncertainty.
 
 Predictions were sealed before scoring. Physical test sites were
 excluded from this panel's source-labeled fitting and calibration
@@ -35,11 +33,10 @@ records, while the known network model still generates bank responses
 at those sites. Both learned pipelines can use that native catalogue
 for site ranking. Earlier studies had
 already examined some sites and the same generator family. Thus this
-draw is a frozen internal comparison. Its exploratory intervals use
-12,000 bootstrap resamples of the 30 independent blocks, preserving
-within-block dependence \cite{morris2019simulation}. The number of
-independent simulation replicates remains 30; the comparisons have
-no multiplicity adjustment.
+draw is a frozen internal comparison. Exploratory intervals use
+12,000 bootstrap resamples of the 30 independent blocks, keeping
+trajectories from each block together \cite{morris2019simulation}.
+We report unadjusted comparisons.
 
 \begin{table}[t]\centering\small
 \caption{Simulation cohorts. Elapsed time includes computation and
@@ -89,25 +86,15 @@ two consecutive torque pulses on the same trajectory.
 The two learned controls use the same 44 physical development parents:
 22 for fitting and 22 for calibration at separate operating conditions.
 Instrument overlays yield 62 fitting and 70 calibration streams, with
-all views of each parent kept together. ExtraTrees summarizes causal
-PMU windows and uses the native catalogue to rank physical sites.
-The CNN-F adaptation uses the same trigger and instrument decisions,
-then classifies a 30-report physical window spectrally. When a preceding
-trigger is available, its response is predicted and subtracted before
-the spectrum is computed \cite{liwang2019successive}.
-
-The comparison measures performance in a small-data setting. The CNN
-has 40 physical fitting windows, including three openings and three
-torque pulses, and its physical classifications depend on the shared
-trigger. It is an adaptation of Li and Wang's spectral approach.
-The original tree threshold was selected under a calibration budget
-of one extra in 70 streams: it matched 27/97 events with no extras.
-A matching alarm-budget selection record is unavailable for the
-physical observer. Its gates include thresholds calibrated on
-recovery responses, but this does not establish equivalent operating
-points. The primary contrast therefore measures these fitted pipelines
-and their alarm policies, rather than intrinsic superiority over the
-learned model families.
+all views of each physical parent kept together. The CNN-F receives
+40 physical fitting windows, including three openings and three torque
+pulses. Both learned comparators depend on the same event trigger
+(Section~\ref{sec:comparison-methods}). Calibration selected the tree
+threshold under a budget of one extra in 70 streams. It matched 27 of
+97 calibration events with zero extras. The physical observer has
+recovery-calibrated thresholds, but the record does not establish a
+matching alarm budget. The primary comparison therefore measures the
+complete pipelines at their respective operating points.
 
 \input{tables/generated/principal_parameters}
 
@@ -137,13 +124,14 @@ where the pipeline loses events; it does not replace accuracy over all
 510 events. Torque still has a spatial limitation: six of its seven
 site errors confuse bus~35 with bus~36.
 
-The instrument rows in Table~\ref{tab:primary-class-audit} measure
-three different receiver decisions. Every simulated magnitude-bias
-episode was correctly located. For standalone losses, every timely
-detection named the right PMU, yet some losses missed the delivery
-deadline. For torque coincident with loss, a timely detection could
-still fail to identify both sites. Knowing which stream disappeared
-settles only one part of the mixed diagnosis.
+The three instrument rows have different failure modes
+(Table~\ref{tab:primary-class-audit}). The observer located every
+magnitude bias in time. For every standalone dropout it eventually named
+the correct PMU, but nine reports of a loss reached the operator after
+the deadline. For the 30 mixed episodes, it identified both sites in
+20, classified four as load changes and returned no timely detection
+for six. Thus a visible loss flag settles the PMU identity while the
+surviving phasors must still identify the generator.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Primary response-bank observer by class. Every column retains

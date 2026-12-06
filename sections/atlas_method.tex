@@ -123,34 +123,14 @@ gives the secant, its proof, and the calibration and invertibility
 assumptions for the projection.
 
 \subsection{Online event scores and decisions}
-The evaluated observer combines electrical and torque response banks
-with a trajectory-level physical and instrument-integrity proposal
-channel. Candidates are adjudicated against the accepted history before
-publication. The following equations define its local inverse problems;
-Algorithm~\ref{alg:executed-observer} gives the route precedence and
-publication rules. Table~\ref{tab:principal-parameters} lists principal
-gates, with their available selection provenance in the complete register.
-
-The evaluated composition has an outer received-prefix observer
-and an auxiliary trajectory-level reader. The latter uses the frozen
-runtime's preprocessor and history filters; after its first class-1,
-class-2, or class-6 route trigger it retains its accepted declarations
-and continues with bounded readers rather than repeatedly refitting the
-same full history. The outer observer also runs the native electrical
-and torque routes on the raw prefix, maintains availability and alarm
-ledgers, and reconciles their proposals with the auxiliary outputs.
-The reported alarms come from these decisions in time order.
-Equation~\eqref{eq:atlas-joint-posterior} gives the posterior that would
-result from integrating the corresponding state and input uncertainties.
-
-\input{sections/executed_observer}
-
-\subsection{Bayesian reference for a finite observation window}
-The same received phasor prefix is scored against two explanations:
-continued motion under the accepted history, and that continuation plus
-a candidate input. The first retains recovery directions; the second
-adds a physical response template. Their fitted gains are compared before
-the observer proposes a new event.
+An instrumented terminal can show a large change while the grid is
+recovering. The electrical and torque tests compare the arriving
+phasors with two predictions on the same window, as shown below.
+Continuation allows the motion left by accepted events. The alternative
+adds the response of a particular bus or line. The improvement in fit
+ranks physical candidates. Algorithm~\ref{alg:executed-observer} shows
+how a candidate becomes an alarm. Table~\ref{tab:principal-parameters}
+gives the settings used in the comparison.
 \begin{center}
 \begin{minipage}{0.98\columnwidth}\centering
 \begin{tikzpicture}[>=stealth,
@@ -170,6 +150,16 @@ the observer proposes a new event.
 \end{tikzpicture}
 \end{minipage}
 \end{center}
+
+\input{sections/executed_observer}
+
+\subsection{Bayesian reference for a finite observation window}
+The local fits above condition on a selected window and an estimated
+history. A Bayesian treatment would also account for uncertainty in the
+state at the start of the window, the intervention time, and the
+instrument offset. We derive that reference here to identify which
+uncertainties the implemented scores retain.
+
 
 The reference enumerates a no-new-event hypothesis and seven event families;
 its class and site definitions are in Table~\ref{tab:seven-class-protocol}.
@@ -294,19 +284,15 @@ Clearance restores the
 electrical mode while retaining the differential state. A new input
 competes with continued recovery and removal of an already active input.
 
-Equation~\eqref{eq:atlas-mhe} defines the finite-horizon MAP reference
-problem. With linear-Gaussian dynamics and Gaussian conditional priors
-on its continuous variables, it reduces to Kalman smoothing
-\cite{rao2003constrained}; positive-definite priors and noise
-covariances give a unique normal-equation solution. The released linear
-reference solver checks this Gaussian specialization with changing
-masks and an uncertain constant input amplitude. A bounded or uniform
-amplitude law instead enters its stated support in the MAP and evidence
-calculations and is not this exact Gaussian case. Numerical checks compare its trajectory,
-covariances and normalized evidence with an independently assembled
-batch Gaussian model. These are algebraic verification checks,
-separate from the streaming event evaluation in
-Section~\ref{sec:seven-comparison}.
+For linear dynamics and Gaussian state, input and noise laws,
+\eqref{eq:atlas-mhe} reduces to Kalman smoothing \cite{rao2003constrained}.
+Positive-definite prior and noise covariances give a unique solution
+in the free coordinates. We verified the linear solver against a batch
+Gaussian calculation of trajectories, covariances and evidence with
+changing masks and an uncertain input amplitude. Bounded amplitudes
+restrict the support of the corresponding integral. The seven-class
+results in Section~\ref{sec:seven-comparison} come from
+Algorithm~\ref{alg:executed-observer}.
 
 Source probabilities require marginal evidence, rather than comparing
 minimum residuals of models with different dimensions. In local
