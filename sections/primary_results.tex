@@ -2,15 +2,14 @@
 \label{sec:seven-comparison}
 
 \subsection{Simulation design and scoring}
-We compared the network observer, ExtraTrees, and the spectral convolutional
-network on the same 555 simulated streams in 30 independent operating blocks.
-Each record lasts 24~s and contains eight paired phasor streams at
-30 reports/s, with the terminal map in Table~\ref{tab:main-terminal-map}.
-There are 510 events and 165 wholly quiet streams, giving 1.10~h of
-quiet exposure. Demand varies from 94\% to 106\% of nominal.
-Machine and controller parameters remain nominal. The model is
-IEEE~39 in ANDES~2.0.0
-\cite{cui2021hybrid}.
+We compared the network observer, ExtraTrees, and CNN-F on 555 simulated
+24-s records in 30 independent operating blocks. Each record contains
+eight paired voltage and current streams sampled at 30 reports/s
+(Table~\ref{tab:main-terminal-map}). The panel includes 510 events and
+165 wholly quiet records, or 1.10~h of quiet operation. We simulated
+the IEEE 39-bus system in ANDES~2.0.0 \cite{cui2021hybrid}, varying
+demand from 94\% to 106\% of nominal while holding machine and
+controller parameters fixed.
 
 An eligible alarm must be detected and delivered within 1.5~s of
 onset, including processing and queueing. Time zero is arrival of report
@@ -18,9 +17,8 @@ zero. Reports follow an ideal 30-Hz arrival schedule; acquisition and
 communication delays are not modeled. For onset $o$ and detection index $d$,
 eligibility requires
 $o\leq d\leq o+45$ and $d/30\leq t_{\rm return}\leq o/30+1.5$,
-with inclusive boundaries. The measured call-return time
-$t_{\rm return}$ determines delivery, rather than the timestamp of the
-last consumed report. Matching chooses the smallest pair
+with inclusive boundaries. The time $t_{\rm return}$ records when the alarm becomes available
+to the operator. Matching chooses the smallest pair
 $(d,t_{\rm return})$ before checking class or location. Exact diagnosis requires
 the class and every affected site, including both sites of a mixed
 event. Unmatched declarations count as extras even if they describe
@@ -61,10 +59,8 @@ union of its physical-input and dropout intervals. The masks and bias
 are applied to saved physical trajectories, so all views of a parent
 remain together in the development split. The primary plant starts
 from a solved equilibrium; the earliest possible dropout still leaves
-71 healthy reports. The amplitude fields stored for faults and line
-openings are not varied physical impedances or partial openings in
-the ANDES implementation. Demand varies across blocks, while machine
-and control parameters remain nominal.
+71 healthy reports. The ANDES fault model uses a fixed impedance, and each line opening
+disconnects the entire branch.
 
 Current-magnitude noise combines one common AR state and eight
 PMU-local AR states; current-angle noise combines a two-state common
@@ -119,10 +115,9 @@ Table~\ref{tab:primary-class-audit} gives the complete class breakdown.
 Of the events without an exact diagnosis, \PrimaryMissed{} lack an
 eligible detection, \PrimaryWrongFamily{} have the wrong family and
 \PrimaryWrongSite{} have the correct family but the wrong site.
-The conditional site accuracy, \PrimaryConditionalSite{}\%, diagnoses
-where the pipeline loses events; it does not replace accuracy over all
-510 events. Torque still has a spatial limitation: six of its seven
-site errors confuse bus~35 with bus~36.
+Among timely diagnoses with the correct family, \PrimaryConditionalSite{}\%
+also identify the correct site. Six of the seven torque site errors
+confuse bus~35 with bus~36.
 
 The three instrument rows have different failure modes
 (Table~\ref{tab:primary-class-audit}). The observer located every
@@ -141,14 +136,11 @@ mixed event. Counts are reconstructed from the frozen result.}
 \input{tables/generated/primary_class_audit}
 \end{table}
 
-The accuracy gain comes with more unmatched declarations: 100 for
-the observer, 11 for ExtraTrees and 10 for CNN-F. All three methods
-remain silent on the 165 wholly quiet streams. Thus the primary panel
-demonstrates effective electrical-event attribution while locating the
-remaining errors in successive torque events and alarm precision.
-The joint 0.96 accuracy and seven-extra-alarm criterion is unmet.
-Figure~\ref{fig:primary-native-summary} separates class errors, site
-errors, misses and unmatched calls on this same panel.
+The observer issued 100 unmatched alarms, ExtraTrees 11, and CNN-F 10.
+All occurred on records containing events. All three methods exceeded
+the study limit of seven unmatched alarms.
+Figure~\ref{fig:primary-native-summary} shows how often each method
+missed the deadline, chose the wrong class, or chose the wrong site.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.98\textwidth]{figures/generated/primary_native_summary.pdf}

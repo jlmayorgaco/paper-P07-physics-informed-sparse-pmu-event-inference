@@ -1,22 +1,26 @@
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
-Eight paired voltage and current streams located
+On the simulated IEEE 39-bus system, the observer located
 \RevisionPrimaryBankElectricalExactN{} of \RevisionPrimaryBankElectricalEvents{}
-faults and line openings on the simulated IEEE 39-bus system. A lost
-instrument required a different decision. The mask identified the PMU,
-and the remaining phasors identified the generator in time in 20 of 30
-mixed episodes. After fault clearance or line reclosure, the observer
-located 40 of 90 subsequent torque pulses within 1.5~s.
+faults and line openings within 1.5~s. When a PMU stopped reporting
+during a torque pulse, the missing stream identified the instrument.
+The remaining phasors also identified the generator before the deadline
+in 20 of 30 such episodes.
 
-Recovery changes what the measurements reveal. In a paired development
-test, removing the recovery projection yielded one additional exact
-diagnosis at the cost of 112 additional alarms. The branch-current angles
-still distinguished two competing generators when the event window was
-supplied. The practical target is to recognize that informative window
-from arriving reports. A prospective test should freeze the observer, a
-multiple-hypothesis filter, and the retrained tree ensemble at a common
-calibration alarm budget, then compare both sites of mixed events and
-second-event locations under independent plant and measurement conditions.
+Locating a second disturbance during recovery was harder. The observer
+located 40 of 90 torque pulses following fault clearance or line reclosure.
+In a paired development test, keeping the motion normally removed by the
+recovery projection recovered one more exact diagnosis and added 112
+unmatched alarms. Branch-current angles distinguished the two candidate
+generators when the pulse window was supplied. The open question is how
+to recognize that window from incoming reports while limiting alarms
+during recovery.
+
+A prospective comparison should set a common alarm budget on calibration
+data, then freeze the observer, a multiple-hypothesis filter, and the
+retrained forest. Testing on independent plant and measurement conditions
+would show how often each method locates a second disturbance or identifies
+both the generator and the lost PMU before the deadline.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/32a9e1f3dbda656bd3afa18ccc21eb69caeec7cf}{versioned research repository}
@@ -27,8 +31,8 @@ provide the corresponding runtime and experiment files.
 
 \section*{Acknowledgment}
 OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting,
-language editing, and translation of portions of Sections~I--V, and
-provided coding support for the simulation software. The authors
+language editing, and translation of portions of Sections~I--V. It also assisted with the
+diagrams in Fig.~\ref{fig:three-methods} and with simulation code. The authors
 take full responsibility for the final manuscript. The scientific
 conception, study design, experiments, interpretation of results, and
 conclusions are the authors' work.

@@ -1,17 +1,12 @@
 \subsection{Learned comparators and shared source localization}
 \label{sec:comparison-methods}
 
-Figure~\ref{fig:three-methods} shows where each method makes its first
-decision. The GNN classifies a supplied window (A). ExtraTrees must
-confirm a class before it can locate a source (B). The proposed observer
-tests a family and a site together against continued recovery (C).
-The adapted CNN-F uses the ExtraTrees trigger to select its input (D).
-
-Both evaluated learned comparators consume the same arriving reports as the proposed
-observer. They learn to recognize an event family from labeled windows.
-Once they have a physical family, both use the native network-response
-catalogue to rank candidate sites. This shared step gives a learned
-classifier access to physical sites absent from its labeled training set.
+The learned comparators use the same arriving reports as the observer.
+ExtraTrees confirms an event family before it estimates a site
+(Fig.~\ref{fig:three-methods}(B)). The adapted CNN-F uses that trigger to
+select a window for physical classification (D). Both rank sites within
+the chosen family using the same network-response catalogue, which
+includes physical sites absent from their labeled training data.
 
 \emph{Extremely randomized trees (ExtraTrees).}
 For each stream the classifier compares a window of 45 reports with the
@@ -32,8 +27,11 @@ Our adaptation of Li and Wang \cite{liwang2019successive} retains the
 tree pipeline's trigger and instrument decisions. For a physical alarm,
 it collects 30 reports from the estimated onset. When enough earlier
 reports support a forecast, it subtracts the predicted continuation of
-the preceding disturbance. A convolutional classifier uses modal
-eigenvalue and singular-value features of the remaining signal to
-choose among the four physical
-families. A missed trigger leaves no window to classify. Waiting for a
-full window also consumes part of the 1.5-s delivery budget.
+the preceding disturbance. The classifier forms a $9\times3$ matrix of modal eigenvalue features
+and a $9\times2$ matrix of singular-value features. Each goes through a
+separate pair of $2\times1$ convolutions with max pooling between them.
+Each branch maps its final feature maps to 16 values. A linear layer
+takes the 32 concatenated features and returns four scores. The largest
+selects a bus fault, line opening, torque pulse, or load change. A
+missed trigger leaves no window to classify, and collecting the full
+window takes part of the 1.5-s delivery budget.

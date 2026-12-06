@@ -1,18 +1,14 @@
 \subsection{Overview of the network observer}
 \label{sec:seven-method}
 
-Consider the first declaration in Fig.~\ref{fig:method-overview}. The
-receiver knows which PMU stopped reporting from the missing stream's
-identity. To locate the generator, it must explain the motion at the
-terminals that still report. For each candidate generator, the observer
-fits a scaled torque response after removing expected recovery. A
-supported torque onset close to the loss can therefore yield two
-different sites in one alarm. When the instrument returns, its readings
-again enter the fit. The next pulse must supply fresh evidence against
-the retained history. Table~\ref{tab:seven-route-map} gives the checks for
-each class. Table~\ref{tab:reference-implementation-map} identifies which
-parts of the Bayesian formulation enter the evaluated observer.
-
+In Fig.~\ref{fig:method-overview}, the missing stream identifies PMU~5.
+To locate the concurrent torque pulse, the observer removes expected
+recovery and fits each candidate generator's scaled response to the
+surviving phasors. The best supported response identifies bus~32. When
+PMU~5 returns, its measurements reenter the fit for the next pulse.
+Table~\ref{tab:seven-route-map} lists the checks for each class.
+Table~\ref{tab:reference-implementation-map} relates the evaluated
+scores to their Bayesian formulation.
 
 \input{tables/generated/reference_implementation_map}
 
@@ -91,7 +87,7 @@ uses $(\mathsf K_R)_{ii}=P_i^0/R_d$; its gain scales with dispatch.
 The ANDES response bank instead follows its native machine and
 control equations.
 
-\subsubsection{How much information about a source reaches the PMUs?}
+\subsubsection{Source information at the measured terminals}
 A change in electrical power can come from motion within one topology or
 from the topology change itself. For fixed internal voltages and load
 admittances, let $\mathsf S_q$ be the finite-angle secant of electrical
@@ -151,14 +147,17 @@ gives the settings used in the comparison.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/generated/method_comparison.pdf}
-\caption{How PMU measurements enter each diagnosis. (A) The published
-GNN of Yuan et al.~\cite{yuan2023gnn} classifies a supplied window.
-(B--D) The three methods evaluated on arriving reports. Dots in (B)
-mark successive decisions above threshold. The dotted segment in (C)
-is the residual after fitting a candidate response. The two arrays in
-(D) show the dimensions of the spectral inputs. Voltage traces in (A)
-come from the bus-39 fault in Fig.~\ref{fig:reference-event-types}.
-Graph links, scores, and the signals in (B--D) are schematic.}
+\caption{From PMU measurements to an event diagnosis. (A) In the GNN
+of Yuan et al.~\cite{yuan2023gnn}, PMU~5 receives weighted messages
+from two example neighbors. Voltage magnitudes for the bus-39 fault in
+Fig.~\ref{fig:reference-event-types} are relative to their pre-event values. Links are illustrative.
+(B) ExtraTrees confirms its leading class over five checks.
+(C) The observer ranks physical responses by the reduction in residual
+energy and checks instrument integrity in parallel. (D) In the
+adapted CNN-F, each highlighted pair of cells marks a convolution
+kernel. Two branches supply 32 features to a linear layer. The four
+illustrative scores select a torque pulse.
+Panels B--D show the three pipelines evaluated on arriving reports.}
 \label{fig:three-methods}\end{figure*}
 
 \input{sections/executed_observer}
@@ -358,7 +357,7 @@ of the nonlinear reference problem is not assumed.
 The relation between parity, state priors and likelihood-ratio tests
 is established prior work \cite{tornqvist2008parity}.
 
-\subsubsection{Why Removing All Recovery Can Remove an Event}
+\subsubsection{Torque information lost in recovery projection}
 With whitened noise and orthonormal recovery columns $U$, let
 $\Sigma(\tau)=I+\tau^2UU^\top$. The information about a unit
 input signature $s_h$ is

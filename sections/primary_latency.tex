@@ -1,16 +1,14 @@
-\subsubsection{How much time does processing consume?}
-Publication latency runs from onset to the return of the call emitting a
-matched alarm. Matching precedes class/site verification, so $n$ counts
-timely one-to-one matches. The 69 events without an eligible match receive
-no imputed latency. Here $H$ is the onset-to-observed-prefix horizon,
-$D$ the remaining interval to call return, and $L=H+D$; their quantiles
-are computed separately and need not add.
+\subsubsection{Time to deliver an alarm}
+Table~\ref{tab:primary-latency} reports latency for timely matches,
+including matches with an incorrect class or site. The 69 events with
+no timely match have no latency estimate. From onset, $H$ is the time
+covered by the reports used in the decision. The remaining time $D$
+includes queueing and computation until the alarm is returned. Total
+latency is $L=H+D$. We compute the quantiles of each quantity separately.
 
-Reader construction is excluded (median 4.202~s for the observer), while
-data-dependent processing remains inside the clock. Median aggregate
-compute is 19.188~s per 24-s record; p95 backlog is 80.3 reports. These
-are record-level quantities. The timestamps do not separately identify
-queueing and computation within $D$.
+The observer took a median of 4.202~s to initialize before reports began
+arriving. During replay it used a median of 19.188~s of computation per
+24-s record. The 95th-percentile backlog was 80.3 reports.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{2.8pt}
 \caption{Timely matched delivery latencies by event class for the response-bank observer. All times are in seconds. $n$ counts temporal matches before family or site correctness is checked.}

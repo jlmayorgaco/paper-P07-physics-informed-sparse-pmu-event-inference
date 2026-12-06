@@ -1,30 +1,26 @@
 \section{Introduction}
 \label{sec:introduction}
-\PARstart{A}{s} inverter-based resources become more common, transmission
-grids exhibit interactions between fast electronic controls and the slower
-electromechanical motion of generators \cite{hatziargyriou2021stability}.
-We study the electromechanical time scale. After a fault clears or a
-line recloses, generators can keep swinging. An operator who sees
-another change must decide whether a new disturbance has begun. Our
-IEEE 39-bus simulations represent the machines and their controls.
-They do not model converter transients.
+\PARstart{A}{fter} a fault clears or a line recloses, generators can
+continue to oscillate. If the phasors change again, an operator must
+decide whether the grid is still recovering or a second disturbance has
+begun. We study this decision on the electromechanical time scale
+\cite{hatziargyriou2021stability} using an IEEE 39-bus simulation with
+synchronous machines and their controls.
 
-A phasor measurement unit (PMU) measures voltage at its bus and current
-on its instrumented branches. One PMU may register a frequency excursion
-from either of two generators. A second terminal helps locate the source
-if the generators produce different voltage or current trajectories there
-before the deadline. Installing instruments and communications links at
-every bus is costly, and placement affects what can be observed
-\cite{qi2015placement}. With a fixed deployment, two events that give
-identical measurements at all surviving terminals admit the same fit,
-even with an exact grid model.
+A phasor measurement unit (PMU) measures bus voltage and branch current.
+Two generators can produce similar frequency excursions at one PMU.
+A second terminal helps locate the source if their voltage or current
+trajectories diverge there before the alarm deadline. Instrumentation
+and communications costs limit coverage, so the choice of terminals
+matters \cite{qi2015placement}.
 
-A second ambiguity arises at the receiver. A lost stream removes a
-measurement. A biased stream still arrives and can resemble a change in
-the grid. In Fig.~\ref{fig:problem-method}(A), the operator needs one
-alarm identifying both a generator and a missing PMU within 1.5~s of
-the first onset. In panel~(B), the two events already reported explain
-the later oscillation.
+A missing stream identifies the PMU that stopped reporting, but the
+operator must locate any simultaneous grid disturbance from the surviving
+streams. A biased stream presents a different problem because it still
+arrives and its readings can resemble a grid event. In
+Fig.~\ref{fig:problem-method}(A), a single alarm must identify a generator
+and a missing PMU within 1.5~s of the first onset. In panel~(B), the
+two events already reported explain the later oscillation.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.99\textwidth]{figures/generated/seven_diagnosis.pdf}
@@ -38,17 +34,17 @@ the observer rejects a third event. (C) Required outputs for a grid event,
 an instrument failure, and their coincidence.}
 \label{fig:problem-method}\end{figure*}
 
-Our contribution is a seven-class observer that makes these decisions
-from the reports available at the time of each alarm. It fits a
-network-predicted response for each candidate asset and combines that
-fit with evidence of loss or bias at the receiver. The physical and
-instrument locations may differ. Paired simulations then isolate
-what recovery costs in source information. Removing motion expected
-after an earlier disturbance reduces false alarms, but it can also
-remove the part of a second torque pulse that identifies its generator.
+We develop a seven-class observer that fits the available phasors to
+predicted responses at candidate buses and lines. A parallel test checks
+each stream for loss or bias. Together the two tests can identify a
+physical source and a different instrument in the same alarm. Paired
+simulations then isolate a cost of removing expected recovery. The
+discarded motion can also carry information about a second torque pulse.
 
-Section~\ref{sec:narrative-related} reviews event identification from
-sparse PMUs. Section~\ref{sec:narrative-problem} develops the observer
-and describes the comparison methods. Section~\ref{sec:seven-comparison}
-reports accuracy, processing time, and unmatched alarms.
-Section~\ref{sec:conclusion} summarizes the findings and next steps.
+Section~\ref{sec:narrative-related} reviews what existing methods infer
+from sparse PMUs. Section~\ref{sec:narrative-problem} defines the seven
+events, derives their terminal responses, and describes how the observer
+and learned comparators issue alarms. Section~\ref{sec:seven-comparison}
+compares timely diagnoses and unmatched alarms, then examines the effects
+of training coverage, recovery, and measurement error.
+Section~\ref{sec:conclusion} identifies the remaining localization problem.

@@ -1,4 +1,4 @@
-\subsection{Does training coverage change the comparison?}
+\subsection{Effect of expanded training coverage}
 \label{sec:expanded-development}
 An expanded training set contains 359 views of 259 physical parents;
 the separate calibration set contains 120 views of 81 parents, with
@@ -63,7 +63,7 @@ and 4.00~s for the observer, ExtraTrees and CNN-F, respectively. The
 corresponding 95th-percentile maximum backlogs are 216, two and three
 reports. Peak worker memory is 2.73, 0.48 and 0.70~GiB.
 
-\subsection{What happens after the first disturbance ends?}
+\subsection{Diagnosis during recovery}
 \subsubsection{Alarms during recovery}
 The alarm ledger permits a separate reconstruction of post-clearance
 exposure. For each event we take the interval from its recorded end
@@ -79,8 +79,8 @@ instrument restoration, their union supplies \RecoveryAllHours{}~h.
 Of the observer's 100 extras, 32 describe correct events delivered
 late, 15 repeat a correct diagnosis, and 53 have wrong class/site or
 no corresponding event. These categories remain extras in the primary
-score. Temporal association with recovery is descriptive, not proof
-of the cause of each alarm.
+score. The ledger records when each alarm occurred. Its cause requires a
+separate comparison of trajectories.
 
 \begin{table}[t]\centering\small
 \caption{Unmatched declarations per hour of specified post-clearance
@@ -102,15 +102,14 @@ interval of 70--111 per cohort, alongside the archived percentile
 interval. Both analyses and their estimands are retained in the
 supplementary evidence; the 30-block sample limits interval precision.
 
-\subsubsection{Changing the recovery model and the simulated plant}
+\subsubsection{Sensitivity to the recovery model and plant dynamics}
 On another 30-block draw, a conditional Gaussian recovery prior
 reduces extras from 63 to 34 while exact diagnoses fall from 434/510
 to 414/510. Exact torques following a fault or opening fall from 46/90 to 41/90.
 Threshold selection used only four calibration pulses. Removing
 computation time from a post-hoc recount recovers one exact diagnosis,
-so most lost sensitivity arises before the delivery-time check. The
-response bank is the primary operating point. The tested finite prior
-trades sensitivity for fewer alarms and does not resolve both goals.
+so most lost sensitivity arises before the delivery-time check. The finite prior reduced unmatched calls at the cost of
+sensitivity to a second pulse.
 
 A separate plant-transfer control in the supplementary validation
 quantifies model mismatch: the reduced-model observer locates
@@ -121,7 +120,7 @@ together, including a real-conductance approximation to a complex
 fault. The primary observer instead uses ANDES responses to complex faults. Their individual contributions to
 transfer error require controlled mismatch tests.
 
-\subsubsection{Can current angles distinguish the second torque pulse?}
+\subsubsection{Generator identification from branch-current angles}
 \label{sec:paired-rivals}
 We paired each second intervention with a continuation of the same
 cleared fault or reclosed line. The operating point, initial disturbance

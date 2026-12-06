@@ -14,23 +14,19 @@ zones and then sections under sparse coverage
 missing measurements and disturbance localization
 \cite{wang2015pmulowrank,som2022dpmu}.
 
-Graph neural networks (GNNs) learn how signals at different sites vary
-together. A layer combines features at a node with features from its
-neighbors. The edges may encode known connections or relationships
-inferred from the measurements. MansourLakouraj et al.\ used spectral
-graph convolution to classify events in active distribution grids
-\cite{lakouraj2022graph}. Yuan et al.\ learned an interaction graph
-among PMU streams jointly with an event classifier, without requiring
-the physical topology \cite{yuan2023gnn}. Their encoder infers a graph
-for each event window. The decoder combines voltage-magnitude features
-at several time scales across those links to predict the event label.
-Figure~\ref{fig:three-methods}(A) traces this computation. A graph neural operator has
-also been used to estimate machine trajectories from intermittent PMUs
-\cite{le2026sparseoperator}. These are distinct outputs. A class score,
-for example, does not specify which generator changed while a PMU was
-offline. Here Kirchhoff's laws and the machine equations determine how
-a candidate intervention appears at the measured terminals. A comparison
-with a GNN trained for the same seven labels and sites remains open.
+Graph neural networks (GNNs) combine PMU measurements through links
+between sites. MansourLakouraj et al.\ used spectral graph convolution
+to classify events in active distribution grids \cite{lakouraj2022graph}.
+Yuan et al.\ inferred the links directly from each window of PMU voltage
+magnitudes \cite{yuan2023gnn}. Their decoder extracts a feature vector at
+each PMU, forms a message from each pair of vectors, and sums the incoming
+messages using the inferred link weights. The classifier uses both the
+local and aggregated features to label the window
+(Fig.~\ref{fig:three-methods}(A)). A graph neural operator estimates a
+different quantity, the machine trajectories between intermittent PMU
+reports \cite{le2026sparseoperator}. Here the required output includes
+the source asset and, during a coincident loss, the missing instrument.
+A GNN trained to predict these outputs remains an open comparison.
 
 Generalized likelihood-ratio tests, multiple-model filters and parity
 tests provide the foundations for comparing competing explanations of a
@@ -40,12 +36,10 @@ Unknown-input estimators recover disturbances and states jointly
 source under uncertain generator parameters \cite{chevalier2018forced}.
 Li and Wang predicted and subtracted an earlier response before
 classifying a second disturbance \cite{liwang2019successive}. We adapt
-their spectral classifier as one comparator. Our observer asks whether
-the accepted fault or opening already explains the next reports, and
-whether a new input and a lost instrument together explain them better.
-The new element is the combination of these physical and receiver
-decisions for the seven specified labels. The profile fit and
-multiple-hypothesis principle are established techniques.
+their spectral classifier as one comparator. Our observer compares two explanations for each new set of reports.
+The first continues the motion left by an accepted event. The second
+adds a disturbance at a candidate site. A separate receiver test allows
+the same alarm to identify a lost instrument.
 
 At the receiver, missing packets and changes to reported magnitudes
 are observable. Identifying the cause of a communications failure

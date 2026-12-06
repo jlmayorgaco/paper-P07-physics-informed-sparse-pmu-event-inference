@@ -1,4 +1,4 @@
-\subsubsection{From the Network Response to the Executed Score}
+\subsubsection{Fitting a candidate response}
 The response-bank routes implement local inverse problems on each received
 window. Let $y_o\in\mathbb R^{Ln_o}$ stack its $L$ reports and $n_o$
 available channel coordinates, $D_s$ be the diagonal matrix of their
@@ -96,7 +96,7 @@ intermediate score subject to this onset-confusion veto. The publication
 thresholds and local peak rule are calibrated decisions, separate from
 the marginal posterior in \eqref{eq:atlas-joint-posterior}.
 
-\subsubsection{Cyber layer at the PMU receiver}
+\subsubsection{Detecting PMU loss and magnitude bias}
 \label{sec:cyber-integrity}
 \emph{Missing stream.} The receiver records an availability bit $A_{jk}$
 for each expected stream $j$ at report $k$. A change from one to zero
@@ -163,7 +163,7 @@ active input or branch mode while retaining its history. A negative torque
 transition can end an active pulse at the same generator. The joint
 diagnosis stores the physical source and failed PMU as separate coordinates.
 
-\subsubsection{Route-Specific Scores and Gates}
+\subsubsection{Decision thresholds by event family}
 The electrical step bank scores faults, openings and load changes on a seven-pre/four-post
 window. It requires energy at least 125, profile gain at least 115, and an
 explained-energy fraction of at least 0.66; its positive scale interval is

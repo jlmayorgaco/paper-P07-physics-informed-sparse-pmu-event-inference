@@ -38,25 +38,23 @@
 }
 
 \begin{abstract}
-When a phasor measurement unit stops reporting during a disturbance,
-operators need to know which instrument failed and where the disturbance
-began. A second disturbance is harder to locate while generators are
-still responding to the first. We develop a network observer for seven
-classes covering grid disturbances, measurement loss or bias, and a
-generator torque pulse coincident with measurement loss. The observer fits
-the available voltage and branch-current phasors to predicted responses
-at candidate buses and lines. It tests for a local instrument bias and
-uses the surviving channels to locate the physical source. On the simulated
-IEEE 39-bus system, eight measurement streams yielded
-\RevisionPrimaryBankExactN{} exact diagnoses in \RevisionPrimaryBankEvents{}
-events within 1.5 seconds, with \RevisionPrimaryBankExtras{} unmatched
-alarms. The observer located \RevisionPrimaryBankElectricalExactN{} of
-\RevisionPrimaryBankElectricalEvents{} faults and line openings.
-Generator torque during recovery was harder to identify because removing
-residual oscillations also attenuated the new input. On a separate
-development set, a retrained tree ensemble issued one unmatched alarm
-and obtained a higher macro-averaged F1 score. These results identify
-when sparse phasors support source attribution and where recovery limits it.
+A phasor measurement unit (PMU) can stop reporting during a grid
+disturbance. The missing stream identifies the instrument, but locating
+the grid disturbance requires the remaining measurements. We develop
+a network observer for seven event classes covering physical disturbances,
+PMU loss or bias, and a generator torque pulse coincident with PMU loss.
+The observer fits the available voltage and branch-current phasors to
+candidate responses and tests each stream for loss or local bias.
+With eight paired streams on the simulated IEEE 39-bus system, it
+delivered \RevisionPrimaryBankExactN{} exact diagnoses in
+\RevisionPrimaryBankEvents{} events within 1.5~s and issued
+\RevisionPrimaryBankExtras{} unmatched alarms. It located
+\RevisionPrimaryBankElectricalExactN{} of \RevisionPrimaryBankElectricalEvents{}
+faults and line openings, both sites in 20 of 30 mixed events, and 40 of
+90 torque pulses following a fault or opening. Removing expected
+recovery also removed part of the signal that distinguished generators.
+On a separate development set, a retrained tree ensemble had the
+highest macro-averaged F1 score and issued one unmatched alarm.
 \end{abstract}
 
 \begin{keywords}

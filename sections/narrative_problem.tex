@@ -1,4 +1,4 @@
-\section{Proposed Methodology}
+\section{Event definitions and diagnostic methods}
 \label{sec:narrative-problem}
 
 The input is a sequence of timestamped voltage and terminal-current
@@ -41,7 +41,7 @@ requires the correct class and every required site. Unmatched declarations
 count as extras. We distinguish the timestamp of the last PMU report used
 from the time the computation returns the decision to an operator.
 
-\subsubsection{What changes at onset and clearance?}
+\subsubsection{Grid dynamics at onset and clearance}
 
 Each physical event changes a different part of the model. A bus fault
 adds a shunt to ground. Opening a line removes its contribution to network
@@ -76,7 +76,7 @@ current. At a switching report the simulator stores the voltage before
 the switch and applies the tagged branch status when exporting current.
 The templates use that same reporting convention.
 
-\subsubsection{What each PMU channel measures}
+\subsubsection{PMU channels and terminal assignments}
 
 % PROTECTED FIGURE: retain this single-column IEEE-39 diagram. See AGENTS.md.
 \begin{figure}[t]\centering

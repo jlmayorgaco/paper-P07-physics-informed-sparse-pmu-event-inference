@@ -32,9 +32,10 @@
 % A. The voltage example is from Fig. 2. The links illustrate the encoder.
 \begin{scope}
   \panel{A}{PMU interaction graph (GNN)}
-  \node[stage] at (0,8.6) {Supplied event window};
-  \node[stage] at (47,8.6) {Learn links between PMUs};
-  \begin{axis}[at={(5mm,-31mm)},anchor=south west,width=32mm,height=16mm,
+  \node[stage] at (0,8.6) {PMU windows};
+  \node[stage] at (31,8.6) {Pair features};
+  \node[stage] at (57,8.6) {Aggregate at PMU 5};
+  \begin{axis}[at={(5mm,-31mm)},anchor=south west,width=20mm,height=14mm,
     scale only axis,xmin=-.24,xmax=1.5,ymin=.2,ymax=1.16,
     axis lines=left,axis line style={figGray,thin,-},tick align=outside,
     xtick={0,1},xticklabels={0,1 s},ytick={.25,1},yticklabels={0.25,1},
@@ -47,22 +48,25 @@
     \addplot[figCopper,line width=.66pt,no marks] table[x=seconds,y=bus5,col sep=comma]{voltage_window.csv};
     \addplot[figGreen,line width=.62pt,no marks] table[x=seconds,y=bus19,col sep=comma]{voltage_window.csv};
   \end{axis}
-  \foreach \x/\col/\lab in {2/figBlue/39,15/figCopper/5,26/figGreen/19}{
-    \draw[\col,line width=.85pt] (\x,12.6)--++(3,0);
-    \node[key] at ({\x+3.8},12.6) {\lab};}
-  \draw[flow] (39,23)--(44,23);
-  \coordinate (p) at (52,23);
-  \coordinate (q) at (73,15.5);
-  \coordinate (r) at (73,30.5);
-  \foreach \from/\to in {p/q,p/r,q/r}
-    \draw[figGray,line width=.6pt,-{Stealth[length=1.5mm]},shorten >=3mm,shorten <=3mm]
-      (\from)--(\to);
-  \foreach \point/\col/\lab in {p/figBlue/39,q/figCopper/5,r/figGreen/19}{
-    \filldraw[draw=\col,fill=\col!8,line width=.8pt] (\point) circle (2.9mm);
-    \node[key,anchor=center] at (\point) {\lab};}
-  \node[body] at (0,42) {Voltage magnitude relative\\to the pre-event baseline.};
-  \node[body] at (47,42) {Combine features at several\\time scales across the links.};
-  \outcome{\textbf{Output}\quad One event class for the supplied window.}
+  \foreach \x/\col/\lab in {1/figBlue/39,11/figCopper/5,19/figGreen/19}{
+    \draw[\col,line width=.95pt] (\x,13)--++(2.2,0);
+    \node[key] at ({\x+2.8},13) {\lab};}
+  \draw[flow] (26,23)--(30,23);
+  % One receptor and one relation are shown. g includes the pairwise MLP.
+  \foreach \y/\col/\lab in {16/figBlue/39,30/figGreen/19}{
+    \draw[draw=\col,fill=\col!9,rounded corners=.7mm] (31,\y-2.7) rectangle (49,\y+2.7);
+    \node[body,anchor=center] at (40,\y) {$g(u_5,u_{\lab})$};}
+  \draw[figBlue,->,>=stealth,line width=.8pt] (49.5,16)--(55,16)--(67,22.3);
+  \draw[figGreen,->,>=stealth,line width=.8pt] (49.5,30)--(55,30)--(67,23.7);
+  \node[key,text=figBlue] at (54,13.7) {$w_{5,39}$};
+  \node[key,text=figGreen] at (54,32.5) {$w_{5,19}$};
+  \draw[draw=figCopper,fill=figCopper!10,line width=.8pt] (71,23) circle (3.6mm);
+  \node[stage,anchor=center] at (71,23) {$\sum$};
+  \draw[flow] (75,23)--(79,23);
+  \node[body,text=figCopper] at (80,23) {$h_5$};
+  \node[body] at (0,41.2) {Dilated filters and pooling\\give one vector $u_i$ per PMU.};
+  \node[body] at (47,41.2) {Learned edge weights scale\\each incoming message.};
+  \outcome{\textbf{Window class}\quad Join local and aggregated features from\\all PMUs, then apply dense layers and softmax.}
 \end{scope}
 
 % B. Window widths are in the 30:45 ratio. The score line is illustrative.
@@ -136,36 +140,41 @@
   \outcome{\textbf{Mixed alarm in Fig.\ 4}\quad Torque at bus 32 and loss of PMU 5.\\The two routes identify the generator and instrument separately.}
 \end{scope}
 
-% D. The two matrices show feature-array dimensions, not fitted weights
-% or feature values. Only the physical classification branch uses the CNN.
+% D. Matrix shapes, receptive fields, branch widths and readout match the adapter.
 \begin{scope}[xshift=93mm,yshift=-61mm]
   \panel{D}{Spectral CNN-F}
-  \node[stage] at (0,8.6) {Window after a tree trigger};
-  \node[stage] at (46,8.6) {Convolve spectral features};
-  \draw[guide] (1,29)--(38,29);
-  \draw[trace,figCopper,dashed] plot[domain=0:35,samples=60,variable=\t]
-    ({1+\t},{22-4.4*exp(-.045*\t)*sin(22*\t)});
-  \draw[trace,figBlue] plot[domain=0:35,samples=70,variable=\t]
-    ({1+\t},{22-4.4*exp(-.045*\t)*sin(22*\t)-5*(1-exp(-.21*\t))});
-  \draw[wire] (1,30)--(1,31.5)--(36,31.5)--(36,30);
-  \node[key,anchor=center] at (18.5,34) {30 reports from estimated onset};
-  \node[key,text=figBlue] at (1.2,13.6) {signal};
-  \node[key,text=figCopper] at (21,26.1) {forecast};
-  \draw[flow] (39.5,23)--(44,23);
-  \foreach \x/\n/\col in {47/3/figBlue,62/2/figGreen}{
-    \begin{scope}[shift={(\x,13.6)}]
-      \fill[\col!9] (0,0) rectangle ({\n*2.3},16.2);
-      \foreach \i in {0,...,\n} \draw[\col!75,thin] ({\i*2.3},0)--({\i*2.3},16.2);
-      \foreach \i in {0,...,9} \draw[\col!75,thin] (0,{\i*1.8})--({\n*2.3},{\i*1.8});
-      \draw[\col,line width=.85pt] (0,3.6) rectangle ({\n*2.3},9);
-    \end{scope}}
-  \node[key,anchor=center] at (50.5,33) {$9\times3$};
-  \node[key,anchor=center] at (64.3,33) {$9\times2$};
-  \draw[flow] (69.4,22)--(73,22);
-  \node[key,align=center,anchor=center] at (79.5,22) {4 class\\scores};
-  \node[body] at (0,41.2) {Subtract the earlier response\\when a forecast is available.};
-  \node[body] at (46,41.2) {Modal eigenvalues and singular\\values encode the transient.};
-  \outcome{\textbf{Physical alarm}\quad Classify the family, then rank its sites.\\Instrument decisions come from the tree pipeline.}
+  \node[stage] at (0,8.6) {Spectral inputs};
+  \node[stage] at (26,8.6) {Separate filters};
+  \node[stage] at (61,8.6) {Class readout};
+  \foreach \y/\n/\col/\lab in {18/3/figBlue/Eigenvalues,32/2/figGreen/Singular values}{
+    \begin{scope}[shift={(1,\y)}]
+      \fill[\col!10] (0,-4.95) rectangle ({\n*1.95},4.95);
+      \foreach \i in {0,...,\n} \draw[\col!80,line width=.32pt] ({\i*1.95},-4.95)--({\i*1.95},4.95);
+      \foreach \i in {0,...,9} \draw[\col!80,line width=.32pt] (0,{-4.95+\i*1.1})--({\n*1.95},{-4.95+\i*1.1});
+      \filldraw[draw=\col,fill=\col!57,line width=.7pt] (0,-2.75) rectangle (1.95,-.55);
+    \end{scope}
+    \node[key] at (8.2,\y) {$9\times\n$};
+    \draw[flow] (17,\y)--(24,\y);
+    \draw[draw=\col,fill=\col!7,rounded corners=.6mm] (25,\y-2.8) rectangle (46,\y+2.8);
+    \node[key,anchor=center] at (35.5,\y) {conv--pool--conv};
+    \draw[flow] (46.5,\y)--(49.5,\y);
+    \draw[draw=\col,fill=\col!20] (50.5,\y-2.8) rectangle (56,\y+2.8);
+    \node[key,anchor=center] at (53.25,\y) {16};}
+  \draw[figBlue,line width=.75pt] (56,18)--(59,18)--(59,24.1)--(62,24.1);
+  \draw[figGreen,line width=.75pt] (56,32)--(59,32)--(59,26)--(62,26);
+  \filldraw[draw=figBlue,fill=figBlue!25] (62,21.4) rectangle (68,25);
+  \filldraw[draw=figGreen,fill=figGreen!25] (62,25) rectangle (68,28.6);
+  \node[key,anchor=center] at (65,18.4) {32};
+  \draw[flow] (68.5,25)--(70.5,25);
+  \node[key,anchor=center] at (78,14.5) {class scores};
+  \foreach \yy/\name/\len/\col in {19/fault/1.7/figGray,23/opening/2.5/figGray,27/torque/4.6/figCopper,31/load/1.1/figGray}{
+    \node[key,text=\col] at (78.3,\yy) [anchor=east] {\name};
+    \fill[\col] (80.4,\yy-.65) rectangle ({80.4+\len},\yy+.65);}
+  \node[key,anchor=center] at (67,34.4) {linear layer};
+  \node[key] at (0,25.0) {Eigenvalues};
+  \node[key] at (0,38.9) {Singular values};
+  \node[body] at (25,41.6) {$2\times1$ kernels scan each column.\\Each branch yields 16 features.};
+  \outcome{\textbf{Example output}\quad The highest score selects a torque pulse.\\The catalogue then ranks the candidate generators.}
 \end{scope}
 \end{tikzpicture}
 \end{document}
