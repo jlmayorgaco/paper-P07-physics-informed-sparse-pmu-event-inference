@@ -21,7 +21,10 @@ inferred from the measurements. MansourLakouraj et al.\ used spectral
 graph convolution to classify events in active distribution grids
 \cite{lakouraj2022graph}. Yuan et al.\ learned an interaction graph
 among PMU streams jointly with an event classifier, without requiring
-the physical topology \cite{yuan2023gnn}. A graph neural operator has
+the physical topology \cite{yuan2023gnn}. Their encoder infers a graph
+for each event window. The decoder combines voltage-magnitude features
+at several time scales across those links to predict the event label.
+Figure~\ref{fig:three-methods}(A) traces this computation. A graph neural operator has
 also been used to estimate machine trajectories from intermittent PMUs
 \cite{le2026sparseoperator}. These are distinct outputs. A class score,
 for example, does not specify which generator changed while a PMU was

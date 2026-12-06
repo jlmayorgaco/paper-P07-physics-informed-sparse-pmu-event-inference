@@ -1,0 +1,47 @@
+\documentclass[tikz,border=1.6mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\input{../inference_artwork}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+ every node/.style={anchor=north west,inner sep=0pt,outer sep=0pt,text=figInk},
+ title/.style={font=\figSection}, head/.style={font=\figPanel,text=figBlue},
+ body/.style={font=\figText,align=left}, small/.style={font=\figSmall,text=figGray},
+ flow/.style={-{Stealth[length=1.6mm,width=1.3mm]},figGray,line width=.55pt}]
+\path[use as bounding box] (0,0) rectangle (178,101);
+\node[title] at (0,0) {How three methods turn phasor records into a diagnosis};
+\foreach \x/\t in {28/Input,73/Inference,134/Output} {\node[small] at (\x,8) {\t};}
+\foreach \y in {12,42.5,72.5} {\draw[figRule] (0,\y)--(178,\y);}
+% Nodes depict PMU streams and learned interactions.
+\node[head] at (0,15) {A\enspace GNN};
+\foreach \sx/\sy/\tx/\ty in {3/27/12/23,3/27/14/32,12/23/21/28,14/32/21/28}
+  {\draw[figBlue,line width=.65pt] (\sx,\sy)--(\tx,\ty);}
+\foreach \sx/\sy in {3/27,12/23,14/32,21/28}{\fill[figBlue] (\sx,\sy) circle (1.15mm);}
+\node[body] at (28,16) {One voltage-magnitude\\window per PMU};
+\node[body] at (73,16) {Infer links among PMUs. Combine\\temporal features across those links.};
+\node[body] at (134,16) {One event class\\for the window};
+\node[small] at (28,35.4) {Trained on event labels, the classifier of Yuan et al.\ has no output for a source bus or an affected PMU.};
+% One schematic tree. Runtime probabilities are averaged over the fitted forest.
+\node[head] at (0,45.5) {B\enspace ExtraTrees};
+\draw[figGray] (12,53)--(6,58)--(3,63) (6,58)--(9,63) (12,53)--(18,58)--(15,63) (18,58)--(21,63);
+\draw[figBlue,line width=1.1pt] (12,53)--(18,58)--(15,63);
+\foreach \x in {3,9,15,21}{\fill[figInk] (\x,63) circle (.7mm);}
+\node[body] at (28,46) {Summarize phasors and\\availability over adjacent\\30- and 45-report windows.};
+\node[body] at (73,46) {Average class scores across trees.\\Require five qualifying decisions\\for the same class.};
+\node[body] at (134,46) {After a trigger, rank physical\\sites by network fit. A second\\forest names the PMU.};
+\node[small] at (28,65.6) {Five checks spaced three reports apart span 0.40 s. A missed trigger prevents source localization.};
+% Two competing response directions in schematic residual space.
+\node[head] at (0,75.5) {C\enspace Observer};
+\draw[flow] (3,94)--(18,83);
+\draw[flow,dashed] (3,94)--(22,91);
+\draw[figBlue,line width=.95pt,-{Stealth[length=1.6mm]}] (3,94)--(20.5,84.5);
+\node[body] at (28,76) {Read live voltage, current\\and stream availability.\\Retain earlier events.};
+\node[body] at (73,76) {Fit each candidate event at its site.\\Test for a lost or biased PMU.\\Reconcile the two decisions in time.};
+\node[body] at (134,76) {Continue monitoring or report\\the class, timing and affected\\grid site, instrument, or both.};
+\node[small] at (28,95.8) {Sites with identical responses on the surviving channels cannot be distinguished from those measurements.};
+\foreach \y in {23,53,83}{
+ \draw[flow] (65.3,\y)--(70,\y);
+ \draw[flow] (127.5,\y)--(132,\y);}
+\end{tikzpicture}
+\end{document}

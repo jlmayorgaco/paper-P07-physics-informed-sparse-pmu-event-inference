@@ -1,7 +1,14 @@
 \subsection{Learned comparators and shared source localization}
 \label{sec:comparison-methods}
 
-Both comparators consume the same arriving reports as the proposed
+Figure~\ref{fig:three-methods} compares where the three designs make
+their first decision. The GNN assigns an event class to a supplied
+window. ExtraTrees must first declare a class on a live stream before it
+can return a source. The proposed observer tests a family and a site
+together against continued recovery. Its receiver can identify an
+instrument even when the grid source is unresolved.
+
+Both evaluated learned comparators consume the same arriving reports as the proposed
 observer. They learn to recognize an event family from labeled windows.
 Once they have a physical family, both use the native network-response
 catalogue to rank candidate sites. This shared step gives a learned

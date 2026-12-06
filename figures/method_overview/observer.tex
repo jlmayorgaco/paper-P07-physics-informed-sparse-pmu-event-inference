@@ -1,0 +1,68 @@
+\documentclass[tikz,border=1.6mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\input{../inference_artwork}
+\input{example_reports}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+ every node/.style={anchor=west,inner sep=0pt,outer sep=0pt,text=figInk},
+ heading/.style={font=\figSection}, stage/.style={font=\figPanel},
+ body/.style={font=\figText,align=left}, note/.style={font=\figSmall,text=figGray},
+ flow/.style={-{Stealth[length=1.5mm,width=1.15mm]},draw=figGray,line width=.55pt},
+ feed/.style={-{Stealth[length=1.5mm]},draw=figBlue,line width=.6pt,dashed}]
+\path[use as bounding box] (0,-37) rectangle (178,101);
+\node[heading] at (0,98) {How the network observer identifies an event and its source};
+\node[note,anchor=east] at (178,98) {IEEE 39-bus system \enspace|\enspace 1.5-s delivery deadline};
+\node[body] at (0,90.5) {\textbf{Before monitoring}\enspace Simulate candidate events with network and machine equations. Store their terminal responses.};
+\node[body] at (0,85.6) {Use quiet records to scale measurement noise and cleared-fault records to learn recovery modes.};
+\draw[figRule] (0,81.7)--(178,81.7);
+\node[stage] at (0,72) {Read each report};
+\node[body,anchor=north west] at (0,67.8) {Eight paired voltage/\\current streams,\\30 reports/s.\\Keep timestamps\\and availability.};
+\draw[figGray,line width=.55pt] (25,51)--(28,51);
+\draw[flow] (28,51)--(28,68)--(32,68);
+\draw[flow] (28,51)--(28,42)--(32,42);
+\draw[figCopper,line width=1.3pt] (33,57)--(33,76);
+\node[stage,text=figCopper] at (35,74) {Which PMU is affected?};
+\node[body,anchor=north west] at (35,70) {A missing report identifies the stream to omit.\\With all streams live, test whether one PMU's\\voltage and current magnitude steps explain the change.};
+\draw[figBlue,line width=1.3pt] (33,23)--(33,52);
+\node[stage,text=figBlue] at (35,50) {Which grid event fits the live channels?};
+\node[body,anchor=north west] at (35,46.2) {Test faults, line openings, torque and load changes.\\Remove trends and, for torque, expected rotor motion.\\Compare residual $r$ with each site response $s_h$.};
+\node[body] at (35,30.6) {$\mathcal G_h=\|r\|^2-\min_{a\in\mathcal A_h}\|r-a s_h\|^2$};
+\node[note] at (35,25.3) {Fit a scale $a$ for each candidate $h$. Higher gain favors that site.};
+\draw[figGray,line width=.55pt] (108,67)--(111,67)--(111,42)--(108,42);
+\draw[flow] (111,54.5)--(116,54.5);
+\node[stage] at (118,74) {Is there enough evidence to report?};
+\node[body,anchor=north west] at (118,69.8) {Check the fit, auxiliary forecast and event\\history. If a proposal passes its checks,\\release the class, onset estimate and site.\\Otherwise continue monitoring.};
+\node[stage] at (118,47.7) {Which location is reported?};
+\node[body,anchor=north west] at (118,43.8) {Grid event: bus or line. Instrument event: PMU.\\For a torque pulse and a coincident loss, join\\the generator bus and missing PMU in one alarm.};
+\draw[feed] (147,29)--(147,19)--(55,19)--(55,22);
+\node[note,anchor=center,fill=white,inner xsep=1.2mm] at (102,19) {Keep accepted events and filter state for the next report};
+\node[body] at (0,12) {\textbf{Resolution limit}\enspace Recovery removal can also erase a new pulse. Two sites with the same surviving signature tie.};
+\draw[figRule] (0,6.5)--(178,6.5);
+\node[heading] at (0,-3.6) {Two torque pulses with one PMU outage};
+\node[note,anchor=east] at (178,-3.6) {Example on the report clock};
+\node[body] at (0,-11.3) {Grid inputs};
+\node[body] at (0,-18.2) {PMU 5};
+\node[body] at (0,-25.1) {Declarations};
+\begin{scope}[xshift=34mm,x=46.5mm]
+  \foreach \t in {0,1,2,3}{
+    \draw[figRule!62,line width=.3pt] (\t,-8.5)--(\t,-27.3);
+    \draw[figGray,line width=.4pt] (\t,-28.3)--(\t,-29);
+    \node[note,anchor=north] at (\t,-29.7) {\t};}
+  \draw[figGray,line width=.4pt] (0,-28.3)--(3,-28.3);
+  \foreach \a/\b/\bus in {\firstOn/\firstOff/32,\nextOn/\nextOff/35}{
+    \fill[figWash] ({(\a-\firstOn)/30},-13.7) rectangle ({(\b-\firstOn)/30},-8.9);
+    \draw[figBlue,line width=.72pt] ({(\a-\firstOn)/30},-9.7)--({(\a-\firstOn)/30},-8.9)--({(\b-\firstOn)/30},-8.9)--({(\b-\firstOn)/30},-9.7);
+    \node[font=\figSmall,anchor=center] at ({((\a+\b)/2-\firstOn)/30},-11.5) {Torque at bus \bus};}
+  \draw[figGray,line width=.75pt] (0,-18.2)--({(\maskOn-\firstOn)/30},-18.2)
+    ({(\maskOff-\firstOn)/30},-18.2)--(3,-18.2);
+  \draw[figCopper,line width=.48pt,dashed] ({(\maskOn-\firstOn)/30},-18.2)--({(\maskOff-\firstOn)/30},-18.2);
+  \node[font=\figSmall,fill=white,inner xsep=1mm,anchor=center] at ({((\maskOn+\maskOff)/2-\firstOn)/30},-18.2) {no report};
+  \foreach \t/\txt in {\jointPub/{Bus 32 + PMU 5},\torquePub/{Bus 35}}{
+    \fill[figInk] ({(\t-\firstOn)/30},-25.1) circle[radius=.75mm];
+    \node[font=\figSmall,inner xsep=1.8mm] at ({(\t-\firstOn)/30},-25.1) {\txt};}
+  \node[note,anchor=center] at (1.5,-35.3) {Time from first torque onset (s)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

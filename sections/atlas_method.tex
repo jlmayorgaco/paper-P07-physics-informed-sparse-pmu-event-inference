@@ -1,33 +1,31 @@
 \subsection{Overview of the network observer}
 \label{sec:seven-method}
 
-Figure~\ref{fig:method-overview} follows one report from the receiver to
-the operator. Two paths share the timestamp. The physical path uses the
-available phasors to fit the response of each candidate bus or line.
-The integrity path records which PMU stopped reporting and tests whether
-a change in reported magnitudes is confined to one instrument.
-A decision stage associates the two paths in time. It can publish a
-physical site, a PMU, or both sites in one alarm. A clearance updates the
-accepted history so that the next report is compared with a grid still in
-recovery. Table~\ref{tab:seven-route-map} gives the decision for each class.
-Table~\ref{tab:reference-implementation-map} relates the implemented
-scores to the Bayesian reference derived below.
+Consider the first declaration in Fig.~\ref{fig:method-overview}. The
+receiver knows which PMU stopped reporting from the missing stream's
+identity. To locate the generator, it must explain the motion at the
+terminals that still report. For each candidate generator, the observer
+fits a scaled torque response after removing expected recovery. A
+supported torque onset close to the loss can therefore yield two
+different sites in one alarm. When the instrument returns, its readings
+again enter the fit. The next pulse must supply fresh evidence against
+the retained history. Table~\ref{tab:seven-route-map} gives the checks for
+each class. Table~\ref{tab:reference-implementation-map} identifies which
+parts of the Bayesian formulation enter the evaluated observer.
 
 
 \input{tables/generated/reference_implementation_map}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.99\textwidth]{figures/generated/method_overview.pdf}
-\caption{Available-terminal diagnosis using network-response scores
-against the accepted event history. Instrument availability selects
-observations; accepted decisions update the topology and event ledger.
-The profile fits and scores are given in
-\eqref{eq:executed-profile}--\eqref{eq:executed-variance}. Dashed feedback
-retains the event ledgers and auxiliary filter state. The illustrated trajectory is outside the scored cohorts;
-its dots mark measurement-clock decisions, not measured computation times.}
+\includegraphics[width=.99\textwidth]{figures/generated/observer.pdf}
+\caption{The proposed observer and a two-alarm example. The direct physical
+fit scores each hypothesis $h$ (event family and asset) by the residual energy
+it explains at the available terminals. The receiver identifies the affected
+instrument independently of its physical location. In the example, the first
+alarm names generator bus~32 and PMU~5 together. The second names bus~35.
+Dots mark release on the report clock in an illustrative simulation outside
+the scored cohorts. Elapsed delivery is evaluated separately.}
 \label{fig:method-overview}\end{figure*}
-
-
 
 
 \subsection{From a grid event to a terminal response}
@@ -150,6 +148,16 @@ gives the settings used in the comparison.
 \end{tikzpicture}
 \end{minipage}
 \end{center}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{figures/generated/three_methods.pdf}
+\caption{Inputs, decisions, outputs and limits of three approaches.
+(A) Schematic of the PMU interaction classifier of Yuan et al.~\cite{yuan2023gnn}, shown as a literature reference.
+(B) Evaluated ExtraTrees pipeline, including its source and instrument
+decisions. (C) Evaluated network observer, detailed in
+Fig.~\ref{fig:method-overview}. Only (B) and (C) enter the timed
+comparison alongside the adapted CNN-F.}
+\label{fig:three-methods}\end{figure*}
 
 \input{sections/executed_observer}
 
@@ -347,8 +355,6 @@ the 1.5-s delivery rule is evaluated separately. Global optimization
 of the nonlinear reference problem is not assumed.
 The relation between parity, state priors and likelihood-ratio tests
 is established prior work \cite{tornqvist2008parity}.
-
-
 
 \subsubsection{Why Removing All Recovery Can Remove an Event}
 With whitened noise and orthonormal recovery columns $U$, let
