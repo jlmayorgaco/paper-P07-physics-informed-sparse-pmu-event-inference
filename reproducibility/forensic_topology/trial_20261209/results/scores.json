@@ -1,0 +1,230 @@
+{
+  "records": [
+    {
+      "record": "line_then_torque",
+      "failure": null,
+      "switching_state": {
+        "events": 2,
+        "detected": 2,
+        "correct_class": 2,
+        "exact": 2,
+        "extras": 0,
+        "matches": [
+          {
+            "truth": {
+              "onset": 176,
+              "code": 2,
+              "source": "LINE1-39",
+              "duration": 24,
+              "end": 200,
+              "strength": 1.0,
+              "line": "Line_2",
+              "a": 1,
+              "b": 39
+            },
+            "prediction": {
+              "onset": 176,
+              "code": 2,
+              "source": "LINE1-39",
+              "duration": 24,
+              "end": 200,
+              "strength": 1.0,
+              "line": "Line_2",
+              "a": 1,
+              "b": 39
+            },
+            "onset_error": 0,
+            "correct_class": true,
+            "exact": true
+          },
+          {
+            "truth": {
+              "onset": 335,
+              "code": 3,
+              "source": "BUS36",
+              "duration": 30,
+              "end": 365,
+              "strength": 0.108,
+              "bus": 36
+            },
+            "prediction": {
+              "onset": 337,
+              "code": 3,
+              "source": "BUS36",
+              "duration": 30,
+              "end": 367,
+              "strength": 0.1,
+              "bus": 36
+            },
+            "onset_error": 2,
+            "correct_class": true,
+            "exact": true
+          }
+        ]
+      },
+      "fixed_native_states": {
+        "events": 2,
+        "detected": 2,
+        "correct_class": 2,
+        "exact": 2,
+        "extras": 0,
+        "matches": [
+          {
+            "truth": {
+              "onset": 176,
+              "code": 2,
+              "source": "LINE1-39",
+              "duration": 24,
+              "end": 200,
+              "strength": 1.0,
+              "line": "Line_2",
+              "a": 1,
+              "b": 39
+            },
+            "prediction": {
+              "onset": 176,
+              "code": 2,
+              "source": "LINE1-39",
+              "duration": 24,
+              "end": 200,
+              "strength": 1.0,
+              "line": "Line_2",
+              "a": 1,
+              "b": 39
+            },
+            "onset_error": 0,
+            "correct_class": true,
+            "exact": true
+          },
+          {
+            "truth": {
+              "onset": 335,
+              "code": 3,
+              "source": "BUS36",
+              "duration": 30,
+              "end": 365,
+              "strength": 0.108,
+              "bus": 36
+            },
+            "prediction": {
+              "onset": 337,
+              "code": 3,
+              "source": "BUS36",
+              "duration": 30,
+              "end": 367,
+              "strength": 0.1,
+              "bus": 36
+            },
+            "onset_error": 2,
+            "correct_class": true,
+            "exact": true
+          }
+        ]
+      }
+    },
+    {
+      "record": "fault_then_recovery",
+      "failure": null,
+      "switching_state": {
+        "events": 1,
+        "detected": 1,
+        "correct_class": 1,
+        "exact": 1,
+        "extras": 0,
+        "matches": [
+          {
+            "truth": {
+              "onset": 213,
+              "code": 1,
+              "source": "BUS29",
+              "duration": 15,
+              "end": 228,
+              "strength": 1.0,
+              "bus": 29
+            },
+            "prediction": {
+              "onset": 213,
+              "code": 1,
+              "source": "BUS29",
+              "duration": 15,
+              "end": 228,
+              "strength": 1.0,
+              "bus": 29
+            },
+            "onset_error": 0,
+            "correct_class": true,
+            "exact": true
+          }
+        ]
+      },
+      "fixed_native_states": {
+        "events": 1,
+        "detected": 1,
+        "correct_class": 1,
+        "exact": 1,
+        "extras": 1,
+        "matches": [
+          {
+            "truth": {
+              "onset": 213,
+              "code": 1,
+              "source": "BUS29",
+              "duration": 15,
+              "end": 228,
+              "strength": 1.0,
+              "bus": 29
+            },
+            "prediction": {
+              "onset": 213,
+              "code": 1,
+              "source": "BUS29",
+              "duration": 15,
+              "end": 228,
+              "strength": 1.0,
+              "bus": 29
+            },
+            "onset_error": 0,
+            "correct_class": true,
+            "exact": true
+          }
+        ]
+      }
+    },
+    {
+      "record": "no_new_event",
+      "failure": null,
+      "switching_state": {
+        "events": 0,
+        "detected": 0,
+        "correct_class": 0,
+        "exact": 0,
+        "extras": 0,
+        "matches": []
+      },
+      "fixed_native_states": {
+        "events": 0,
+        "detected": 0,
+        "correct_class": 0,
+        "exact": 0,
+        "extras": 1,
+        "matches": []
+      }
+    }
+  ],
+  "totals": {
+    "switching_state": {
+      "events": 3,
+      "detected": 3,
+      "correct_class": 3,
+      "exact": 3,
+      "extras": 0
+    },
+    "fixed_native_states": {
+      "events": 3,
+      "detected": 3,
+      "correct_class": 3,
+      "exact": 3,
+      "extras": 2
+    }
+  }
+}

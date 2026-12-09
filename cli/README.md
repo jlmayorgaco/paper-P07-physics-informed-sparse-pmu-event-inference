@@ -24,3 +24,8 @@ blind seed. Development scores remain separate from the released comparison.
 with eight PMU streams. The [method and pilot](../docs/forensic_andes.md)
 describe the nonlinear simulation, the amplitude recursion and the
 posterior pruning bound within the proposed history catalogue.
+
+`python cli/forensic_topology.py --help` runs the frozen moving-state
+campaign. The [state transport and campaign guide](../docs/forensic_topology.md)
+describes line switching, fault clearance, and the comparison with fixed
+native trajectories.

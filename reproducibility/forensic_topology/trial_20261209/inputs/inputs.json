@@ -1,0 +1,177 @@
+{
+  "protocol_sha256": "f24f0b73feaff85b5acc3e30d4a56d22c4aca0bce2a969373d4a0c9db1c9e2c0",
+  "records": [
+    {
+      "record": "line_then_torque",
+      "sha256": "7479b4af6da3e246b6c13af110b444789ada8f14fdd5de0722a2ed3585a0498f",
+      "physical": {
+        "events": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003,
+            "bus": 38
+          },
+          {
+            "onset": 176,
+            "code": 2,
+            "source": "LINE1-39",
+            "duration": 24,
+            "end": 200,
+            "strength": 1.0,
+            "line": "Line_2",
+            "a": 1,
+            "b": 39
+          },
+          {
+            "onset": 335,
+            "code": 3,
+            "source": "BUS36",
+            "duration": 30,
+            "end": 365,
+            "strength": 0.108,
+            "bus": 36
+          }
+        ],
+        "noise_seed": 918301,
+        "native": {
+          "pflow": true,
+          "load_scale": 1.0,
+          "tds_end_s": 24.0,
+          "integrator_step_s": 0.0078125,
+          "integration_samples": 3079,
+          "report_samples": 720,
+          "event_count": 4,
+          "load_alter_actions": [],
+          "opened_current_channels": [
+            {
+              "pmu": "PMU39",
+              "reports": [
+                176,
+                200
+              ],
+              "current_center_A": -0.008079703172569452,
+              "branch_current_A": 0.0,
+              "uses_tap_and_phase_operator": true
+            }
+          ],
+          "faults_cleared": true,
+          "branches_reconnected": true,
+          "load_restored": true,
+          "pflow_load_pu_before_tds": 58.564,
+          "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+          "andes_version": "2.0.0"
+        }
+      }
+    },
+    {
+      "record": "fault_then_recovery",
+      "sha256": "0f20305e4baa280cd1e5502c0445021c3906178922979a8625723318c9ebc61c",
+      "physical": {
+        "events": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.003,
+            "bus": 38
+          },
+          {
+            "onset": 213,
+            "code": 1,
+            "source": "BUS29",
+            "duration": 15,
+            "end": 228,
+            "strength": 1.0,
+            "bus": 29
+          }
+        ],
+        "noise_seed": 918302,
+        "native": {
+          "pflow": true,
+          "load_scale": 1.0,
+          "tds_end_s": 24.0,
+          "integrator_step_s": 0.0078125,
+          "integration_samples": 3079,
+          "report_samples": 720,
+          "event_count": 3,
+          "load_alter_actions": [],
+          "opened_current_channels": [],
+          "faults_cleared": true,
+          "branches_reconnected": true,
+          "load_restored": true,
+          "pflow_load_pu_before_tds": 58.564,
+          "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+          "andes_version": "2.0.0"
+        }
+      }
+    },
+    {
+      "record": "no_new_event",
+      "sha256": "01a6989d291a83e8238ddaf52bab80bcd4793d7808f396bc5fae9b61a2dd5a75",
+      "physical": {
+        "events": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.003,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005,
+            "bus": 38
+          }
+        ],
+        "noise_seed": 918303,
+        "native": {
+          "pflow": true,
+          "load_scale": 1.0,
+          "tds_end_s": 24.0,
+          "integrator_step_s": 0.0078125,
+          "integration_samples": 3074,
+          "report_samples": 720,
+          "event_count": 2,
+          "load_alter_actions": [],
+          "opened_current_channels": [],
+          "faults_cleared": true,
+          "branches_reconnected": true,
+          "load_restored": true,
+          "pflow_load_pu_before_tds": 58.564,
+          "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+          "andes_version": "2.0.0"
+        }
+      }
+    }
+  ]
+}
