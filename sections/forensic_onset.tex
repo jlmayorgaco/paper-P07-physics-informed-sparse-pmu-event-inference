@@ -1,0 +1,58 @@
+\subsubsection{Localizing faults and demand changes at report resolution}
+\label{sec:forensic-onset}
+The previous screen identified report 151 for the bus-32 fault, then
+rounded it to 150 before the native replay. Holding the line opening
+fixed at report 389, a replay at 151 restored bus 32 as the preferred
+site in the nominal development record. In a second record, ANDES
+changed demand at report 393. The previous correlation peaked at 445.
+
+We therefore fit a local offset and slope per available channel during
+proposal search. Let $P$ project off these two temporal directions,
+$r_j$ be the scaled innovation window and $s_j$ the native signature
+for channel $j$. Profiling the nonnegative amplitude gives
+\begin{equation}
+ \Delta J(\tau,c,j_{\rm site})=
+ \frac{[\sum_j s_j^\top P r_j]_+^2}{2\sum_j s_j^\top P s_j}.
+ \label{eq:forensic-onset-profile}
+\end{equation}
+Each signature contributes only on its valid support. We keep the
+original report index, compare all 19 active PQ buses, then rank the
+proposed histories using full native replays. Both retrospective readers
+use the observed subset of 32 voltage and current coordinates, including
+the bus-39 current angle, with the correlated measurement likelihood.
+Both readers recovered the original bus-27
+load onset at 393. The previously failed quiet record completed with
+zero moving-state calls and one fixed-state call.
+
+We froze both readers, the catalogue, matching, pruning, schedules
+and seeds before generating six new 24-s schedules. The four paired
+conditions follow Table~\ref{tab:forensic-stress}. Each arm has two bus
+faults, two demand changes and five other events. We included a demand
+change preceding a fault, a demand change following torque, and one
+quiet control. The primary criterion requires both readers to locate
+both faults and both loads within eight reports in every arm.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{New paired records at report resolution. Entries give moving/fixed
+counts. Fault and Load count exact diagnoses out of two each.
+Det.\ and Exact use all nine events. Extra counts unmatched calls.}
+\label{tab:forensic-onset}
+\input{tables/generated/forensic_onset_result}
+\end{table}
+
+Both readers met the prespecified criterion. They placed the faults at
+buses 29 and 35 and the loads at buses 27 and 21 at the scheduled report
+in every arm. Both also located all nine events per arm, including both
+assets in the mixed episode. The moving reader issued seven extras over
+the paired views and the fixed reader issued eleven. Five of the seven
+moving extras were load calls and two were torque calls. Three of the
+four quiet views received a moving-state call.
+
+All 24 reconstructions completed. The largest upper bound on omitted
+posterior mass was 0.23\% within the proposed catalogue, and every moving
+winner agreed with exhaustive evaluation of that catalogue. These six
+schedules test four distinct fault or load onsets. The estimates use the
+full record. False-alarm rates on long streams and delivery by an online
+deadline require separate measurements.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/forensic_onset}{frozen protocol and reconstruction archive}
+include the candidate sites, observation hashes and event-level scores.

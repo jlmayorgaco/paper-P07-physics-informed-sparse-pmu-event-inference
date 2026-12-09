@@ -33,3 +33,8 @@ native trajectories.
 `python cli/forensic_stress.py --help` runs the frozen seven-class
 retrospective check. The [campaign guide](../docs/forensic_stress.md)
 records the paired noise and inertia arms and the manuscript table.
+
+`python cli/forensic_onset.py --help` runs the successor at one-report timing
+resolution. The [derivation and trial](../docs/forensic_onset.md) cover
+affine-background proposals, the moving information state and the paired
+fault and demand tests across the active PQ buses.
