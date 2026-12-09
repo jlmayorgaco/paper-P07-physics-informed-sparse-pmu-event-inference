@@ -1,6 +1,5 @@
 """Write certified fault-site tensor intervals, or audit the pruning of a P07 history ledger."""
 import argparse
-import json
 import os
 from pathlib import Path
 import sys
@@ -24,14 +23,16 @@ def audit_ledger(model, report, ledger):
     prefix, _, _ = cert.normal_prefix(model.reader, data)
     # The frozen ledger subtracted the fully evaluated no-event log likelihood.
     # prefix[-1] restores that common offset in ceiling-relative coordinates.
-    history = lambda row: tuple((e["onset"]-first, tuple(e["key"])) for e in row["history"])
     durations = [DURATION[key[0]] for key in model.reader.templates]
     result = {}
     for name, method in ledger["methods"].items():
         rows = method["histories"]
         if ledger["first_report"] != first or ledger["records"] != len(prefix)-1:
             raise ValueError("ledger observation clock mismatch")
-        kept = {history(r): prefix[-1]+r["log_weight"] for r in rows}
+        kept = {}
+        for r in rows:
+            key = tuple((e["onset"]-first, tuple(e["key"])) for e in r["history"])
+            kept[key] = prefix[-1]+r["log_weight"]
         if len(kept) != len(rows) or () not in kept or abs(kept[()]-prefix[-1]) > 1.e-6:
             raise ValueError("ledger must contain unique histories and its zero reference")
         result[name] = cert.global_bound(prefix, durations, kept)
@@ -42,8 +43,9 @@ def tensor_intervals(result):
     lower = np.full((39, 39, 8), np.nan)
     upper = lower.copy()
     omitted = result["upper_mass"]
+    weights = {int(k): v for k, v in result["weights"].items()}
     for site in cert.BUSES:
-        w = result["weights"].get(site)
+        w = weights.get(site)
         lo, hi = (0., omitted) if w is None else ((1-omitted)*w, w)
         lower[site-1, site-1, 1], upper[site-1, site-1, 1] = lo, hi
         lower[site-1, site-1, 0], upper[site-1, site-1, 0] = 1-hi, 1-lo
@@ -65,9 +67,8 @@ def main():
     if args.ledger:
         result = audit_ledger(model, report, read(args.ledger))
     else:
-        from cli.fault_site_trial import LOCK, verify
+        from cli.fault_site_trial import FREEZE, LOCK, verify
         from cli.iekf_trial import digest
-        from cli.fault_site_trial import FREEZE
         verify()
         lock = read(LOCK)
         if lock["freeze"] != digest(FREEZE):
