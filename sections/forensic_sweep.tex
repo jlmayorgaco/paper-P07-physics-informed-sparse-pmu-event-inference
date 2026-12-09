@@ -1,0 +1,91 @@
+\subsubsection{Whole-record forensic onset search}
+\label{sec:forensic-sweep}
+The missed torque onset and the post-clearance site reversal motivate
+two separate changes. First, we score each of the 122 event and asset
+combinations at every report from the first available measurement to
+the last. Second, we allow the internal generator states to carry
+additional uncertainty at clearance. Each candidate predicts the
+observed phasor changes directly from the reduced network equations.
+
+Let $s_e$ be the stacked predicted shift for an onset and asset $e$,
+$r$ the observed residual and $\Sigma$ the full-record covariance in
+the affine approximation. If the amplitude $a$ is free, setting the
+derivative of $\|r-as_e\|_{\Sigma^{-1}}^2/2$ to zero gives
+$\hat a_e=u_e/v_e$ for $v_e>0$, with
+$u_e=s_e^\top\Sigma^{-1}r$ and $v_e=s_e^\top\Sigma^{-1}s_e$.
+The executed search fixes the catalogued amplitude at unity and scores
+the log-likelihood gain $u_e-v_e/2$.
+
+The forward filter supplies innovation $e_k$, covariance $S_k$ and
+gain $K_k$. With observation Jacobian $H_k$ restricted to the available
+PMUs and normal transition $A$, set $F_k=A(I-K_kH_k)$. Two backward
+messages with zero terminal conditions give
+\begin{align}
+ \beta_k &=H_k^\top S_k^{-1}e_k+F_k^\top\beta_{k+1},\nonumber\\
+ G_k &=H_k^\top S_k^{-1}H_k+F_k^\top G_{k+1}F_k .
+ \label{eq:forensic-sweep-adjoint}
+\end{align}
+The forcing acts from onset to clearance. The messages include all
+subsequent reports in $u_e$ and $v_e$. The pre-event observations
+determine the arrival state. The scan is exact for one event under the
+affine model and the fixed noise scales. For two nonoverlapping events
+we search conditional on leading candidates in each family, including
+the cross term $-s_e^\top\Sigma^{-1}s_f$ in their joint score.
+
+We replay retained histories through the nonlinear iterated observer
+and accumulate predictive evidence to the last report. In the
+uncertain-recovery variant we add $B_hB_h^\top$ to the predicted
+covariance at clearance. One column of $B_h$ represents half the
+modeled swing displacement with common rotor rotation removed. Ten
+columns allow independent internal-voltage deviations proportional to
+the log terminal-voltage change at reconnection or clearance.
+The state mean remains continuous. A backward smoother recovers the
+40-state trajectory conditional on the winning history. Local
+linearization and the finite list of nonlinear replays limit the
+optimality of the final ranking.
+
+We froze the algorithm and ten new 24-s schedules before generating
+the four paired conditions of Section~\ref{sec:forensic-iekf}.
+The generator-35/36 torque cases with and without PMU-19 loss share
+onset, strength, prehistory and noise seed. Each record yielded
+82,350 single-event scores, including partial observations at the end.
+Table~\ref{tab:whole-record} compares the two timing searches and two
+clearance models with the previous reader on the same recordings.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Forensic diagnosis of 56 event occurrences in 40 paired views.
+Exact requires class, site(s) and onset within eight reports.}
+\label{tab:whole-record}
+\begin{tabular}{lrrrr}\toprule
+Reader & Detected & Class & Exact & Extras \\ \midrule
+Previous IEKF                 & 52 & 48 & 36 & 0 \\
+Two anchors, fixed            & 48 & 48 & 36 & 0 \\
+Two anchors, uncertain        & 52 & 52 & 40 & 0 \\
+All times, fixed              & 48 & 48 & 36 & 8 \\
+All times, uncertain          & 48 & 48 & 36 & 8 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Of 52 events requiring a modeled input, the all-time search retained
+the correct class, asset and onset in at least one replay for 50,
+compared with 48 under the two-anchor restriction. Four additional
+events were directly observed PMU losses. On the nominal torque-then-opening
+record, the all-time search retained the correct two-event history,
+but ranked a spurious bus-29 load after the opening above it.
+A second schedule generated a spurious bus-37 torque following a fault.
+These two schedules accounted for all eight extra calls. Each reader
+located eight of eight real bus-8 demand changes and recorded zero
+false bus-8 demand changes. In the matched torque cases the all-time
+reader assigned both source generators to bus 36 with and without
+PMU-19 loss.
+
+For the nominal bus-35 fault, the all-time uncertain-recovery reader
+retained otherwise identical histories for buses 35 and 23. Their
+log-likelihood difference (35 minus 23) was zero before onset,
+$-6.13$ during the modeled fault and $-48.90$ after clearance.
+Recovery reinforced a preference already present during the fault in
+this record. The prespecified target of higher exact yield than the
+previous IEKF with no increase in extras was missed by the all-time
+reader and met by the two-anchor uncertain-recovery variant.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/forensic_sweep}{frozen equations, full score arrays, sealed predictions and phase contrast}
+support this comparison.
