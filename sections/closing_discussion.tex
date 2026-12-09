@@ -37,7 +37,9 @@ identify their sum unless separate constraints distinguish them.
 
 \subsubsection{Operating conditions and validation scope}
 The primary panel varies demand with fixed inertia, controls and load
-law. Transfer tests must vary these parameters and include ZIP loads.
+law. The retrospective inertia check in Table~\ref{tab:forensic-stress}
+covers five parents. Transfer tests must also vary controls and include ZIP
+loads.
 Section~\ref{sec:software-measurement} measures sensitivity to phasor error
 and filtering with report-time scoring. Filters can spread a transition
 beyond a four-report step. An instrument's TVE limit alone supplies
@@ -65,6 +67,5 @@ baseline phasors.
 Catalogue growth, candidate-window cost and queueing govern scale.
 The present evaluation covers one network. The linear-Gaussian smoother
 for the finite-horizon formulation exploits
-sparse temporal structure. The evaluated observer and any future integrated
-nonlinear seven-class solver require separate elapsed-time and memory
-measurements.
+sparse temporal structure. The retrospective reader requires separate
+elapsed-time and memory measurements for online deployment.

@@ -1,0 +1,35 @@
+\subsubsection{Retrospective measurement and inertia stress}
+\label{sec:forensic-stress}
+Five new 24-s ANDES parent trajectories span all seven event classes and
+include one record without a new event. Each parent supplies four paired
+records with the same event schedule and native measurement-noise seed.
+We compare nominal conditions, added relative-voltage RMS error of
+$0.1\%$, a $20\%$ increase in all ten generator inertias, and their
+combination. Current receives half the added relative-voltage error.
+Both readers use the nominal model.
+
+The readers scan all reports after a hidden 45-report prehistory, fit
+the same native event and instrument hypotheses, and match onsets
+within eight reports. The
+moving-state reader transports two native differential-state directions
+across topology changes. The fixed-state reader keeps the same
+trajectory and event-amplitude fits with these directions removed.
+The schedule, proposal and pruning rules, and matching were frozen
+before simulation.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{2.3pt}
+\caption{Retrospective paired stress comparison. Each arm contains
+seven events in five parent records. Det.\ and Fam.\ count detections
+and correct families. Exact requires the correct family and all sites.}
+\label{tab:forensic-stress}
+\input{tables/generated/forensic_stress_result}
+\end{table}
+
+Both readers located the same number of events in each arm. The moving-state
+reader missed the bus fault and issued fewer extras in every arm. The
+fixed-state reader detected that fault and named the wrong bus. Both
+reported the load change outside the onset-matching window. The quiet
+inertia record failed during proposal search
+for both readers and is included in the record count. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/forensic_stress}{campaign archive}
+preserves that failure and the sealed predictions.

@@ -29,3 +29,7 @@ posterior pruning bound within the proposed history catalogue.
 campaign. The [state transport and campaign guide](../docs/forensic_topology.md)
 describes line switching, fault clearance, and the comparison with fixed
 native trajectories.
+
+`python cli/forensic_stress.py --help` runs the frozen seven-class
+retrospective check. The [campaign guide](../docs/forensic_stress.md)
+records the paired noise and inertia arms and the manuscript table.
