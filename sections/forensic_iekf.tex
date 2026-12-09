@@ -1,0 +1,72 @@
+\subsubsection{Independent iterated Kalman reconstruction}
+\label{sec:forensic-iekf}
+We tested whether a reduced electrical model could locate a fault
+without a simulator-generated bank of event responses. The reader
+solves the AC power flow from the static case and stamps each candidate
+fault or branch opening into the admittance matrix. It linearizes
+constant-power load current about the operating voltage. For each
+topology this gives an affine map from the real and imaginary parts of
+generator internal voltage to all bus voltages and eight measured
+terminal currents. The 40 dynamic states are rotor angle, speed
+deviation, governor power deviation and log internal-voltage magnitude
+for each of ten generators. A midpoint step propagates the swing and
+reduced governor equations between reports.
+
+For hypothesis $h$, let $m^-,P^-$ be the predicted state moments,
+$g_h$ the phasor map restricted to reporting PMUs, and $H_r$ its
+Jacobian at iterate $x_r$. Setting the gradient of the locally
+linearized Gaussian objective to zero gives the iterated update
+\cite{bell1993iekf}
+\begin{align}
+ K_r &= P^-H_r^\top(H_rP^-H_r^\top+R)^{-1}, \nonumber\\
+ x_{r+1} &= m^- + K_r[y-g_h(x_r)+H_r(x_r-m^-)] .
+ \label{eq:forensic-iekf}
+\end{align}
+Starting at $m^-$, each report receives up to three iterations with the
+same prior. Each hypothesis earns its score from the predictive
+innovation and its covariance before the measurement update. Model
+uncertainty increases after a measured electrical jump. The temporal
+screen selects up to two distinct onsets per record, with one local
+timing proposal per candidate asset and class at each anchor. The
+local alternatives include all 39 fault buses, 46 branches, ten
+generators, 19 demand buses and eight bias sites when the requisite
+channels are available. Observed PMU losses enter through the reporting
+mask. The winning state is propagated between windows. Summing the
+window weights over compatible labels gives a conditional event
+tensor indexed by bus pair and class. This approximation commits to
+one inter-window state and does not bound mass outside the time screen.
+
+Before generating the test records, we froze the reader, all search
+and decision parameters, ten 24-s schedules, seeds, and an onset
+tolerance of eight reports. Each schedule produced four paired views:
+native noise, added 0.1\% RMS voltage error, 20\% higher plant inertia,
+and both perturbations. ANDES supplied only the observations. An
+isolated reader received an anonymous PMU array and static engineering
+data. Repeating the nominal bus-29 case in an environment without
+ANDES reproduced the decision file and tensor byte for byte.
+
+In each condition, the reader detected and classified four of four bus
+faults. It located buses 14, 29 and 32. For the bus-35 fault it chose
+bus 23, with bus 35 second among 39 evaluated sites at the same onset.
+Under nominal conditions its conditional probability for the true
+site was below $10^{-6}$. A post-hoc replay splits the nominal
+log-likelihood difference (bus 23 minus bus 35) into $-31.56$ while
+the fault is active and $+45.62$ after clearance. The recovery
+therefore reversed the site ranking. All four conditions showed
+this reversal. The reader missed the prespecified exact-site
+target, even though the correct onset survived the screen. Both actual
+bus-8 demand changes were located one report after their scheduled
+onsets in each condition. The reader made zero bus-8 demand calls in
+the other 32 views. It also made zero calls on replaying the archived
+quiet record that previously triggered a bus-8 demand alarm. That
+record had been examined during development.
+
+Across the seven classes, each condition yielded 11 detections, 11
+correct classes and nine exact diagnoses among 12 events, with zero
+unmatched alarms. The two proposed windows missed the isolated
+bus-36 torque onset. In the mixed episode the reader identified the
+loss of PMU 19 and assigned the torque to bus 36 instead of bus 35.
+Three independent quiet schedules gave 12 paired quiet views. These
+short records assess retrospective diagnosis. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/iekf}{protocol, raw observations, sealed tensors and event matches}
+document the repeated conditions and all errors.
