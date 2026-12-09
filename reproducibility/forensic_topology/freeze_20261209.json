@@ -1,0 +1,217 @@
+{
+  "scope": "fixed development campaign at the nominal IEEE-39 operating point",
+  "source": {
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "models/forensic_dynamic_state.py": "18df1f66eece3afb8cb76627e389d165fd7fd965bd64f6b3d7e16fa4d1555506",
+    "models/forensic_pmu.py": "697d7f9e4127808abd33f7c3a977b868c00c553f1f19906dced1ec780bffc1ae"
+  },
+  "native": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  },
+  "case_sha256": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "versions": {
+    "andes": "2.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "observations": {
+    "pmus": [
+      2,
+      5,
+      6,
+      10,
+      19,
+      22,
+      29,
+      39
+    ],
+    "rate": 30,
+    "reports": 720,
+    "hidden_initial_reports": 45
+  },
+  "screen": {
+    "proposal_bank": {
+      "1": [
+        "BUS29",
+        "BUS32",
+        "BUS35"
+      ],
+      "2": [
+        "LINE1-39",
+        "LINE16-17"
+      ],
+      "3": [
+        "BUS35",
+        "BUS36",
+        "BUS38"
+      ],
+      "4": [
+        "BUS27"
+      ]
+    },
+    "alternatives_before_truncation": 4,
+    "alternatives_per_neighborhood": 3,
+    "neighborhood": 8,
+    "min_separation": 95,
+    "template_start": 120,
+    "ordinary_reports": 90,
+    "torque_reports": 180
+  },
+  "dynamic_model": {
+    "standard_deviation_pu": 0.006,
+    "process_noise": 0,
+    "initialization": [
+      {
+        "onset": 8,
+        "code": 3,
+        "source": "BUS35",
+        "duration": 10,
+        "end": 18,
+        "strength": 0.006,
+        "bus": 35
+      },
+      {
+        "onset": 11,
+        "code": 3,
+        "source": "BUS38",
+        "duration": 10,
+        "end": 21,
+        "strength": 0.006,
+        "bus": 38
+      }
+    ],
+    "amplitude_sd": 0.25
+  },
+  "scoring": {
+    "matching_tolerance_reports": 8,
+    "prefix_report": 180,
+    "prune_tolerance": 0.01,
+    "count_prior": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "comparisons": [
+      "switching_state",
+      "fixed_native_states"
+    ],
+    "failed_history": "fail the record and retain simulation error"
+  },
+  "train_noise": [
+    861010,
+    861011,
+    861012
+  ],
+  "records": [
+    {
+      "name": "line_then_torque",
+      "noise_seed": 918301,
+      "prehistory": [
+        {
+          "onset": 8,
+          "code": 3,
+          "source": "BUS35",
+          "duration": 10,
+          "end": 18,
+          "strength": 0.004,
+          "bus": 35
+        },
+        {
+          "onset": 11,
+          "code": 3,
+          "source": "BUS38",
+          "duration": 10,
+          "end": 21,
+          "strength": -0.003,
+          "bus": 38
+        }
+      ],
+      "truth": [
+        {
+          "onset": 176,
+          "code": 2,
+          "source": "LINE1-39",
+          "duration": 24,
+          "end": 200,
+          "strength": 1.0,
+          "line": "Line_2",
+          "a": 1,
+          "b": 39
+        },
+        {
+          "onset": 335,
+          "code": 3,
+          "source": "BUS36",
+          "duration": 30,
+          "end": 365,
+          "strength": 0.108,
+          "bus": 36
+        }
+      ]
+    },
+    {
+      "name": "fault_then_recovery",
+      "noise_seed": 918302,
+      "prehistory": [
+        {
+          "onset": 8,
+          "code": 3,
+          "source": "BUS35",
+          "duration": 10,
+          "end": 18,
+          "strength": -0.004,
+          "bus": 35
+        },
+        {
+          "onset": 11,
+          "code": 3,
+          "source": "BUS38",
+          "duration": 10,
+          "end": 21,
+          "strength": 0.003,
+          "bus": 38
+        }
+      ],
+      "truth": [
+        {
+          "onset": 213,
+          "code": 1,
+          "source": "BUS29",
+          "duration": 15,
+          "end": 228,
+          "strength": 1.0,
+          "bus": 29
+        }
+      ]
+    },
+    {
+      "name": "no_new_event",
+      "noise_seed": 918303,
+      "prehistory": [
+        {
+          "onset": 8,
+          "code": 3,
+          "source": "BUS35",
+          "duration": 10,
+          "end": 18,
+          "strength": 0.003,
+          "bus": 35
+        },
+        {
+          "onset": 11,
+          "code": 3,
+          "source": "BUS38",
+          "duration": 10,
+          "end": 21,
+          "strength": 0.005,
+          "bus": 38
+        }
+      ],
+      "truth": []
+    }
+  ]
+}
