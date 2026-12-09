@@ -1,0 +1,76 @@
+{
+  "scope": "single nominal retrospective development pilot, two physical events at most",
+  "pmus": [
+    2,
+    5,
+    6,
+    10,
+    19,
+    22,
+    29,
+    39
+  ],
+  "reports": 720,
+  "report_hz": 30,
+  "train_noise_seeds": [
+    861010,
+    861011,
+    861012
+  ],
+  "pilot_noise_seed": 861099,
+  "catalogue": {
+    "1": [
+      "BUS29",
+      "BUS32",
+      "BUS35"
+    ],
+    "2": [
+      "LINE1-39",
+      "LINE16-17"
+    ],
+    "3": [
+      "BUS35",
+      "BUS36",
+      "BUS38"
+    ],
+    "4": [
+      "BUS27"
+    ]
+  },
+  "event_durations": {
+    "1": 15,
+    "2": 24,
+    "3": 30,
+    "4": 30
+  },
+  "nominal_strength": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.1,
+    "4": 0.1
+  },
+  "count_prior": [
+    0.4,
+    0.4,
+    0.2
+  ],
+  "tolerance": 0.01,
+  "amplitude_prior_sd": 0.25,
+  "template_start": 120,
+  "template_length": 90,
+  "torque_template_length": 180,
+  "neighborhood": 8,
+  "minimum_separation": 95,
+  "alternatives": 4,
+  "second_screen_background": "full native trajectory of the leading isolated first proposal",
+  "code_hashes": {
+    "forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "forensic_pmu.py": "697d7f9e4127808abd33f7c3a977b868c00c553f1f19906dced1ec780bffc1ae"
+  },
+  "runtime_hashes": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  }
+}

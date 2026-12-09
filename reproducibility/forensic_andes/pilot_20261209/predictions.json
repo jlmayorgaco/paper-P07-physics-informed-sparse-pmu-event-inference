@@ -1,0 +1,640 @@
+{
+  "predictions": [
+    {
+      "onset": 174,
+      "code": 1,
+      "source": "BUS32",
+      "duration": 15,
+      "end": 189,
+      "strength": 1.0,
+      "bus": 32,
+      "catalogue_probability_interval": [
+        0.9999999999999999,
+        1.0
+      ]
+    },
+    {
+      "onset": 322,
+      "code": 3,
+      "source": "BUS36",
+      "duration": 30,
+      "end": 352,
+      "strength": 0.1,
+      "bus": 36,
+      "estimated_strength": 0.11388752070341693,
+      "conditional_strength_sd": 3.284825263133326e-05,
+      "catalogue_probability_interval": [
+        0.9999999999999999,
+        1.0
+      ]
+    }
+  ],
+  "proposal_neighborhoods": [
+    {
+      "anchor": 174,
+      "alternatives": [
+        {
+          "score": 1072272605.6121635,
+          "onset": 174,
+          "code": 1,
+          "source": "BUS32"
+        },
+        {
+          "score": 74811719.95148486,
+          "onset": 174,
+          "code": 1,
+          "source": "BUS29"
+        },
+        {
+          "score": 32775080.15997685,
+          "onset": 169,
+          "code": 2,
+          "source": "LINE16-17"
+        },
+        {
+          "score": 31720940.233157866,
+          "onset": 166,
+          "code": 4,
+          "source": "BUS27"
+        }
+      ]
+    },
+    {
+      "anchor": 322,
+      "alternatives": [
+        {
+          "score": 2935193.066914095,
+          "onset": 322,
+          "code": 3,
+          "source": "BUS36"
+        },
+        {
+          "score": 2931807.0035949117,
+          "onset": 322,
+          "code": 3,
+          "source": "BUS35"
+        },
+        {
+          "score": 2871048.2216579565,
+          "onset": 323,
+          "code": 3,
+          "source": "BUS38"
+        },
+        {
+          "score": 206.00054798823723,
+          "onset": 314,
+          "code": 2,
+          "source": "LINE16-17"
+        }
+      ]
+    }
+  ],
+  "retrospective_proposal_diagnostic": {
+    "short_torque_window": 90,
+    "short_torque_leader": {
+      "onset": 370,
+      "code": 3,
+      "source": "BUS38"
+    },
+    "pilot_tuned_screen": true
+  },
+  "catalogue": {
+    "histories": 25,
+    "by_count": [
+      1,
+      8,
+      16
+    ],
+    "posterior_count": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "rows": [
+      {
+        "events": [],
+        "log_weight": -1122721528.4316187,
+        "upper_log_weight": -1122721526.186176,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS32"
+          }
+        ],
+        "log_weight": -6045869.555856819,
+        "upper_log_weight": -6045869.543765087,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS29"
+          }
+        ],
+        "log_weight": -1074397195.652008,
+        "upper_log_weight": -1074397193.5032136,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 169,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -1087340741.2190795,
+        "upper_log_weight": -1087340739.0443985,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 166,
+            "code": 4,
+            "source": "BUS27"
+          }
+        ],
+        "log_weight": -1053710303.4585924,
+        "upper_log_weight": -1042476056.4586641,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS36"
+          }
+        ],
+        "log_weight": -1092593585.922219,
+        "upper_log_weight": -1092593475.5516844,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS35"
+          }
+        ],
+        "log_weight": -1092654205.6920326,
+        "upper_log_weight": -1092654087.717418,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 323,
+            "code": 3,
+            "source": "BUS38"
+          }
+        ],
+        "log_weight": -1092088243.6559327,
+        "upper_log_weight": -1092088132.9646897,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 314,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -1190502518.9611967,
+        "upper_log_weight": -1190502516.5801919,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS32"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS36"
+          }
+        ],
+        "log_weight": -35563.61126232314,
+        "upper_log_weight": -35556.821777626144,
+        "exact_probability": 1.0,
+        "retained": true
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS32"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS35"
+          }
+        ],
+        "log_weight": -39495.06930855711,
+        "upper_log_weight": -39488.16858978019,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS32"
+          },
+          {
+            "onset": 323,
+            "code": 3,
+            "source": "BUS38"
+          }
+        ],
+        "log_weight": -125203.30961397252,
+        "upper_log_weight": -125196.54777391913,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS32"
+          },
+          {
+            "onset": 314,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -108245997.93443042,
+        "upper_log_weight": -108245997.71793835,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS29"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS36"
+          }
+        ],
+        "log_weight": -1065289208.7729824,
+        "upper_log_weight": -1065289198.4185064,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS29"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS35"
+          }
+        ],
+        "log_weight": -1065249553.7153524,
+        "upper_log_weight": -1065249542.8641785,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS29"
+          },
+          {
+            "onset": 323,
+            "code": 3,
+            "source": "BUS38"
+          }
+        ],
+        "log_weight": -1065256857.926997,
+        "upper_log_weight": -1065256847.6170214,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 174,
+            "code": 1,
+            "source": "BUS29"
+          },
+          {
+            "onset": 314,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -1185451509.3804965,
+        "upper_log_weight": -1185451507.0095932,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 169,
+            "code": 2,
+            "source": "LINE16-17"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS36"
+          }
+        ],
+        "log_weight": -1070410498.5553313,
+        "upper_log_weight": -1070410421.3976796,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 169,
+            "code": 2,
+            "source": "LINE16-17"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS35"
+          }
+        ],
+        "log_weight": -1070460100.7795908,
+        "upper_log_weight": -1070460019.0136434,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 169,
+            "code": 2,
+            "source": "LINE16-17"
+          },
+          {
+            "onset": 323,
+            "code": 3,
+            "source": "BUS38"
+          }
+        ],
+        "log_weight": -1070109885.3822113,
+        "upper_log_weight": -1070109808.0153239,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 169,
+            "code": 2,
+            "source": "LINE16-17"
+          },
+          {
+            "onset": 314,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -1159170735.2870631,
+        "upper_log_weight": -1159170732.9687212,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 166,
+            "code": 4,
+            "source": "BUS27"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS36"
+          }
+        ],
+        "log_weight": -1051377505.5703117,
+        "upper_log_weight": -1041137525.3965372,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 166,
+            "code": 4,
+            "source": "BUS27"
+          },
+          {
+            "onset": 322,
+            "code": 3,
+            "source": "BUS35"
+          }
+        ],
+        "log_weight": -1051350828.2725056,
+        "upper_log_weight": -1041117132.245579,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 166,
+            "code": 4,
+            "source": "BUS27"
+          },
+          {
+            "onset": 323,
+            "code": 3,
+            "source": "BUS38"
+          }
+        ],
+        "log_weight": -1051429646.9700446,
+        "upper_log_weight": -1041186811.2373916,
+        "exact_probability": 0.0,
+        "retained": false
+      },
+      {
+        "events": [
+          {
+            "onset": 166,
+            "code": 4,
+            "source": "BUS27"
+          },
+          {
+            "onset": 314,
+            "code": 2,
+            "source": "LINE16-17"
+          }
+        ],
+        "log_weight": -1147219313.719051,
+        "upper_log_weight": -1134904211.8832839,
+        "exact_probability": 0.0,
+        "retained": false
+      }
+    ]
+  },
+  "pruning": {
+    "tolerance": 0.01,
+    "posterior_omitted_upper": 5e-324,
+    "log10_posterior_omitted_upper": -1704.4135912275694,
+    "log10_exhaustive_omitted_mass": -1707.4105353135537,
+    "retained": 1,
+    "exhaustive_map_agrees": true,
+    "prefix_reports": 180,
+    "all_native_trajectories_generated": true
+  },
+  "backward": {
+    "boundaries": [
+      180,
+      240,
+      300,
+      360,
+      420,
+      480,
+      540,
+      600,
+      660,
+      720
+    ],
+    "selected_fractional_amplitude_adjustment": [
+      0.13887520703416925
+    ],
+    "selected_conditional_covariance": [
+      [
+        1.0790077009318924e-07
+      ]
+    ],
+    "maximum_log_evidence_discrepancy": 4.3655745685100555e-11
+  },
+  "state": {
+    "physical": "native ANDES differential and algebraic state in each integration",
+    "retained": "fixed event schedule, report cursor, residual energy, information score, Gram matrix",
+    "fitted_amplitudes_selected": 1,
+    "max_fitted_amplitudes": 2,
+    "current_observation_coordinates": 32,
+    "noise_ar": [
+      0.018025752541343098,
+      0.042555557354562325,
+      -0.020183945241004718,
+      0.8449659489499804,
+      0.02989758798908185,
+      0.01857073471200549,
+      0.0374117620230928,
+      0.8745912394400075,
+      -0.014816720178457398,
+      -0.024702387748892718,
+      0.025224181044330683,
+      0.9089742917251019,
+      -5.002544186489131e-05,
+      -0.023090449904030162,
+      0.015716256068949733,
+      0.9113775476852666,
+      -0.03692306790660889,
+      0.00193594962152094,
+      0.015107021267220803,
+      0.8308802336689308,
+      0.004540873422970401,
+      -0.01298363862794102,
+      0.056023159869996945,
+      0.9105898253633156,
+      0.0055085451732004714,
+      0.011628829987598819,
+      0.07760964080911008,
+      0.7832872082309983,
+      0.0017143220572612718,
+      0.01921051585266256,
+      0.2937145241571789,
+      -0.004479619023914471
+    ],
+    "noise_covariance_eigenvalues": [
+      4.3535782272230564e-07,
+      8.575009962465021e-07,
+      8.777164132897636e-07,
+      8.788512754655246e-07,
+      9.037668303649261e-07,
+      9.273396710387933e-07,
+      9.525017784547082e-07,
+      9.616389221781672e-07,
+      9.670543791519715e-07,
+      9.804932500699866e-07,
+      9.927106752831853e-07,
+      1.0310208046735505e-06,
+      1.0568046737494388e-06,
+      1.0586223072519496e-06,
+      1.0816977412293246e-06,
+      1.0925782057286816e-06,
+      1.1368450638672838e-06,
+      1.443314705388508e-06,
+      2.1143496776077766e-06,
+      3.2749881795188526e-06,
+      5.96158133448923e-06,
+      8.435718118761233e-06,
+      1.0211213758153833e-05,
+      0.0002626906656142377,
+      1.723800122538001,
+      7.204290447498185,
+      7.253407230886102,
+      7.890115506873015,
+      10.811757455380452,
+      12.705763126676976,
+      15.31437977945887,
+      20.235483208173598
+    ]
+  },
+  "graph": {
+    "buses": 39,
+    "active_branches": 46,
+    "generators": 10,
+    "pmus": [
+      2,
+      5,
+      6,
+      10,
+      19,
+      22,
+      29,
+      39
+    ],
+    "nominal_max_p_mismatch_pu": 4.215686466579882e-09,
+    "nominal_max_q_mismatch_pu": 2.336275173320246e-09
+  }
+}

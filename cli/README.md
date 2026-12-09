@@ -19,3 +19,8 @@ For a custom fit, pass `--weights PATH_TO_REFIT` from the freeze onward. The [st
 TRAIN or CAL only. Its [guide](../docs/NATIVE_SEVEN_REPRODUCTION.md) specifies FIFO
 delivery, the public parameter recipe and source/label seals. It cannot issue a
 blind seed. Development scores remain separate from the released comparison.
+
+`python cli/forensic_andes.py --help` runs the retrospective IEEE-39 reader
+with eight PMU streams. The [method and pilot](../docs/forensic_andes.md)
+describe the nonlinear simulation, the amplitude recursion and the
+posterior pruning bound within the proposed history catalogue.
