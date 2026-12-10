@@ -50,3 +50,42 @@ El ensayo estudia una sola falla en derivación con ocho flujos completos. La ex
 `cli/research_phase_location.py` admite freeze, fit, generate, predict, calibrate y grade. Generate y predict reciben --stage calibration o test. Se generan los archivos de prueba después de publicar los umbrales. Los procesos de inferencia bloquean importaciones de ANDES. Los hashes vinculan el código, las 39 referencias, sus etiquetas, el banco, las evidencias estocásticas y las observaciones.
 
 `python -m pytest tests/test_phase_signature.py -q` compara la solución explícita con NNLS independiente, comprueba las restricciones de signo, el anidamiento de los ajustes y el rechazo de ventanas incompletas. Las tres pruebas pasaron.
+
+## Prueba prospectiva nueva
+
+La calibración, sus 57 archivos y los umbrales se publicaron en `e7a94e4`, antes de generar la prueba. Los 36 archivos nuevos y las predicciones ciegas quedaron publicados en `ab0c6a2`, antes de puntuar. No hubo fallos de generación en calibración ni prueba. La prueba contiene doce bloques, 24 fallas y doce controles de carga. Las fuentes sorteadas fueron {2,4,8,10,20,22,24,26,28,30,32}. Las 39 candidatas permanecieron activas.
+
+| Método en los mismos registros nuevos | Primera barra correcta /24 | Verdad en conjunto /24 | Ubicaciones únicas | Únicas equivocadas | Tamaño medio |
+|---|---:|---:|---:|---:|---:|
+| Firma física, amplitudes separadas | 6 | 18 | 6 | 6 | 3.00 |
+| Firma nativa, amplitud fija | 16 | 22 | 2 | 0 | 3.67 |
+| Firma nativa, amplitud común ajustada | 21 | 24 | 16 | 0 | 1.67 |
+| Firma nativa, amplitudes por fase | **21** | **24** | **17** | **0** | **1.38** |
+| Anterior + acuerdo de fases para singleton | 21 | 24 | 7 | 0 | 1.79 |
+| Tensor estocástico anterior sin cambios | 16 | 22 | 9 | 0 | 2.38 |
+
+Todos los métodos detectaron las 24 fallas y dieron cero alarmas en los doce controles. Las 17 decisiones únicas del lector principal pertenecen a nueve bloques. Los dos contextos de un bloque no son ensayos independientes. Cero errores observados en esas decisiones no establece por sí solo un riesgo de error pequeño en otra planta o en otra distribución de contingencias.
+
+El lector de amplitudes separadas corrigió seis primeras ubicaciones que el tensor estocástico equivocó y perdió una que ese tensor acertó, con ganancia neta de cinco. El resultado anterior 6/24 del tensor estocástico pertenece a otro lote. En esta comparación el mismo tensor obtuvo 16/24. Por tanto, el contraste prospectivo correcto es **16/24 frente a 21/24** sobre los mismos archivos, y no 6/24 frente a 21/24 entre cohortes.
+
+El umbral de amplitudes separadas fue 5.471843948416154 en unidades de diferencia de score. Se mantuvo congelado. Los siete conjuntos no únicos tuvieron dos o tres barras. La versión que exige acuerdo de fases amplió diez salidas únicas y conservó la cobertura.
+
+## Qué causa quedó corregida
+
+La comparación física/nativa bajo exactamente el mismo perfil de amplitudes dio 6 frente a 21 aciertos. El operador de medición es el mismo. Esto señala una limitación importante de las firmas producidas por el modelo reducido y su calibración de fuentes. La calibración nativa contiene información adicional sobre cada una de las 39 fuentes, y ese acceso debe contarse como costo del método. No demuestra que el modelo físico carezca de utilidad ni que las ocho PMU identifiquen siempre cualquier evento.
+
+Dentro del mismo banco nativo, pasar de amplitud fija a amplitud común ajustada elevó el acierto de 16 a 21. La severidad afecta el nivel de la firma y puede desplazar una decisión hacia otra barra si se compara con amplitudes rígidas. Separar la amplitud de ambas fases conservó los 21 aciertos y redujo el tamaño medio del conjunto de 1.67 a 1.38. El ensayo confirma utilidad para los conjuntos de esta separación, sin mostrar una ganancia adicional de primera ubicación frente a la amplitud común.
+
+La corrección aplicada es una calibración de las firmas por fuente y una eliminación explícita de amplitudes desconocidas. No cambia las ecuaciones internas del generador reducido para reproducir GENROU/AVR completos. La prueba distingue lo que el operador PMU permite recuperar con referencias calibradas del desempeño del predictor reducido actual.
+
+## Tres errores que permanecen
+
+Una falla real en BUS22, aislada, colocó BUS35 primera y devolvió {22,35}. La misma condición después de BUS8 colocó BUS22 primera. Su resistencia y reactancia fueron 1.0757632734000473 y 0.7243413896007496 veces los valores nominales, con duración de nueve reportes. Las dos barras comparten un subespacio del modelo de salto.
+
+Las dos fallas reales de BUS20, aislada y después de BUS8, colocaron BUS33 y BUS34 primeras respectivamente. Ambas devolvieron {20,33,34}. Sus factores de resistencia y reactancia fueron 1.546372772152381 y 1.4554998624891975 y su duración catorce reportes. Esos sitios pertenecen al grupo estático {19,20,33,34}.
+
+Los tres errores de ranking quedaron dentro de conjuntos que contenían la verdad. Se concentran en grupos eléctricamente ambiguos en el salto. La equivalencia instantánea no prueba que toda la dinámica sea indistinguible bajo las impedancias y estados admitidos. Hace falta una prueba de identificabilidad de la trayectoria completa o referencias que cubran esos regímenes para atribuirlos definitivamente a la ubicación de las PMU.
+
+## Auditoría de resultados
+
+Ejecutar `python scripts/verify_phase_location.py`. Comprueba las 39 referencias independientes y sus etiquetas, los archivos y hashes, todas las intervenciones nativas de R/X/duración, los relojes detectados, las amplitudes y los scores de las 39 hipótesis en cada archivo, los estadísticos de calibración y cada conjunto emitido. Esta auditoría y las tres pruebas de regresión pasaron. Los resultados por archivo están en `results.json`, y las amplitudes y costos completos en `test_predictions.json`.
