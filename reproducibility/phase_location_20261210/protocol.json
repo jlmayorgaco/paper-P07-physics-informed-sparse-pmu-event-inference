@@ -1,0 +1,6209 @@
+{
+  "sources": {
+    "cli/research_phase_location.py": "3755cb5f4e06c79f109bf66dd5d906552144f5723fd77aeade46ee9901687f7d",
+    "models/phase_signature.py": "c3cf95c41f83f7b5fe8dcb94e03fccaba12f3c0adb33cb4a21c1cfa88598d174",
+    "cli/research_stochastic_tensor.py": "3a7ce52e5b5551ba858478b9b5386a96977a609105e918a30e1f1dd680570c18",
+    "models/stochastic_evidence.py": "fbfed04d4c1606a939823be14adc3c490a3eea238112bb8dbaaeea36869b42fe",
+    "cli/research_physical_profile.py": "6445b458c9c9c61fad03dbd76ed4eb0ee01cbf93c5d06018776f40dc14d7a05d",
+    "models/physical_profile.py": "0e4030b028a27c9374ae3c5e91a3bdd515525ab88d66d884898bc767558609d9",
+    "cli/research_joint_discrepancy.py": "e75bbfefe7e3c57a60a0579d6334020dcbbde99cfc561878505d9d2747eb2335",
+    "cli/research_site_atlas.py": "fe9232b7635cbcb9460805c050ef6f3f0b0c57db6fcb9a676c7c4c7496e0b907",
+    "cli/research_recovery_plant.py": "07fedfb7e633cc1fa179bc288d9ed7e83688b0f9d7edcdc35c6cea32f9e1baf9",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/fault_site_trial.py": "e4629aa137435ee9005dadf0c440bfed47823b74748044b741f59a2764f4aae5",
+    "models/research_switch_location.py": "f2b52ac0598b2549f31b271b7a3394946cd9c57a2a1b632927760eadd36b3f52",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/fault_site_certificate.py": "8f9f0bfd50f32b27b44fb8fbf21ab8d35aa3bdc463873f8e42501d9edb96ae89",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d",
+    "models/minimax_sites.py": "e44f11a51c85bc7c409a59bfd99644a2533722d430d262afdb2c29516357968d"
+  },
+  "rows": [
+    {
+      "id": "a55d55bc0e338f09d752f952",
+      "stage": "calibration",
+      "block": 0,
+      "bus": 28,
+      "rscale": 0.9353993714869152,
+      "xscale": 0.7185606853974902,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.035184456571234,
+      "parent": {
+        "name": "a55d55bc0e338f09d752f952",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001908680614073819,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005505750494212207,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "native_seed": 975623124,
+        "added_noise_seed": 975723124
+      }
+    },
+    {
+      "id": "20682ca1ee1b3319d4437100",
+      "stage": "calibration",
+      "block": 0,
+      "bus": 28,
+      "rscale": 0.9353993714869152,
+      "xscale": 0.7185606853974902,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.035184456571234,
+      "parent": {
+        "name": "20682ca1ee1b3319d4437100",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001908680614073819,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005505750494212207,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08162331215009692,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08162331215009692,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "native_seed": 975623124,
+        "added_noise_seed": 975723124
+      }
+    },
+    {
+      "id": "c6217b0d810a8922b7d2be99",
+      "stage": "calibration",
+      "block": 0,
+      "bus": 0,
+      "rscale": 0.9353993714869152,
+      "xscale": 0.7185606853974902,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.035184456571234,
+      "parent": {
+        "name": "c6217b0d810a8922b7d2be99",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001908680614073819,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005505750494212207,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08162331215009692,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08162331215009692,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 975623124,
+        "added_noise_seed": 975723124
+      }
+    },
+    {
+      "id": "f87b21f511a17ecbc53f8989",
+      "stage": "calibration",
+      "block": 1,
+      "bus": 30,
+      "rscale": 1.0978838123338357,
+      "xscale": 0.9802348709787001,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.072771642942277,
+      "parent": {
+        "name": "f87b21f511a17ecbc53f8989",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0002805776600274309,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003651177389219351,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 353,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 368,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 353,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 368,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 50063567,
+        "added_noise_seed": 50163567
+      }
+    },
+    {
+      "id": "5c63cc62433ee2ad34c34d31",
+      "stage": "calibration",
+      "block": 1,
+      "bus": 30,
+      "rscale": 1.0978838123338357,
+      "xscale": 0.9802348709787001,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.072771642942277,
+      "parent": {
+        "name": "5c63cc62433ee2ad34c34d31",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0002805776600274309,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003651177389219351,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 218,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 248,
+            "strength": 0.08798128454706862,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 353,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 368,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 218,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 248,
+            "strength": 0.08798128454706862,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 353,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 368,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 50063567,
+        "added_noise_seed": 50163567
+      }
+    },
+    {
+      "id": "5fc58ab1c7a6fc8af9dcc09f",
+      "stage": "calibration",
+      "block": 1,
+      "bus": 0,
+      "rscale": 1.0978838123338357,
+      "xscale": 0.9802348709787001,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.072771642942277,
+      "parent": {
+        "name": "5fc58ab1c7a6fc8af9dcc09f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0002805776600274309,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003651177389219351,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 218,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 248,
+            "strength": 0.08798128454706862,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 218,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 248,
+            "strength": 0.08798128454706862,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 50063567,
+        "added_noise_seed": 50163567
+      }
+    },
+    {
+      "id": "12449d222ccc4bb4d93301b9",
+      "stage": "calibration",
+      "block": 2,
+      "bus": 36,
+      "rscale": 1.5730814926971561,
+      "xscale": 1.3512185372314847,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.0512060818025335,
+      "parent": {
+        "name": "12449d222ccc4bb4d93301b9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0027644436787096147,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005454363204451066,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 367,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 382,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 367,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 382,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 507397826,
+        "added_noise_seed": 507497826
+      }
+    },
+    {
+      "id": "ba1a7412a75a1a7afbe6d5a3",
+      "stage": "calibration",
+      "block": 2,
+      "bus": 36,
+      "rscale": 1.5730814926971561,
+      "xscale": 1.3512185372314847,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0512060818025335,
+      "parent": {
+        "name": "ba1a7412a75a1a7afbe6d5a3",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0027644436787096147,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005454363204451066,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 232,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 262,
+            "strength": 0.1136295660037718,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 367,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 382,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 232,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 262,
+            "strength": 0.1136295660037718,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 367,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 382,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 507397826,
+        "added_noise_seed": 507497826
+      }
+    },
+    {
+      "id": "67ae220b34c3cd409da30d04",
+      "stage": "calibration",
+      "block": 2,
+      "bus": 0,
+      "rscale": 1.5730814926971561,
+      "xscale": 1.3512185372314847,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0512060818025335,
+      "parent": {
+        "name": "67ae220b34c3cd409da30d04",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0027644436787096147,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005454363204451066,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 232,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 262,
+            "strength": 0.1136295660037718,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 232,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 262,
+            "strength": 0.1136295660037718,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 507397826,
+        "added_noise_seed": 507497826
+      }
+    },
+    {
+      "id": "f9b5d2558f6ea504065a1230",
+      "stage": "calibration",
+      "block": 3,
+      "bus": 22,
+      "rscale": 1.5474639786648041,
+      "xscale": 0.8649306088670585,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.1517986283318415,
+      "parent": {
+        "name": "f9b5d2558f6ea504065a1230",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.005872324050078729,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0008190185481710757,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "native_seed": 964424883,
+        "added_noise_seed": 964524883
+      }
+    },
+    {
+      "id": "444ea5290a8ba5d960fc31ec",
+      "stage": "calibration",
+      "block": 3,
+      "bus": 22,
+      "rscale": 1.5474639786648041,
+      "xscale": 0.8649306088670585,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1517986283318415,
+      "parent": {
+        "name": "444ea5290a8ba5d960fc31ec",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.005872324050078729,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0008190185481710757,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10761369291079062,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10761369291079062,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "native_seed": 964424883,
+        "added_noise_seed": 964524883
+      }
+    },
+    {
+      "id": "d5025bba8b721f7d3a38f244",
+      "stage": "calibration",
+      "block": 3,
+      "bus": 0,
+      "rscale": 1.5474639786648041,
+      "xscale": 0.8649306088670585,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1517986283318415,
+      "parent": {
+        "name": "d5025bba8b721f7d3a38f244",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.005872324050078729,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0008190185481710757,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10761369291079062,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10761369291079062,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 964424883,
+        "added_noise_seed": 964524883
+      }
+    },
+    {
+      "id": "22c4a1dc6200f70edfad8656",
+      "stage": "calibration",
+      "block": 4,
+      "bus": 18,
+      "rscale": 1.1008290332149977,
+      "xscale": 1.5624164112655028,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.1625938276530146,
+      "parent": {
+        "name": "22c4a1dc6200f70edfad8656",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0059730936038123825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0017624107387842914,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS18",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 18
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS18",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 18
+          }
+        ],
+        "native_seed": 1071442833,
+        "added_noise_seed": 1071542833
+      }
+    },
+    {
+      "id": "46e7010b572039a112596bbb",
+      "stage": "calibration",
+      "block": 4,
+      "bus": 18,
+      "rscale": 1.1008290332149977,
+      "xscale": 1.5624164112655028,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1625938276530146,
+      "parent": {
+        "name": "46e7010b572039a112596bbb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0059730936038123825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0017624107387842914,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10526577123444054,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS18",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 18
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10526577123444054,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS18",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 18
+          }
+        ],
+        "native_seed": 1071442833,
+        "added_noise_seed": 1071542833
+      }
+    },
+    {
+      "id": "e9dd61aebb1e9556c601e83c",
+      "stage": "calibration",
+      "block": 4,
+      "bus": 0,
+      "rscale": 1.1008290332149977,
+      "xscale": 1.5624164112655028,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1625938276530146,
+      "parent": {
+        "name": "e9dd61aebb1e9556c601e83c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0059730936038123825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0017624107387842914,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10526577123444054,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10526577123444054,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 1071442833,
+        "added_noise_seed": 1071542833
+      }
+    },
+    {
+      "id": "58572a3bc33af4926c263187",
+      "stage": "calibration",
+      "block": 5,
+      "bus": 26,
+      "rscale": 0.8440800100585681,
+      "xscale": 1.0360423949340372,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.123276138265751,
+      "parent": {
+        "name": "58572a3bc33af4926c263187",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0020659169048650207,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0021620852427323856,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 369,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 384,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 369,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 384,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 859505043,
+        "added_noise_seed": 859605043
+      }
+    },
+    {
+      "id": "acc4b777cfaf6a4f2e6bf6c1",
+      "stage": "calibration",
+      "block": 5,
+      "bus": 26,
+      "rscale": 0.8440800100585681,
+      "xscale": 1.0360423949340372,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.123276138265751,
+      "parent": {
+        "name": "acc4b777cfaf6a4f2e6bf6c1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0020659169048650207,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0021620852427323856,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 234,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 264,
+            "strength": 0.09259080425433468,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 369,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 384,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 234,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 264,
+            "strength": 0.09259080425433468,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 369,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 384,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 859505043,
+        "added_noise_seed": 859605043
+      }
+    },
+    {
+      "id": "3fa6cc79778f6ee20160dfac",
+      "stage": "calibration",
+      "block": 5,
+      "bus": 0,
+      "rscale": 0.8440800100585681,
+      "xscale": 1.0360423949340372,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.123276138265751,
+      "parent": {
+        "name": "3fa6cc79778f6ee20160dfac",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0020659169048650207,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0021620852427323856,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 234,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 264,
+            "strength": 0.09259080425433468,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 234,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 264,
+            "strength": 0.09259080425433468,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 859505043,
+        "added_noise_seed": 859605043
+      }
+    },
+    {
+      "id": "55a676ad6a0f679c29007a6e",
+      "stage": "calibration",
+      "block": 6,
+      "bus": 16,
+      "rscale": 1.468023355162355,
+      "xscale": 1.5429330554277436,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.0318287743484769,
+      "parent": {
+        "name": "55a676ad6a0f679c29007a6e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004955242897197225,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0007036361882817137,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 390,
+            "code": 1,
+            "source": "BUS16",
+            "duration": 15,
+            "end": 405,
+            "strength": 1.0,
+            "bus": 16
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 390,
+            "code": 1,
+            "source": "BUS16",
+            "duration": 15,
+            "end": 405,
+            "strength": 1.0,
+            "bus": 16
+          }
+        ],
+        "native_seed": 131010751,
+        "added_noise_seed": 131110751
+      }
+    },
+    {
+      "id": "5ff6af80871b9473b1c41c44",
+      "stage": "calibration",
+      "block": 6,
+      "bus": 16,
+      "rscale": 1.468023355162355,
+      "xscale": 1.5429330554277436,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.0318287743484769,
+      "parent": {
+        "name": "5ff6af80871b9473b1c41c44",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004955242897197225,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0007036361882817137,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 255,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 285,
+            "strength": 0.11798794870197812,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 390,
+            "code": 1,
+            "source": "BUS16",
+            "duration": 15,
+            "end": 405,
+            "strength": 1.0,
+            "bus": 16
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 255,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 285,
+            "strength": 0.11798794870197812,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 390,
+            "code": 1,
+            "source": "BUS16",
+            "duration": 15,
+            "end": 405,
+            "strength": 1.0,
+            "bus": 16
+          }
+        ],
+        "native_seed": 131010751,
+        "added_noise_seed": 131110751
+      }
+    },
+    {
+      "id": "398df6bb3546458efdf4ada2",
+      "stage": "calibration",
+      "block": 6,
+      "bus": 0,
+      "rscale": 1.468023355162355,
+      "xscale": 1.5429330554277436,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.0318287743484769,
+      "parent": {
+        "name": "398df6bb3546458efdf4ada2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004955242897197225,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0007036361882817137,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 255,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 285,
+            "strength": 0.11798794870197812,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 255,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 285,
+            "strength": 0.11798794870197812,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 131010751,
+        "added_noise_seed": 131110751
+      }
+    },
+    {
+      "id": "e4ce0fc6c77c626422fb70ab",
+      "stage": "calibration",
+      "block": 7,
+      "bus": 2,
+      "rscale": 0.9831712089641477,
+      "xscale": 1.058817499910053,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 0.986556935845067,
+      "parent": {
+        "name": "e4ce0fc6c77c626422fb70ab",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004540214671394397,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0036734786409900726,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 373,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 388,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 373,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 388,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "native_seed": 1031270648,
+        "added_noise_seed": 1031370648
+      }
+    },
+    {
+      "id": "15b635c71abc7440e0c2f545",
+      "stage": "calibration",
+      "block": 7,
+      "bus": 2,
+      "rscale": 0.9831712089641477,
+      "xscale": 1.058817499910053,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.986556935845067,
+      "parent": {
+        "name": "15b635c71abc7440e0c2f545",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004540214671394397,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0036734786409900726,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 238,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 268,
+            "strength": 0.08561607141260193,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 373,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 388,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 238,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 268,
+            "strength": 0.08561607141260193,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 373,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 388,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "native_seed": 1031270648,
+        "added_noise_seed": 1031370648
+      }
+    },
+    {
+      "id": "0ec0182def8b44e003f8e6f4",
+      "stage": "calibration",
+      "block": 7,
+      "bus": 0,
+      "rscale": 0.9831712089641477,
+      "xscale": 1.058817499910053,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.986556935845067,
+      "parent": {
+        "name": "0ec0182def8b44e003f8e6f4",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004540214671394397,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0036734786409900726,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 238,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 268,
+            "strength": 0.08561607141260193,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 238,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 268,
+            "strength": 0.08561607141260193,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 1031270648,
+        "added_noise_seed": 1031370648
+      }
+    },
+    {
+      "id": "6ca4fa2c04ce60118e913d65",
+      "stage": "calibration",
+      "block": 8,
+      "bus": 34,
+      "rscale": 1.5797849082362658,
+      "xscale": 0.8223847112488908,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 0.9988285498741117,
+      "parent": {
+        "name": "6ca4fa2c04ce60118e913d65",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0027867413758031665,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0010312592069936944,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS34",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 34
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS34",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 34
+          }
+        ],
+        "native_seed": 280609825,
+        "added_noise_seed": 280709825
+      }
+    },
+    {
+      "id": "48bb272be8ae2d90902340cc",
+      "stage": "calibration",
+      "block": 8,
+      "bus": 34,
+      "rscale": 1.5797849082362658,
+      "xscale": 0.8223847112488908,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 0.9988285498741117,
+      "parent": {
+        "name": "48bb272be8ae2d90902340cc",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0027867413758031665,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0010312592069936944,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.10123016721551664,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS34",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 34
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.10123016721551664,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS34",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 34
+          }
+        ],
+        "native_seed": 280609825,
+        "added_noise_seed": 280709825
+      }
+    },
+    {
+      "id": "65e0e242f6b1465c03794ec1",
+      "stage": "calibration",
+      "block": 8,
+      "bus": 0,
+      "rscale": 1.5797849082362658,
+      "xscale": 0.8223847112488908,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 0.9988285498741117,
+      "parent": {
+        "name": "65e0e242f6b1465c03794ec1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0027867413758031665,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0010312592069936944,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.10123016721551664,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.10123016721551664,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 280609825,
+        "added_noise_seed": 280709825
+      }
+    },
+    {
+      "id": "13857e91717943c106c09c3d",
+      "stage": "calibration",
+      "block": 9,
+      "bus": 12,
+      "rscale": 1.3183835894174507,
+      "xscale": 1.4569608995891024,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.1398123989873423,
+      "parent": {
+        "name": "13857e91717943c106c09c3d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004826714974720614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0027766844996186496,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 400,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 415,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 400,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 415,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "native_seed": 399498693,
+        "added_noise_seed": 399598693
+      }
+    },
+    {
+      "id": "a33624fd7270d4fc6ceecfdc",
+      "stage": "calibration",
+      "block": 9,
+      "bus": 12,
+      "rscale": 1.3183835894174507,
+      "xscale": 1.4569608995891024,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.1398123989873423,
+      "parent": {
+        "name": "a33624fd7270d4fc6ceecfdc",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004826714974720614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0027766844996186496,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 265,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 295,
+            "strength": 0.09264167390022418,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 400,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 415,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 265,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 295,
+            "strength": 0.09264167390022418,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 400,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 415,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "native_seed": 399498693,
+        "added_noise_seed": 399598693
+      }
+    },
+    {
+      "id": "194ead7d369c04fd94e52fc8",
+      "stage": "calibration",
+      "block": 9,
+      "bus": 0,
+      "rscale": 1.3183835894174507,
+      "xscale": 1.4569608995891024,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.1398123989873423,
+      "parent": {
+        "name": "194ead7d369c04fd94e52fc8",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.004826714974720614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0027766844996186496,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 265,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 295,
+            "strength": 0.09264167390022418,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 265,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 295,
+            "strength": 0.09264167390022418,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 399498693,
+        "added_noise_seed": 399598693
+      }
+    },
+    {
+      "id": "9213ad43f074d7eba7e262fb",
+      "stage": "calibration",
+      "block": 10,
+      "bus": 26,
+      "rscale": 0.7679046761196595,
+      "xscale": 1.1080070958610975,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 0.9511600308480649,
+      "parent": {
+        "name": "9213ad43f074d7eba7e262fb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00447440265817209,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.000502014729773145,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 410,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 425,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 410,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 425,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 800559309,
+        "added_noise_seed": 800659309
+      }
+    },
+    {
+      "id": "7b61372f38cd71be1b66bc0e",
+      "stage": "calibration",
+      "block": 10,
+      "bus": 26,
+      "rscale": 0.7679046761196595,
+      "xscale": 1.1080070958610975,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9511600308480649,
+      "parent": {
+        "name": "7b61372f38cd71be1b66bc0e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00447440265817209,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.000502014729773145,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 275,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 305,
+            "strength": 0.10535935555484735,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 410,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 425,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 275,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 305,
+            "strength": 0.10535935555484735,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 410,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 425,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 800559309,
+        "added_noise_seed": 800659309
+      }
+    },
+    {
+      "id": "b2d6995e29b6188b1956a880",
+      "stage": "calibration",
+      "block": 10,
+      "bus": 0,
+      "rscale": 0.7679046761196595,
+      "xscale": 1.1080070958610975,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9511600308480649,
+      "parent": {
+        "name": "b2d6995e29b6188b1956a880",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00447440265817209,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.000502014729773145,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 275,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 305,
+            "strength": 0.10535935555484735,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 275,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 305,
+            "strength": 0.10535935555484735,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 800559309,
+        "added_noise_seed": 800659309
+      }
+    },
+    {
+      "id": "ce02f6346ce56d4cd616a4eb",
+      "stage": "calibration",
+      "block": 11,
+      "bus": 6,
+      "rscale": 0.727628982656207,
+      "xscale": 1.3328598715930222,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.1647819742837864,
+      "parent": {
+        "name": "ce02f6346ce56d4cd616a4eb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002306576227363276,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.00595600912392057,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 357,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 372,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 357,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 372,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "native_seed": 1048870987,
+        "added_noise_seed": 1048970987
+      }
+    },
+    {
+      "id": "2d0acb5ba437845c903dc7ad",
+      "stage": "calibration",
+      "block": 11,
+      "bus": 6,
+      "rscale": 0.727628982656207,
+      "xscale": 1.3328598715930222,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1647819742837864,
+      "parent": {
+        "name": "2d0acb5ba437845c903dc7ad",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002306576227363276,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.00595600912392057,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 222,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 252,
+            "strength": 0.10595227790534849,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 357,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 372,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 222,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 252,
+            "strength": 0.10595227790534849,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 357,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 372,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "native_seed": 1048870987,
+        "added_noise_seed": 1048970987
+      }
+    },
+    {
+      "id": "f0c5b2380bb272254d8591f6",
+      "stage": "calibration",
+      "block": 11,
+      "bus": 0,
+      "rscale": 0.727628982656207,
+      "xscale": 1.3328598715930222,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1647819742837864,
+      "parent": {
+        "name": "f0c5b2380bb272254d8591f6",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002306576227363276,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.00595600912392057,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 222,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 252,
+            "strength": 0.10595227790534849,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 222,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 252,
+            "strength": 0.10595227790534849,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 1048870987,
+        "added_noise_seed": 1048970987
+      }
+    },
+    {
+      "id": "4cdf2484d59c7ccc129cae03",
+      "stage": "calibration",
+      "block": 12,
+      "bus": 4,
+      "rscale": 1.489691672257579,
+      "xscale": 1.0446259329163268,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.1306677575179422,
+      "parent": {
+        "name": "4cdf2484d59c7ccc129cae03",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0024432764594991053,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005542508163913204,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 378,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 393,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 378,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 393,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "native_seed": 195656830,
+        "added_noise_seed": 195756830
+      }
+    },
+    {
+      "id": "005979eeeff11d7fa1db7cf7",
+      "stage": "calibration",
+      "block": 12,
+      "bus": 4,
+      "rscale": 1.489691672257579,
+      "xscale": 1.0446259329163268,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1306677575179422,
+      "parent": {
+        "name": "005979eeeff11d7fa1db7cf7",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0024432764594991053,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005542508163913204,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 243,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 273,
+            "strength": 0.10055743398615857,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 378,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 393,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 243,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 273,
+            "strength": 0.10055743398615857,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 378,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 393,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "native_seed": 195656830,
+        "added_noise_seed": 195756830
+      }
+    },
+    {
+      "id": "a3b21dfda930d448c206fa16",
+      "stage": "calibration",
+      "block": 12,
+      "bus": 0,
+      "rscale": 1.489691672257579,
+      "xscale": 1.0446259329163268,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1306677575179422,
+      "parent": {
+        "name": "a3b21dfda930d448c206fa16",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0024432764594991053,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005542508163913204,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 243,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 273,
+            "strength": 0.10055743398615857,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 243,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 273,
+            "strength": 0.10055743398615857,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 195656830,
+        "added_noise_seed": 195756830
+      }
+    },
+    {
+      "id": "0b7415b4f3451e33ba56dcec",
+      "stage": "calibration",
+      "block": 13,
+      "bus": 24,
+      "rscale": 1.0252554841698822,
+      "xscale": 1.3194167686029878,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.0296028613710932,
+      "parent": {
+        "name": "0b7415b4f3451e33ba56dcec",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0045571139943375825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0019469333082488046,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "native_seed": 4226261,
+        "added_noise_seed": 4326261
+      }
+    },
+    {
+      "id": "ecea6445710bcbc038131e0b",
+      "stage": "calibration",
+      "block": 13,
+      "bus": 24,
+      "rscale": 1.0252554841698822,
+      "xscale": 1.3194167686029878,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0296028613710932,
+      "parent": {
+        "name": "ecea6445710bcbc038131e0b",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0045571139943375825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0019469333082488046,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.09794267029193421,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.09794267029193421,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "native_seed": 4226261,
+        "added_noise_seed": 4326261
+      }
+    },
+    {
+      "id": "87ab151fb38dbb6d23042bb1",
+      "stage": "calibration",
+      "block": 13,
+      "bus": 0,
+      "rscale": 1.0252554841698822,
+      "xscale": 1.3194167686029878,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0296028613710932,
+      "parent": {
+        "name": "87ab151fb38dbb6d23042bb1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0045571139943375825,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0019469333082488046,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.09794267029193421,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.09794267029193421,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 4226261,
+        "added_noise_seed": 4326261
+      }
+    },
+    {
+      "id": "d4477219b6d80a8d67611bed",
+      "stage": "calibration",
+      "block": 14,
+      "bus": 6,
+      "rscale": 0.9632196609658082,
+      "xscale": 1.1601498871206313,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 0.9631960166264446,
+      "parent": {
+        "name": "d4477219b6d80a8d67611bed",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0011023927304913972,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0011804084799916506,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 366,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 381,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 366,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 381,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "native_seed": 925631502,
+        "added_noise_seed": 925731502
+      }
+    },
+    {
+      "id": "baecceb8c59aa1a309d58395",
+      "stage": "calibration",
+      "block": 14,
+      "bus": 6,
+      "rscale": 0.9632196609658082,
+      "xscale": 1.1601498871206313,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9631960166264446,
+      "parent": {
+        "name": "baecceb8c59aa1a309d58395",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0011023927304913972,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0011804084799916506,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 231,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 261,
+            "strength": 0.09923687926213559,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 366,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 381,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 231,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 261,
+            "strength": 0.09923687926213559,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 366,
+            "code": 1,
+            "source": "BUS6",
+            "duration": 15,
+            "end": 381,
+            "strength": 1.0,
+            "bus": 6
+          }
+        ],
+        "native_seed": 925631502,
+        "added_noise_seed": 925731502
+      }
+    },
+    {
+      "id": "8a9989b81664c0b6abfb252f",
+      "stage": "calibration",
+      "block": 14,
+      "bus": 0,
+      "rscale": 0.9632196609658082,
+      "xscale": 1.1601498871206313,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9631960166264446,
+      "parent": {
+        "name": "8a9989b81664c0b6abfb252f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0011023927304913972,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0011804084799916506,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 231,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 261,
+            "strength": 0.09923687926213559,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 231,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 261,
+            "strength": 0.09923687926213559,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 925631502,
+        "added_noise_seed": 925731502
+      }
+    },
+    {
+      "id": "a1dfd4c6409ba9ec78d05afb",
+      "stage": "calibration",
+      "block": 15,
+      "bus": 36,
+      "rscale": 0.8887047585037259,
+      "xscale": 0.856663592783387,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.110521027807562,
+      "parent": {
+        "name": "a1dfd4c6409ba9ec78d05afb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0003512528513410131,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003468375602585782,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 372,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 387,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 372,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 387,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 441066414,
+        "added_noise_seed": 441166414
+      }
+    },
+    {
+      "id": "9428dd5ae49aa4a2b501c8c3",
+      "stage": "calibration",
+      "block": 15,
+      "bus": 36,
+      "rscale": 0.8887047585037259,
+      "xscale": 0.856663592783387,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.110521027807562,
+      "parent": {
+        "name": "9428dd5ae49aa4a2b501c8c3",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0003512528513410131,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003468375602585782,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 237,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 267,
+            "strength": 0.10610877873861262,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 372,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 387,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 237,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 267,
+            "strength": 0.10610877873861262,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 372,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 387,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 441066414,
+        "added_noise_seed": 441166414
+      }
+    },
+    {
+      "id": "9b80835947587e61835d04dc",
+      "stage": "calibration",
+      "block": 15,
+      "bus": 0,
+      "rscale": 0.8887047585037259,
+      "xscale": 0.856663592783387,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.110521027807562,
+      "parent": {
+        "name": "9b80835947587e61835d04dc",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0003512528513410131,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003468375602585782,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 237,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 267,
+            "strength": 0.10610877873861262,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 237,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 267,
+            "strength": 0.10610877873861262,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 441066414,
+        "added_noise_seed": 441166414
+      }
+    },
+    {
+      "id": "e956a85f5c5e160388b8979f",
+      "stage": "calibration",
+      "block": 16,
+      "bus": 12,
+      "rscale": 1.18083143533683,
+      "xscale": 1.3246967667682443,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.1809886860686591,
+      "parent": {
+        "name": "e956a85f5c5e160388b8979f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00039762124497442,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003703416295728769,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "native_seed": 258821893,
+        "added_noise_seed": 258921893
+      }
+    },
+    {
+      "id": "6ecbc808fe1139d83f92329c",
+      "stage": "calibration",
+      "block": 16,
+      "bus": 12,
+      "rscale": 1.18083143533683,
+      "xscale": 1.3246967667682443,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.1809886860686591,
+      "parent": {
+        "name": "6ecbc808fe1139d83f92329c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00039762124497442,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003703416295728769,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.1109893326007492,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.1109893326007492,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS12",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 12
+          }
+        ],
+        "native_seed": 258821893,
+        "added_noise_seed": 258921893
+      }
+    },
+    {
+      "id": "d457cc4fc84a41722ee3c433",
+      "stage": "calibration",
+      "block": 16,
+      "bus": 0,
+      "rscale": 1.18083143533683,
+      "xscale": 1.3246967667682443,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.1809886860686591,
+      "parent": {
+        "name": "d457cc4fc84a41722ee3c433",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.00039762124497442,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003703416295728769,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.1109893326007492,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.1109893326007492,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 258821893,
+        "added_noise_seed": 258921893
+      }
+    },
+    {
+      "id": "414a4c98a6b51c40d1b45199",
+      "stage": "calibration",
+      "block": 17,
+      "bus": 30,
+      "rscale": 0.705457582586044,
+      "xscale": 1.2068378843926553,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.0064025410968653,
+      "parent": {
+        "name": "414a4c98a6b51c40d1b45199",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004877199383306538,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0021263001491068534,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 1049634230,
+        "added_noise_seed": 1049734230
+      }
+    },
+    {
+      "id": "3ad8150df0d24ae742f49d38",
+      "stage": "calibration",
+      "block": 17,
+      "bus": 30,
+      "rscale": 0.705457582586044,
+      "xscale": 1.2068378843926553,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0064025410968653,
+      "parent": {
+        "name": "3ad8150df0d24ae742f49d38",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004877199383306538,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0021263001491068534,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10540717592949672,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10540717592949672,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 408,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 423,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 1049634230,
+        "added_noise_seed": 1049734230
+      }
+    },
+    {
+      "id": "80f124db4d102f31b4012321",
+      "stage": "calibration",
+      "block": 17,
+      "bus": 0,
+      "rscale": 0.705457582586044,
+      "xscale": 1.2068378843926553,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0064025410968653,
+      "parent": {
+        "name": "80f124db4d102f31b4012321",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004877199383306538,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0021263001491068534,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10540717592949672,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 273,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 303,
+            "strength": 0.10540717592949672,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 1049634230,
+        "added_noise_seed": 1049734230
+      }
+    },
+    {
+      "id": "4400876b3e5307ef6d0bea4a",
+      "stage": "calibration",
+      "block": 18,
+      "bus": 36,
+      "rscale": 1.3381027393063483,
+      "xscale": 1.1584001857868078,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.175498686907687,
+      "parent": {
+        "name": "4400876b3e5307ef6d0bea4a",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.005936209695848675,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.002013766441687862,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 402,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 417,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 402,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 417,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 545451087,
+        "added_noise_seed": 545551087
+      }
+    },
+    {
+      "id": "8b8eb3176ba54c7e73659cc5",
+      "stage": "calibration",
+      "block": 18,
+      "bus": 36,
+      "rscale": 1.3381027393063483,
+      "xscale": 1.1584001857868078,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.175498686907687,
+      "parent": {
+        "name": "8b8eb3176ba54c7e73659cc5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.005936209695848675,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.002013766441687862,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 267,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 297,
+            "strength": 0.08037004437820346,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 402,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 417,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 267,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 297,
+            "strength": 0.08037004437820346,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 402,
+            "code": 1,
+            "source": "BUS36",
+            "duration": 15,
+            "end": 417,
+            "strength": 1.0,
+            "bus": 36
+          }
+        ],
+        "native_seed": 545451087,
+        "added_noise_seed": 545551087
+      }
+    },
+    {
+      "id": "93106e2217906d3cb31ae16c",
+      "stage": "calibration",
+      "block": 18,
+      "bus": 0,
+      "rscale": 1.3381027393063483,
+      "xscale": 1.1584001857868078,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.175498686907687,
+      "parent": {
+        "name": "93106e2217906d3cb31ae16c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.005936209695848675,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.002013766441687862,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 267,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 297,
+            "strength": 0.08037004437820346,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 267,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 297,
+            "strength": 0.08037004437820346,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 545451087,
+        "added_noise_seed": 545551087
+      }
+    },
+    {
+      "id": "6139a5313e52b68ba9a1faef",
+      "stage": "test",
+      "block": 0,
+      "bus": 24,
+      "rscale": 0.9186990981926285,
+      "xscale": 1.4935812588198882,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 0.9773028774986949,
+      "parent": {
+        "name": "6139a5313e52b68ba9a1faef",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010753236451395481,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00325436063599556,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 356,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 371,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 356,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 371,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "native_seed": 824275467,
+        "added_noise_seed": 824375467
+      }
+    },
+    {
+      "id": "62108900b924beef32a7f8f6",
+      "stage": "test",
+      "block": 0,
+      "bus": 24,
+      "rscale": 0.9186990981926285,
+      "xscale": 1.4935812588198882,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9773028774986949,
+      "parent": {
+        "name": "62108900b924beef32a7f8f6",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010753236451395481,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00325436063599556,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 221,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 251,
+            "strength": 0.11516756396814011,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 356,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 371,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 221,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 251,
+            "strength": 0.11516756396814011,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 356,
+            "code": 1,
+            "source": "BUS24",
+            "duration": 15,
+            "end": 371,
+            "strength": 1.0,
+            "bus": 24
+          }
+        ],
+        "native_seed": 824275467,
+        "added_noise_seed": 824375467
+      }
+    },
+    {
+      "id": "91feb66aa5df4951f3bcc181",
+      "stage": "test",
+      "block": 0,
+      "bus": 0,
+      "rscale": 0.9186990981926285,
+      "xscale": 1.4935812588198882,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9773028774986949,
+      "parent": {
+        "name": "91feb66aa5df4951f3bcc181",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010753236451395481,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00325436063599556,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 221,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 251,
+            "strength": 0.11516756396814011,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 221,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 251,
+            "strength": 0.11516756396814011,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 824275467,
+        "added_noise_seed": 824375467
+      }
+    },
+    {
+      "id": "0debd5dc7336b7c4962037c5",
+      "stage": "test",
+      "block": 1,
+      "bus": 32,
+      "rscale": 0.9600111728662877,
+      "xscale": 0.7158556908080318,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.1694362952246673,
+      "parent": {
+        "name": "0debd5dc7336b7c4962037c5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002782645985195614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.004982594363475999,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 361,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 376,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 361,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 376,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "native_seed": 530376057,
+        "added_noise_seed": 530476057
+      }
+    },
+    {
+      "id": "550fd2b279c17aabe7cbbd30",
+      "stage": "test",
+      "block": 1,
+      "bus": 32,
+      "rscale": 0.9600111728662877,
+      "xscale": 0.7158556908080318,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1694362952246673,
+      "parent": {
+        "name": "550fd2b279c17aabe7cbbd30",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002782645985195614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.004982594363475999,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 226,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 256,
+            "strength": 0.08272555629643823,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 361,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 376,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 226,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 256,
+            "strength": 0.08272555629643823,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 361,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 376,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "native_seed": 530376057,
+        "added_noise_seed": 530476057
+      }
+    },
+    {
+      "id": "80ce0d6fbaf97a6c1eef6c54",
+      "stage": "test",
+      "block": 1,
+      "bus": 0,
+      "rscale": 0.9600111728662877,
+      "xscale": 0.7158556908080318,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1694362952246673,
+      "parent": {
+        "name": "80ce0d6fbaf97a6c1eef6c54",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002782645985195614,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.004982594363475999,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 226,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 256,
+            "strength": 0.08272555629643823,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 226,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 256,
+            "strength": 0.08272555629643823,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 530376057,
+        "added_noise_seed": 530476057
+      }
+    },
+    {
+      "id": "814d9ab6470d0cd4ef65a5f9",
+      "stage": "test",
+      "block": 2,
+      "bus": 22,
+      "rscale": 1.0757632734000473,
+      "xscale": 0.7243413896007496,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 0.9742705659285061,
+      "parent": {
+        "name": "814d9ab6470d0cd4ef65a5f9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.00044787670649917757,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0014265142760990198,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "native_seed": 400924618,
+        "added_noise_seed": 401024618
+      }
+    },
+    {
+      "id": "0d49ed86ca74e90396e540b2",
+      "stage": "test",
+      "block": 2,
+      "bus": 22,
+      "rscale": 1.0757632734000473,
+      "xscale": 0.7243413896007496,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9742705659285061,
+      "parent": {
+        "name": "0d49ed86ca74e90396e540b2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.00044787670649917757,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0014265142760990198,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.103192464872681,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.103192464872681,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 406,
+            "code": 1,
+            "source": "BUS22",
+            "duration": 15,
+            "end": 421,
+            "strength": 1.0,
+            "bus": 22
+          }
+        ],
+        "native_seed": 400924618,
+        "added_noise_seed": 401024618
+      }
+    },
+    {
+      "id": "f73613df25b9bfdfc933be5c",
+      "stage": "test",
+      "block": 2,
+      "bus": 0,
+      "rscale": 1.0757632734000473,
+      "xscale": 0.7243413896007496,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9742705659285061,
+      "parent": {
+        "name": "f73613df25b9bfdfc933be5c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.00044787670649917757,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0014265142760990198,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.103192464872681,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 271,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 301,
+            "strength": 0.103192464872681,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 400924618,
+        "added_noise_seed": 401024618
+      }
+    },
+    {
+      "id": "dc1da26dd6e212aa0b791fe1",
+      "stage": "test",
+      "block": 3,
+      "bus": 2,
+      "rscale": 0.7630779817755257,
+      "xscale": 0.9503323716907445,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 1.0275290581524472,
+      "parent": {
+        "name": "dc1da26dd6e212aa0b791fe1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003900287612705273,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005905989558730269,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "native_seed": 375699785,
+        "added_noise_seed": 375799785
+      }
+    },
+    {
+      "id": "12e9d07fa60002b453a28663",
+      "stage": "test",
+      "block": 3,
+      "bus": 2,
+      "rscale": 0.7630779817755257,
+      "xscale": 0.9503323716907445,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.0275290581524472,
+      "parent": {
+        "name": "12e9d07fa60002b453a28663",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003900287612705273,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005905989558730269,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.0922621764070204,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.0922621764070204,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 371,
+            "code": 1,
+            "source": "BUS2",
+            "duration": 15,
+            "end": 386,
+            "strength": 1.0,
+            "bus": 2
+          }
+        ],
+        "native_seed": 375699785,
+        "added_noise_seed": 375799785
+      }
+    },
+    {
+      "id": "db14ee6a7089153745e496f2",
+      "stage": "test",
+      "block": 3,
+      "bus": 0,
+      "rscale": 0.7630779817755257,
+      "xscale": 0.9503323716907445,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 1.0275290581524472,
+      "parent": {
+        "name": "db14ee6a7089153745e496f2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003900287612705273,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.005905989558730269,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.0922621764070204,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 236,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 266,
+            "strength": 0.0922621764070204,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 375699785,
+        "added_noise_seed": 375799785
+      }
+    },
+    {
+      "id": "98f3379499e6c1fdcd9006d6",
+      "stage": "test",
+      "block": 4,
+      "bus": 20,
+      "rscale": 1.546372772152381,
+      "xscale": 1.4554998624891975,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.1916108518450372,
+      "parent": {
+        "name": "98f3379499e6c1fdcd9006d6",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0006105447809012683,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003517338353196673,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 384,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 399,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 384,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 399,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "native_seed": 1031380543,
+        "added_noise_seed": 1031480543
+      }
+    },
+    {
+      "id": "0dcc4a402d43f532e766e158",
+      "stage": "test",
+      "block": 4,
+      "bus": 20,
+      "rscale": 1.546372772152381,
+      "xscale": 1.4554998624891975,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1916108518450372,
+      "parent": {
+        "name": "0dcc4a402d43f532e766e158",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0006105447809012683,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003517338353196673,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 249,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 279,
+            "strength": 0.11532590030766811,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 384,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 399,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 249,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 279,
+            "strength": 0.11532590030766811,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 384,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 399,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "native_seed": 1031380543,
+        "added_noise_seed": 1031480543
+      }
+    },
+    {
+      "id": "1a314d66aad27e40dba6aa29",
+      "stage": "test",
+      "block": 4,
+      "bus": 0,
+      "rscale": 1.546372772152381,
+      "xscale": 1.4554998624891975,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1916108518450372,
+      "parent": {
+        "name": "1a314d66aad27e40dba6aa29",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0006105447809012683,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.003517338353196673,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 249,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 279,
+            "strength": 0.11532590030766811,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 249,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 279,
+            "strength": 0.11532590030766811,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 1031380543,
+        "added_noise_seed": 1031480543
+      }
+    },
+    {
+      "id": "6ffc6003bf4b28c6b4ee73c0",
+      "stage": "test",
+      "block": 5,
+      "bus": 10,
+      "rscale": 0.7964100639638959,
+      "xscale": 0.8972204908573584,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 0.9985923166873032,
+      "parent": {
+        "name": "6ffc6003bf4b28c6b4ee73c0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002821123213992446,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00032421226879885724,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 409,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 424,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 409,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 424,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "native_seed": 165153636,
+        "added_noise_seed": 165253636
+      }
+    },
+    {
+      "id": "17a970532777004fd3b68832",
+      "stage": "test",
+      "block": 5,
+      "bus": 10,
+      "rscale": 0.7964100639638959,
+      "xscale": 0.8972204908573584,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9985923166873032,
+      "parent": {
+        "name": "17a970532777004fd3b68832",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002821123213992446,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00032421226879885724,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 274,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 304,
+            "strength": 0.11305982499490258,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 409,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 424,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 274,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 304,
+            "strength": 0.11305982499490258,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 409,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 424,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "native_seed": 165153636,
+        "added_noise_seed": 165253636
+      }
+    },
+    {
+      "id": "f87c3a52c61a251ab4405f8c",
+      "stage": "test",
+      "block": 5,
+      "bus": 0,
+      "rscale": 0.7964100639638959,
+      "xscale": 0.8972204908573584,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9985923166873032,
+      "parent": {
+        "name": "f87c3a52c61a251ab4405f8c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002821123213992446,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00032421226879885724,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 274,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 304,
+            "strength": 0.11305982499490258,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 274,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 304,
+            "strength": 0.11305982499490258,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 165153636,
+        "added_noise_seed": 165253636
+      }
+    },
+    {
+      "id": "67d2c7d0aa53eb9e571c909a",
+      "stage": "test",
+      "block": 6,
+      "bus": 26,
+      "rscale": 1.4045167579001439,
+      "xscale": 1.026139638110068,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 0.9954153708919897,
+      "parent": {
+        "name": "67d2c7d0aa53eb9e571c909a",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0025488329746029778,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0015290321169903892,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 454912707,
+        "added_noise_seed": 455012707
+      }
+    },
+    {
+      "id": "ec1ce1a7310a360095248ad5",
+      "stage": "test",
+      "block": 6,
+      "bus": 26,
+      "rscale": 1.4045167579001439,
+      "xscale": 1.026139638110068,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9954153708919897,
+      "parent": {
+        "name": "ec1ce1a7310a360095248ad5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0025488329746029778,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0015290321169903892,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08111412777953197,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08111412777953197,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 392,
+            "code": 1,
+            "source": "BUS26",
+            "duration": 15,
+            "end": 407,
+            "strength": 1.0,
+            "bus": 26
+          }
+        ],
+        "native_seed": 454912707,
+        "added_noise_seed": 455012707
+      }
+    },
+    {
+      "id": "b30048826d6791255102f650",
+      "stage": "test",
+      "block": 6,
+      "bus": 0,
+      "rscale": 1.4045167579001439,
+      "xscale": 1.026139638110068,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 0.9954153708919897,
+      "parent": {
+        "name": "b30048826d6791255102f650",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.0025488329746029778,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0015290321169903892,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08111412777953197,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 257,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 287,
+            "strength": 0.08111412777953197,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 454912707,
+        "added_noise_seed": 455012707
+      }
+    },
+    {
+      "id": "628aeaf31aaaac29b3e886cb",
+      "stage": "test",
+      "block": 7,
+      "bus": 30,
+      "rscale": 1.1146982173640039,
+      "xscale": 1.0867866846636873,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 0.958271312282277,
+      "parent": {
+        "name": "628aeaf31aaaac29b3e886cb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004782481243859148,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0032312892903647045,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 354,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 369,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 354,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 369,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 704348579,
+        "added_noise_seed": 704448579
+      }
+    },
+    {
+      "id": "2d8b94b31dfb31036000a0a2",
+      "stage": "test",
+      "block": 7,
+      "bus": 30,
+      "rscale": 1.1146982173640039,
+      "xscale": 1.0867866846636873,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 0.958271312282277,
+      "parent": {
+        "name": "2d8b94b31dfb31036000a0a2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004782481243859148,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0032312892903647045,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 219,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 249,
+            "strength": 0.08346963937357949,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 354,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 369,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 219,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 249,
+            "strength": 0.08346963937357949,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 354,
+            "code": 1,
+            "source": "BUS30",
+            "duration": 15,
+            "end": 369,
+            "strength": 1.0,
+            "bus": 30
+          }
+        ],
+        "native_seed": 704348579,
+        "added_noise_seed": 704448579
+      }
+    },
+    {
+      "id": "ae151b3e011738301284d2b9",
+      "stage": "test",
+      "block": 7,
+      "bus": 0,
+      "rscale": 1.1146982173640039,
+      "xscale": 1.0867866846636873,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 0.958271312282277,
+      "parent": {
+        "name": "ae151b3e011738301284d2b9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.004782481243859148,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0032312892903647045,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 219,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 249,
+            "strength": 0.08346963937357949,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 219,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 249,
+            "strength": 0.08346963937357949,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 704348579,
+        "added_noise_seed": 704448579
+      }
+    },
+    {
+      "id": "ecc0c6b81f991ef5527778eb",
+      "stage": "test",
+      "block": 8,
+      "bus": 4,
+      "rscale": 0.8104190873542988,
+      "xscale": 1.2047763939034892,
+      "duration": 14,
+      "context": "isolated",
+      "inertia": 1.1736169517794584,
+      "parent": {
+        "name": "ecc0c6b81f991ef5527778eb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010303590711127882,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00033249795388768863,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 365,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 380,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 365,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 380,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "native_seed": 580222195,
+        "added_noise_seed": 580322195
+      }
+    },
+    {
+      "id": "1d5f290ac1bcc8bbca92ebfc",
+      "stage": "test",
+      "block": 8,
+      "bus": 4,
+      "rscale": 0.8104190873542988,
+      "xscale": 1.2047763939034892,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1736169517794584,
+      "parent": {
+        "name": "1d5f290ac1bcc8bbca92ebfc",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010303590711127882,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00033249795388768863,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 230,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 260,
+            "strength": 0.0859630340234103,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 365,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 380,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 230,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 260,
+            "strength": 0.0859630340234103,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 365,
+            "code": 1,
+            "source": "BUS4",
+            "duration": 15,
+            "end": 380,
+            "strength": 1.0,
+            "bus": 4
+          }
+        ],
+        "native_seed": 580222195,
+        "added_noise_seed": 580322195
+      }
+    },
+    {
+      "id": "6af3db648ebb2ea5f469e8fc",
+      "stage": "test",
+      "block": 8,
+      "bus": 0,
+      "rscale": 0.8104190873542988,
+      "xscale": 1.2047763939034892,
+      "duration": 14,
+      "context": "bus8",
+      "inertia": 1.1736169517794584,
+      "parent": {
+        "name": "6af3db648ebb2ea5f469e8fc",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0010303590711127882,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00033249795388768863,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 230,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 260,
+            "strength": 0.0859630340234103,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 230,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 260,
+            "strength": 0.0859630340234103,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 580222195,
+        "added_noise_seed": 580322195
+      }
+    },
+    {
+      "id": "fd7a55339cbe5208703186db",
+      "stage": "test",
+      "block": 9,
+      "bus": 10,
+      "rscale": 1.3563636297916766,
+      "xscale": 0.9399955597212475,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.0232942794434017,
+      "parent": {
+        "name": "fd7a55339cbe5208703186db",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0005597617282890859,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005703498590665968,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "native_seed": 497474834,
+        "added_noise_seed": 497574834
+      }
+    },
+    {
+      "id": "59bea74b6ec6c7e1343c1460",
+      "stage": "test",
+      "block": 9,
+      "bus": 10,
+      "rscale": 1.3563636297916766,
+      "xscale": 0.9399955597212475,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0232942794434017,
+      "parent": {
+        "name": "59bea74b6ec6c7e1343c1460",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0005597617282890859,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005703498590665968,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.1063175716978119,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.1063175716978119,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 352,
+            "code": 1,
+            "source": "BUS10",
+            "duration": 15,
+            "end": 367,
+            "strength": 1.0,
+            "bus": 10
+          }
+        ],
+        "native_seed": 497474834,
+        "added_noise_seed": 497574834
+      }
+    },
+    {
+      "id": "830628a06ac1abe1e134a143",
+      "stage": "test",
+      "block": 9,
+      "bus": 0,
+      "rscale": 1.3563636297916766,
+      "xscale": 0.9399955597212475,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.0232942794434017,
+      "parent": {
+        "name": "830628a06ac1abe1e134a143",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0005597617282890859,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.005703498590665968,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.1063175716978119,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 217,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 247,
+            "strength": 0.1063175716978119,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 497474834,
+        "added_noise_seed": 497574834
+      }
+    },
+    {
+      "id": "11ab46e836483b78cdd1b20f",
+      "stage": "test",
+      "block": 10,
+      "bus": 8,
+      "rscale": 1.5295573955047124,
+      "xscale": 0.7427707045305086,
+      "duration": 19,
+      "context": "isolated",
+      "inertia": 1.1995151477940988,
+      "parent": {
+        "name": "11ab46e836483b78cdd1b20f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.002307264194355771,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0018396129727350783,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 359,
+            "code": 1,
+            "source": "BUS8",
+            "duration": 15,
+            "end": 374,
+            "strength": 1.0,
+            "bus": 8
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 359,
+            "code": 1,
+            "source": "BUS8",
+            "duration": 15,
+            "end": 374,
+            "strength": 1.0,
+            "bus": 8
+          }
+        ],
+        "native_seed": 4315812,
+        "added_noise_seed": 4415812
+      }
+    },
+    {
+      "id": "4993721b4afd9907f09ebfee",
+      "stage": "test",
+      "block": 10,
+      "bus": 8,
+      "rscale": 1.5295573955047124,
+      "xscale": 0.7427707045305086,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1995151477940988,
+      "parent": {
+        "name": "4993721b4afd9907f09ebfee",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.002307264194355771,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0018396129727350783,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 224,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 254,
+            "strength": 0.11885890633805923,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 359,
+            "code": 1,
+            "source": "BUS8",
+            "duration": 15,
+            "end": 374,
+            "strength": 1.0,
+            "bus": 8
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 224,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 254,
+            "strength": 0.11885890633805923,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 359,
+            "code": 1,
+            "source": "BUS8",
+            "duration": 15,
+            "end": 374,
+            "strength": 1.0,
+            "bus": 8
+          }
+        ],
+        "native_seed": 4315812,
+        "added_noise_seed": 4415812
+      }
+    },
+    {
+      "id": "2a3c976feea85b72e7f1d069",
+      "stage": "test",
+      "block": 10,
+      "bus": 0,
+      "rscale": 1.5295573955047124,
+      "xscale": 0.7427707045305086,
+      "duration": 19,
+      "context": "bus8",
+      "inertia": 1.1995151477940988,
+      "parent": {
+        "name": "2a3c976feea85b72e7f1d069",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.002307264194355771,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0018396129727350783,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 224,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 254,
+            "strength": 0.11885890633805923,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 224,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 254,
+            "strength": 0.11885890633805923,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 4315812,
+        "added_noise_seed": 4415812
+      }
+    },
+    {
+      "id": "2914c9b5aa1260febc699842",
+      "stage": "test",
+      "block": 11,
+      "bus": 28,
+      "rscale": 1.4775555021308584,
+      "xscale": 0.7332071448224643,
+      "duration": 9,
+      "context": "isolated",
+      "inertia": 0.9736965805708268,
+      "parent": {
+        "name": "2914c9b5aa1260febc699842",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -3.66975361548753e-05,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0056287394978598035,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 374,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 389,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 374,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 389,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "native_seed": 818904236,
+        "added_noise_seed": 819004236
+      }
+    },
+    {
+      "id": "bb78ac4cfdd377f4df3762c9",
+      "stage": "test",
+      "block": 11,
+      "bus": 28,
+      "rscale": 1.4775555021308584,
+      "xscale": 0.7332071448224643,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9736965805708268,
+      "parent": {
+        "name": "bb78ac4cfdd377f4df3762c9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -3.66975361548753e-05,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0056287394978598035,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 239,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 269,
+            "strength": 0.10095677499356401,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 374,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 389,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 239,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 269,
+            "strength": 0.10095677499356401,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 374,
+            "code": 1,
+            "source": "BUS28",
+            "duration": 15,
+            "end": 389,
+            "strength": 1.0,
+            "bus": 28
+          }
+        ],
+        "native_seed": 818904236,
+        "added_noise_seed": 819004236
+      }
+    },
+    {
+      "id": "0911eae6d5496941bdcaae03",
+      "stage": "test",
+      "block": 11,
+      "bus": 0,
+      "rscale": 1.4775555021308584,
+      "xscale": 0.7332071448224643,
+      "duration": 9,
+      "context": "bus8",
+      "inertia": 0.9736965805708268,
+      "parent": {
+        "name": "0911eae6d5496941bdcaae03",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -3.66975361548753e-05,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0056287394978598035,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 239,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 269,
+            "strength": 0.10095677499356401,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 239,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 269,
+            "strength": 0.10095677499356401,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 818904236,
+        "added_noise_seed": 819004236
+      }
+    }
+  ],
+  "native": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  },
+  "case": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "reference": "df902804c31660b3ff1f08bf4535c7e4da532426540a6509bc381306670f10be",
+  "labels": "aa9cd9eb5371850092eefbb6d4bb1effa4dc6ea79889f9f2dc2373f041a502f4",
+  "stochastic_fit": "f19f8a2d158b5d120844380daabf2a5ed660ee13ceccab34f82d265277d8c290",
+  "inference": "Same8PMUs and unchanged voltage-edge detector. Three duration-normalized active bins and six10-frame recovery bins, same channel scales; divide phase by sqrt coordinate count. Physical nominal source bank and one independent native nominal isolated reference per39 source sites. Compare physical and native under identical split-amplitude projection. Native fixed/shared/split comparisons isolate coupling of amplitudes. Split has exact positive amplitude per phase. All39 compete. Full39 references increase site-label access relative to old odd-bus graph residual; do not claim unseen-site transfer. Source-calibrated signatures equal physical signature plus measured site discrepancy. No test-derived templates or hyperparameters. Read raw fasors only, no plant at inference. Previous stochastic tensor evaluated unchanged as reference on same files.",
+  "decision": "19 independent calibration blocks, score gap of truth, worst paired context, order18. Stochastic method uses minus log true probability and previous .95 singleton rule. Native_guarded uses native_split set, and if singleton conflicts with either phase winner adds phase winners. Primary exact localization is native_split top1, measured on all scheduled faults. Report controls, calibration set coverage, singleton errors, sizes and numerical/generation failures.",
+  "development": "Last stochastic test and previous calibration archives may be analyzed retrospectively; never pooled with new test. Development indicated full-native references and independent phase amplitudes can recover information missed by reduced model. Instantaneous group equivalence does not establish indistinguishability of full transient under these priors."
+}
