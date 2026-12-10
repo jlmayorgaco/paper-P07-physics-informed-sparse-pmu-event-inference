@@ -114,3 +114,15 @@ $$
 $$
 
 Si cada componente del grafo contiene una barra de referencia, \(L_{UU}\) es definida positiva y el mínimo es único. La propiedad garantizada es minimizar la energía de interpolación. Que la discrepancia real varíe suavemente con el grafo es una hipótesis empírica, especialmente delicada en un terminal de transformador o generador. Para aislar esa hipótesis se comparan la física sola, la interpolación de las firmas completas y la extensión de la discrepancia. Usan los mismos ocho medidores, cuatro canales por instrumento, reloj detectado, escala, duración y regla de distancia. El contraste adicional congela las 20 barras impares como únicas anclas y reserva las 19 pares de la red para medir transferencia a sitios sin referencia. [Protocolo suplementario](../recovery_site_atlas_20261210/transfer_protocol.json)
+
+**Una cota que explica cuándo falla el traslado.** Sea \(d\) el error verdadero de las firmas físicas en el régimen de prueba. En el conjunto de referencia sólo observamos \(r_A=d_A+\nu_A\). El término \(\nu_A\) incluye la incertidumbre instrumental y cualquier desplazamiento de régimen de las referencias. Sea \(H=-L_{UU}^{-1}L_{UA}\). Sumando y restando \(L_{UU}d_U\) obtenemos la identidad y su cota
+
+$$
+\widehat d_U-d_U=H\nu_A-L_{UU}^{-1}(Ld)_U,\qquad
+\|\widehat d_U-d_U\|_F\le
+\|H\|_2\|\nu_A\|_F+\frac{\|(Ld)_U\|_F}{\lambda_{\min}(L_{UU})}.
+$$
+
+El primer término mide la propagación del error de los ejemplos conocidos. El segundo mide la curvatura espacial del error físico y crece si las barras desconocidas están débilmente ancladas. La condición numérica de \(L_{UU}\) en la división usada fue 26.96 y el residuo relativo de las ecuaciones armónicas de los coeficientes guardados fue \(2.42\times10^{-17}\). Resolver esas ecuaciones con precisión no garantiza que \((Ld)_U\) sea pequeño en un régimen nuevo. La extensión armónica sobre grafos tiene un antecedente directo. [Zhu, Ghahramani y Lafferty](https://cdn.aaai.org/ICML/2003/ICML03-118.pdf)
+
+**Del error de firma a una decisión de activo.** Utilicemos la misma norma que el clasificador, dividiendo cada bloque de fase por la raíz de su número de coordenadas. Si \(z=\mu_b+\epsilon\), \(\|\epsilon\|\le r_\epsilon\) y \(\|\hat\mu_b-\mu_b\|\le r_b\), la barra verdadera pertenece a \(C(z)=\{j:\|z-\hat\mu_j\|\le r_\epsilon+r_j\}\). Además, el centro más próximo identifica a \(b\) siempre que \(\min_{j\ne b}\|\hat\mu_j-\hat\mu_b\|>2(r_\epsilon+r_b)\). Ambas afirmaciones se siguen de la desigualdad triangular. Las tres magnitudes que hay que calibrar o acotar independientemente son el ruido, el error residual en sitios sin datos y la separación al rival. Con sólo la distancia al segundo clasificado no se obtiene una probabilidad de acierto.

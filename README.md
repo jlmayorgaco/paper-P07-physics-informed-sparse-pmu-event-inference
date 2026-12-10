@@ -6,6 +6,8 @@ The article studies four physical disturbances (fault, line opening, shaft-input
 
 [Network observer diagram](figures/generated/observer.pdf) · [GNN, ExtraTrees, network observer and CNN-F](figures/generated/method_comparison.pdf) · [Guion de las figuras en español](docs/guion_metodos_pmu.md)
 
+The December 10 research study tests how a rotating load tangent changes post-fault evidence and how a graph-based correction transfers PMU signatures to buses without labelled examples. It reports the 39-bus search and a separate blind seven-class transfer check. [Research report, equations and sealed experiments](reproducibility/recovery_research_20261210/README.md)
+
 The retrospective reader in `cli/forensic_onset.py` estimates event times at individual PMU reports and considers all 19 active PQ buses for demand changes. Its six new ANDES schedules compare moving and fixed states under paired noise and inertia changes. [Mathematical derivation, results and reproduction](docs/forensic_onset.md)
 
 On four new ANDES operating blocks (72 events), giving the clearance fit precedence preserved all 67 detections but reduced exact locations from 52 to 45 within 1.5 seconds. The return test removed one false bias alarm. Both estimators still issued 21 false torque alarms. The previous paired-switch reader remains the reference. [Method and per-class outcomes](docs/recovery_return.md) · [Sealed replay](reproducibility/recovery_return/comparison.json)

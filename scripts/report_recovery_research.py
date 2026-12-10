@@ -124,11 +124,80 @@ def plot(rows, scores, path):
     plt.close(fig)
 
 
+def plot_transfer(path):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import MultipleLocator
+    folder = DEST.parent / "recovery_site_atlas_20261210"
+    result = json.loads((folder / "transfer_results.json").read_text())
+    assert result["predictions"] == hashlib.sha256((folder / "transfer_predictions.json").read_bytes()).hexdigest()
+    groups = result["groups"]
+    methods = ["fixed_physics", "rotated_physics", "graph_only", "graph_and_physics"]
+    labels = ["Física con tangente fija", "Física con marco giratorio",
+              "Firmas interpoladas en la red", "Física + discrepancia interpolada"]
+    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(9.7, 3.5), layout="constrained")
+    y = np.arange(len(methods))
+    for i, (ax, name, title) in enumerate(zip(axes, ("isolated", "bus8"),
+                                              ("Falla aislada", "Después de una carga en BUS8"), strict=True)):
+        row = groups["unseen_" + name]
+        values = [row[method] for method in methods]
+        ax.barh(y, values, color=["#9ca7b0", "#708694", "#b79a72", "#007368"], height=.56)
+        for height, v in zip(y, values, strict=True):
+            ax.text(v+.22, height, str(v), va="center", fontsize=10)
+        ax.set_xlim(0, row["n"]+1)
+        ax.xaxis.set_major_locator(MultipleLocator(5))
+        ax.set_yticks(y, labels)
+        if i == 0:
+            ax.invert_yaxis()
+        ax.set_title(title, fontsize=11, loc="left", fontweight="semibold")
+        ax.grid(axis="x", alpha=.15)
+        ax.set_axisbelow(True)
+        ax.spines[["right", "top", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    fig.suptitle("Localización entre 39 candidatas en las 19 barras sin referencia",
+                 fontweight="bold", fontsize=13)
+    fig.supxlabel("Fallas ubicadas correctamente de 19 por contexto", fontsize=10)
+    fig.savefig(path, dpi=170, facecolor="white")
+    plt.close(fig)
+
+
+def check_transfer_replay():
+    """Refit from only odd-bus references and re-read all 86 anonymous waveforms."""
+    import shutil
+    import tempfile
+    from unittest.mock import patch
+    from cli import research_atlas_transfer as transfer
+    from threadpoolctl import threadpool_limits
+    original = transfer.DEST
+    with tempfile.TemporaryDirectory() as dirname, threadpool_limits(limits=1):
+        tmp = Path(dirname)
+        for name in ("reference_labels.json", "reference.zip", "test.zip", "design.json",
+                     "transfer_protocol.json"):
+            shutil.copyfile(original / name, tmp / name)
+        with patch.multiple(transfer, DEST=tmp, LOCK=tmp / "transfer_protocol.json",
+                            COEFFICIENTS=tmp / "transfer_models.npz", SEAL=tmp / "transfer_predictions.json"):
+            assert transfer.hashes() == json.loads(transfer.LOCK.read_text())["sources"]
+            transfer.fit()
+            with np.load(transfer.COEFFICIENTS, allow_pickle=False) as new, np.load(
+                    original / "transfer_models.npz", allow_pickle=False) as sealed:
+                assert all(np.allclose(new[k], sealed[k], atol=1.e-8, rtol=1.e-10) for k in transfer.METHODS)
+            transfer.predict()
+            transfer.grade()
+        for name, field in (("transfer_predictions.json", "rows"), ("transfer_results.json", "groups")):
+            assert json.loads((tmp / name).read_text())[field] == json.loads((original / name).read_text())[field]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--figure", type=Path)
+    parser.add_argument("--transfer-figure", type=Path)
+    parser.add_argument("--replay-transfer", action="store_true")
     args = parser.parse_args()
     rows, scores = verify()
     print(json.dumps(count(rows), indent=2, allow_nan=False))
     if args.figure:
         plot(rows, scores, args.figure)
+    if args.transfer_figure:
+        plot_transfer(args.transfer_figure)
+    if args.replay_transfer:
+        check_transfer_replay()
+        print("Verified the four template banks, all 86 rankings or detection outcomes, and the site-transfer totals.")
