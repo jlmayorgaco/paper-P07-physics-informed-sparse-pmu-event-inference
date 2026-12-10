@@ -11,6 +11,8 @@ sys.path.insert(0,str(ROOT))
 from cli import research_physical_profile as study
 from cli import research_site_atlas as atlas
 from cli.iekf_trial import digest,read
+from models.physical_profile import PhysicalProfile,observed
+from models.research_corotating_grid import CorotatingGrid
 
 
 def verify():
@@ -38,7 +40,20 @@ def verify():
         assert set(index)==set(meta) and len(index)==len(pred["rows"])
         predictions[stage]=index
         with zipfile.ZipFile(dest/(stage+".zip")) as archive:
-            assert len(list(atlas.observed(archive)))==len(meta)
+            archived=list(atlas.observed(archive))
+            assert len(archived)==len(meta)
+        rid,report=next((rid,y) for rid,y in archived if y is not None and "fits" in index[rid])
+        stored=index[rid]
+        with np.load(study.previous.DEST/"models.npz",allow_pickle=False) as bank:
+            reader=PhysicalProfile(CorotatingGrid(atlas.CASE),bank)
+            z=observed(report,stored["start"],stored["end"])
+            duration=stored["end"]-stored["start"]
+            for bus in (1,6,31):
+                fit=stored["fits"][bus-1]
+                theta=np.array(fit["parameters"])
+                value=reader.trajectory(bus,fit["duration"],theta,False)[0]
+                cost=reader.objective((value-z)/reader.phase_scale,theta)+.01*(fit["duration"]-duration)**2
+                np.testing.assert_allclose(cost,fit["cost"],atol=1e-9)
         for row in pred["rows"]:
             if "fits" not in row:
                 continue
