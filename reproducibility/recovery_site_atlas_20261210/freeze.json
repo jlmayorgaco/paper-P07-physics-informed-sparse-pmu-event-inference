@@ -1,0 +1,35 @@
+{
+  "seed": 202612105,
+  "sources": {
+    "cli/research_site_atlas.py": "fe9232b7635cbcb9460805c050ef6f3f0b0c57db6fcb9a676c7c4c7496e0b907",
+    "cli/research_recovery_plant.py": "07fedfb7e633cc1fa179bc288d9ed7e83688b0f9d7edcdc35c6cea32f9e1baf9",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/fault_site_trial.py": "e4629aa137435ee9005dadf0c440bfed47823b74748044b741f59a2764f4aae5",
+    "models/research_switch_location.py": "f2b52ac0598b2549f31b271b7a3394946cd9c57a2a1b632927760eadd36b3f52",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/fault_site_certificate.py": "8f9f0bfd50f32b27b44fb8fbf21ab8d35aa3bdc463873f8e42501d9edb96ae89",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "andes": "2.0.0"
+  },
+  "native": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  },
+  "case": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "design_sha": "b3eb6166698cd671d388176df313c6b3d2e0c03da21c52e9f4dfdd8df3ce7f7f",
+  "reference_labels": "aa9cd9eb5371850092eefbb6d4bb1effa4dc6ea79889f9f2dc2373f041a502f4",
+  "design": "One independently seeded isolated labelled reference per site. Four test blocks partition 39 sites, each fault repeated with and without earlier BUS8. One control per block/context. Same native noise, nuisance, inertia, load clock, magnitude and additional noise in matched test records.",
+  "algorithm": "Threshold and both observed boundary clocks from frozen SwitchLocation. Historical phase_features anchored at observed voltage fall for 39 known reference shunts and each detected test shunt. Average squared error over coordinates within phase; sum active plus early recovery equally. Predicted site is smallest index attaining minimum. Report phase winners and runner-up separation in score units. Never use reference from BUS8.",
+  "scope": "Blind reader receives only reports and fitted labelled reference signatures, without context, candidate shortlist, event class labels or true clock. Compare physical SwitchLocation.joint under exactly the same detection. This is a single shunt detector and closed 39-site supervised catalogue.",
+  "failure": "Record generation, detection and feature failures explicitly, denominator is every scheduled test. Report false alarms per control separately. All 39 reference signatures required before any test plant generation."
+}
