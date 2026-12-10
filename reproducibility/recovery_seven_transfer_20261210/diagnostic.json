@@ -1,0 +1,421 @@
+{
+  "status": "post-score audit of two missed torques and one degraded mixed event",
+  "prediction_seal": "4f0c775bd7dd4156179b44a2a0896dc69bb56733999ffc0d5a35ddcc9a236953",
+  "cases": [
+    {
+      "id": "96539e7ef11e095eda389e06",
+      "block": 0,
+      "family": "line_torque",
+      "torque_bus": 35,
+      "torque_command": 432,
+      "reader": "fixed",
+      "calls": [
+        {
+          "code": 2,
+          "i": 16,
+          "j": 17,
+          "onset": 181,
+          "end": 205
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 181,
+          "candidate_count": 123,
+          "window_start": 176,
+          "window_stop_exclusive": 235,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              2,
+              16,
+              17
+            ],
+            "onset": 181
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 186,
+              "offset_from_truth": -246,
+              "rank_including_null": 30,
+              "log_odds_over_null": 4.66278670351312,
+              "log_odds_over_winner": -43068.73568129894
+            }
+          ]
+        },
+        {
+          "anchor": 292,
+          "candidate_count": 123,
+          "window_start": 287,
+          "window_stop_exclusive": 346,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 287
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 287,
+              "offset_from_truth": -145,
+              "rank_including_null": 8,
+              "log_odds_over_null": -67.90567720389254,
+              "log_odds_over_winner": -67.90567720389254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "96539e7ef11e095eda389e06",
+      "block": 0,
+      "family": "line_torque",
+      "torque_bus": 35,
+      "torque_command": 432,
+      "reader": "corotating",
+      "calls": [
+        {
+          "code": 2,
+          "i": 16,
+          "j": 17,
+          "onset": 181,
+          "end": 205
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 181,
+          "candidate_count": 123,
+          "window_start": 176,
+          "window_stop_exclusive": 235,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              2,
+              16,
+              17
+            ],
+            "onset": 181
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 186,
+              "offset_from_truth": -246,
+              "rank_including_null": 30,
+              "log_odds_over_null": 4.688570130347216,
+              "log_odds_over_winner": -43024.46673198417
+            }
+          ]
+        },
+        {
+          "anchor": 292,
+          "candidate_count": 123,
+          "window_start": 287,
+          "window_stop_exclusive": 346,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 287
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 287,
+              "offset_from_truth": -145,
+              "rank_including_null": 8,
+              "log_odds_over_null": -63.862772425572075,
+              "log_odds_over_winner": -63.862772425572075
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea9367bd7c82ab09bb2bb00e",
+      "block": 1,
+      "family": "line_torque",
+      "torque_bus": 35,
+      "torque_command": 393,
+      "reader": "fixed",
+      "calls": [
+        {
+          "code": 2,
+          "i": 16,
+          "j": 17,
+          "onset": 186,
+          "end": 210
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 186,
+          "candidate_count": 123,
+          "window_start": 181,
+          "window_stop_exclusive": 240,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              2,
+              16,
+              17
+            ],
+            "onset": 186
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 191,
+              "offset_from_truth": -202,
+              "rank_including_null": 31,
+              "log_odds_over_null": 3.4891830408814712,
+              "log_odds_over_winner": -42959.15224367693
+            }
+          ]
+        },
+        {
+          "anchor": 287,
+          "candidate_count": 123,
+          "window_start": 287,
+          "window_stop_exclusive": 341,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 287
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 287,
+              "offset_from_truth": -106,
+              "rank_including_null": 12,
+              "log_odds_over_null": -118.58669039094548,
+              "log_odds_over_winner": -118.58669039094548
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea9367bd7c82ab09bb2bb00e",
+      "block": 1,
+      "family": "line_torque",
+      "torque_bus": 35,
+      "torque_command": 393,
+      "reader": "corotating",
+      "calls": [
+        {
+          "code": 2,
+          "i": 16,
+          "j": 17,
+          "onset": 186,
+          "end": 210
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 186,
+          "candidate_count": 123,
+          "window_start": 181,
+          "window_stop_exclusive": 240,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              2,
+              16,
+              17
+            ],
+            "onset": 186
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 191,
+              "offset_from_truth": -202,
+              "rank_including_null": 31,
+              "log_odds_over_null": 3.4956232212934992,
+              "log_odds_over_winner": -42915.77708072064
+            }
+          ]
+        },
+        {
+          "anchor": 287,
+          "candidate_count": 123,
+          "window_start": 287,
+          "window_stop_exclusive": 341,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 287
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 287,
+              "offset_from_truth": -106,
+              "rank_including_null": 12,
+              "log_odds_over_null": -115.65935796652502,
+              "log_odds_over_winner": -115.65935796652502
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "123d331bbf9613ff806baa43",
+      "block": 1,
+      "family": "mixed",
+      "torque_bus": 38,
+      "torque_command": 227,
+      "reader": "fixed",
+      "calls": [
+        {
+          "code": 6,
+          "i": 38,
+          "j": 38,
+          "onset": 228,
+          "end": 263,
+          "pmu": 19
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 228,
+          "candidate_count": 122,
+          "window_start": 223,
+          "window_stop_exclusive": 282,
+          "any_nonnormal_candidate_within_8": true,
+          "any_target_candidate_within_8": true,
+          "winner": {
+            "asset": [
+              3,
+              38,
+              38
+            ],
+            "onset": 228
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 228,
+              "offset_from_truth": 1,
+              "rank_including_null": 1,
+              "log_odds_over_null": 70.7525919061568,
+              "log_odds_over_winner": 0.0
+            }
+          ]
+        },
+        {
+          "anchor": 585,
+          "candidate_count": 123,
+          "window_start": 580,
+          "window_stop_exclusive": 639,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 580
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 582,
+              "offset_from_truth": 355,
+              "rank_including_null": 10,
+              "log_odds_over_null": -108.04577745178267,
+              "log_odds_over_winner": -108.04577745178267
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "123d331bbf9613ff806baa43",
+      "block": 1,
+      "family": "mixed",
+      "torque_bus": 38,
+      "torque_command": 227,
+      "reader": "corotating",
+      "calls": [
+        {
+          "code": 5,
+          "i": 19,
+          "j": 19,
+          "onset": 230,
+          "end": 263
+        }
+      ],
+      "windows": [
+        {
+          "anchor": 255,
+          "candidate_count": 122,
+          "window_start": 250,
+          "window_stop_exclusive": 309,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 250
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 250,
+              "offset_from_truth": 23,
+              "rank_including_null": 14,
+              "log_odds_over_null": -121.1372333203999,
+              "log_odds_over_winner": -121.1372333203999
+            }
+          ]
+        },
+        {
+          "anchor": 585,
+          "candidate_count": 123,
+          "window_start": 580,
+          "window_stop_exclusive": 639,
+          "any_nonnormal_candidate_within_8": false,
+          "any_target_candidate_within_8": false,
+          "winner": {
+            "asset": [
+              0,
+              0,
+              0
+            ],
+            "onset": 580
+          },
+          "target_torque_candidates": [
+            {
+              "onset": 582,
+              "offset_from_truth": 355,
+              "rank_including_null": 11,
+              "log_odds_over_null": -110.4758945484923,
+              "log_odds_over_winner": -110.4758945484923
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
