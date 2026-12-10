@@ -31,3 +31,38 @@ Con umbral finito y bloques intercambiables, el argumento de rango conformal con
 ## Ejecución
 
 El programa es `cli/research_joint_discrepancy.py`. Sus acciones son freeze, generate, fit, predict, calibrate y grade. Generate y predict reciben --stage train, calibration o test según corresponda. Se ajusta y calibra antes de generar prueba. Los procesos de ajuste y predicción bloquean importaciones de ANDES. El simulador se usa para crear los registros y auditar resistencia, reactancia e instantes realmente aplicados.
+
+## Resultado prospectivo
+
+La versión sucesora `5673b97` conservó la congelación original en `protocol_v1.json`. Once de las ochenta referencias fallaron por convergencia de ANDES. Se conservaron 69 anclas válidas y las once restantes pasaron a ser incógnitas del grafo, antes de evaluar la calibración. Los 57 archivos de calibración completaron la simulación. Los coeficientes y umbrales se publicaron en `fa7bcf2`, antes de generar prueba. Los 36 archivos programados y sus predicciones ciegas se publicaron en `f2367ac`, antes de puntuar.
+
+| Métrica en prueba nueva | Física, perfilando impedancia y duración | Física con corrección conjunta |
+|---|---:|---:|
+| Fallas programadas | 24 | 24 |
+| Registros de falla completos | 22 | 22 |
+| Fallas detectadas | 22 | 22 |
+| Barra con distancia mínima correcta | 12/24 | 14/24 |
+| Verdad incluida en el conjunto | 18/24 | 20/24 |
+| Verdad incluida entre archivos completos | 18/22 | 20/22 |
+| Bloques con ambas verdades incluidas | 9/12 | 10/12 |
+| Conjuntos de una sola barra | 4 | 4 |
+| Ubicaciones únicas equivocadas | 0 | 2 |
+| Conjuntos de varias barras | 18 | 18 |
+| Tamaño medio entre las 22 detecciones | 3.45 | 3.36 |
+| Alarmas en controles de carga sin falla | 0/12 | 0/12 |
+
+El umbral de la corrección conjunta fue 125.35184652007169 y el de la física 224.8007742696442. Se mantuvieron fijos durante toda la prueba. Los dos archivos de falla que no completaron ANDES pertenecen al mismo bloque, BUS8, factor 0.605876210383924 y duración de 22 reportes. Permanecen en el denominador. Los 12 controles completaron la simulación.
+
+### Cuándo emitió una barra y cuándo varias
+
+La regla congelada emitió BUS12 como única ubicación en dos archivos con verdad BUS12, factor 1.0354888736730594 y duración 13. También emitió BUS31 como única ubicación en los dos contextos de una falla real en BUS6, factor 0.8876260812110772 y duración 19. Este último caso demuestra que la garantía marginal del conjunto admite decisiones únicas equivocadas. La frecuencia de error condicionada a emitir una sola barra no está controlada por esta calibración.
+
+BUS6 y BUS31 pertenecen al mismo subespacio del modelo de salto instantáneo de P07. La discrepancia aprendida favoreció demasiado a una de ellas en este régimen nuevo. Antes de autorizar una ubicación única, hace falta probar una regla que conserve el grupo de equivalencia eléctrica o demostrar, mediante calibración independiente, que la recuperación lo separa. Ampliar ahora los conjuntos en estos mismos archivos constituiría una reparación retrospectiva. El resultado publicado conserva la salida original.
+
+En dieciocho archivos el tensor devolvió varias barras. Una lista pequeña puede contener al activo verdadero sin que el primer clasificado sea correcto. La cobertura observada total de 20/24 y la cobertura de ambos contextos en 10/12 bloques quedan por debajo del objetivo puntual del 90 %. La garantía por rango es marginal sobre bloques intercambiables y calibra una probabilidad, de modo que una prueba pequeña puede presentar una frecuencia inferior. Los errores de simulación además muestran que el dominio de eventos debe incluir explícitamente la existencia de un registro utilizable.
+
+Esta cohorte difiere de la prueba previa de 16 archivos en sitios, duraciones, impedancias y número de bloques. El contraste controlado aquí es 14/24 frente a 12/24 sobre exactamente los mismos datos. La evidencia apoya una mejora limitada de la localización y conserva un fallo concreto de ubicación única. Los resultados actuales no justifican una política que dé por segura toda celda única del tensor.
+
+## Auditoría reproducible
+
+Ejecutar `python scripts/verify_joint_discrepancy.py`. Comprueba los hashes de los archivos, todas las intervenciones nativas de resistencia, reactancia, barra y duración, las 69 referencias, las ecuaciones armónicas, cada celda de los tensores de calibración y prueba y el estadístico de orden que fija cada umbral. `results.json` conserva los conjuntos originales por archivo. `test_predictions.json` contiene los tensores completos de distancia de forma 39 x 9 para cada método.
