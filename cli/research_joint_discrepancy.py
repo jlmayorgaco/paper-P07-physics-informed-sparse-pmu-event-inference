@@ -188,11 +188,12 @@ def fit():
     lc = np.kron(path,np.eye(3))+np.kron(np.eye(3),path)
     lap = np.kron(le,np.eye(9))+np.kron(np.eye(39),lc)
     labels = {r["id"]:r for r in doc["records"] if r["stage"]=="train"}
-    anchors, residuals = [],[]
+    anchors, residuals, missing = [],[],[]
     with zipfile.ZipFile(DEST/"train.zip") as archive:
         for rid,report in atlas.observed(archive):
             if report is None:
-                raise ValueError("training generation failed")
+                missing.append(rid)
+                continue
             row = labels[rid]
             call = switch.read(report)
             if "start" not in call or "end" not in call:
@@ -210,6 +211,7 @@ def fit():
                             physics=physics.reshape(39,9,-1),conditions=np.array(conditions))
     base.write(DEST/"fit.json",dict(protocol=base.digest(DEST/"protocol.json"),
         training=base.digest(DEST/"train.zip"),model=base.digest(DEST/"models.npz"),anchors=anchors,
+        missing_training_ids=missing,
         harmonic_residual=float(np.linalg.norm(lap[np.ix_(u,np.arange(351))]@correction))))
 
 
@@ -239,6 +241,7 @@ def predict(stage):
                     loss = np.mean(delta[:,:,:96]**2,axis=2)+np.mean(delta[:,:,96:]**2,axis=2)
                     loss += .01*(bank["conditions"][:,1]-(call["end"]-call["start"]))**2
                     row[method] = loss.min(axis=1).tolist()
+                    row[method+"_tensor"] = loss.tolist()
             except ValueError as exc:
                 row["failure"] = str(exc)
     base.write(DEST/(stage+"_predictions.json"),dict(model=base.digest(DEST/"models.npz"),
@@ -247,7 +250,13 @@ def predict(stage):
 
 def calibrate():
     doc = checked()
-    rows = {r["id"]:r for r in base.read(DEST/"calibration_predictions.json")["rows"]}
+    predictions = base.read(DEST/"calibration_predictions.json")
+    if predictions["model"] != base.digest(DEST/"models.npz") or predictions["observations"] != base.digest(DEST/"calibration.zip"):
+        raise ValueError("calibration binding changed")
+    rows = {r["id"]:r for r in predictions["rows"]}
+    expected = {r["id"] for r in doc["records"] if r["stage"]=="calibration"}
+    if set(rows) != expected or len(rows) != len(predictions["rows"]):
+        raise ValueError("calibration records differ from schedule")
     output = {}
     for method in ("joint","physics"):
         scores = np.zeros(19)
@@ -274,6 +283,8 @@ def grade():
     if calibration["model"] != pred["model"] or pred["observations"]!=base.digest(DEST/"test.zip"):
         raise ValueError("changed model or observations")
     labels = {r["id"]:r for r in doc["records"] if r["stage"]=="test"}
+    if len(pred["rows"]) != len(labels) or {r["id"] for r in pred["rows"]} != set(labels):
+        raise ValueError("test records differ from schedule")
     results, details = {},[]
     for method in ("joint","physics"):
         counts = dict(faults=0,detected=0,top1=0,covered=0,singletons=0,wrong_singletons=0,

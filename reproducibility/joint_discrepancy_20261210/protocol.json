@@ -1,6 +1,6 @@
 {
   "sources": {
-    "cli/research_joint_discrepancy.py": "8f0f55974088cc96e32d3fdc882d4bcc895a3df42528065f8d95dbda8ff78ca8",
+    "cli/research_joint_discrepancy.py": "e75bbfefe7e3c57a60a0579d6334020dcbbde99cfc561878505d9d2747eb2335",
     "cli/research_site_atlas.py": "fe9232b7635cbcb9460805c050ef6f3f0b0c57db6fcb9a676c7c4c7496e0b907",
     "cli/research_recovery_plant.py": "07fedfb7e633cc1fa179bc288d9ed7e83688b0f9d7edcdc35c6cea32f9e1baf9",
     "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
@@ -10917,5 +10917,12 @@
   "alpha": 0.1,
   "calibration_blocks": 19,
   "test_blocks": 12,
-  "scope": "One shunt among 39 buses. Training only odd buses at four scale-duration corners. Cal/test blocks IID even-bus draws, uniform scale .6..1.8 and integer duration 10..23. Each block includes isolated and prior BUS8 contexts plus a BUS8-only control. Use observed two boundaries, three active and six recovery means, duration penalty .01 per squared frame. Unit-weight graph product with normalized electrical Laplacian and three-node path Laplacians. Profile nine nuisance conditions at each bus, calibrate score gap using maximum over paired contexts. Missed/generation/feature failure has infinite calibration score and empty test call. Quantile rank ceil((19+1)*.9)=18. Report coverage including misses, singletons, wrong singletons, sizes, controls. Scores are distances; output is a calibrated candidate tensor, not Bayesian probabilities."
+  "scope": "One shunt among 39 buses. Training only odd buses at four scale-duration corners. Cal/test blocks IID even-bus draws, uniform scale .6..1.8 and integer duration 10..23. Each block includes isolated and prior BUS8 contexts plus a BUS8-only control. Use observed two boundaries, three active and six recovery means, duration penalty .01 per squared frame. Unit-weight graph product with normalized electrical Laplacian and three-node path Laplacians. Profile nine nuisance conditions at each bus, calibrate score gap using maximum over paired contexts. Missed/generation/feature failure has infinite calibration score and empty test call. Quantile rank ceil((19+1)*.9)=18. Report coverage including misses, singletons, wrong singletons, sizes, controls. Scores are distances; output is a calibrated candidate tensor, not Bayesian probabilities.",
+  "supersedes": {
+    "protocol": "6a4fea0aa1e7c84d76f737acb2ba10a147c4f2e60c1d1cfee13ff042f833ea84",
+    "reason": "11 of 80 training runs failed convergence. Before reading calibration predictions, retain 69 valid anchors and solve remaining product-graph cells as unknown. Preserve every scheduled record and receipt. Calibration/test design and scoring unchanged."
+  },
+  "training_receipt": "a016a8809ed9d1fe5953c5c6511a1ede4537577a34b87f5b1ba25a033dc6eb9b",
+  "training_archive": "79d06be89e5553555821ee4cda218acb0d846737c84f8cae245bbc4ef8f0e5ba",
+  "calibration_archive": "5b4ba1b7257c73e0d0a6d03aad135341e2ddf11d53b0e238f93dac8a585cf4ef"
 }
