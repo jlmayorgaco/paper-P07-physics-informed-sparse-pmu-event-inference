@@ -56,9 +56,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pmu", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--ledger", type=Path, help="previous decisions.json for precisely this PMU record")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ledger", type=Path, help="previous decisions.json for precisely this PMU record")
+    mode.add_argument("--pair", action="store_true", help="confirmed class and rivals BUS23/BUS35")
+    parser.add_argument("--bus8-start", type=int, help="first affected report for the known prior BUS8 load in pair mode")
     parser.add_argument("--audit", action="store_true", help="finish every pruned site for numerical validation")
     args = parser.parse_args()
+    if args.bus8_start is not None and not args.pair:
+        parser.error("--bus8-start requires --pair")
     if NoPlant.forbidden.intersection(sys.modules):
         raise RuntimeError("plant module already in reader")
     sys.meta_path.insert(0, NoPlant())
@@ -73,10 +78,22 @@ def main():
         lock = read(LOCK)
         if lock["freeze"] != digest(FREEZE):
             raise ValueError("calibration and freeze differ")
-        result = cert.physical_scores(model, report, audit=args.audit)
-        result["set"] = cert.site_set(result, lock["cutoff"])
+        if args.pair:
+            from cli.fault_pair_read import pair_read
+            result = pair_read(model, report, lock["centroids"], args.bus8_start)
+        else:
+            result = cert.physical_scores(model, report, audit=args.audit)
+            result["set"] = cert.site_set(result, lock["cutoff"])
     args.output.mkdir(parents=True, exist_ok=False)
-    if not args.ledger:
+    if args.pair:
+        from scipy.special import expit
+        probability = np.full((39, 39, 8), np.nan)
+        if "full" in result:
+            for bus, direction in ((23, -1), (35, 1)):
+                probability[bus-1, bus-1, 1] = expit(direction * result["full"])
+                probability[bus-1, bus-1, 0] = expit(-direction * result["full"])
+        np.savez_compressed(args.output/"tensor.npz", physical_probability=probability, sites=result["sites"])
+    elif not args.ledger:
         lower, upper = tensor_intervals(result)
         np.savez_compressed(args.output/"tensor.npz", lower=lower, upper=upper, sites=result["set"])
     write(args.output/"decision.json", result)

@@ -11,6 +11,7 @@ from scipy.special import softmax
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cli.fault_site_read import tensor_intervals
+from cli.fault_pair_read import decide
 from cli.iekf_trial import digest, read
 from models.fault_site_certificate import BUSES, calibrate, site_set
 
@@ -29,6 +30,14 @@ def main():
     grade = read(folder/"test_results.json")
     cx = read(folder/"context_results.json")
     context = read(folder/"context_scores.json")
+    pair = read(folder/"pair_results.json")
+    joint_scores = read(folder/"pair_scores.json")
+    confirmation = read(folder/"pair_freeze.json")
+    check(confirmation["lock"] == digest(folder/"calibration.json") and
+          confirmation["development"] == digest(folder/"context_results.json"), "invalid confirmation lock")
+    check(pair["freeze"] == digest(folder/"pair_freeze.json") and
+          pair["predictions"] == digest(folder/"pair_scores.json"), "invalid confirmation scores")
+    new_ids = {r["id"]:r for r in confirmation["records"]}
     check(grade["calibration"] == digest(folder/"calibration.json"), "unbound test")
     check(grade["freeze"] == lock["freeze"] == digest(folder/"freeze.json"), "unbound calibration")
     check(grade["predictions"] == digest(folder/"test_scores.json"), "modified test scores")
@@ -36,15 +45,18 @@ def main():
     check(cx["freeze"] == digest(folder/"context_freeze.json") and
           cx["predictions"] == digest(folder/"context_scores.json"), "unbound context control")
     ids = {r["id"]: r for r in freeze["records"]}
+    check(not set(ids).intersection(new_ids), "record reused across experiments")
     check(calibrate([(r["bus"],dev[i]) for i,r in ids.items() if r["split"]=="calibration"]) ==
           lock["cutoff"], "cutoff discrepancy")
-    for stage, receipt in (("development",lock["data"]),("test",grade["observations"]),("context",cx["observations"])):
+    for stage, receipt in (("development",lock["data"]),("test",grade["observations"]),
+                           ("context",cx["observations"]),("pair",pair["observations"])):
         path = folder/(stage+"_pmu.zip")
         check(digest(path) == receipt, "modified archive")
         with zipfile.ZipFile(path) as z:
             manifest = json.loads(z.read("manifest.json"))
             rows = manifest["records"]
-            expected = {i for i,r in ids.items() if (r["split"]=="test") == (stage != "development")}
+            expected = set(new_ids) if stage == "pair" else {
+                i for i,r in ids.items() if (r["split"]=="test") == (stage != "development")}
             check({r["id"] for r in rows} == expected and len(rows) == len(expected), "missing records")
             for row in rows:
                 data = z.read(row["id"]+".npy")
@@ -71,7 +83,15 @@ def main():
             out = row[method]
             check(np.isclose(out["active"] + out["after"], out["full"]) and
                   np.isclose(out["full"], sign*s[method]["full"]), "invalid phase sums")
-    print(f"Verified {len(dev)} development, {len(test)} test, {len(context)} context records and all 39 site intervals per test.")
+    check(set(new_ids) == {r["id"] for r in pair["rows"]} == set(joint_scores), "incomplete confirmation")
+    for row in pair["rows"]:
+        score = joint_scores[row["id"]]
+        truth = new_ids[row["id"]]["bus"]
+        check(score["sites"] == decide(score["active"], score["full"], score["witness"]) == row["sites"],
+              "invalid pair decision")
+        check(row["covered"] == (truth in row["sites"]) and score["omitted_mass"] == 0.,
+              "invalid pair coverage")
+    print(f"Verified {len(dev)} development, {len(test)} test, {len(context)} context and {len(joint_scores)} confirmation records, including all 39 site intervals per test.")
 
 
 if __name__ == "__main__":
