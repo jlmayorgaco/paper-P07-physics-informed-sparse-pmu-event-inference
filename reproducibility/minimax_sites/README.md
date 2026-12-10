@@ -67,3 +67,23 @@ En el algoritmo numérico se publica **una barra** solo si $d_{\rm inf}\ge2\Phi^
 Se registraron seis sitios, los 15 pares y ambos contextos antes de evaluar resultados. Se generaron 12 controles tranquilos, 19 bloques de calibración con ambos contextos y los seis sitios, y ocho bloques de prueba generados después de sellar los radios, separadores y 30 pronósticos. Cada bloque comparte ruido, reloj, inercia y perturbaciones previas entre sitios y contextos. Se varían la inercia nominal o aumentada en 20 %, el ruido instrumental, la dosis previa de carga y el estado anterior. Los datos de prueba contienen 96 registros ANDES diferentes. Cada uno se lee frente a cinco rivales que incluyen su sitio verdadero, para un total de 480 decisiones emparejadas. La unidad de replicación independiente es el bloque.
 
 El lector recibe el par y el contexto, y estima el inicio por la mayor caída de tensión conjunta entre dos reportes completos. Las predicciones sobre los fasores ruidosos se sellan antes de abrir las medias limpias de prueba para auditar los radios. Dos controles de decisión forzada usan el centro físico nominal o el centroide empírico de calibración en las mismas coordenadas. La evaluación es condicional a la clase y al par propuesto. [Diseño nativo](design.json) · [Congelación del método](method.json)
+
+## Resultado prospectivo
+
+Las únicas comparaciones que admitieron una barra fueron 11–20, 11–33 y 11–34 con falla aislada. Acertaron 48 de 48 decisiones. Los demás 27 contrastes de par y contexto devolvieron ambas barras en 432 de 480 lecturas. El clasificador que elige siempre el centro físico acertó 368 de 480. El centroide ajustado en calibración acertó 480 de 480, incluidas las 432 abstenciones. Así, el certificado identificó un subconjunto de localizaciones confiables. Gran parte de su pérdida de resolución es compatible con un sesgo del modelo y el tamaño de los conjuntos admitidos. Los radios contuvieron la media limpia de prueba en 48/48 casos aislados y 42/48 tras la carga en BUS8. [Comparación completa por par, radios y figura](results.md) · [Resultados por registro](results.json)
+
+Los conjuntos son aproximaciones tangentes en el espacio de observación. Un único radio por celda amplía simultáneamente las 55 direcciones normalizadas. Un radio grande puede incluir combinaciones que la dinámica ANDES completa nunca visita. Un par sin separación minimax puede por ello ser fácil de clasificar en las realizaciones concretas de la planta. Los resultados por par permiten contrastar esas dos afirmaciones.
+
+## Repetir una lectura
+
+El diseño se publicó en `2a28f9e`. La implementación de las derivadas y del estimador se congeló en `72f3b87`. Los 12 radios y las 30 decisiones de separabilidad se publicaron en `f7475ea`, antes de generar el primer registro reservado. La carpeta incluye las muestras limpias y ruidosas con hashes independientes y el ajuste completo, incluidos los jacobianos en las coordenadas finales. [Coeficientes, radios y pronósticos](estimator.json)
+
+Desde la raíz de P07, estos comandos reproducen una lectura sobre el mismo par, con y sin la carga anterior. La verificación recorre las 480 decisiones y vuelve a calcular los 228 puntajes de calibración.
+
+```powershell
+python -m zipfile -e reproducibility/minimax_sites/test_pmu.zip output/minimax_demo
+python cli/minimax_read.py output/minimax_demo/pmu/4e2ffadad3feb88e.npy isolated --pair 11 20
+python cli/minimax_read.py output/minimax_demo/pmu/ae6c431428eb2fe1.npy bus8 --pair 11 20
+python scripts/verify_minimax_sites.py
+python -m pytest -q tests/test_minimax_sites.py
+```
