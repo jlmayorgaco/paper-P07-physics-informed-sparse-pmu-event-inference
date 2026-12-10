@@ -53,3 +53,39 @@ La calibración por bloques ofrece una propiedad marginal bajo intercambiabilida
 `cli/research_stochastic_tensor.py` admite freeze, fit, generate, predict, calibrate y grade. Generate y predict reciben --stage calibration o test. El ajuste y la predicción bloquean importaciones de ANDES. Los coeficientes se guardan por duración, con factores de Cholesky triangulares empaquetados en float32 y medias y priors en float64. Los hashes enlazan coeficientes, protocolo y datos. El generador reutiliza la intervención nativa auditada de resistencia, reactancia y duración del ensayo físico anterior.
 
 `python -m pytest tests/test_stochastic_evidence.py -q` comprueba la integración gaussiana contra una densidad multivariante independiente, la normalización de evidencia, la regla de masa de singleton, la covarianza positiva añadida por OU, la precisión del empaquetado y el rechazo de ventanas incompletas.
+
+## Resultado prospectivo
+
+Los factores condicionales se publicaron en `32c1d2b`. Los umbrales y los 57 registros de calibración se publicaron en `2b5427d` antes de generar prueba. Los 36 registros nuevos y sus tensores ciegos se publicaron en `fb23883` antes de puntuar. No hubo fallos de generación en calibración ni prueba. Los doce bloques de prueba contienen 24 fallas y doce controles. Las fuentes sorteadas fueron {6,14,20,22,24,30,34,36,38}.
+
+| Métrica en los mismos registros nuevos | Perfil anterior | Marginal sin OU | Marginal con OU | Marginal OU con grupos |
+|---|---:|---:|---:|---:|
+| Fallas detectadas | 24/24 | 24/24 | 24/24 | 24/24 |
+| Primera barra correcta | 4/24 | 6/24 | 6/24 | 6/24 |
+| Verdad en el conjunto | 23/24 | 24/24 | 24/24 | 24/24 |
+| Ubicaciones únicas | 1 | 0 | 0 | 0 |
+| Ubicaciones únicas equivocadas | 1 | 0 | 0 | 0 |
+| Tamaño medio del conjunto | 3.79 | 3.33 | 3.33 | 3.42 |
+| Alarmas en controles | 0/12 | 0/12 | 0/12 | 0/12 |
+
+Los conjuntos de la versión marginal OU tuvieron de dos a cinco barras. Incluyeron ambas verdades en los doce bloques. Es una frecuencia observada en doce unidades independientes, con contextos emparejados. La propiedad por rango es marginal bajo intercambiabilidad y no establece una tasa de error pequeña condicionada a una ubicación única.
+
+### Ubicación única y probabilidades del tensor
+
+El perfil anterior emitió BUS29 como única ubicación en el archivo `ef61f4b8d86720bacdeebbca`, cuya fuente verdadera era BUS38 después de BUS8. El lector marginal conservó rivales y no emitió ubicaciones únicas en ningún archivo de esta prueba. Bajo la regla congelada, sólo se permite una ubicación única cuando el conjunto calibrado tiene un elemento y su masa de modelo es al menos .95. El ensayo no verificó un régimen con decisiones únicas fiables.
+
+Un ejemplo expone el límite de las probabilidades. Para la falla real BUS38 del archivo `3b6f78b5ca79cb972410504b`, el tensor OU asignó a BUS29 probabilidad 0.9997181747066457 y a BUS38 0.00028182529334021603. El conjunto calibrado fue {29,38}. En ocho archivos, el modelo asignó al menos .95 a una barra incorrecta. La calibración del conjunto conserva alternativas pese a esa concentración equivocada. Normalizar las evidencias del modelo no transforma el desajuste de planta en incertidumbre correctamente calibrada.
+
+Para BUS36, los dos contextos del primer bloque devolvieron {22,23,35,36}, con BUS23 primera. La masa de BUS36 fue aproximadamente 1.54e-5 y 1.23e-5. La evidencia ubica la fuente dentro de un grupo plausible y todavía falla al ordenar las barras de ese grupo.
+
+### Aporte de la recuperación estocástica
+
+La ablación sin OU y la versión OU produjeron los mismos ganadores y conjuntos en esta prueba. La distancia L1 media entre sus marginales de barra fue 0.00031883522870254893 y la máxima 0.0026143685771542313. Los parámetros OU fijados, tau=.6 s y sigma=.005 p.u., tuvieron un efecto pequeño sobre las decisiones. Este ensayo no demuestra una mejora adicional debida a OU. Estimar una discrepancia dinámica más representativa requiere un ajuste independiente y otra congelación.
+
+El lector marginal completo produjo conjuntos más pequeños y recuperó la única exclusión del perfil anterior. El contraste con el perfil también cambia la ventana temporal, la pérdida Huber frente a gaussiana, el tratamiento de estados y la búsqueda de severidad. Por tanto, no aísla causalmente el efecto de marginalizar. La comparación sin/con OU sí mantiene esos componentes iguales.
+
+La precisión de primera barra siguió baja, 6/24. La evidencia de este lote favorece la salida mediante conjuntos y no respalda declarar resuelta la localización exacta ni la calibración de probabilidades individuales. El conteo y las siete clases continúan fuera de esta prueba de una sola falla en derivación.
+
+## Auditoría de resultados
+
+`python scripts/verify_stochastic_tensor.py` reconstruye factores OU de tres celdas, comprueba los hashes de coeficientes y datos, las intervenciones nativas de R/X/duración, los 1.053 pesos de prior, la normalización de cada tensor, las evidencias totales y las marginales de barra. Recalcula verosimilitudes desde observaciones reales archivadas para 351 celdas en cada etapa, verifica los umbrales por bloque y reproduce cada conjunto publicado. Las cuatro pruebas de regresión y esta auditoría pasaron.
