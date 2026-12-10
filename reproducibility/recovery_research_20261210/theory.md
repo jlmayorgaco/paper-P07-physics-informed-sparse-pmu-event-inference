@@ -126,3 +126,17 @@ $$
 El primer término mide la propagación del error de los ejemplos conocidos. El segundo mide la curvatura espacial del error físico y crece si las barras desconocidas están débilmente ancladas. La condición numérica de \(L_{UU}\) en la división usada fue 26.96 y el residuo relativo de las ecuaciones armónicas de los coeficientes guardados fue \(2.42\times10^{-17}\). Resolver esas ecuaciones con precisión no garantiza que \((Ld)_U\) sea pequeño en un régimen nuevo. La extensión armónica sobre grafos tiene un antecedente directo. [Zhu, Ghahramani y Lafferty](https://cdn.aaai.org/ICML/2003/ICML03-118.pdf)
 
 **Del error de firma a una decisión de activo.** Utilicemos la misma norma que el clasificador, dividiendo cada bloque de fase por la raíz de su número de coordenadas. Si \(z=\mu_b+\epsilon\), \(\|\epsilon\|\le r_\epsilon\) y \(\|\hat\mu_b-\mu_b\|\le r_b\), la barra verdadera pertenece a \(C(z)=\{j:\|z-\hat\mu_j\|\le r_\epsilon+r_j\}\). Además, el centro más próximo identifica a \(b\) siempre que \(\min_{j\ne b}\|\hat\mu_j-\hat\mu_b\|>2(r_\epsilon+r_b)\). Ambas afirmaciones se siguen de la desigualdad triangular. Las tres magnitudes que hay que calibrar o acotar independientemente son el ruido, el error residual en sitios sin datos y la separación al rival. Con sólo la distancia al segundo clasificado no se obtiene una probabilidad de acierto.
+
+## 6. Una extensión falsable para impedancia y duración desconocidas
+
+La falla observada al variar la impedancia sugiere estimar la discrepancia en pares ((b,q)), donde (b) es la barra y (q) una condición física de una grilla predefinida de resistencia, reactancia y duración. Sea (L_E) el laplaciano eléctrico anterior y (L_q) el laplaciano de vecindad de la grilla de condiciones, con sus ejes escalados usando sólo desarrollo. Para (lambda>0), el laplaciano del grafo producto es
+
+$$
+mathcal L=L_Eotimes I_q+lambda I_{39}otimes L_q,qquad
+widehat d_{mathcal U}
+=-mathcal L_{mathcal Umathcal U}^{-1}mathcal L_{mathcal Umathcal A}d_{mathcal A}.
+$$
+
+La derivada es la de la sección 5 en el grafo producto. Ahora (mathcal A) contiene pares barra–condición con una firma medida y (mathcal U) los demás. La cantidad de anclas, los ejes, los pesos y (lambda) deben fijarse en un diseño independiente con referencias en varias severidades. Una referencia nominal por barra no observa cómo cambia su discrepancia con la severidad. Esta extensión supone suavidad en los dos ejes, que un cambio de duración o un cambio de régimen podría romper. Los valores 33/38 y 8/16 corresponden al método nominal y son los comparadores para este ensayo propuesto.
+
+Si se aprende por separado la distribución multivariante del error del resumen (z), una hipótesis de sitio tiene verosimilitud (p(zmid b)=sum_q p(qmid b)p(zmid b,q)), usando una distribución de severidad fijada en desarrollo. Para una pregunta minimax se puede trabajar con la unión de los conjuntos compatibles sobre (q), aceptando que puede crecer la ambigüedad. En ambos casos, las mediciones usadas para construir (z) entran una sola vez. El nuevo resultado exigible es mejorar la cobertura y el tamaño de la lista a la vez en sitios y condiciones reservados, frente a los mismos lectores congelados.
