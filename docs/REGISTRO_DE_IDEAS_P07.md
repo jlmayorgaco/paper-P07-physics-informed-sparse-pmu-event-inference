@@ -197,6 +197,8 @@ En esta lectura ambas rutas dan 9/12 por separado. Si el acuerdo autorizara una 
 
 ## Cronología y continuación
 
+**Pares nuevos BUS35/BUS36, 11 de diciembre.** Se generaron 106 pares ANDES en tres ensayos con aprendizaje, calibración y prueba separados. En la primera prueba, con límites verdaderos revelados sólo para el diagnóstico por fase, la firma empírica acertó 28/32 en el pulso y 21/32 en recuperación, frente a 18/32 y 17/32 del modelo físico. En la segunda prueba la potencia relativa por frecuencia y terminal acertó 28/32 frente a 21/32 de Haar en los mismos archivos. Las cuatro ubicaciones únicas erróneas ocurrieron después de una apertura y reconexión previa. Una tercera regla congelada, usando sólo el prefijo PMU para identificar esa maniobra, publicó 20 únicas correctas y 28 pares de barras en otros 48 registros. La inferencia está condicionada a la consulta de torque BUS35/BUS36. En una evaluación secundaria al acoplar la firma espectral a las detecciones V2 del primer panel, tiempo, clase y ubicación coincidieron en 25/32, frente a 14/32 con V2 sola. [Diagnóstico por fase](../reproducibility/torque_pairs_20261211/README.md) · [Confirmación espectral](../reproducibility/torque_spectrum_20261211/README.md) · [Decisión de una o dos barras](../reproducibility/torque_context_20261211/README.md)
+
 | Fecha documentada | Hito que permite recuperar la decisión |
 |---|---|
 | Septiembre de 2026 | `82c6edf` formuló diagnosabilidad e inferencia bayesiana. `da50efc` planteó transferencia entre PMU. `11cf2d4` formalizó soportes múltiples. `3f52fd5` distinguió los contratos bayesianos por lote y conjunto. |
