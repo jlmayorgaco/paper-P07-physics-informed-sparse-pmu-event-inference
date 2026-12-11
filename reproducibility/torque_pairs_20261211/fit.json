@@ -1,0 +1,472 @@
+{
+  "design": "b78ef0d430a6250c31239b48683a39691ac819482e76e16ec98279ec7e57c04d",
+  "protocol": "7cf94773c62252a4b75eca0ef5761621cdc76c46f130f1878cd3bcad90dae689",
+  "sources": {
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/paired_torque_plant.py": "88375f298a2350e152436ad72bd7f12e779e3fd857daee14eb1cdf41f59aaaad",
+    "cli/paired_torque_reader.py": "b06445128dccc26a44bcdcd78fe325828735d9428ec9f3be8e364ce884509e04",
+    "cli/research_seven_transfer.py": "a33a6af2d2ca712613f63b032a8dbf6f9d7b0720537b64f86ad94d8f134c8b33",
+    "cli/seven_successor_trial.py": "28df5e1232a6b2b7f91761f0b373c7dd8bbcee2c21715d144a403761f7679ddf",
+    "cli/seven_unified_trial.py": "6fc8dc3e6efdecc2c5d93258bdc46d8d88705c9cc479a714875a486dd2fc85b1",
+    "models/forensic_onset.py": "c4ed2149eb90b1687ed0ba2d0dd9c4e0789b64e088e5e3b109359b6591063048",
+    "models/forensic_sweep.py": "127005950f8fd8238d3f38d914b56ab7d5dd0e38794a1810aee2135fde82749b",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+    "models/paired_torque.py": "5c6fa2e94ef5ad834dd9ae84102001bc2af06b2efdcc62418aea0ad638f711aa",
+    "models/phase_signature.py": "c3cf95c41f83f7b5fe8dcb94e03fccaba12f3c0adb33cb4a21c1cfa88598d174",
+    "models/physical_profile.py": "0e4030b028a27c9374ae3c5e91a3bdd515525ab88d66d884898bc767558609d9",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d",
+    "models/seven_integrated.py": "f1785112a4e119231a60044687cd7ffa4b99e9f7612deed412862392609cb3ed",
+    "models/seven_recovery.py": "62fa5b34b598ca581418965b618db14b1335c984a8cdb5bd00fae80e65a825e7",
+    "models/seven_successor.py": "c5fc4c70d9d93ad0f1a3737a53b13fdaa139d0899fe05dc698270801732f014b",
+    "models/stochastic_evidence.py": "fbfed04d4c1606a939823be14adc3c490a3eea238112bb8dbaaeea36869b42fe",
+    "models/torque_source_mixture.py": "2128b1b8c2724635994bd0fe4f2a0e1959343b4abafd59b347c2b6d7c8ab4f4f",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7"
+  },
+  "model": "9fb12d32342c8df9867cdac13b54786205b6590deeac6d36af77047fcd3d58fc",
+  "train": "64b9794a0546dec1c60269039d9b0890a6a025c0e43281ade30678ce6f2427f9",
+  "cal": "d12868ee5f6801a2da43a064720355088d982b6e6f3edd00dcfa9897a4e5a605",
+  "counts": [
+    [
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      4
+    ]
+  ],
+  "thresholds": {
+    "physics": 68.92010299433912,
+    "empirical": 6.125664625718173,
+    "hybrid": 11.761658088275283,
+    "hybrid_coarse": 6.9925800899395725
+  },
+  "rank": 18,
+  "calibration": [
+    {
+      "id": "040af04939040d03a9fc4e9d",
+      "block": 11,
+      "bus": 35,
+      "log_odds": {
+        "physics": -2.2804015005362714,
+        "empirical": -1.3513472916783087,
+        "hybrid": 2.536168279754719,
+        "hybrid_coarse": 2.0711002091202246
+      }
+    },
+    {
+      "id": "0b7695b6c154496c14afbdfd",
+      "block": 12,
+      "bus": 35,
+      "log_odds": {
+        "physics": -23.52344979225444,
+        "empirical": -2.045743949084681,
+        "hybrid": -11.352503039511362,
+        "hybrid_coarse": -2.323432799997697
+      }
+    },
+    {
+      "id": "1a68ea9d2e379fd2896420e3",
+      "block": 16,
+      "bus": 36,
+      "log_odds": {
+        "physics": 18.941839914267604,
+        "empirical": -4.2941187739943985,
+        "hybrid": -4.320275440167279,
+        "hybrid_coarse": -0.3771385466117039
+      }
+    },
+    {
+      "id": "1eaa6f90f57c4524f8697065",
+      "block": 8,
+      "bus": 35,
+      "log_odds": {
+        "physics": -68.92010299433912,
+        "empirical": -8.843576359609301,
+        "hybrid": -9.250480993239194,
+        "hybrid_coarse": 0.37648533167310916
+      }
+    },
+    {
+      "id": "292e086bf7b7e385c836b1c5",
+      "block": 1,
+      "bus": 35,
+      "log_odds": {
+        "physics": -7.646989955835579,
+        "empirical": 2.223997977359886,
+        "hybrid": -13.086234846153275,
+        "hybrid_coarse": 2.834576018233065
+      }
+    },
+    {
+      "id": "2c5ea7ce8b0552366673ca4f",
+      "block": 2,
+      "bus": 35,
+      "log_odds": {
+        "physics": 23.063220973194205,
+        "empirical": -4.741624846114888,
+        "hybrid": -4.069495475286061,
+        "hybrid_coarse": -2.739758078884634
+      }
+    },
+    {
+      "id": "31360c0d05b48e4a6a211226",
+      "block": 0,
+      "bus": 36,
+      "log_odds": {
+        "physics": 24.13628300709513,
+        "empirical": -6.171006160944671,
+        "hybrid": -3.8591571199097814,
+        "hybrid_coarse": -2.998555141320203
+      }
+    },
+    {
+      "id": "32b3655800b4418091a82f5b",
+      "block": 18,
+      "bus": 35,
+      "log_odds": {
+        "physics": 8.171613586218825,
+        "empirical": -0.9472588106207525,
+        "hybrid": -3.542975296847416,
+        "hybrid_coarse": -1.882705473818195
+      }
+    },
+    {
+      "id": "359b35a1964b5720df22c7b4",
+      "block": 0,
+      "bus": 35,
+      "log_odds": {
+        "physics": 28.35039617945867,
+        "empirical": -2.7722614378541834,
+        "hybrid": -0.15310499885481477,
+        "hybrid_coarse": -0.36190198993084266
+      }
+    },
+    {
+      "id": "38459f49e59f1f4ada9a53fd",
+      "block": 14,
+      "bus": 36,
+      "log_odds": {
+        "physics": 4.427295145051119,
+        "empirical": 1.6116166502025635,
+        "hybrid": -0.9426163908216267,
+        "hybrid_coarse": -0.0004147518712436238
+      }
+    },
+    {
+      "id": "3941b8878bfa6a893b5a37e4",
+      "block": 15,
+      "bus": 36,
+      "log_odds": {
+        "physics": -79.08945908949218,
+        "empirical": -17.2670786760323,
+        "hybrid": -13.20341305610043,
+        "hybrid_coarse": -4.684575392567929
+      }
+    },
+    {
+      "id": "3ace54530186a99364538a21",
+      "block": 16,
+      "bus": 35,
+      "log_odds": {
+        "physics": 23.43736086206374,
+        "empirical": -1.9113611844862817,
+        "hybrid": -5.331145121679128,
+        "hybrid_coarse": 2.6625727452240646
+      }
+    },
+    {
+      "id": "3ad65d9de53bc09706039687",
+      "block": 11,
+      "bus": 36,
+      "log_odds": {
+        "physics": -10.690594987325,
+        "empirical": -6.432054844257976,
+        "hybrid": -3.417522877800991,
+        "hybrid_coarse": -0.8679036792370383
+      }
+    },
+    {
+      "id": "3d15329fa28a3c9a3465dea6",
+      "block": 14,
+      "bus": 35,
+      "log_odds": {
+        "physics": 8.861249944161926,
+        "empirical": 7.658144999189915,
+        "hybrid": -5.883205992170019,
+        "hybrid_coarse": 3.0738605995467694
+      }
+    },
+    {
+      "id": "3d78b69ca3c84deccdc03e50",
+      "block": 4,
+      "bus": 36,
+      "log_odds": {
+        "physics": 1.3090014193470836,
+        "empirical": 1.3063742664185156,
+        "hybrid": -8.259306314931905,
+        "hybrid_coarse": 1.6984243334858782
+      }
+    },
+    {
+      "id": "4a7c933f8983a2eb54bb4f6f",
+      "block": 17,
+      "bus": 35,
+      "log_odds": {
+        "physics": -47.71442453283419,
+        "empirical": 9.328089515335051,
+        "hybrid": -2.0446596929583905,
+        "hybrid_coarse": 7.355578279025238
+      }
+    },
+    {
+      "id": "5558f84c3dfc3d510ee5a01b",
+      "block": 17,
+      "bus": 36,
+      "log_odds": {
+        "physics": -49.3056528774203,
+        "empirical": -8.049733709069699,
+        "hybrid": -0.4969790750585332,
+        "hybrid_coarse": 6.9925800899395725
+      }
+    },
+    {
+      "id": "5aae11994fcb2c3fdc9db00e",
+      "block": 3,
+      "bus": 35,
+      "log_odds": {
+        "physics": -11.581253922804422,
+        "empirical": -0.5212590602576768,
+        "hybrid": 1.094860208874536,
+        "hybrid_coarse": 1.1141259303851854
+      }
+    },
+    {
+      "id": "5b708fdeea0bfe08846a7e4f",
+      "block": 5,
+      "bus": 36,
+      "log_odds": {
+        "physics": -59.11012576662384,
+        "empirical": -12.697692205710155,
+        "hybrid": -10.221602731793979,
+        "hybrid_coarse": -1.7140540254706522
+      }
+    },
+    {
+      "id": "5d6928cfd95eb1f11fce1483",
+      "block": 9,
+      "bus": 36,
+      "log_odds": {
+        "physics": 14.475699950421017,
+        "empirical": -5.106335330561421,
+        "hybrid": -3.225640594468757,
+        "hybrid_coarse": 1.5939913821285785
+      }
+    },
+    {
+      "id": "62d1e81bdc3e20f6fbc08afe",
+      "block": 13,
+      "bus": 36,
+      "log_odds": {
+        "physics": -72.0464521864784,
+        "empirical": -12.747907714653877,
+        "hybrid": -4.09929666196183,
+        "hybrid_coarse": 5.3010695516439625
+      }
+    },
+    {
+      "id": "6d2b98149b0c2b60b032dd13",
+      "block": 1,
+      "bus": 36,
+      "log_odds": {
+        "physics": -8.518928713132482,
+        "empirical": 0.5003192694152858,
+        "hybrid": -18.670152583190884,
+        "hybrid_coarse": -0.1496964327909609
+      }
+    },
+    {
+      "id": "7750561a43d16bc8f85b6011",
+      "block": 2,
+      "bus": 36,
+      "log_odds": {
+        "physics": 18.20480544691432,
+        "empirical": -8.912612118786711,
+        "hybrid": -8.640362642298896,
+        "hybrid_coarse": -5.0961774860964155
+      }
+    },
+    {
+      "id": "77d4cee039a7a99d418fd645",
+      "block": 6,
+      "bus": 35,
+      "log_odds": {
+        "physics": -56.79132766644875,
+        "empirical": 0.9219437110625677,
+        "hybrid": 0.5765667567414425,
+        "hybrid_coarse": 7.67969160470291
+      }
+    },
+    {
+      "id": "91d9283f6ad83d155280fc1e",
+      "block": 15,
+      "bus": 35,
+      "log_odds": {
+        "physics": -73.77814959554797,
+        "empirical": -5.205235294378639,
+        "hybrid": -0.6290941131721297,
+        "hybrid_coarse": 3.9672251010966164
+      }
+    },
+    {
+      "id": "93487d8ca5e7ee3b3fd214b8",
+      "block": 8,
+      "bus": 36,
+      "log_odds": {
+        "physics": -63.450214744571554,
+        "empirical": -15.954644192907722,
+        "hybrid": -17.4234075178274,
+        "hybrid_coarse": -4.834600870987458
+      }
+    },
+    {
+      "id": "b76199fe1225d6c7bfb492c5",
+      "block": 9,
+      "bus": 35,
+      "log_odds": {
+        "physics": 18.564601138658077,
+        "empirical": 0.14110748352953806,
+        "hybrid": -0.0388184465938366,
+        "hybrid_coarse": -0.8849457605241469
+      }
+    },
+    {
+      "id": "bf1971ca219aaf557cffd2c2",
+      "block": 5,
+      "bus": 35,
+      "log_odds": {
+        "physics": -49.68982480595537,
+        "empirical": -2.2746931304129987,
+        "hybrid": 0.6687322678138514,
+        "hybrid_coarse": 4.272524623257006
+      }
+    },
+    {
+      "id": "c04330263467e40c33f098a4",
+      "block": 10,
+      "bus": 35,
+      "log_odds": {
+        "physics": 8.936357723042136,
+        "empirical": -3.692917868812856,
+        "hybrid": 0.35857163169080764,
+        "hybrid_coarse": 2.4062244911011064
+      }
+    },
+    {
+      "id": "c96ab54d08dc0450d8c11c85",
+      "block": 18,
+      "bus": 36,
+      "log_odds": {
+        "physics": 3.9498630248016013,
+        "empirical": -4.785390122300527,
+        "hybrid": -6.637489597296764,
+        "hybrid_coarse": 1.6667948452645938
+      }
+    },
+    {
+      "id": "d4d5b9b98d5b425c977bfa91",
+      "block": 7,
+      "bus": 35,
+      "log_odds": {
+        "physics": 2.538374952917536,
+        "empirical": -2.72273097568592,
+        "hybrid": 1.1721349645079755,
+        "hybrid_coarse": -0.23942151334738782
+      }
+    },
+    {
+      "id": "d863559b0650a44b4c5cb887",
+      "block": 7,
+      "bus": 36,
+      "log_odds": {
+        "physics": -2.839141491520337,
+        "empirical": -7.9716804081391786,
+        "hybrid": -7.109725047244311,
+        "hybrid_coarse": 1.173567561703127
+      }
+    },
+    {
+      "id": "dad1d28b659649a959fba308",
+      "block": 10,
+      "bus": 36,
+      "log_odds": {
+        "physics": 3.5783792397072034,
+        "empirical": -5.846373025591134,
+        "hybrid": -7.657665358174597,
+        "hybrid_coarse": 3.1410889837287996
+      }
+    },
+    {
+      "id": "dc07b430887ee4b770219ba2",
+      "block": 3,
+      "bus": 36,
+      "log_odds": {
+        "physics": -21.897297803945435,
+        "empirical": -7.0906114327187595,
+        "hybrid": -5.102270315889513,
+        "hybrid_coarse": -1.0865362185953096
+      }
+    },
+    {
+      "id": "dc17caf2e0b7b28f002aa4a7",
+      "block": 12,
+      "bus": 36,
+      "log_odds": {
+        "physics": -21.908218174682844,
+        "empirical": 5.107726373334316,
+        "hybrid": -13.276387778128026,
+        "hybrid_coarse": -7.463098030214994
+      }
+    },
+    {
+      "id": "de8ae6f625b4ac725cdc6f1c",
+      "block": 6,
+      "bus": 36,
+      "log_odds": {
+        "physics": -67.45712897954701,
+        "empirical": -11.136649093878361,
+        "hybrid": -7.800864475822948,
+        "hybrid_coarse": 1.1735536563993918
+      }
+    },
+    {
+      "id": "e394b88205b3e1e8c20def87",
+      "block": 13,
+      "bus": 35,
+      "log_odds": {
+        "physics": -64.05818773907595,
+        "empirical": 4.063475831921693,
+        "hybrid": -11.761658088275283,
+        "hybrid_coarse": -9.689075965075808
+      }
+    },
+    {
+      "id": "f1a08a92ce136b97a2eb5887",
+      "block": 4,
+      "bus": 35,
+      "log_odds": {
+        "physics": 4.455167514270528,
+        "empirical": -6.125664625718173,
+        "hybrid": -4.6890365441549875,
+        "hybrid_coarse": 1.1521811184214954
+      }
+    }
+  ]
+}
