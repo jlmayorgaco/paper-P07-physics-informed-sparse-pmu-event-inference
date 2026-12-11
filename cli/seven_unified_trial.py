@@ -24,16 +24,20 @@ from cli.research_recovery_plant import add_entry
 from models.iekf_reader import Reader,diff
 from models.forensic_sweep import FullRecord,Forcing
 from models.research_corotating_grid import CorotatingGrid
-from models.seven_integrated import SevenIntegrated,native_groups
+from models.seven_integrated import SevenIntegrated,native_groups,event_signature
+from models.seven_recovery import RecoveryGrid,RecoveryReader
+from models.phase_signature import signature
 
 DEST=ROOT/"reproducibility/seven_unified_20261210"
 WORK=ROOT/"output/seven_unified_20261210"
 STEP=base.RUNTIME/"src/bayes_v3/native_bank.npz"
 TORQUE=base.RUNTIME/"src/bayes_v3/torque_history.npz"
-SOURCES=("cli/seven_unified_trial.py","models/seven_integrated.py","models/phase_signature.py",
+SOURCES=("cli/seven_unified_trial.py","models/seven_integrated.py","models/seven_recovery.py",
+    "models/stochastic_evidence.py","models/phase_signature.py",
     "models/forensic_sweep.py",*old.SOURCES)
 ASSETS=(STEP,TORQUE,atlas.DEST/"reference.zip",atlas.DEST/"reference_labels.json",
-    source_reader.DEST/"models.npz",source_reader.DEST/"calibration.json")
+    source_reader.DEST/"models.npz",source_reader.DEST/"calibration.json",
+    DEST/"reference_pulses.zip",DEST/"reference_plan.json",DEST/"reference_generation.json")
 
 
 def hashes():
@@ -107,8 +111,10 @@ def fit():
             onset=call["start"]-1
             center=report[onset-1,:,:4].reshape(32)
             before=diff(report[onset-12:onset,:,:4].reshape(-1,32),center).mean(axis=0)
-            faults[labels[rid]]=diff(report[onset:onset+54,:,:4].reshape(-1,32),center)-before
+            faults[labels[rid]]=diff(report[onset:onset+84,:,:4].reshape(-1,32),center)-before
     pulse_bank={}
+    class_keys={code:[] for code in (2,3,4)}
+    class_signatures={code:[] for code in (2,3,4)}
     if (DEST/"reference_pulses.zip").exists():
         pulse_labels={r["id"]:r for r in base.read(DEST/"reference_plan.json")["rows"]}
         with zipfile.ZipFile(DEST/"reference_pulses.zip") as archive:
@@ -118,19 +124,29 @@ def fit():
                 row=pulse_labels[rid];onset=row["onset"]
                 center=report[onset-1,:,:4].reshape(32)
                 before=diff(report[onset-12:onset,:,:4].reshape(-1,32),center).mean(axis=0)
-                pulse_bank[tuple(row["key"])]=diff(report[onset:onset+54,:,:4].reshape(-1,32),center)-before
+                pulse_bank[tuple(row["key"])]=diff(report[onset:onset+84,:,:4].reshape(-1,32),center)-before
+                code=row["key"][0]
+                class_keys[code].append(row["key"])
+                from models.iekf_grid import DURATION
+                class_signatures[code].append(event_signature(report,onset+1,onset+1+DURATION[code])[0])
     with np.load(STEP,allow_pickle=False) as step,np.load(TORQUE,allow_pickle=False) as torque:
         groups,audit=native_groups(full,step,torque,faults,pulse_bank)
     DEST.mkdir(parents=True,exist_ok=True)
     arrays={}
+    for code in (2,3,4):
+        arrays[f"source_keys_{code}"]=np.array(class_keys[code])
+        arrays[f"source_signatures_{code}"]=np.array(class_signatures[code])
     for index,group in enumerate(groups):
         arrays[f"keys_{index}"]=np.array(group.keys)
         arrays[f"direct_{index}"]=group.d
+        arrays[f"input_{index}"]=group.b
     with (DEST/"forcing_bank.npz").open("xb") as stream:
         np.savez_compressed(stream,**arrays)
     base.write(DEST/"fit.json",dict(sources=hashes(),assets=asset_hashes(),
         coefficients=base.digest(DEST/"forcing_bank.npz"),audit=audit,
-        pulse_calibration=base.digest(DEST/"reference_pulses.zip") if pulse_bank else None))
+        pulse_calibration=base.digest(DEST/"reference_pulses.zip") if pulse_bank else None,
+        pulse_plan=base.digest(DEST/"reference_plan.json") if pulse_bank else None,
+        pulse_receipt=base.digest(DEST/"reference_generation.json") if pulse_bank else None))
 
 
 def freeze():
@@ -172,17 +188,28 @@ def freeze():
         "Eight existing four-channel phasor streams and availability. Same fixed duration per registered "
         "electrical intervention; amplitudes, clocks, sites, instrument IDs, noise and inertia vary. "
         "All case catalogue assets compete. Four safe scheduled line sources; bank contains broader catalogue.",
-        method="Class-aware whole-record affine Gaussian onset scan. Existing native step/torque archives "
-        "calibrate finite pulse output forcings. Full39 archived fault pulses. Positive normal amplitudes "
-        "N(1,.5²) integrated for histories of up to2 nonoverlapping pulses. Time/source prior penalty "
+        method="Class-aware whole-record affine Gaussian onset scan. Full isolated native pulse references "
+        "calibrate finite pulse forcings and continuation state. Full39 archived fault pulses. Positive normal "
+        "amplitudes N(1,.5²) integrated in surrogate. Histories have up to2 pulses separated by at least100 "
+        "reports, matching original Reader domain; measured gaps may be nearby and form mixed. Time/source prior penalty "
         "n log(T*K). Three leaders per family and full source alternatives at those times; conditional "
-        "second-event sweep. PMU gaps measured from masks, torque-gap within8 reports becomes mixed. "
+        "second-event sweep. Family-diverse retained histories undergo full switching nonlinear IEKF replay. "
+        "Forty physical states plus4 graph OU torque states, tau=.6s sigma=.005. Unchanged baseline has40states. "
+        "Numerical replay failures are recorded and excluded from conditional normalization. PMU gaps measured "
+        "from masks, torque-gap within8 reports becomes mixed; gaps also propose torque candidates at +/-8. "
         "Fault location conditional on class uses frozen native per-phase projection and prior19-block "
         "q=source_reader native_split. No multiplication of that score into history evidence. "
+        "Other physical classes use native pulse source signatures,48-report common angular-frequency "
+        "continuation removal and +/-4 registration, retaining only PMUs fully observed in that source window. "
+        "At least3 PMUs required; ranked assets for these classes are not coverage-calibrated. "
         "Tensor is pushforward of retained-history weights under this conditional location rule; its "
         "probabilities remain conditional to screening and are not calibrated plant probabilities. "
         "Baseline is unchanged Reader(CorotatingGrid).infer. Both blind to labels, class, count, sites and clocks. "
         "No ANDES import during inference; reference archives are fixed inputs.",
+        optimality="Amplitude marginalization is analytic for a fixed Gaussian surrogate history, with "
+        "numerical bivariate Gaussian integration. Full nonlinear optimum is not claimed: empirical noise "
+        "and priors, onset/history screening, IEKF linearization, finite catalogue, at most2 separated pulses "
+        "and conditional source projection limit the estimator. Actual end-to-end evidence comes from this test.",
         grading="Timestamp-first one-to-one match within8 reports, then class and full asset; mixed "
         "requires generator and PMU. Failed records remain in denominators. Report per-class detection, "
         "classification, exact joint result, extras, quiet alarms, count equality and BUS8 false loads. "
@@ -235,17 +262,26 @@ def init_reader():
     sys.meta_path.insert(0,NoPlant())
     global integrated,baseline
     full=FullRecord(CorotatingGrid(atlas.CASE))
+    baseline=full.reader
+    augmented=RecoveryGrid(full.reader.grid)
+    full.reader=RecoveryReader(augmented)
+    full.A=augmented.step(augmented.x0,full.reader.normal)[1]
+    full.C=augmented.measure(augmented.x0,full.reader.normal)[1]
+    full.clearance={key:np.pad(value,((0,4),(0,0))) for key,value in full.clearance.items()}
     groups=[]
+    class_sources={}
     with np.load(DEST/"forcing_bank.npz",allow_pickle=False) as bank:
         for index in range(5):
             keys=[tuple(map(int,k)) for k in bank[f"keys_{index}"]]
             direct=bank[f"direct_{index}"]
-            groups.append(Forcing(keys,np.zeros((len(direct),40,len(keys))),direct))
+            groups.append(Forcing(keys,np.pad(bank[f"input_{index}"],((0,0),(0,4),(0,0))),direct))
+        for code in (2,3,4):
+            class_sources[code]=([tuple(map(int,k)) for k in bank[f"source_keys_{code}"]],
+                bank[f"source_signatures_{code}"].copy())
     with np.load(source_reader.DEST/"models.npz",allow_pickle=False) as bank:
         faults=bank["native"].copy()
     q=base.read(source_reader.DEST/"calibration.json")["thresholds"]["native_split"]["q"]
-    integrated=SevenIntegrated(full,groups,faults,np.inf if q is None else q)
-    baseline=full.reader
+    integrated=SevenIntegrated(full,groups,faults,np.inf if q is None else q,class_sources)
 
 
 def predict_one(item):

@@ -35,3 +35,20 @@ def test_mixed_requires_both_torque_and_measured_gap():
     assert len(mixed)==1 and mixed[0]["code"]==6
     assert mixed[0]["i"]==35 and mixed[0]["pmu"]==19
     assert episodes(rows,[])[0]["code"]==3
+
+
+def test_augmented_ou_step_matches_finite_difference():
+    from threadpoolctl import threadpool_limits
+    from cli.research_site_atlas import CASE
+    from models.research_corotating_grid import CorotatingGrid
+    from models.seven_recovery import RecoveryGrid
+    with threadpool_limits(limits=1):
+        grid=RecoveryGrid(CorotatingGrid(CASE))
+        state=grid.x0.copy()
+        state[40:]=[.001,-.002,.003,.001]
+        mode=grid.mode((0,0,0))
+        _,jac=grid.step(state,mode)
+        for col in (0,10,40,43):
+            offset=np.zeros(44);offset[col]=1e-6
+            actual=(grid.step(state+offset,mode)[0]-grid.step(state-offset,mode)[0])/2e-6
+            np.testing.assert_allclose(actual,jac[:,col],atol=1e-7,rtol=1e-5)
