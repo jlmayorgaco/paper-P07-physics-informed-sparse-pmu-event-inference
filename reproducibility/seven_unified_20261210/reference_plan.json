@@ -1,0 +1,4676 @@
+{
+  "sources": {
+    "cli/seven_unified_trial.py": "b7cbb1ec25d777cb6e6a52ced4b8611a8c2e0a295135ce4b55d3332143a79d8b",
+    "models/seven_integrated.py": "ae80d177f4f894cafc74710e6f987589232cd69b4e9aa466b358bceadbc1dbf9",
+    "models/phase_signature.py": "c3cf95c41f83f7b5fe8dcb94e03fccaba12f3c0adb33cb4a21c1cfa88598d174",
+    "models/forensic_sweep.py": "127005950f8fd8238d3f38d914b56ab7d5dd0e38794a1810aee2135fde82749b",
+    "cli/research_seven_transfer.py": "a33a6af2d2ca712613f63b032a8dbf6f9d7b0720537b64f86ad94d8f134c8b33",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+    "models/forensic_onset.py": "c4ed2149eb90b1687ed0ba2d0dd9c4e0789b64e088e5e3b109359b6591063048",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7"
+  },
+  "native": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  },
+  "case": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "rows": [
+    {
+      "id": "cd76b86d6acd0d50c2ae5b93",
+      "key": [
+        2,
+        1,
+        2
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "cd76b86d6acd0d50c2ae5b93",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE1-2",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_1",
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE1-2",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_1",
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "native_seed": 1065028657,
+        "added_noise_seed": 1065128657
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a18b2545338bc19e58aa2bab",
+      "key": [
+        2,
+        1,
+        39
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "a18b2545338bc19e58aa2bab",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE1-39",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_2",
+            "a": 1,
+            "b": 39
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE1-39",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_2",
+            "a": 1,
+            "b": 39
+          }
+        ],
+        "native_seed": 701335847,
+        "added_noise_seed": 701435847
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c83aa2caa4faee2d2f2859bb",
+      "key": [
+        2,
+        2,
+        3
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c83aa2caa4faee2d2f2859bb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-3",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_3",
+            "a": 2,
+            "b": 3
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-3",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_3",
+            "a": 2,
+            "b": 3
+          }
+        ],
+        "native_seed": 199086736,
+        "added_noise_seed": 199186736
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "7a98c38bd17e4579ce907007",
+      "key": [
+        2,
+        2,
+        25
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "7a98c38bd17e4579ce907007",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-25",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_4",
+            "a": 2,
+            "b": 25
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-25",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_4",
+            "a": 2,
+            "b": 25
+          }
+        ],
+        "native_seed": 477901432,
+        "added_noise_seed": 478001432
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "2f950d1939c8bbd9e97e7560",
+      "key": [
+        2,
+        2,
+        30
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "2f950d1939c8bbd9e97e7560",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-30",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_35",
+            "a": 2,
+            "b": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE2-30",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_35",
+            "a": 2,
+            "b": 30
+          }
+        ],
+        "native_seed": 579807782,
+        "added_noise_seed": 579907782
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "31f0a79b403737b09f692e46",
+      "key": [
+        2,
+        3,
+        4
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "31f0a79b403737b09f692e46",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE3-4",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_5",
+            "a": 3,
+            "b": 4
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE3-4",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_5",
+            "a": 3,
+            "b": 4
+          }
+        ],
+        "native_seed": 884033104,
+        "added_noise_seed": 884133104
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "03618c2c592b2801ee6a1f8a",
+      "key": [
+        2,
+        3,
+        18
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "03618c2c592b2801ee6a1f8a",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE3-18",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_6",
+            "a": 3,
+            "b": 18
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE3-18",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_6",
+            "a": 3,
+            "b": 18
+          }
+        ],
+        "native_seed": 1022375399,
+        "added_noise_seed": 1022475399
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "7eebff1fa03c06287d2cd955",
+      "key": [
+        2,
+        4,
+        5
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "7eebff1fa03c06287d2cd955",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE4-5",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_7",
+            "a": 4,
+            "b": 5
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE4-5",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_7",
+            "a": 4,
+            "b": 5
+          }
+        ],
+        "native_seed": 909981019,
+        "added_noise_seed": 910081019
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a6df9eb84df737062deffeea",
+      "key": [
+        2,
+        4,
+        14
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "a6df9eb84df737062deffeea",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE4-14",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_8",
+            "a": 4,
+            "b": 14
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE4-14",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_8",
+            "a": 4,
+            "b": 14
+          }
+        ],
+        "native_seed": 19525902,
+        "added_noise_seed": 19625902
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c129097471df81e65c10c968",
+      "key": [
+        2,
+        5,
+        6
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c129097471df81e65c10c968",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE5-6",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_9",
+            "a": 5,
+            "b": 6
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE5-6",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_9",
+            "a": 5,
+            "b": 6
+          }
+        ],
+        "native_seed": 854434202,
+        "added_noise_seed": 854534202
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5a99d45dfb0fee88598f531f",
+      "key": [
+        2,
+        5,
+        8
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5a99d45dfb0fee88598f531f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE5-8",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_10",
+            "a": 5,
+            "b": 8
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE5-8",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_10",
+            "a": 5,
+            "b": 8
+          }
+        ],
+        "native_seed": 189371235,
+        "added_noise_seed": 189471235
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "cb2f03304302f1d490430734",
+      "key": [
+        2,
+        6,
+        7
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "cb2f03304302f1d490430734",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          }
+        ],
+        "native_seed": 367657152,
+        "added_noise_seed": 367757152
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "9cdf78ca10c94dc0bb2f1181",
+      "key": [
+        2,
+        6,
+        11
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "9cdf78ca10c94dc0bb2f1181",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-11",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_12",
+            "a": 6,
+            "b": 11
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-11",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_12",
+            "a": 6,
+            "b": 11
+          }
+        ],
+        "native_seed": 988481182,
+        "added_noise_seed": 988581182
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "53451f4d43af33dff3ca1f53",
+      "key": [
+        2,
+        6,
+        31
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "53451f4d43af33dff3ca1f53",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-31",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_36",
+            "a": 6,
+            "b": 31
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE6-31",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_36",
+            "a": 6,
+            "b": 31
+          }
+        ],
+        "native_seed": 771103754,
+        "added_noise_seed": 771203754
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "413d4c798cee25c3a88147b1",
+      "key": [
+        2,
+        7,
+        8
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "413d4c798cee25c3a88147b1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE7-8",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_13",
+            "a": 7,
+            "b": 8
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE7-8",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_13",
+            "a": 7,
+            "b": 8
+          }
+        ],
+        "native_seed": 154808980,
+        "added_noise_seed": 154908980
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "9fec924d68211b1f89dac523",
+      "key": [
+        2,
+        8,
+        9
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "9fec924d68211b1f89dac523",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE8-9",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_14",
+            "a": 8,
+            "b": 9
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE8-9",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_14",
+            "a": 8,
+            "b": 9
+          }
+        ],
+        "native_seed": 420502626,
+        "added_noise_seed": 420602626
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "17140ebdb67451c920a9f08c",
+      "key": [
+        2,
+        9,
+        39
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "17140ebdb67451c920a9f08c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE9-39",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_15",
+            "a": 9,
+            "b": 39
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE9-39",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_15",
+            "a": 9,
+            "b": 39
+          }
+        ],
+        "native_seed": 193700598,
+        "added_noise_seed": 193800598
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c6c3ff78ad9abda804ef08b2",
+      "key": [
+        2,
+        10,
+        11
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c6c3ff78ad9abda804ef08b2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-11",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_16",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-11",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_16",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        "native_seed": 245199549,
+        "added_noise_seed": 245299549
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "04ab4c030938861ecaf5f2bf",
+      "key": [
+        2,
+        10,
+        13
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "04ab4c030938861ecaf5f2bf",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-13",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_17",
+            "a": 10,
+            "b": 13
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-13",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_17",
+            "a": 10,
+            "b": 13
+          }
+        ],
+        "native_seed": 150135014,
+        "added_noise_seed": 150235014
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "7a6984bdd9abe78ada3fc56e",
+      "key": [
+        2,
+        10,
+        32
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "7a6984bdd9abe78ada3fc56e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-32",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_37",
+            "a": 10,
+            "b": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE10-32",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_37",
+            "a": 10,
+            "b": 32
+          }
+        ],
+        "native_seed": 34151460,
+        "added_noise_seed": 34251460
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "46064eae81dcc069ed3899a2",
+      "key": [
+        2,
+        11,
+        12
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "46064eae81dcc069ed3899a2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE11-12",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_38",
+            "a": 11,
+            "b": 12
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE11-12",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_38",
+            "a": 11,
+            "b": 12
+          }
+        ],
+        "native_seed": 738953541,
+        "added_noise_seed": 739053541
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "965ace6f84396aba3f658ba2",
+      "key": [
+        2,
+        12,
+        13
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "965ace6f84396aba3f658ba2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE12-13",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_39",
+            "a": 12,
+            "b": 13
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE12-13",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_39",
+            "a": 12,
+            "b": 13
+          }
+        ],
+        "native_seed": 189220396,
+        "added_noise_seed": 189320396
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "03ecef264b08ec137a5a170e",
+      "key": [
+        2,
+        13,
+        14
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "03ecef264b08ec137a5a170e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE13-14",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_18",
+            "a": 13,
+            "b": 14
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE13-14",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_18",
+            "a": 13,
+            "b": 14
+          }
+        ],
+        "native_seed": 963936237,
+        "added_noise_seed": 964036237
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "d56e4fb7ba1dde5920aafec3",
+      "key": [
+        2,
+        14,
+        15
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "d56e4fb7ba1dde5920aafec3",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE14-15",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_19",
+            "a": 14,
+            "b": 15
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE14-15",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_19",
+            "a": 14,
+            "b": 15
+          }
+        ],
+        "native_seed": 632396418,
+        "added_noise_seed": 632496418
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "7c2c9ebaba6f3df3e45b2911",
+      "key": [
+        2,
+        15,
+        16
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "7c2c9ebaba6f3df3e45b2911",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE15-16",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_20",
+            "a": 15,
+            "b": 16
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE15-16",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_20",
+            "a": 15,
+            "b": 16
+          }
+        ],
+        "native_seed": 701995952,
+        "added_noise_seed": 702095952
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5154be1af546f3aef6c2a429",
+      "key": [
+        2,
+        16,
+        17
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5154be1af546f3aef6c2a429",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          }
+        ],
+        "native_seed": 36707296,
+        "added_noise_seed": 36807296
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "10decedec1bf703ade0a1077",
+      "key": [
+        2,
+        16,
+        19
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "10decedec1bf703ade0a1077",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-19",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_22",
+            "a": 16,
+            "b": 19
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-19",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_22",
+            "a": 16,
+            "b": 19
+          }
+        ],
+        "native_seed": 839353539,
+        "added_noise_seed": 839453539
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "7473eb7588868db55efab8c1",
+      "key": [
+        2,
+        16,
+        21
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "7473eb7588868db55efab8c1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-21",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_23",
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-21",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_23",
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "native_seed": 601713264,
+        "added_noise_seed": 601813264
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "0e2414f3d9b654f42d4d99e1",
+      "key": [
+        2,
+        16,
+        24
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "0e2414f3d9b654f42d4d99e1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-24",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_24",
+            "a": 16,
+            "b": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE16-24",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_24",
+            "a": 16,
+            "b": 24
+          }
+        ],
+        "native_seed": 1043798407,
+        "added_noise_seed": 1043898407
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5e8f06be63f01614323486a6",
+      "key": [
+        2,
+        17,
+        18
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5e8f06be63f01614323486a6",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE17-18",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_25",
+            "a": 17,
+            "b": 18
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE17-18",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_25",
+            "a": 17,
+            "b": 18
+          }
+        ],
+        "native_seed": 724810207,
+        "added_noise_seed": 724910207
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5d8b1741b00d58b1b2076644",
+      "key": [
+        2,
+        17,
+        27
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5d8b1741b00d58b1b2076644",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE17-27",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_26",
+            "a": 17,
+            "b": 27
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE17-27",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_26",
+            "a": 17,
+            "b": 27
+          }
+        ],
+        "native_seed": 481572626,
+        "added_noise_seed": 481672626
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5b667e95dac53df5f086f0f0",
+      "key": [
+        2,
+        19,
+        20
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5b667e95dac53df5f086f0f0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE19-20",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_40",
+            "a": 19,
+            "b": 20
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE19-20",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_40",
+            "a": 19,
+            "b": 20
+          }
+        ],
+        "native_seed": 190938530,
+        "added_noise_seed": 191038530
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "0798cfc26e13b09f4ba25fcb",
+      "key": [
+        2,
+        19,
+        33
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "0798cfc26e13b09f4ba25fcb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE19-33",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_41",
+            "a": 19,
+            "b": 33
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE19-33",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_41",
+            "a": 19,
+            "b": 33
+          }
+        ],
+        "native_seed": 835095787,
+        "added_noise_seed": 835195787
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c44b52eea76206ed5b5f1ed4",
+      "key": [
+        2,
+        20,
+        34
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c44b52eea76206ed5b5f1ed4",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE20-34",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_42",
+            "a": 20,
+            "b": 34
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE20-34",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_42",
+            "a": 20,
+            "b": 34
+          }
+        ],
+        "native_seed": 163368148,
+        "added_noise_seed": 163468148
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "f748c855ecb478dd9bbcd33b",
+      "key": [
+        2,
+        21,
+        22
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "f748c855ecb478dd9bbcd33b",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          }
+        ],
+        "native_seed": 254750759,
+        "added_noise_seed": 254850759
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "29ddb05540d04bcb1354c558",
+      "key": [
+        2,
+        22,
+        23
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "29ddb05540d04bcb1354c558",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE22-23",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_28",
+            "a": 22,
+            "b": 23
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE22-23",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_28",
+            "a": 22,
+            "b": 23
+          }
+        ],
+        "native_seed": 900164872,
+        "added_noise_seed": 900264872
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "2e765d126a0b9cfa6619fbfd",
+      "key": [
+        2,
+        22,
+        35
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "2e765d126a0b9cfa6619fbfd",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE22-35",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_43",
+            "a": 22,
+            "b": 35
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE22-35",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_43",
+            "a": 22,
+            "b": 35
+          }
+        ],
+        "native_seed": 759680630,
+        "added_noise_seed": 759780630
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "4deb0a4a4a8cbfcde4b3a7b5",
+      "key": [
+        2,
+        23,
+        24
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "4deb0a4a4a8cbfcde4b3a7b5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE23-24",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_29",
+            "a": 23,
+            "b": 24
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE23-24",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_29",
+            "a": 23,
+            "b": 24
+          }
+        ],
+        "native_seed": 372184703,
+        "added_noise_seed": 372284703
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "2d1428a089ac2f5f3ccd2be1",
+      "key": [
+        2,
+        23,
+        36
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "2d1428a089ac2f5f3ccd2be1",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE23-36",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_44",
+            "a": 23,
+            "b": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE23-36",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_44",
+            "a": 23,
+            "b": 36
+          }
+        ],
+        "native_seed": 779951581,
+        "added_noise_seed": 780051581
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "bff59f7c89bdc05558a48c4b",
+      "key": [
+        2,
+        25,
+        26
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "bff59f7c89bdc05558a48c4b",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE25-26",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_30",
+            "a": 25,
+            "b": 26
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE25-26",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_30",
+            "a": 25,
+            "b": 26
+          }
+        ],
+        "native_seed": 267845646,
+        "added_noise_seed": 267945646
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "caa598cf8af4758253804b9d",
+      "key": [
+        2,
+        25,
+        37
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "caa598cf8af4758253804b9d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE25-37",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_45",
+            "a": 25,
+            "b": 37
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE25-37",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_45",
+            "a": 25,
+            "b": 37
+          }
+        ],
+        "native_seed": 998985492,
+        "added_noise_seed": 999085492
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "e38bd0f61d90b287bac5d26d",
+      "key": [
+        2,
+        26,
+        27
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "e38bd0f61d90b287bac5d26d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-27",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_31",
+            "a": 26,
+            "b": 27
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-27",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_31",
+            "a": 26,
+            "b": 27
+          }
+        ],
+        "native_seed": 148490298,
+        "added_noise_seed": 148590298
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "ca80e25415c4a213d21b65c9",
+      "key": [
+        2,
+        26,
+        28
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "ca80e25415c4a213d21b65c9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-28",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_32",
+            "a": 26,
+            "b": 28
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-28",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_32",
+            "a": 26,
+            "b": 28
+          }
+        ],
+        "native_seed": 911985909,
+        "added_noise_seed": 912085909
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "2d11a08ea892a00bf3caf2a9",
+      "key": [
+        2,
+        26,
+        29
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "2d11a08ea892a00bf3caf2a9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-29",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_33",
+            "a": 26,
+            "b": 29
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE26-29",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_33",
+            "a": 26,
+            "b": 29
+          }
+        ],
+        "native_seed": 59139800,
+        "added_noise_seed": 59239800
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c3689b3bc98d8dbe19e09392",
+      "key": [
+        2,
+        28,
+        29
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c3689b3bc98d8dbe19e09392",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          }
+        ],
+        "native_seed": 710705928,
+        "added_noise_seed": 710805928
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c29dff56b58c93161786e640",
+      "key": [
+        2,
+        29,
+        38
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "c29dff56b58c93161786e640",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE29-38",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_46",
+            "a": 29,
+            "b": 38
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 2,
+            "source": "LINE29-38",
+            "duration": 24,
+            "end": 324,
+            "strength": 1.0,
+            "line": "Line_46",
+            "a": 29,
+            "b": 38
+          }
+        ],
+        "native_seed": 449242018,
+        "added_noise_seed": 449342018
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "5d802923a29a5a9504419348",
+      "key": [
+        3,
+        30,
+        30
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "5d802923a29a5a9504419348",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS30",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 30
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS30",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 30
+          }
+        ],
+        "native_seed": 223766398,
+        "added_noise_seed": 223866398
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "b38f205b6c5ecb1fe50ab84d",
+      "key": [
+        3,
+        31,
+        31
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "b38f205b6c5ecb1fe50ab84d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS31",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 31
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS31",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 31
+          }
+        ],
+        "native_seed": 10721408,
+        "added_noise_seed": 10821408
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "0f5b2a1ab1d005c91c1569a0",
+      "key": [
+        3,
+        32,
+        32
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "0f5b2a1ab1d005c91c1569a0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 32
+          }
+        ],
+        "native_seed": 741162678,
+        "added_noise_seed": 741262678
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "71547280c968c913a3f8c73a",
+      "key": [
+        3,
+        33,
+        33
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "71547280c968c913a3f8c73a",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS33",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 33
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS33",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 33
+          }
+        ],
+        "native_seed": 51843595,
+        "added_noise_seed": 51943595
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a5a13a354ed2a7c18a7f5896",
+      "key": [
+        3,
+        34,
+        34
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "a5a13a354ed2a7c18a7f5896",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS34",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 34
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS34",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 34
+          }
+        ],
+        "native_seed": 542564567,
+        "added_noise_seed": 542664567
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "dd551d734fc8ff34b61e8a14",
+      "key": [
+        3,
+        35,
+        35
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "dd551d734fc8ff34b61e8a14",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 35
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 35
+          }
+        ],
+        "native_seed": 180061298,
+        "added_noise_seed": 180161298
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "77821988b287572673939fc8",
+      "key": [
+        3,
+        36,
+        36
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "77821988b287572673939fc8",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS36",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 36
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS36",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 36
+          }
+        ],
+        "native_seed": 287300082,
+        "added_noise_seed": 287400082
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "18e0f469cfcdb7c78a918bcf",
+      "key": [
+        3,
+        37,
+        37
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "18e0f469cfcdb7c78a918bcf",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS37",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 37
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS37",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 37
+          }
+        ],
+        "native_seed": 537053037,
+        "added_noise_seed": 537153037
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "dfa98032442c9c5baf740d11",
+      "key": [
+        3,
+        38,
+        38
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "dfa98032442c9c5baf740d11",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 38
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 38
+          }
+        ],
+        "native_seed": 593685769,
+        "added_noise_seed": 593785769
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "351f2356b58bdab6faff8bfd",
+      "key": [
+        3,
+        39,
+        39
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "351f2356b58bdab6faff8bfd",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 39
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 39
+          }
+        ],
+        "native_seed": 874919474,
+        "added_noise_seed": 875019474
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "e2a495d832ead15fbf45a22e",
+      "key": [
+        4,
+        3,
+        3
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "e2a495d832ead15fbf45a22e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS3",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 3,
+            "idx": "PQ_1"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS3",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 3,
+            "idx": "PQ_1"
+          }
+        ],
+        "native_seed": 1029306461,
+        "added_noise_seed": 1029406461
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "212a16f8e969cc689d584b9d",
+      "key": [
+        4,
+        4,
+        4
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "212a16f8e969cc689d584b9d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS4",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 4,
+            "idx": "PQ_2"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS4",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 4,
+            "idx": "PQ_2"
+          }
+        ],
+        "native_seed": 347918809,
+        "added_noise_seed": 348018809
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "2572f1caf76698344d34d7f4",
+      "key": [
+        4,
+        7,
+        7
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "2572f1caf76698344d34d7f4",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS7",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 7,
+            "idx": "PQ_3"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS7",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 7,
+            "idx": "PQ_3"
+          }
+        ],
+        "native_seed": 1005464868,
+        "added_noise_seed": 1005564868
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "9e8ed2e9b633926eb82506a5",
+      "key": [
+        4,
+        8,
+        8
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "9e8ed2e9b633926eb82506a5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 744573979,
+        "added_noise_seed": 744673979
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a3c2046673ea72f5b45162c9",
+      "key": [
+        4,
+        12,
+        12
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "a3c2046673ea72f5b45162c9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS12",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 12,
+            "idx": "PQ_5"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS12",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 12,
+            "idx": "PQ_5"
+          }
+        ],
+        "native_seed": 489519621,
+        "added_noise_seed": 489619621
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a33b60b8ccf1a2b429cbf287",
+      "key": [
+        4,
+        15,
+        15
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "a33b60b8ccf1a2b429cbf287",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS15",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 15,
+            "idx": "PQ_6"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS15",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 15,
+            "idx": "PQ_6"
+          }
+        ],
+        "native_seed": 1008034304,
+        "added_noise_seed": 1008134304
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "032843710d1cd08a04804e7e",
+      "key": [
+        4,
+        16,
+        16
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "032843710d1cd08a04804e7e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS16",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 16,
+            "idx": "PQ_7"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS16",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 16,
+            "idx": "PQ_7"
+          }
+        ],
+        "native_seed": 1072424113,
+        "added_noise_seed": 1072524113
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "e8c58c9daf9c555353dc2bb4",
+      "key": [
+        4,
+        18,
+        18
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "e8c58c9daf9c555353dc2bb4",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS18",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 18,
+            "idx": "PQ_8"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS18",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 18,
+            "idx": "PQ_8"
+          }
+        ],
+        "native_seed": 293192533,
+        "added_noise_seed": 293292533
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "4e7b547dd16d108e6006ff26",
+      "key": [
+        4,
+        20,
+        20
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "4e7b547dd16d108e6006ff26",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS20",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 20,
+            "idx": "PQ_9"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS20",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 20,
+            "idx": "PQ_9"
+          }
+        ],
+        "native_seed": 36896336,
+        "added_noise_seed": 36996336
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "9ddd87f6695f3d4cf5c4b1f3",
+      "key": [
+        4,
+        21,
+        21
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "9ddd87f6695f3d4cf5c4b1f3",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "native_seed": 396336149,
+        "added_noise_seed": 396436149
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "fd1d5c251580efb6ae3626f9",
+      "key": [
+        4,
+        23,
+        23
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "fd1d5c251580efb6ae3626f9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS23",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 23,
+            "idx": "PQ_11"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS23",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 23,
+            "idx": "PQ_11"
+          }
+        ],
+        "native_seed": 90788844,
+        "added_noise_seed": 90888844
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "69077629bd774ca2648b1dae",
+      "key": [
+        4,
+        24,
+        24
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "69077629bd774ca2648b1dae",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS24",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 24,
+            "idx": "PQ_12"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS24",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 24,
+            "idx": "PQ_12"
+          }
+        ],
+        "native_seed": 813307344,
+        "added_noise_seed": 813407344
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "0cfb6ff50fdf45ab5a17eaa5",
+      "key": [
+        4,
+        25,
+        25
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "0cfb6ff50fdf45ab5a17eaa5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS25",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 25,
+            "idx": "PQ_13"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS25",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 25,
+            "idx": "PQ_13"
+          }
+        ],
+        "native_seed": 434175754,
+        "added_noise_seed": 434275754
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "f197b8d9f25a4e70a7a18c4f",
+      "key": [
+        4,
+        26,
+        26
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "f197b8d9f25a4e70a7a18c4f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS26",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 26,
+            "idx": "PQ_14"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS26",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 26,
+            "idx": "PQ_14"
+          }
+        ],
+        "native_seed": 279012962,
+        "added_noise_seed": 279112962
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "6d14f1f56d82056a2b2b1bf2",
+      "key": [
+        4,
+        27,
+        27
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "6d14f1f56d82056a2b2b1bf2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS27",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 27,
+            "idx": "PQ_15"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS27",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 27,
+            "idx": "PQ_15"
+          }
+        ],
+        "native_seed": 412628721,
+        "added_noise_seed": 412728721
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "76bed87073d83295cfd502fe",
+      "key": [
+        4,
+        28,
+        28
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "76bed87073d83295cfd502fe",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS28",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 28,
+            "idx": "PQ_16"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS28",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 28,
+            "idx": "PQ_16"
+          }
+        ],
+        "native_seed": 467061035,
+        "added_noise_seed": 467161035
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "25f8b5d79f6c7fb2592609f0",
+      "key": [
+        4,
+        29,
+        29
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "25f8b5d79f6c7fb2592609f0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS29",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 29,
+            "idx": "PQ_17"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS29",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 29,
+            "idx": "PQ_17"
+          }
+        ],
+        "native_seed": 14358819,
+        "added_noise_seed": 14458819
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "584c98ee54b710bdf1977014",
+      "key": [
+        4,
+        31,
+        31
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "584c98ee54b710bdf1977014",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS31",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 31,
+            "idx": "PQ_18"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS31",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 31,
+            "idx": "PQ_18"
+          }
+        ],
+        "native_seed": 649013011,
+        "added_noise_seed": 649113011
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "40c53004538252e8dde4a35b",
+      "key": [
+        4,
+        39,
+        39
+      ],
+      "onset": 300,
+      "parent": {
+        "name": "40c53004538252e8dde4a35b",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 39,
+            "idx": "PQ_19"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 300,
+            "code": 4,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 330,
+            "strength": 0.1,
+            "bus": 39,
+            "idx": "PQ_19"
+          }
+        ],
+        "native_seed": 71474883,
+        "added_noise_seed": 71574883
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    }
+  ],
+  "purpose": "Isolated nominal finite-pulse calibration for all line, torque and load keys. Created before test freeze. Preserve failures and fall back explicitly to prior step/physical bank."
+}
