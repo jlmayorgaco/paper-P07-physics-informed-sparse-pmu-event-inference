@@ -1,0 +1,1938 @@
+{
+  "sources": {
+    "cli/seven_successor_trial.py": "28df5e1232a6b2b7f91761f0b373c7dd8bbcee2c21715d144a403761f7679ddf",
+    "models/seven_successor.py": "c5fc4c70d9d93ad0f1a3737a53b13fdaa139d0899fe05dc698270801732f014b",
+    "cli/seven_unified_trial.py": "6fc8dc3e6efdecc2c5d93258bdc46d8d88705c9cc479a714875a486dd2fc85b1",
+    "models/seven_integrated.py": "f1785112a4e119231a60044687cd7ffa4b99e9f7612deed412862392609cb3ed",
+    "models/seven_recovery.py": "62fa5b34b598ca581418965b618db14b1335c984a8cdb5bd00fae80e65a825e7",
+    "models/stochastic_evidence.py": "fbfed04d4c1606a939823be14adc3c490a3eea238112bb8dbaaeea36869b42fe",
+    "models/phase_signature.py": "c3cf95c41f83f7b5fe8dcb94e03fccaba12f3c0adb33cb4a21c1cfa88598d174",
+    "models/forensic_sweep.py": "127005950f8fd8238d3f38d914b56ab7d5dd0e38794a1810aee2135fde82749b",
+    "cli/research_seven_transfer.py": "a33a6af2d2ca712613f63b032a8dbf6f9d7b0720537b64f86ad94d8f134c8b33",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+    "models/forensic_onset.py": "c4ed2149eb90b1687ed0ba2d0dd9c4e0789b64e088e5e3b109359b6591063048",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7"
+  },
+  "assets": {
+    "output/reproducibility/runtime/src/bayes_v3/native_bank.npz": "e3893b7822ed2c8e09274afa95009a79eb4f7fff59563447a18e0729a438213a",
+    "output/reproducibility/runtime/src/bayes_v3/torque_history.npz": "39d422b8e6469fa9175fde1a808efd292a1f97c500f6894298e5a8de82ee3f61",
+    "reproducibility/recovery_site_atlas_20261210/reference.zip": "df902804c31660b3ff1f08bf4535c7e4da532426540a6509bc381306670f10be",
+    "reproducibility/recovery_site_atlas_20261210/reference_labels.json": "aa9cd9eb5371850092eefbb6d4bb1effa4dc6ea79889f9f2dc2373f041a502f4",
+    "reproducibility/phase_location_20261210/models.npz": "0ec5de9b64444c383b8bc267d8737edbe39e40455200f6a6879011b7856a226a",
+    "reproducibility/phase_location_20261210/calibration.json": "5adaad868fb34abf7fa9dc10ca60693fb4d23244bc893c1d29380b83941bb56c",
+    "reproducibility/seven_unified_20261210/reference_pulses.zip": "cca360e2568aeed2056cee1dbf83aeaa817df96ea193aeb992567f281a1d87eb",
+    "reproducibility/seven_unified_20261210/reference_plan.json": "702fec38b7250f3dd058cbd77f4a9da5256559f0d27bc603c5f4057bb37ec025",
+    "reproducibility/seven_unified_20261210/reference_generation.json": "0d40892edb8e80fefaf3cd04c168158c99d48bb643429f7b2ec2943971d21eaf",
+    "reproducibility/seven_unified_20261210/forcing_bank.npz": "aee318f939e2b0e89cc36b33e02ef9264c26589fb3623c9c51687fac49fc21ae",
+    "reproducibility/seven_unified_20261210/fit.json": "c60bedb3cbccabe46c87dbd41fed03a8ec38e0a7517c60b81a0ae09349f81fa8"
+  },
+  "fit": "c60bedb3cbccabe46c87dbd41fed03a8ec38e0a7517c60b81a0ae09349f81fa8",
+  "native": {
+    "src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "src/andes_paired_torque_dec01.py": "52f7b4ff1b66615b9d48f390fc1f8210bb7560355db59be5da18b8fc76baad28",
+    "data/andes_reference/terminal_mapping.csv": "74c1ba517d22f0c7d8c478c55fff32207d826a816c291187cb86d6c3b91bd9be",
+    "data/andes_reference/stochastic_model.json": "f873cfcd4267f499f719c9003f5a005fdafb019dfdd5b35ac1d62129e870da29"
+  },
+  "case": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "records": [
+    {
+      "id": "5a6f0eb22dac6f2e8dedb359",
+      "block": 0,
+      "family": "load_fault",
+      "parent": {
+        "name": "5a6f0eb22dac6f2e8dedb359",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 195,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 225,
+            "strength": 0.11430671693398373,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 421,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 436,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 195,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 225,
+            "strength": 0.11430671693398373,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 421,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 436,
+            "strength": 1.0,
+            "bus": 20
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "dda01655093ba68f00594cb5",
+      "block": 0,
+      "family": "line_torque",
+      "parent": {
+        "name": "dda01655093ba68f00594cb5",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 195,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 219,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          },
+          {
+            "onset": 421,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 451,
+            "strength": 0.09200539336924257,
+            "bus": 35
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 195,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 219,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          },
+          {
+            "onset": 421,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 451,
+            "strength": 0.09200539336924257,
+            "bus": 35
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "b0640d63bf8d82f5e8826eeb",
+      "block": 0,
+      "family": "gap_bias",
+      "parent": {
+        "name": "b0640d63bf8d82f5e8826eeb",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [
+          [
+            195,
+            5,
+            2,
+            34,
+            1.0
+          ],
+          [
+            421,
+            7,
+            39,
+            36,
+            1.0617351787752365
+          ]
+        ],
+        "truth": [
+          {
+            "code": 5,
+            "source": "PMU2",
+            "pmu": "PMU2",
+            "onset": 195,
+            "end": 229,
+            "strength": 1.0
+          },
+          {
+            "code": 7,
+            "source": "PMU39",
+            "pmu": "PMU39",
+            "onset": 421,
+            "end": 457,
+            "strength": 1.0617351787752365
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "84c8f1a0a65e0525cbc6afdf",
+      "block": 0,
+      "family": "mixed",
+      "parent": {
+        "name": "84c8f1a0a65e0525cbc6afdf",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 237,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 267,
+            "strength": 0.09200539336924257,
+            "bus": 35
+          }
+        ],
+        "overlays": [
+          [
+            237,
+            5,
+            2,
+            33,
+            1.0
+          ]
+        ],
+        "truth": [
+          {
+            "onset": 237,
+            "code": 6,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 270,
+            "strength": 0.09200539336924257,
+            "bus": 35,
+            "pmu": "PMU2",
+            "torque_onset": 237,
+            "mask_onset": 237
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "1eadb966c4a6e82b302d58d0",
+      "block": 0,
+      "family": "fault_line",
+      "parent": {
+        "name": "1eadb966c4a6e82b302d58d0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 195,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 210,
+            "strength": 1.0,
+            "bus": 20
+          },
+          {
+            "onset": 421,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 445,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 195,
+            "code": 1,
+            "source": "BUS20",
+            "duration": 15,
+            "end": 210,
+            "strength": 1.0,
+            "bus": 20
+          },
+          {
+            "onset": 421,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 445,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "600c6b23d800c93f4083f044",
+      "block": 0,
+      "family": "torque_load",
+      "parent": {
+        "name": "600c6b23d800c93f4083f044",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 195,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 225,
+            "strength": 0.09200539336924257,
+            "bus": 35
+          },
+          {
+            "onset": 421,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 451,
+            "strength": 0.11430671693398373,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 195,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 30,
+            "end": 225,
+            "strength": 0.09200539336924257,
+            "bus": 35
+          },
+          {
+            "onset": 421,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 451,
+            "strength": 0.11430671693398373,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "902838d887ddc6eb71a0b5a7",
+      "block": 0,
+      "family": "quiet",
+      "parent": {
+        "name": "902838d887ddc6eb71a0b5a7",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.002395783973735186,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0024275251285412747,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [],
+        "truth": [],
+        "native_seed": 680934365,
+        "added_noise_seed": 681034365
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "cf9bab1f045d991ee051feab",
+      "block": 1,
+      "family": "load_fault",
+      "parent": {
+        "name": "cf9bab1f045d991ee051feab",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 184,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 214,
+            "strength": 0.09968108357785052,
+            "bus": 21,
+            "idx": "PQ_10"
+          },
+          {
+            "onset": 383,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 398,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 184,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 214,
+            "strength": 0.09968108357785052,
+            "bus": 21,
+            "idx": "PQ_10"
+          },
+          {
+            "onset": 383,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 398,
+            "strength": 1.0,
+            "bus": 32
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "458967c9add413755e63ebd6",
+      "block": 1,
+      "family": "line_torque",
+      "parent": {
+        "name": "458967c9add413755e63ebd6",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 184,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 208,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "onset": 383,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 413,
+            "strength": 0.10362345168276532,
+            "bus": 39
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 184,
+            "code": 2,
+            "source": "LINE6-7",
+            "duration": 24,
+            "end": 208,
+            "strength": 1.0,
+            "line": "Line_11",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "onset": 383,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 413,
+            "strength": 0.10362345168276532,
+            "bus": 39
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "10564f06019749bc2f8d98b9",
+      "block": 1,
+      "family": "gap_bias",
+      "parent": {
+        "name": "10564f06019749bc2f8d98b9",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [
+          [
+            184,
+            5,
+            6,
+            34,
+            1.0
+          ],
+          [
+            383,
+            7,
+            39,
+            36,
+            0.9645058608283809
+          ]
+        ],
+        "truth": [
+          {
+            "code": 5,
+            "source": "PMU6",
+            "pmu": "PMU6",
+            "onset": 184,
+            "end": 218,
+            "strength": 1.0
+          },
+          {
+            "code": 7,
+            "source": "PMU39",
+            "pmu": "PMU39",
+            "onset": 383,
+            "end": 419,
+            "strength": 0.9645058608283809
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "0018e258dbf8e3e28ea0fe3f",
+      "block": 1,
+      "family": "mixed",
+      "parent": {
+        "name": "0018e258dbf8e3e28ea0fe3f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 226,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 256,
+            "strength": 0.10362345168276532,
+            "bus": 39
+          }
+        ],
+        "overlays": [
+          [
+            230,
+            5,
+            6,
+            33,
+            1.0
+          ]
+        ],
+        "truth": [
+          {
+            "onset": 226,
+            "code": 6,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 263,
+            "strength": 0.10362345168276532,
+            "bus": 39,
+            "pmu": "PMU6",
+            "torque_onset": 226,
+            "mask_onset": 230
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "a7c8d0bb6ebd6199d3600889",
+      "block": 1,
+      "family": "fault_line",
+      "parent": {
+        "name": "a7c8d0bb6ebd6199d3600889",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 184,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 199,
+            "strength": 1.0,
+            "bus": 32
+          },
+          {
+            "onset": 383,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 407,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 184,
+            "code": 1,
+            "source": "BUS32",
+            "duration": 15,
+            "end": 199,
+            "strength": 1.0,
+            "bus": 32
+          },
+          {
+            "onset": 383,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 407,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "721ba2c2be014ff5a679d88d",
+      "block": 1,
+      "family": "torque_load",
+      "parent": {
+        "name": "721ba2c2be014ff5a679d88d",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 184,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 214,
+            "strength": 0.10362345168276532,
+            "bus": 39
+          },
+          {
+            "onset": 383,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 413,
+            "strength": 0.09968108357785052,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 184,
+            "code": 3,
+            "source": "BUS39",
+            "duration": 30,
+            "end": 214,
+            "strength": 0.10362345168276532,
+            "bus": 39
+          },
+          {
+            "onset": 383,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 413,
+            "strength": 0.09968108357785052,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "abf2b00a4a2e8e7fff71e97c",
+      "block": 1,
+      "family": "quiet",
+      "parent": {
+        "name": "abf2b00a4a2e8e7fff71e97c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": 0.0008530024037662429,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": 0.0022537239271922926,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [],
+        "truth": [],
+        "native_seed": 101272739,
+        "added_noise_seed": 101372739
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.0
+    },
+    {
+      "id": "c894014773e37c74a0b96a3e",
+      "block": 2,
+      "family": "load_fault",
+      "parent": {
+        "name": "c894014773e37c74a0b96a3e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 187,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 217,
+            "strength": 0.09503352622308897,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 427,
+            "code": 1,
+            "source": "BUS14",
+            "duration": 15,
+            "end": 442,
+            "strength": 1.0,
+            "bus": 14
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 187,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 217,
+            "strength": 0.09503352622308897,
+            "bus": 8,
+            "idx": "PQ_4"
+          },
+          {
+            "onset": 427,
+            "code": 1,
+            "source": "BUS14",
+            "duration": 15,
+            "end": 442,
+            "strength": 1.0,
+            "bus": 14
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "3dd9893dbce95ea28aeb1104",
+      "block": 2,
+      "family": "line_torque",
+      "parent": {
+        "name": "3dd9893dbce95ea28aeb1104",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 187,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 211,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          },
+          {
+            "onset": 427,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 457,
+            "strength": 0.09875412922845972,
+            "bus": 32
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 187,
+            "code": 2,
+            "source": "LINE21-22",
+            "duration": 24,
+            "end": 211,
+            "strength": 1.0,
+            "line": "Line_27",
+            "a": 21,
+            "b": 22
+          },
+          {
+            "onset": 427,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 457,
+            "strength": 0.09875412922845972,
+            "bus": 32
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "45440e58c9fe56c77d3dae4f",
+      "block": 2,
+      "family": "gap_bias",
+      "parent": {
+        "name": "45440e58c9fe56c77d3dae4f",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [
+          [
+            187,
+            5,
+            22,
+            34,
+            1.0
+          ],
+          [
+            427,
+            7,
+            5,
+            36,
+            0.9240225003672183
+          ]
+        ],
+        "truth": [
+          {
+            "code": 5,
+            "source": "PMU22",
+            "pmu": "PMU22",
+            "onset": 187,
+            "end": 221,
+            "strength": 1.0
+          },
+          {
+            "code": 7,
+            "source": "PMU5",
+            "pmu": "PMU5",
+            "onset": 427,
+            "end": 463,
+            "strength": 0.9240225003672183
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "5ecfd2a53c37657f036474a2",
+      "block": 2,
+      "family": "mixed",
+      "parent": {
+        "name": "5ecfd2a53c37657f036474a2",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 229,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 259,
+            "strength": 0.09875412922845972,
+            "bus": 32
+          }
+        ],
+        "overlays": [
+          [
+            231,
+            5,
+            22,
+            33,
+            1.0
+          ]
+        ],
+        "truth": [
+          {
+            "onset": 229,
+            "code": 6,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 264,
+            "strength": 0.09875412922845972,
+            "bus": 32,
+            "pmu": "PMU22",
+            "torque_onset": 229,
+            "mask_onset": 231
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "e40b073c7515928677693c1c",
+      "block": 2,
+      "family": "fault_line",
+      "parent": {
+        "name": "e40b073c7515928677693c1c",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 187,
+            "code": 1,
+            "source": "BUS14",
+            "duration": 15,
+            "end": 202,
+            "strength": 1.0,
+            "bus": 14
+          },
+          {
+            "onset": 427,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 451,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 187,
+            "code": 1,
+            "source": "BUS14",
+            "duration": 15,
+            "end": 202,
+            "strength": 1.0,
+            "bus": 14
+          },
+          {
+            "onset": 427,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 451,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "88b8549f132152a241940c93",
+      "block": 2,
+      "family": "torque_load",
+      "parent": {
+        "name": "88b8549f132152a241940c93",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 187,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 217,
+            "strength": 0.09875412922845972,
+            "bus": 32
+          },
+          {
+            "onset": 427,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 457,
+            "strength": 0.09503352622308897,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 187,
+            "code": 3,
+            "source": "BUS32",
+            "duration": 30,
+            "end": 217,
+            "strength": 0.09875412922845972,
+            "bus": 32
+          },
+          {
+            "onset": 427,
+            "code": 4,
+            "source": "BUS8",
+            "duration": 30,
+            "end": 457,
+            "strength": 0.09503352622308897,
+            "bus": 8,
+            "idx": "PQ_4"
+          }
+        ],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "e5306118fad4f395281e8a0e",
+      "block": 2,
+      "family": "quiet",
+      "parent": {
+        "name": "e5306118fad4f395281e8a0e",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.001590926277217789,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.0012355527763802387,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [],
+        "truth": [],
+        "native_seed": 157041322,
+        "added_noise_seed": 157141322
+      },
+      "inertia": 1.0,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "b21c00848a8f5596750e4a2b",
+      "block": 3,
+      "family": "load_fault",
+      "parent": {
+        "name": "b21c00848a8f5596750e4a2b",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 179,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 209,
+            "strength": 0.08629455669522439,
+            "bus": 21,
+            "idx": "PQ_10"
+          },
+          {
+            "onset": 411,
+            "code": 1,
+            "source": "BUS23",
+            "duration": 15,
+            "end": 426,
+            "strength": 1.0,
+            "bus": 23
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 179,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 209,
+            "strength": 0.08629455669522439,
+            "bus": 21,
+            "idx": "PQ_10"
+          },
+          {
+            "onset": 411,
+            "code": 1,
+            "source": "BUS23",
+            "duration": 15,
+            "end": 426,
+            "strength": 1.0,
+            "bus": 23
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "038a64a721d9655d18749b08",
+      "block": 3,
+      "family": "line_torque",
+      "parent": {
+        "name": "038a64a721d9655d18749b08",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 179,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 203,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          },
+          {
+            "onset": 411,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 441,
+            "strength": 0.11395009455807004,
+            "bus": 38
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 179,
+            "code": 2,
+            "source": "LINE28-29",
+            "duration": 24,
+            "end": 203,
+            "strength": 1.0,
+            "line": "Line_34",
+            "a": 28,
+            "b": 29
+          },
+          {
+            "onset": 411,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 441,
+            "strength": 0.11395009455807004,
+            "bus": 38
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "92cc950dd0fe113489aa8b59",
+      "block": 3,
+      "family": "gap_bias",
+      "parent": {
+        "name": "92cc950dd0fe113489aa8b59",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [
+          [
+            179,
+            5,
+            19,
+            34,
+            1.0
+          ],
+          [
+            411,
+            7,
+            10,
+            36,
+            1.0431765110743842
+          ]
+        ],
+        "truth": [
+          {
+            "code": 5,
+            "source": "PMU19",
+            "pmu": "PMU19",
+            "onset": 179,
+            "end": 213,
+            "strength": 1.0
+          },
+          {
+            "code": 7,
+            "source": "PMU10",
+            "pmu": "PMU10",
+            "onset": 411,
+            "end": 447,
+            "strength": 1.0431765110743842
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "e37181e4ccee099a0ca5b515",
+      "block": 3,
+      "family": "mixed",
+      "parent": {
+        "name": "e37181e4ccee099a0ca5b515",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 221,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 251,
+            "strength": 0.11395009455807004,
+            "bus": 38
+          }
+        ],
+        "overlays": [
+          [
+            222,
+            5,
+            19,
+            33,
+            1.0
+          ]
+        ],
+        "truth": [
+          {
+            "onset": 221,
+            "code": 6,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 255,
+            "strength": 0.11395009455807004,
+            "bus": 38,
+            "pmu": "PMU19",
+            "torque_onset": 221,
+            "mask_onset": 222
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "85849cfbd1b1f1a61d5ab169",
+      "block": 3,
+      "family": "fault_line",
+      "parent": {
+        "name": "85849cfbd1b1f1a61d5ab169",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 179,
+            "code": 1,
+            "source": "BUS23",
+            "duration": 15,
+            "end": 194,
+            "strength": 1.0,
+            "bus": 23
+          },
+          {
+            "onset": 411,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 435,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 179,
+            "code": 1,
+            "source": "BUS23",
+            "duration": 15,
+            "end": 194,
+            "strength": 1.0,
+            "bus": 23
+          },
+          {
+            "onset": 411,
+            "code": 2,
+            "source": "LINE16-17",
+            "duration": 24,
+            "end": 435,
+            "strength": 1.0,
+            "line": "Line_21",
+            "a": 16,
+            "b": 17
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "9b982fd08d550ad95feacfe8",
+      "block": 3,
+      "family": "torque_load",
+      "parent": {
+        "name": "9b982fd08d550ad95feacfe8",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [
+          {
+            "onset": 179,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 209,
+            "strength": 0.11395009455807004,
+            "bus": 38
+          },
+          {
+            "onset": 411,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 441,
+            "strength": 0.08629455669522439,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "overlays": [],
+        "truth": [
+          {
+            "onset": 179,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 30,
+            "end": 209,
+            "strength": 0.11395009455807004,
+            "bus": 38
+          },
+          {
+            "onset": 411,
+            "code": 4,
+            "source": "BUS21",
+            "duration": 30,
+            "end": 441,
+            "strength": 0.08629455669522439,
+            "bus": 21,
+            "idx": "PQ_10"
+          }
+        ],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    },
+    {
+      "id": "06ef882ef6e8ad7e279186d0",
+      "block": 3,
+      "family": "quiet",
+      "parent": {
+        "name": "06ef882ef6e8ad7e279186d0",
+        "prehistory": [
+          {
+            "onset": 8,
+            "code": 3,
+            "source": "BUS35",
+            "duration": 10,
+            "end": 18,
+            "strength": -0.003468823025189929,
+            "bus": 35
+          },
+          {
+            "onset": 11,
+            "code": 3,
+            "source": "BUS38",
+            "duration": 10,
+            "end": 21,
+            "strength": -0.00168674773758679,
+            "bus": 38
+          }
+        ],
+        "physical": [],
+        "overlays": [],
+        "truth": [],
+        "native_seed": 611078710,
+        "added_noise_seed": 611178710
+      },
+      "inertia": 1.2,
+      "noise_rms": 0.001
+    }
+  ],
+  "scope": "28 new files in4 independent paired seed blocks,44 episodes across7 registered classes. Eight existing four-channel phasor streams and availability. Same fixed duration per registered electrical intervention; amplitudes, clocks, sites, instrument IDs, noise and inertia vary. All case catalogue assets compete. Four safe scheduled line sources; bank contains broader catalogue.",
+  "method": "Paired comparison of unchanged baseline, frozen V1 and V2. Same calibration references and native finite pulse bank; V1 source and screening rules preserved. V2 changes only process covariance, eligible candidate support, proposal retention and generator-source overwrite rule. A system-base independent torque sd=3e-6 median(M)/DT is mapped through the midpoint swing Jacobian DT(I+.5 DT J) Eomega diag(1/M). Remove former uniform qomega block first; retain other physical noises and four stationary graph-OU torque states. Nominal torque intervention unchanged. Complete onset candidates need 48 prefix reports for line/torque/load or12 for fault/bias; tail max(54,duration+60) for physical events,54 for bias. Family leaders3 with9-report exclusion; also2 peaks per generator separated54. Conditional second-event sweep uses1 leader per family and1 per generator, enforcing100-report separation before selection. All assets at class-leading times compete. Nonlinear replay retains top2 per class tuple plus best timing/history per generator and all generator alternatives at leading skeletons. Max2 physical/instrument pulses plus observed gaps. Positive amplitude N(1,.5^2) integration screens; nominal-amplitude nonlinear IEKF replay selects final histories with n log(T*K) penalty. Fault/location calibration unchanged. Class3/6 keeps dynamic generator and records source-template disagreement without replacing it. Tensor normalizes retained-history scores only. No certified pruning bound or calibrated global posterior. New random clocks/doses/nuisance/noise seeds; fixed generator stress strata35,39,32,38 across4 blocks intentionally replicate the high-inertia and source-confusion mechanisms using new data. No source-held-out claim. No ANDES import during inference. Seven labels include integrity classes 5/7 and compositional6, rather than seven distinct physical disturbances.",
+  "optimality": "Amplitude marginalization is analytic for a fixed Gaussian surrogate history, with numerical bivariate Gaussian integration. Full nonlinear optimum is not claimed: empirical noise and priors, onset/history screening, IEKF linearization, finite catalogue, at most2 separated pulses and conditional source projection limit the estimator. Actual end-to-end evidence comes from this test.",
+  "grading": "Timestamp-first one-to-one match within8 reports, then class and full asset; mixed requires generator and PMU. Failed records remain in denominators. Report per-class detection, classification, exact joint result, extras, quiet alarms, count equality and BUS8 false loads. No threshold changes after generating the new test."
+}
