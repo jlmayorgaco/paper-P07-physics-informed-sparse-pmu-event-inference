@@ -18,20 +18,49 @@ Clases registradas: 1 falla shunt; 2 apertura temporal de línea; 3 pulso de tor
 
 ## Ecuaciones implementadas y alcance del óptimo
 
-La admitancia se arma con los sellos de líneas y transformadores y los modos modifican esos sellos. El modelo propio de P07 inicializa el flujo AC. Durante la inferencia elimina la red algebraica mediante un tangente de la carga a potencia constante alrededor del punto inicial. Por tanto, la dinámica es no lineal en estados internos, pero no resuelve el DAE completo de ANDES:
+La admitancia se arma con los sellos de líneas y transformadores y los modos modifican esos sellos. Si \(A_e\) inserta los dos terminales de la rama \(e\), \(Y_c=\sum_e A_eY_{e,c}A_e^\top+Y_{\rm shunt,c}\). Antes de reducir, Kirchhoff y la potencia compleja satisfacen
+
+\[
+Y_cV+\overline{S_L\oslash V}=\Pi_gI_g,\qquad
+S_G-S_L=V\odot\overline{Y_cV}.
+\]
+
+La segunda igualdad representa el balance nodal, con las inyecciones de generador por barra; los generadores internos se conectan mediante \(I_g=(E-V_g)\oslash Z_g\). El modelo propio de P07 inicializa el flujo AC. Durante la inferencia elimina la red algebraica mediante un tangente de la carga a potencia constante alrededor del punto inicial, expresado en una referencia angular móvil. Por tanto, la dinámica es no lineal en estados internos, pero no resuelve el DAE completo de ANDES:
 
 \[
 E=|E_0|\odot\exp(\phi+\mathrm i\delta),\quad
-V=T_c[\Re E;\Im E]+v_c,\quad
+\alpha={M^\top(\delta-\delta_0)\over\mathbf1^\top M},\quad
+E_\ell=e^{-\mathrm i\alpha}E,\quad
+V=e^{\mathrm i\alpha}\big(T_c[\Re E_\ell;\Im E_\ell]+v_c\big),\quad
 I_g=(E-V_g)\oslash Z_g,\quad P_e=\Re(E\odot\overline I_g).
 \]
 
-La ecuación swing usa torque en base del sistema, inercia y amortiguamiento por generador. El paso numérico es punto medio explícito con Jacobiano analítico. La recuperación mecánica añade `basis @ eta` al torque y
+El bloque \(T_c\) es real por bloques, construido al resolver el tangente de Kirchhoff con el sello del modo \(c\). No es un filtro arbitrario sobre un grafo sin parámetros eléctricos. La ecuación swing usa torque en base del sistema, inercia y amortiguamiento por generador:
+
+\[
+\dot\delta=120\pi\omega,\quad
+\dot\omega=(P_{e0}+p_m+\tau_c+B_\eta\eta-P_e-D\odot\omega)\oslash M,
+\quad\dot p_m=(-p_m-R_g\odot\omega)\oslash T_g,\quad
+\dot\phi=-\phi/0.8.
+\]
+
+Aquí \(R_g\) es el vector `droop` del código, que incluye la conversión de base y la inversa del estatismo. La variable `p_m` es desviación respecto al punto inicial. La aproximación de flujo interno \(\phi\) es una relajación reducida; no sustituye todas las ecuaciones subtransitorias de GENROU. El paso numérico es punto medio explícito con Jacobiano analítico. La recuperación mecánica añade `basis @ eta` al torque y
 
 \[
 \eta_{k+1}=a\eta_k+\nu_k,\quad a=e^{-\Delta t/0.6},\qquad
 \operatorname{Cov}(\nu_k)=0.005^2(1-a^2)I_4.
 \]
+
+El operador de medición usa \(I_{\rm term}=D_cV\), los voltajes en las barras PMU, sus referencias nominales y los offsets de corriente del caso. Apertura de una línea instrumentada modifica también \(D_c\). El sesgo de PMU añade sus dos desplazamientos de magnitud; la máscara de disponibilidad selecciona las filas observadas de \(h_c\) y su Jacobiano.
+
+Para cada historia, la actualización IEKF mantiene un prior fijo \((m^-,P^-)\) durante hasta tres iteraciones. Con \(H_i=\partial h_c/\partial z\vert_{z_i}\) y sólo las filas disponibles:
+
+\[
+S_i=H_iP^-H_i^\top+R,\quad K_i=P^-H_i^\top S_i^{-1},\qquad
+z_{i+1}=m^-+K_i\{y-h_c(z_i)+H_i(z_i-m^-)\}.
+\]
+
+Es el óptimo del subproblema cuadrático de esa linealización. La covarianza se actualiza por Joseph y después se predice con el paso dinámico \(F_c\) y su Jacobiano \(A_c\): \(m^-_{k+1}=F_c(z_k^+)\), \(P^-_{k+1}=A_cP_k^+A_c^\top+Q_k\). El likelihood aproximado usa la innovación y covarianza de la primera iteración de cada reporte, como en el lector heredado. No se cuenta ese reporte tres veces. Los 44 estados, su covarianza, el score acumulado y la historia condicionante son el estado de cada rama de replay; el barrido forense también conserva arreglos por tiempo para calcular las propuestas. No se demuestra que ésta sea una memoria mínima exacta del posterior no lineal.
 
 La corrección V2 parte de \(M_g\dot\omega_g=\cdots+\xi_g\). Un ruido uniforme en velocidad significa torque incierto proporcional a \(M_g\), lo que ocultaba pulsos en BUS39. Se fija un mismo ruido de torque independiente por máquina, sin cambiar el torque medio:
 
@@ -42,7 +71,7 @@ La corrección V2 parte de \(M_g\dot\omega_g=\cdots+\xi_g\). Un ruido uniforme e
 \quad Q_x=Q_{\rm other}+B_\tau B_\tau^\top.
 \]
 
-Es la covarianza de la perturbación de torque a primer orden a través del integrador punto medio en el punto nominal. No es una identificación exacta del ruido de planta. Se retira el bloque uniforme anterior de velocidad; se conservan los otros ruidos y el OU. En la reproducción no lineal los incrementos por choque escalan sólo el bloque físico; el barrido afín heredado escala todo su Q como aproximación de cribado.
+Es la covarianza de una perturbación de torque independiente entre intervalos y constante dentro de cada intervalo, a primer orden a través del integrador punto medio en el punto nominal. No es la discretización exacta de ruido blanco continuo ni una identificación exacta del ruido de planta. Se retira el bloque uniforme anterior de velocidad; se conservan los otros ruidos y el OU. En la reproducción no lineal los incrementos por choque escalan sólo el bloque físico; el barrido afín heredado escala todo su Q como aproximación de cribado.
 
 Para una historia afín fija, las innovaciones y firmas blanqueadas producen \(u=S^\top\Sigma^{-1}r\) y \(G=S^\top\Sigma^{-1}S\). Con amplitudes independientes \(a\sim N(1,\frac14 I)\) truncadas a positivas:
 
@@ -80,4 +109,12 @@ No se afirma óptimo global ni cota certificada de error de poda. El cribado usa
 
 Las 71 referencias válidas de pulsos finitos de V1 se conservan, con todos los fallos de generación previos. El predictor utiliza sus coeficientes y las ecuaciones propias; prohíbe importar ANDES durante la inferencia. El calibrador híbrido sí utiliza respuestas de ANDES previamente archivadas. No es un método independiente de simulación en su entrenamiento.
 
-Los fallos nuevos se conservan en denominadores. Primero se sellan observaciones y predicciones, después se puntúan tiempo (tolerancia de ocho reportes), clase y todos los activos del episodio. Los resultados se incorporan al terminar la prueba; este texto no los presume.
+Los fallos nuevos se conservan en denominadores. Primero se sellan observaciones y predicciones, después se puntúan tiempo (tolerancia de ocho reportes), clase y todos los activos del episodio.
+
+## Resultado ejecutado
+
+El código y el protocolo se publicaron en `b41f58a`, las observaciones y el fallo nativo en `6ead80e`, y las predicciones ciegas en `55a8783`, antes de puntuar. El [informe generado desde los artefactos](report.md) contiene los resultados conjuntos, por clase y por bloque, los errores y los conjuntos de ubicación de falla. No se modificaron los parámetros después de generar esta prueba.
+
+La auditoría `python scripts/verify_seven_successor.py` pasó: identidades nuevas, hashes de fuentes y bancos, los tres lectores, reconstrucción de todos los tensores/conteos, soporte completo de candidatos V2, conservación de la fuente dinámica, matching conjunto y una reproducción independiente de la historia ganadora con torque y la covarianza corregida. Las trece pruebas algebraicas y de regresión pasaron antes de congelar.
+
+V2 mejoró los aciertos completos frente a V1 en dos bloques, los mantuvo en uno y empeoró en uno. Los tres errores de ubicación restantes son BUS35 como BUS36, dentro de un mismo bloque. La fuente de torque todavía no queda resuelta en todos los casos. Las 22 historias alternativas rechazadas numéricamente se preservan en las predicciones. Este resultado no establece óptimo global, poda certificada ni probabilidades de planta calibradas.
