@@ -1,0 +1,592 @@
+{
+  "test_predictions": "117b8c1af56a46ed9c17ceaf8289e8af21c3b29f8521cf5779e4822221c854df",
+  "groups": {
+    "quiet_gap": {
+      "arms": {
+        "references": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 10,
+            "36": 16
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 10,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "physical_background": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 10,
+            "36": 16
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 10,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "physical_torque": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 5,
+            "36": 21
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 6,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "hybrid": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 5,
+            "36": 21
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 6,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        }
+      },
+      "paired": {
+        "net": 0,
+        "wins": 6,
+        "ties": 12,
+        "losses": 6,
+        "differences": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "p": 1.0,
+        "delta": 0.0,
+        "interval": [
+          -0.14583333333333334,
+          0.14583333333333334
+        ],
+        "improvement": false
+      },
+      "diagnostics": {
+        "n": 48,
+        "recognized": 48,
+        "median_weight": 0.0,
+        "error_over_torque": [
+          0.16106639483761048,
+          0.16106639483761048
+        ],
+        "oracle_rank": [
+          28,
+          27
+        ]
+      }
+    },
+    "LINE6-7_gap": {
+      "arms": {
+        "references": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 7,
+            "36": 19
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 14,
+          "wrong_single": 5,
+          "covered": 43,
+          "controls": 24,
+          "false_alarms": 9,
+          "failures": 0
+        },
+        "physical_background": {
+          "n": 48,
+          "rank": 25,
+          "by_bus": {
+            "35": 6,
+            "36": 19
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 27,
+          "wrong_single": 12,
+          "covered": 36,
+          "controls": 24,
+          "false_alarms": 23,
+          "failures": 0
+        },
+        "physical_torque": {
+          "n": 48,
+          "rank": 29,
+          "by_bus": {
+            "35": 6,
+            "36": 23
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 5,
+          "wrong_single": 2,
+          "covered": 46,
+          "controls": 24,
+          "false_alarms": 8,
+          "failures": 0
+        },
+        "hybrid": {
+          "n": 48,
+          "rank": 24,
+          "by_bus": {
+            "35": 5,
+            "36": 19
+          },
+          "detected": 48,
+          "joint": 1,
+          "single": 17,
+          "wrong_single": 8,
+          "covered": 40,
+          "controls": 24,
+          "false_alarms": 23,
+          "failures": 0
+        }
+      },
+      "paired": {
+        "net": -2,
+        "wins": 4,
+        "ties": 15,
+        "losses": 5,
+        "differences": [
+          0,
+          -1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          -1,
+          1,
+          0,
+          0,
+          -2,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "p": 1.0,
+        "delta": -0.041666666666666664,
+        "interval": [
+          -0.1875,
+          0.10416666666666667
+        ],
+        "improvement": false
+      },
+      "diagnostics": {
+        "n": 48,
+        "recognized": 48,
+        "median_weight": 0.17404462137519705,
+        "error_over_torque": [
+          0.1880095842680936,
+          0.27847224623303257
+        ],
+        "oracle_rank": [
+          28,
+          27
+        ]
+      }
+    },
+    "quiet_full": {
+      "arms": {
+        "references": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 10,
+            "36": 16
+          },
+          "detected": 48,
+          "joint": 3,
+          "single": 10,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "physical_background": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 10,
+            "36": 16
+          },
+          "detected": 48,
+          "joint": 3,
+          "single": 10,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "physical_torque": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 5,
+            "36": 21
+          },
+          "detected": 48,
+          "joint": 4,
+          "single": 6,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        },
+        "hybrid": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 5,
+            "36": 21
+          },
+          "detected": 48,
+          "joint": 4,
+          "single": 6,
+          "wrong_single": 3,
+          "covered": 45,
+          "controls": 24,
+          "false_alarms": 0,
+          "failures": 0
+        }
+      },
+      "paired": {
+        "net": 0,
+        "wins": 6,
+        "ties": 12,
+        "losses": 6,
+        "differences": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "p": 1.0,
+        "delta": 0.0,
+        "interval": [
+          -0.14583333333333334,
+          0.14583333333333334
+        ],
+        "improvement": false
+      },
+      "diagnostics": {
+        "n": 48,
+        "recognized": 48,
+        "median_weight": 0.0,
+        "error_over_torque": [
+          0.16223555038100335,
+          0.16223555038100335
+        ],
+        "oracle_rank": [
+          28,
+          26
+        ]
+      }
+    },
+    "LINE6-7_full": {
+      "arms": {
+        "references": {
+          "n": 48,
+          "rank": 26,
+          "by_bus": {
+            "35": 7,
+            "36": 19
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 14,
+          "wrong_single": 5,
+          "covered": 43,
+          "controls": 24,
+          "false_alarms": 9,
+          "failures": 0
+        },
+        "physical_background": {
+          "n": 48,
+          "rank": 24,
+          "by_bus": {
+            "35": 6,
+            "36": 18
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 27,
+          "wrong_single": 12,
+          "covered": 36,
+          "controls": 24,
+          "false_alarms": 23,
+          "failures": 0
+        },
+        "physical_torque": {
+          "n": 48,
+          "rank": 29,
+          "by_bus": {
+            "35": 6,
+            "36": 23
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 5,
+          "wrong_single": 2,
+          "covered": 46,
+          "controls": 24,
+          "false_alarms": 10,
+          "failures": 0
+        },
+        "hybrid": {
+          "n": 48,
+          "rank": 25,
+          "by_bus": {
+            "35": 6,
+            "36": 19
+          },
+          "detected": 48,
+          "joint": 2,
+          "single": 17,
+          "wrong_single": 8,
+          "covered": 40,
+          "controls": 24,
+          "false_alarms": 23,
+          "failures": 0
+        }
+      },
+      "paired": {
+        "net": -1,
+        "wins": 4,
+        "ties": 16,
+        "losses": 4,
+        "differences": [
+          0,
+          -1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          -1,
+          1,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "p": 1.0,
+        "delta": -0.020833333333333332,
+        "interval": [
+          -0.16666666666666666,
+          0.10416666666666667
+        ],
+        "improvement": false
+      },
+      "diagnostics": {
+        "n": 48,
+        "recognized": 48,
+        "median_weight": 0.17404462137519705,
+        "error_over_torque": [
+          0.19015281819986518,
+          0.2795086159317858
+        ],
+        "oracle_rank": [
+          28,
+          27
+        ]
+      }
+    }
+  },
+  "primary": {
+    "paired": {
+      "net": -1,
+      "wins": 6,
+      "ties": 13,
+      "losses": 5,
+      "differences": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        -2,
+        1,
+        -1,
+        0,
+        -3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "p": 1.0,
+      "delta": -0.010416666666666666,
+      "interval": [
+        -0.11458333333333333,
+        0.08333333333333333
+      ],
+      "improvement": false
+    },
+    "arms": {
+      "references": {
+        "n": 96,
+        "rank": 52,
+        "by_bus": {
+          "35": 17,
+          "36": 35
+        },
+        "detected": 96,
+        "joint": 4,
+        "single": 24,
+        "wrong_single": 8,
+        "covered": 88,
+        "controls": 48,
+        "false_alarms": 9,
+        "failures": 0
+      },
+      "physical_background": {
+        "n": 96,
+        "rank": 50,
+        "by_bus": {
+          "35": 16,
+          "36": 34
+        },
+        "detected": 96,
+        "joint": 4,
+        "single": 37,
+        "wrong_single": 15,
+        "covered": 81,
+        "controls": 48,
+        "false_alarms": 23,
+        "failures": 0
+      },
+      "physical_torque": {
+        "n": 96,
+        "rank": 55,
+        "by_bus": {
+          "35": 11,
+          "36": 44
+        },
+        "detected": 96,
+        "joint": 4,
+        "single": 11,
+        "wrong_single": 5,
+        "covered": 91,
+        "controls": 48,
+        "false_alarms": 10,
+        "failures": 0
+      },
+      "hybrid": {
+        "n": 96,
+        "rank": 51,
+        "by_bus": {
+          "35": 11,
+          "36": 40
+        },
+        "detected": 96,
+        "joint": 4,
+        "single": 23,
+        "wrong_single": 11,
+        "covered": 85,
+        "controls": 48,
+        "false_alarms": 23,
+        "failures": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "results": "5e8259e12dc1cd825448e315643916f46fee3d1f5812fd827c25a61de7bd020a",
+  "cohorts": {
+    "train": {
+      "generated": 108,
+      "scheduled": 108,
+      "views": 216
+    },
+    "cal": {
+      "generated": 111,
+      "scheduled": 114,
+      "views": 222
+    },
+    "test": {
+      "generated": 144,
+      "scheduled": 144,
+      "views": 288
+    }
+  },
+  "masked_predictions_reproduced_with_nan": 144,
+  "historical_errors": [
+    {
+      "id": "b301914a3ab9ef84fa8e5835",
+      "family": "other_line",
+      "true_bus": 35,
+      "true_onset": 330,
+      "previous": {
+        "onset": 327,
+        "code": 3,
+        "i": 36,
+        "j": 36,
+        "end": 357
+      },
+      "new": {
+        "references": {
+          "score": 31.008615034672403,
+          "bus": 35,
+          "onset": 375,
+          "detection": 20892.80720581751,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "physical_background": {
+          "score": 77.38769862654954,
+          "bus": 35,
+          "onset": 402,
+          "detection": 19818.083435759705,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "physical_torque": {
+          "score": 24.01928671872156,
+          "bus": 35,
+          "onset": 375,
+          "detection": 21316.47788718348,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "hybrid": {
+          "score": -212.54420643577396,
+          "bus": 36,
+          "onset": 372,
+          "detection": 20733.687439365895,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        }
+      }
+    },
+    {
+      "id": "ee53ad247d44620a4ffafaec",
+      "family": "mixed",
+      "true_bus": 35,
+      "true_onset": 330,
+      "previous": {
+        "onset": 328,
+        "code": 6,
+        "i": 36,
+        "j": 36,
+        "pmu": 29,
+        "end": 365
+      },
+      "new": {
+        "references": {
+          "score": 95.55520400181922,
+          "bus": 35,
+          "onset": 375,
+          "detection": 19471.75581658115,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "physical_background": {
+          "score": 95.55520400181922,
+          "bus": 35,
+          "onset": 375,
+          "detection": 19471.75581658115,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "physical_torque": {
+          "score": 30.022930230861675,
+          "bus": 35,
+          "onset": 375,
+          "detection": 19833.015278431696,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        },
+        "hybrid": {
+          "score": 30.022930230861675,
+          "bus": 35,
+          "onset": 375,
+          "detection": 19833.015278431696,
+          "gap_pmu": null,
+          "detected": true,
+          "sites": [
+            35,
+            36
+          ],
+          "code": 3
+        }
+      }
+    }
+  ]
+}
