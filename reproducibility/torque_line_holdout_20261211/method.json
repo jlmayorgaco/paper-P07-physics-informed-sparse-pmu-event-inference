@@ -1,0 +1,28 @@
+{
+  "design": "ce0e3ae35dd65c7758c655a02800e798a4f436ff9fce62c8cbc00d2ff032a05d",
+  "bank": "babcbd64eed92c3f04b9151d175e48db791d07656366a32e41f13fb6151721be",
+  "grid": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7",
+  "source": {
+    "cli/heldout_line_plant.py": "c1dcb3f64b3907a6249b7608d0ad4c7bc9d17e7576492100cb60fdeef4a4ef8d",
+    "cli/heldout_line_trial.py": "130b6609cce6b46ee86d850056f8d734784ee7f91f41531b9e433719402bf501",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/paired_torque_plant.py": "88375f298a2350e152436ad72bd7f12e779e3fd857daee14eb1cdf41f59aaaad",
+    "models/heldout_line_torque.py": "1768dabc6b3a5ec09866a29e50d80cfe0ef6ea147b86d9887a638c0709bda7e1",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+    "models/physical_profile.py": "0e4030b028a27c9374ae3c5e91a3bdd515525ab88d66d884898bc767558609d9",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d"
+  },
+  "train": "c7fb6d86aff395f29e3787f83a790f9f41e8907096b3fff3fe5c02fc06a70387",
+  "training_triplets": 36,
+  "train_lines": [
+    "LINE16-17",
+    "LINE21-22",
+    "LINE28-29"
+  ],
+  "excluded": "LINE6-7",
+  "comparison": "Empirical PMU recovery basis and source-duration-inertia regressions vs same models with topology-specific recovery directions, mechanical inertia prior, or both. Identical measured masks, search grid, nuisance parameters and calibration protocol. Source clock and duration integrated; no switch log, known location, or event clock given to reader. Tests restricted to BUS35/36 torque or no torque in coarse window.",
+  "calibration": "By actual full/gapped view use rank 18 of 19 worst block deficits across both sources and both backgrounds. Same rank on maximum two no-torque controls for detection. Always report rank separately. Publish source set only if detection threshold exceeded. Missing observations count as failure and extend thresholds to infinity when needed.",
+  "primary": "On 24 independent test blocks compare hybrid vs references by forced rank across four target records per block: LINE6-7 with complete PMUs and isolated torque with PMU29 loss. Report also LINE6-7 with loss and isolated complete (same blocks), per-source hits, detection, correct class/onset/asset, false alarms and singleton errors. Block-level two-sided sign test and percentile bootstrap of paired mean with fixed seed. Evidence of improvement requires positive net rank gain and two-sided p<.05. No selection after test. Post-seal diagnostics: background error relative to matched torque and oracle subtraction."
+}
