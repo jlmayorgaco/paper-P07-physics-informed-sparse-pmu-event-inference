@@ -86,3 +86,20 @@ def test_masked_weights_ignore_removed_terminal_exactly():
     assert (bank["v"]>0).all()
     for p in range(8):
         assert not np.any(w[p,:,:,p,:])
+
+
+def test_amplitude_support_matches_quadrature_and_rejects_negative_modes():
+    from scipy.integrate import quad
+    from models.seven_support import support_logs
+    u = np.array([0.,-5.,11.,31.])
+    v = np.array([0.,5.,12.,15.])
+    full,inside = support_logs(u,v)
+    for a,b,logz,restricted in zip(u,v,full,inside,strict=True):
+        def integrand(z):
+            return np.exp(a*z-.5*b*z*z-.5*((z-1.)/.3)**2)/(.3*np.sqrt(2*np.pi))
+        np.testing.assert_allclose(logz,np.log(quad(integrand,-np.inf,np.inf)[0]),atol=1e-9)
+        np.testing.assert_allclose(restricted,np.log(quad(integrand,.45,1.65)[0]),atol=1e-9)
+    a,b = support_logs(np.array([-900.,900.]),np.array([800.,800.]))
+    assert np.isfinite(b).all()
+    assert b[0]-a[0] < -500.
+    assert b[1]-a[1] > -.01

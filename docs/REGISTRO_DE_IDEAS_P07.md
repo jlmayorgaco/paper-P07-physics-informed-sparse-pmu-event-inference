@@ -1,5 +1,12 @@
 # Registro de ideas y métodos de P07
 
+## Ensayo de siete clases con tiempos y fuentes desconocidos
+
+| Pregunta | Propuesta y relación con el lector anterior | Estado, evidencia y decisión |
+|---|---|---|
+| ¿Se puede distinguir la recuperación de un nuevo torque sin conocer el tiempo ni el tipo? | Aprender las direcciones de recuperación y las diferencias entre intervenciones emparejadas en entrenamiento. Integrar amplitud y comparar tiempos, duraciones y barras sobre las mismas muestras en prueba. | [Ensayo del 12 de diciembre](../reproducibility/seven_compare_20261212/README.md) con 108 archivos nuevos, 12 bloques, cero fallos de generación o lectura. 156/156 exactos y cero sobrantes frente a TNN 153, GNN 141 y ExtraTrees 138. Catálogo conocido. La ventaja frente a TNN sigue siendo incierta. |
+| ¿Qué ocurre si el cambio de tiempo vuelve físicamente incompatible la amplitud? | Evaluar la masa posterior dentro del intervalo de admisión después de desplazar la firma. | Eliminó tres llamadas extra sin PMU39 en la repetición exploratoria. En la [réplica de LINE21–22](../reproducibility/seven_compare_20261212/support_results.json) empataron ambos lectores con 45/60 programados, 45/45 disponibles y cero sobrantes. Nueve simulaciones incompletas, también con menor paso. Se mantiene como variante experimental. |
+
 **Revisión del 12 de diciembre.** La [propuesta de estimación por historias y contrastes entre fuentes](P07_PROPUESTA_INFERENCIA_20261212.md) conecta las cinco familias con el manuscrito, los antecedentes y un nuevo ensayo prospectivo. Incluye la derivación del estimador, el alcance de sus garantías y las condiciones pendientes para integrar las siete clases.
 
 **Pregunta del proyecto.** Con ocho flujos PMU en IEEE-39, ¿qué intervención eléctrica, cambio de medición o combinación explica los reportes, cuándo ocurrió y hasta qué nivel podemos identificar su origen? La idea que conecta los métodos es conservar explicaciones rivales. Una explicación especifica la historia de la red y del instrumento. El estimador asigna evidencia a esa historia. El tensor permite consultar qué parte de la evidencia respalda una barra, una línea, una PMU o un episodio mixto.
