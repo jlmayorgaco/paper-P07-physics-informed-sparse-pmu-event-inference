@@ -1,0 +1,149 @@
+{
+  "plan": "a751baf61f1d901c678205d25bceb4507082dbf9a5ef6885ed8836689fcc0f8b",
+  "bank": "2b88194692ff9cd7eb4a997b86aecee14807929bb8ed64ed16af3d73b079c786",
+  "parent": "7330b49ee49e16693bfe5bc50d02b843f2fd5e16dbe65257a97614169c2954d2",
+  "source": {
+    "cli/continuation_panel.py": "d246f5c5355008143b42a9e310346a40083c488dfe8d845c62dc33915dd07500",
+    "cli/continuation_trial.py": "dfce309075b320fc83a0d787a4a248e8956a4f6a31fde04fef12e371537a3c4e",
+    "models/continuation_torque.py": "7d0c5560d473c128f2425fd3af1eb3b0e9cb98bd7b87d4d2a9f87a8a70f6e6ac"
+  },
+  "development_archives": {
+    "reproducibility/torque_line_holdout_20261211/train_generation.json": "c7fb6d86aff395f29e3787f83a790f9f41e8907096b3fff3fe5c02fc06a70387",
+    "reproducibility/torque_line_holdout_20261211/cal_generation.json": "37114b2fc27ece990e5c12ceb5ca49ae8a946512533fd6fa2b2916cee6ff1636",
+    "reproducibility/torque_line_holdout_20261211/test_generation.json": "af051fdc445262a1ac80fe4b53f27cc3d5e50bd83f7899f0911d320bb9f16c45",
+    "reproducibility/torque_relative_holdout_20261211/cal_generation.json": "82553b59e459f73ce47e590a227802fd7f47b6ec0a5b4aa3e981577be4b0b814",
+    "reproducibility/torque_relative_holdout_20261211/test_generation.json": "e61a9dec73a9b269643d3b3c718cb0825a6adbda96d96d1f296617b282324e9a"
+  },
+  "scheduled_controls": 104,
+  "usable": {
+    "LINE16-17": 20,
+    "LINE21-22": 16,
+    "LINE28-29": 18,
+    "LINE6-7": 48
+  },
+  "candidates": [
+    "spatial_data",
+    "temporal_data",
+    "spatial_physics",
+    "temporal_physics"
+  ],
+  "data_weights": [
+    0.9821848493203555,
+    0.017815150679644485
+  ],
+  "physics_weights": [
+    0.9598495723963069,
+    0.02149708649100644,
+    0.004166044154704771,
+    0.014487296957981918
+  ],
+  "grams": {
+    "LINE16-17": [
+      [
+        1.0,
+        0.5239663362415469,
+        0.8561119451984756,
+        -0.06788317771196586
+      ],
+      [
+        0.5239663362415469,
+        4.850682991425911,
+        0.2162554860539289,
+        -2.6277909523732674
+      ],
+      [
+        0.8561119451984761,
+        0.21625548605392927,
+        34.91387449282461,
+        1.7267483402296584
+      ],
+      [
+        -0.06788317771196564,
+        -2.627790952373268,
+        1.7267483402296582,
+        50.67312914882369
+      ]
+    ],
+    "LINE21-22": [
+      [
+        1.0,
+        0.6552751579202883,
+        1.0484538980395905,
+        1.625588610794168
+      ],
+      [
+        0.6552751579202875,
+        15.198715879501146,
+        0.4652139091059399,
+        -5.243406580713318
+      ],
+      [
+        1.0484538980395908,
+        0.465213909105939,
+        5.007155270105672,
+        3.1851460653567476
+      ],
+      [
+        1.625588610794168,
+        -5.2434065807133186,
+        3.1851460653567485,
+        38.425925876947694
+      ]
+    ],
+    "LINE28-29": [
+      [
+        1.0,
+        1.1789839188254343,
+        0.4201777183819868,
+        -1.3041446892170072
+      ],
+      [
+        1.1789839188254339,
+        22.81736375141555,
+        3.6135891843354435,
+        -7.601927255011077
+      ],
+      [
+        0.42017771838198703,
+        3.6135891843354444,
+        71.27021891911153,
+        18.90333179594104
+      ],
+      [
+        -1.304144689217007,
+        -7.601927255011077,
+        18.903331795941032,
+        84.77094857326458
+      ]
+    ],
+    "LINE6-7": [
+      [
+        1.0,
+        0.7673462995849295,
+        0.12649102440457852,
+        0.68265376115131
+      ],
+      [
+        0.7673462995849291,
+        8.427787569993853,
+        -0.096382995156631,
+        2.280713177561087
+      ],
+      [
+        0.1264910244045783,
+        -0.0963829951566308,
+        52.64520654369463,
+        31.671367183699388
+      ],
+      [
+        0.6826537611513105,
+        2.280713177561087,
+        31.67136718369938,
+        38.942625802462096
+      ]
+    ]
+  },
+  "fit": "Cross-fit the spatial and temporal empirical continuation bases leaving each of four lines out. Minimize post-prefix masked common-angle-projected AR innovation energy on no-torque controls, normalized by the spatial-data energy per view, averaged equally across lines. Simplex ridge .005 toward spatial data. Static network model for all five switch candidates, no target observations. The three arms share the frozen empirical torque source likelihood and actual reporting masks.",
+  "calibration": "Per arm and observed mask use rank 36/39 of block worst true-source deficit and of no-torque detection score. Failed cases count as infinity. An empty source acceptance set defers to both sources. No-torque controls excluded from singleton numerator.",
+  "primary": "Primary comparison post_physics vs post_data, pooled full+absent within each of 48 blocks. Require positive gain on both correct forced ranks and correct detected singletons, two-sided exact block sign p<.05 for each, no increase in wrong singleton or control alarms. Also report original references, each mask and temporary gap. Paired 95% percentile intervals by 20000 block resamples with seed 281903. Diagnostic: matched no-torque residual energy."
+}
