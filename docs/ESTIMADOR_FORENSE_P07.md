@@ -102,6 +102,8 @@ La fórmula compara los fasores disponibles bajo la misma máscara. Si los rival
 
 ## 4. Corregir la fuente y leer el tensor
 
+**Extensión de transferencia.** Para torque en BUS35/BUS36 tras una línea excluida del ajuste o durante un hueco PMU29, la prueba posterior favorece usar referencias aprendidas con una métrica de ángulos relativos, actualizada según la disponibilidad. En dos regímenes primarios de 96 torques, este lector acertó tiempo, clase y fuentes en 89/96. El híbrido con pronóstico dinámico y pendiente de torque física logró 67/96 diagnósticos completos y 72/96 primeras barras. Esta extensión se evaluó con su propia búsqueda de torque o ausencia dentro de una ventana y dos fuentes candidatas. El ensayo anterior de siete clases conserva sus métricas de archivo completo. [Derivación, comparación por línea y máscara](../reproducibility/torque_relative_holdout_20261211/README.md)
+
 En una reconexión, la perturbación anterior todavía aporta oscilación cuando llega el torque. \(P_{m,c}\) predice en P07 la reconexión sin torque y \(D_{m,c}\) interpola 21 registros independientes sin torque sobre siete inercias. En cada canal \(c\) se congela un peso de fiabilidad \(w_c\). Se combinan los **pronósticos completos** \(S_{m,c}=w_cP_{m,c}+(1-w_c)D_{m,c}\). Para cada inercia de la rejilla, apilando los canales centrados y escalados del prefijo y del pronóstico, el ajuste explícito es
 
 $$
