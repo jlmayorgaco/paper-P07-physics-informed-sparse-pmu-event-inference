@@ -38,7 +38,15 @@ def population(view):
     if view=="raw":
         return {"raw":dict(block=0,family="raw",truth=raw_labels())}
     if view=="andes555":
-        return {str(i):dict(block=r["block"],family=r["arm"],truth=r["truth"])
+        # The archived mixed label stores the generator only as "source": "BUSnn".
+        def normalize(e):
+            if e["code"]==6 and "bus" not in e:
+                match = re.fullmatch(r"BUS([0-9]+)",e["source"])
+                if match is None:
+                    raise ValueError("invalid generator ID")
+                return dict(e,bus=int(match[1]))
+            return e
+        return {str(i):dict(block=r["block"],family=r["arm"],truth=[normalize(e) for e in r["truth"]])
                 for i,r in enumerate(base.read(PANEL/"design.json"))}
     return {r["id"]:dict(block=r["block"],family=r["family"],truth=r["parent"]["truth"])
             for r in base.read(PLAN)["rows"] if r["split"]=="test"}
