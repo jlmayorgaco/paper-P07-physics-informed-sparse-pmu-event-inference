@@ -1,6 +1,7 @@
 import numpy as np
 
 from models import heldout_line_torque as m
+from models.relative_line_torque import RelativeReader
 
 
 def random_reader():
@@ -46,3 +47,16 @@ def test_forecast_uses_only_prefix_even_when_later_measurements_are_changed():
     actual,new_state=m.backgrounds(model,y,mask)
     np.testing.assert_array_equal(expected,actual)
     assert state==new_state
+
+
+def test_common_rotation_is_uninformative_for_each_actual_reporting_subset():
+    reader=RelativeReader(random_reader().model)
+    rng=np.random.default_rng(6)
+    y=rng.normal(size=(m.STOP-m.START,32))
+    mask=np.ones_like(y,dtype=bool)
+    mask[33:71,24:28]=False
+    rotation=np.tile([0.,1.,0.,180./np.pi],8)/m.CHANNEL_SCALE
+    changed=y+rng.normal(size=(len(y),1))*rotation
+    a,b=reader.scores(y,mask,1),reader.scores(changed,mask,1)
+    assert (a["onset"],a["bus"])==(b["onset"],b["bus"])
+    np.testing.assert_allclose([a["score"],a["detection"]],[b["score"],b["detection"]],atol=1e-10)
