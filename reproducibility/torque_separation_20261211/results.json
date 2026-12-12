@@ -1,0 +1,1595 @@
+{
+  "predictions": "e25c99b97414ee7d74219e779824913c3d8d8206b40ad997b19389ce66b0eddc",
+  "primary": "hybrid",
+  "summary": {
+    "old_guard": {
+      "scheduled": 48,
+      "rank_correct": 38,
+      "single": 0,
+      "wrong_single": 0,
+      "covered": 48,
+      "missing": 0,
+      "by_source": {
+        "35": 15,
+        "36": 23
+      },
+      "pairs_covered": 24,
+      "rank_correct_by_block": {
+        "1": 1,
+        "13": 2,
+        "11": 2,
+        "16": 2,
+        "17": 1,
+        "0": 1,
+        "7": 2,
+        "8": 1,
+        "23": 2,
+        "20": 2,
+        "5": 2,
+        "18": 2,
+        "15": 2,
+        "4": 2,
+        "9": 1,
+        "6": 2,
+        "2": 1,
+        "21": 1,
+        "22": 1,
+        "3": 2,
+        "19": 1,
+        "10": 2,
+        "12": 2,
+        "14": 1
+      }
+    },
+    "raw": {
+      "scheduled": 48,
+      "rank_correct": 38,
+      "single": 28,
+      "wrong_single": 3,
+      "covered": 45,
+      "missing": 0,
+      "by_source": {
+        "35": 15,
+        "36": 23
+      },
+      "pairs_covered": 21,
+      "rank_correct_by_block": {
+        "1": 1,
+        "13": 2,
+        "11": 2,
+        "16": 2,
+        "17": 1,
+        "0": 1,
+        "7": 2,
+        "8": 1,
+        "23": 2,
+        "20": 2,
+        "5": 2,
+        "18": 2,
+        "15": 2,
+        "4": 2,
+        "9": 1,
+        "6": 2,
+        "2": 1,
+        "21": 1,
+        "22": 1,
+        "3": 2,
+        "19": 1,
+        "10": 2,
+        "12": 2,
+        "14": 1
+      }
+    },
+    "physical": {
+      "scheduled": 48,
+      "rank_correct": 25,
+      "single": 5,
+      "wrong_single": 2,
+      "covered": 46,
+      "missing": 0,
+      "by_source": {
+        "35": 22,
+        "36": 3
+      },
+      "pairs_covered": 22,
+      "rank_correct_by_block": {
+        "1": 1,
+        "13": 1,
+        "11": 1,
+        "16": 1,
+        "17": 1,
+        "0": 1,
+        "7": 1,
+        "8": 2,
+        "23": 1,
+        "20": 1,
+        "5": 1,
+        "18": 1,
+        "15": 1,
+        "4": 1,
+        "9": 1,
+        "6": 1,
+        "2": 1,
+        "21": 1,
+        "22": 1,
+        "3": 1,
+        "19": 1,
+        "10": 1,
+        "12": 1,
+        "14": 1
+      }
+    },
+    "references": {
+      "scheduled": 48,
+      "rank_correct": 45,
+      "single": 46,
+      "wrong_single": 2,
+      "covered": 46,
+      "missing": 0,
+      "by_source": {
+        "35": 22,
+        "36": 23
+      },
+      "pairs_covered": 22,
+      "rank_correct_by_block": {
+        "1": 1,
+        "13": 2,
+        "11": 2,
+        "16": 2,
+        "17": 2,
+        "0": 2,
+        "7": 2,
+        "8": 1,
+        "23": 1,
+        "20": 2,
+        "5": 2,
+        "18": 2,
+        "15": 2,
+        "4": 2,
+        "9": 2,
+        "6": 2,
+        "2": 2,
+        "21": 2,
+        "22": 2,
+        "3": 2,
+        "19": 2,
+        "10": 2,
+        "12": 2,
+        "14": 2
+      }
+    },
+    "hybrid": {
+      "scheduled": 48,
+      "rank_correct": 30,
+      "single": 7,
+      "wrong_single": 1,
+      "covered": 47,
+      "missing": 0,
+      "by_source": {
+        "35": 23,
+        "36": 7
+      },
+      "pairs_covered": 23,
+      "rank_correct_by_block": {
+        "1": 1,
+        "13": 2,
+        "11": 1,
+        "16": 1,
+        "17": 2,
+        "0": 1,
+        "7": 1,
+        "8": 1,
+        "23": 1,
+        "20": 1,
+        "5": 2,
+        "18": 1,
+        "15": 1,
+        "4": 1,
+        "9": 1,
+        "6": 2,
+        "2": 1,
+        "21": 2,
+        "22": 2,
+        "3": 1,
+        "19": 1,
+        "10": 1,
+        "12": 1,
+        "14": 1
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "015a1cbbe511ea8dc8c15f27",
+      "block": 1,
+      "bus": 36,
+      "oracle_score": -0.2217202275055712,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6820423793131457,
+          "retained_torque_gain": 0.9852343169596061
+        },
+        "physical": {
+          "background_fraction": 5.6739002643312695,
+          "error_over_torque": 3.869840436269986,
+          "retained_torque_gain": 3.3580007872881743
+        },
+        "references": {
+          "background_fraction": 0.380689174469056,
+          "error_over_torque": 0.2596461503336322,
+          "retained_torque_gain": 1.0025975395419595
+        },
+        "hybrid": {
+          "background_fraction": 1.2783082074866288,
+          "error_over_torque": 0.8718603713297026,
+          "retained_torque_gain": 1.3574423320945654
+        }
+      }
+    },
+    {
+      "id": "023635799a60834cfe5f8794",
+      "block": 13,
+      "bus": 36,
+      "oracle_score": -0.8500623766741668,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.4479612498209169,
+          "retained_torque_gain": 1.2268914952677499
+        },
+        "physical": {
+          "background_fraction": 4.17783500812931,
+          "error_over_torque": 1.871508191787186,
+          "retained_torque_gain": 2.3498471574486834
+        },
+        "references": {
+          "background_fraction": 0.2445794605453712,
+          "error_over_torque": 0.1095621208264301,
+          "retained_torque_gain": 1.0024960779541185
+        },
+        "hybrid": {
+          "background_fraction": 0.9951361737656406,
+          "error_over_torque": 0.4457824441420615,
+          "retained_torque_gain": 1.2912911549804729
+        }
+      }
+    },
+    {
+      "id": "113b4dfae56caee6e094f7e5",
+      "block": 11,
+      "bus": 36,
+      "oracle_score": -0.6319983057565999,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6591190413429203,
+          "retained_torque_gain": 0.9597705776581834
+        },
+        "physical": {
+          "background_fraction": 4.55065784418939,
+          "error_over_torque": 2.999425235741751,
+          "retained_torque_gain": 2.666692649374999
+        },
+        "references": {
+          "background_fraction": 0.26703790252910986,
+          "error_over_torque": 0.17600976631721107,
+          "retained_torque_gain": 0.9944603988409114
+        },
+        "hybrid": {
+          "background_fraction": 1.114588969898412,
+          "error_over_torque": 0.7346468133308344,
+          "retained_torque_gain": 1.3770658737426709
+        }
+      }
+    },
+    {
+      "id": "11b16e44563aa90ba15e2445",
+      "block": 16,
+      "bus": 35,
+      "oracle_score": 1.6638256763869332,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.2804436110337436,
+          "retained_torque_gain": 1.110630676500205
+        },
+        "physical": {
+          "background_fraction": 6.359732406795396,
+          "error_over_torque": 1.7835463213700222,
+          "retained_torque_gain": 1.9964290910447908
+        },
+        "references": {
+          "background_fraction": 0.436176652712397,
+          "error_over_torque": 0.12232295553527572,
+          "retained_torque_gain": 1.004740118925652
+        },
+        "hybrid": {
+          "background_fraction": 1.6192324634012063,
+          "error_over_torque": 0.45410339913929837,
+          "retained_torque_gain": 1.1427576761149592
+        }
+      }
+    },
+    {
+      "id": "1224ea9cde50ea9d56efc4c0",
+      "block": 17,
+      "bus": 36,
+      "oracle_score": -0.5029938684632924,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 2.744170112868534,
+          "retained_torque_gain": 0.7444093766612463
+        },
+        "physical": {
+          "background_fraction": 2.477007010164016,
+          "error_over_torque": 6.7973286066579375,
+          "retained_torque_gain": 6.018374777608179
+        },
+        "references": {
+          "background_fraction": 0.09410929795845481,
+          "error_over_torque": 0.2582519228006314,
+          "retained_torque_gain": 0.9980710257258812
+        },
+        "hybrid": {
+          "background_fraction": 0.48552470290755106,
+          "error_over_torque": 1.332362378778276,
+          "retained_torque_gain": 1.9605437083368424
+        }
+      }
+    },
+    {
+      "id": "19a5c80aea7e934a7dee17e2",
+      "block": 0,
+      "bus": 36,
+      "oracle_score": -0.915202884168572,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.4910917697797236,
+          "retained_torque_gain": 0.9820371727782162
+        },
+        "physical": {
+          "background_fraction": 5.678898771592365,
+          "error_over_torque": 2.788860448141193,
+          "retained_torque_gain": 2.89618438763164
+        },
+        "references": {
+          "background_fraction": 0.3697452798731194,
+          "error_over_torque": 0.18157886386058944,
+          "retained_torque_gain": 0.9968218901985593
+        },
+        "hybrid": {
+          "background_fraction": 1.3220722973508583,
+          "error_over_torque": 0.6492588242827779,
+          "retained_torque_gain": 1.3453556577693615
+        }
+      }
+    },
+    {
+      "id": "1f0029687259c4cab1e3ebdf",
+      "block": 7,
+      "bus": 35,
+      "oracle_score": 2.2048741592709025,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.0667932067742705,
+          "retained_torque_gain": 1.5901043470073115
+        },
+        "physical": {
+          "background_fraction": 3.7512232417465476,
+          "error_over_torque": 4.001779471388974,
+          "retained_torque_gain": 3.8197802812733563
+        },
+        "references": {
+          "background_fraction": 0.19094659227667762,
+          "error_over_torque": 0.20370052749745607,
+          "retained_torque_gain": 1.0120648589029317
+        },
+        "hybrid": {
+          "background_fraction": 0.8829401578755933,
+          "error_over_torque": 0.9419145624098848,
+          "retained_torque_gain": 1.6745878888567214
+        }
+      }
+    },
+    {
+      "id": "2297abba452f25d97679963f",
+      "block": 8,
+      "bus": 36,
+      "oracle_score": -0.4847065243214832,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.34351470398741124,
+          "retained_torque_gain": 1.020592703269976
+        },
+        "physical": {
+          "background_fraction": 6.901138342935594,
+          "error_over_torque": 2.3706424950496943,
+          "retained_torque_gain": 2.5272730944803907
+        },
+        "references": {
+          "background_fraction": 0.4842225304210508,
+          "error_over_torque": 0.16633755920162252,
+          "retained_torque_gain": 0.9897469052282507
+        },
+        "hybrid": {
+          "background_fraction": 1.6213198271455722,
+          "error_over_torque": 0.556947200490832,
+          "retained_torque_gain": 1.259192255104423
+        }
+      }
+    },
+    {
+      "id": "22ed74b7a339265e27bc049f",
+      "block": 23,
+      "bus": 35,
+      "oracle_score": 2.4573147285241976,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5939133072312875,
+          "retained_torque_gain": 1.2317874871087617
+        },
+        "physical": {
+          "background_fraction": 6.259393541500343,
+          "error_over_torque": 3.7175371194946307,
+          "retained_torque_gain": 2.837129706618881
+        },
+        "references": {
+          "background_fraction": 0.4486394075547102,
+          "error_over_torque": 0.2664529142951034,
+          "retained_torque_gain": 1.0109544239132744
+        },
+        "hybrid": {
+          "background_fraction": 1.5691608493348255,
+          "error_over_torque": 0.9319455096063023,
+          "retained_torque_gain": 1.327112394266517
+        }
+      }
+    },
+    {
+      "id": "26054307dd8898f794755034",
+      "block": 20,
+      "bus": 36,
+      "oracle_score": -1.0411769880648034,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.0570271932990325,
+          "retained_torque_gain": 1.332422084420084
+        },
+        "physical": {
+          "background_fraction": 6.675390538337194,
+          "error_over_torque": 7.056069324913481,
+          "retained_torque_gain": 6.044611157719029
+        },
+        "references": {
+          "background_fraction": 0.17382330523242798,
+          "error_over_torque": 0.18373596045979437,
+          "retained_torque_gain": 0.9951444707007007
+        },
+        "hybrid": {
+          "background_fraction": 1.2550564468422105,
+          "error_over_torque": 1.3266287934374783,
+          "retained_torque_gain": 1.7995644350227042
+        }
+      }
+    },
+    {
+      "id": "2df260851fe78772fb8bc19d",
+      "block": 5,
+      "bus": 35,
+      "oracle_score": 2.2811720721967585,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.4578304556893833,
+          "retained_torque_gain": 1.5815526370729922
+        },
+        "physical": {
+          "background_fraction": 5.760610527450116,
+          "error_over_torque": 8.397993470281662,
+          "retained_torque_gain": 6.806982740694367
+        },
+        "references": {
+          "background_fraction": 0.14705138543152044,
+          "error_over_torque": 0.21437598823338858,
+          "retained_torque_gain": 1.003946870680042
+        },
+        "hybrid": {
+          "background_fraction": 0.903443125254482,
+          "error_over_torque": 1.3170669029791822,
+          "retained_torque_gain": 1.9123321024017537
+        }
+      }
+    },
+    {
+      "id": "2e4c84459633bfeb93821b57",
+      "block": 18,
+      "bus": 36,
+      "oracle_score": -0.718556363991846,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5260486950656418,
+          "retained_torque_gain": 0.9903628837838929
+        },
+        "physical": {
+          "background_fraction": 4.644632418712196,
+          "error_over_torque": 2.443302822923126,
+          "retained_torque_gain": 2.6081811321857695
+        },
+        "references": {
+          "background_fraction": 0.2847440286904851,
+          "error_over_torque": 0.14978922472036332,
+          "retained_torque_gain": 0.9994287954541407
+        },
+        "hybrid": {
+          "background_fraction": 1.1998483700123241,
+          "error_over_torque": 0.6311786693216205,
+          "retained_torque_gain": 1.374505323016327
+        }
+      }
+    },
+    {
+      "id": "3213916bdcc68f2048605ff8",
+      "block": 18,
+      "bus": 35,
+      "oracle_score": 1.6932396883621372,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.549765349059928,
+          "retained_torque_gain": 0.9904195956810157
+        },
+        "physical": {
+          "background_fraction": 4.644632418712196,
+          "error_over_torque": 2.553457962928368,
+          "retained_torque_gain": 2.6822584563525007
+        },
+        "references": {
+          "background_fraction": 0.2847440286904851,
+          "error_over_torque": 0.1565424003257547,
+          "retained_torque_gain": 0.9994897877022448
+        },
+        "hybrid": {
+          "background_fraction": 1.1998483700123241,
+          "error_over_torque": 0.659635057958811,
+          "retained_torque_gain": 1.3926211415998693
+        }
+      }
+    },
+    {
+      "id": "3c663d7822f28ea8d8e960bb",
+      "block": 20,
+      "bus": 35,
+      "oracle_score": 1.630966257824939,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.1059206783791617,
+          "retained_torque_gain": 1.3484048496898628
+        },
+        "physical": {
+          "background_fraction": 6.675390538337194,
+          "error_over_torque": 7.382452432603706,
+          "retained_torque_gain": 6.277079516371185
+        },
+        "references": {
+          "background_fraction": 0.17382330523242798,
+          "error_over_torque": 0.19223478764075486,
+          "retained_torque_gain": 0.9949474508849656
+        },
+        "hybrid": {
+          "background_fraction": 1.2550564468422105,
+          "error_over_torque": 1.3879928770958778,
+          "retained_torque_gain": 1.8370807371117028
+        }
+      }
+    },
+    {
+      "id": "4343998f150f2f5fda1b746d",
+      "block": 15,
+      "bus": 35,
+      "oracle_score": 2.109922096905798,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.7043017899218045,
+          "retained_torque_gain": 1.0088640342616428
+        },
+        "physical": {
+          "background_fraction": 4.693600045235294,
+          "error_over_torque": 3.3057109130362794,
+          "retained_torque_gain": 3.16018219069375
+        },
+        "references": {
+          "background_fraction": 0.2645455128492719,
+          "error_over_torque": 0.1863198782155239,
+          "retained_torque_gain": 1.0028102142982762
+        },
+        "hybrid": {
+          "background_fraction": 1.2621884566579713,
+          "error_over_torque": 0.888961589242849,
+          "retained_torque_gain": 1.545173280089509
+        }
+      }
+    },
+    {
+      "id": "47e352a6e5fcb1685e92a246",
+      "block": 4,
+      "bus": 35,
+      "oracle_score": 1.9685517264946064,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6168443961066963,
+          "retained_torque_gain": 1.0331077700122222
+        },
+        "physical": {
+          "background_fraction": 4.738445817538506,
+          "error_over_torque": 2.92288374880384,
+          "retained_torque_gain": 2.916160736891443
+        },
+        "references": {
+          "background_fraction": 0.31487211145786026,
+          "error_over_torque": 0.19422709744306418,
+          "retained_torque_gain": 0.9864490576847172
+        },
+        "hybrid": {
+          "background_fraction": 1.279860002700716,
+          "error_over_torque": 0.7894744704670379,
+          "retained_torque_gain": 1.438986583717028
+        }
+      }
+    },
+    {
+      "id": "50ed9d92d2096ad696b1061e",
+      "block": 9,
+      "bus": 35,
+      "oracle_score": 2.084489756051733,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.48053188926835205,
+          "retained_torque_gain": 1.1673380167412166
+        },
+        "physical": {
+          "background_fraction": 5.967619670912497,
+          "error_over_torque": 2.8676315548985634,
+          "retained_torque_gain": 2.006025857189418
+        },
+        "references": {
+          "background_fraction": 0.40701723071172785,
+          "error_over_torque": 0.19558475883867932,
+          "retained_torque_gain": 1.0080414132704851
+        },
+        "hybrid": {
+          "background_fraction": 1.569489278951598,
+          "error_over_torque": 0.754189648401035,
+          "retained_torque_gain": 1.2822430357800638
+        }
+      }
+    },
+    {
+      "id": "5e86125dc85c99b939222714",
+      "block": 8,
+      "bus": 35,
+      "oracle_score": 1.885614737123106,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.3590441974435861,
+          "retained_torque_gain": 1.0217505548074257
+        },
+        "physical": {
+          "background_fraction": 6.901138342935594,
+          "error_over_torque": 2.4778136777864703,
+          "retained_torque_gain": 2.5982403486302554
+        },
+        "references": {
+          "background_fraction": 0.4842225304210508,
+          "error_over_torque": 0.17385728981912865,
+          "retained_torque_gain": 0.9893212987145834
+        },
+        "hybrid": {
+          "background_fraction": 1.6213198271455722,
+          "error_over_torque": 0.5821254761368557,
+          "retained_torque_gain": 1.2706917284006465
+        }
+      }
+    },
+    {
+      "id": "5ea9e060eb9a31910f704b8e",
+      "block": 6,
+      "bus": 36,
+      "oracle_score": -0.9244658751686003,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.30258396352085454,
+          "retained_torque_gain": 1.1257964425130138
+        },
+        "physical": {
+          "background_fraction": 5.545774716787623,
+          "error_over_torque": 1.6780624945993436,
+          "retained_torque_gain": 1.720054983266215
+        },
+        "references": {
+          "background_fraction": 0.3826767901380148,
+          "error_over_torque": 0.11579185990739879,
+          "retained_torque_gain": 0.9944218814372225
+        },
+        "hybrid": {
+          "background_fraction": 1.5014012114906148,
+          "error_over_torque": 0.454299929407843,
+          "retained_torque_gain": 1.1905569232178597
+        }
+      }
+    },
+    {
+      "id": "612702d494f68158dd7c0498",
+      "block": 2,
+      "bus": 35,
+      "oracle_score": 1.9773955479225336,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6142067467412176,
+          "retained_torque_gain": 1.1749554678447032
+        },
+        "physical": {
+          "background_fraction": 5.813571115566236,
+          "error_over_torque": 3.5707346018406487,
+          "retained_torque_gain": 3.4968942279788133
+        },
+        "references": {
+          "background_fraction": 0.35130609560798987,
+          "error_over_torque": 0.2157745740937426,
+          "retained_torque_gain": 1.0013829720097072
+        },
+        "hybrid": {
+          "background_fraction": 1.4158220304979372,
+          "error_over_torque": 0.8696074433166828,
+          "retained_torque_gain": 1.583638081125594
+        }
+      }
+    },
+    {
+      "id": "637814676af1857552aa978a",
+      "block": 21,
+      "bus": 35,
+      "oracle_score": 2.533229711434039,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.1389001901792866,
+          "retained_torque_gain": 1.5547075421676173
+        },
+        "physical": {
+          "background_fraction": 3.199088814888685,
+          "error_over_torque": 3.643442859677152,
+          "retained_torque_gain": 3.365992094708507
+        },
+        "references": {
+          "background_fraction": 0.19239863968287108,
+          "error_over_torque": 0.2191228473250579,
+          "retained_torque_gain": 0.9797343581011345
+        },
+        "hybrid": {
+          "background_fraction": 0.8083270585263244,
+          "error_over_torque": 0.9206038406826942,
+          "retained_torque_gain": 1.5701671967200297
+        }
+      }
+    },
+    {
+      "id": "6631663d134ead99582b20c6",
+      "block": 16,
+      "bus": 36,
+      "oracle_score": -0.6466699705754841,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.268275394077391,
+          "retained_torque_gain": 1.1057396072609942
+        },
+        "physical": {
+          "background_fraction": 6.359732406795396,
+          "error_over_torque": 1.7061597176597891,
+          "retained_torque_gain": 1.9534773665063159
+        },
+        "references": {
+          "background_fraction": 0.436176652712397,
+          "error_over_torque": 0.1170154633937756,
+          "retained_torque_gain": 1.0045126799375432
+        },
+        "hybrid": {
+          "background_fraction": 1.6192324634012063,
+          "error_over_torque": 0.43440022722186317,
+          "retained_torque_gain": 1.1367202843901647
+        }
+      }
+    },
+    {
+      "id": "67fb72c58c89be35b0f3a17b",
+      "block": 9,
+      "bus": 36,
+      "oracle_score": -0.7120784185045181,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.46006254366507915,
+          "retained_torque_gain": 1.160297013251499
+        },
+        "physical": {
+          "background_fraction": 5.967619670912497,
+          "error_over_torque": 2.745478285425766,
+          "retained_torque_gain": 1.967201835466186
+        },
+        "references": {
+          "background_fraction": 0.40701723071172785,
+          "error_over_torque": 0.1872533824767539,
+          "retained_torque_gain": 1.0077990092497227
+        },
+        "hybrid": {
+          "background_fraction": 1.569489278951598,
+          "error_over_torque": 0.7220632299295431,
+          "retained_torque_gain": 1.2718918566024497
+        }
+      }
+    },
+    {
+      "id": "74f26852ab38fb9a0228c93e",
+      "block": 1,
+      "bus": 35,
+      "oracle_score": 2.4149210372544267,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.7126713087195898,
+          "retained_torque_gain": 0.9849701126139302
+        },
+        "physical": {
+          "background_fraction": 5.6739002643312695,
+          "error_over_torque": 4.043625926925393,
+          "retained_torque_gain": 3.4648608550583475
+        },
+        "references": {
+          "background_fraction": 0.380689174469056,
+          "error_over_torque": 0.27130625218424237,
+          "retained_torque_gain": 1.0025965013301879
+        },
+        "hybrid": {
+          "background_fraction": 1.2783082074866288,
+          "error_over_torque": 0.9110135831764886,
+          "retained_torque_gain": 1.370040460658826
+        }
+      }
+    },
+    {
+      "id": "853228bbec7a1f8a6c49d72d",
+      "block": 15,
+      "bus": 36,
+      "oracle_score": -0.6047186970728688,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6742550072858635,
+          "retained_torque_gain": 1.007915052065781
+        },
+        "physical": {
+          "background_fraction": 4.693600045235294,
+          "error_over_torque": 3.1646833326970523,
+          "retained_torque_gain": 3.070085971364677
+        },
+        "references": {
+          "background_fraction": 0.2645455128492719,
+          "error_over_torque": 0.17837113669362833,
+          "retained_torque_gain": 1.002637802737035
+        },
+        "hybrid": {
+          "background_fraction": 1.2621884566579713,
+          "error_over_torque": 0.8510368870400533,
+          "retained_torque_gain": 1.520201670428607
+        }
+      }
+    },
+    {
+      "id": "8c1b73901cdf379b0f5d1688",
+      "block": 22,
+      "bus": 35,
+      "oracle_score": 2.4158914182933806,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.435925314716477,
+          "retained_torque_gain": 1.6742068771586383
+        },
+        "physical": {
+          "background_fraction": 2.3063114965474605,
+          "error_over_torque": 3.3116910615141415,
+          "retained_torque_gain": 3.1041272413366143
+        },
+        "references": {
+          "background_fraction": 0.12218763810154568,
+          "error_over_torque": 0.17545232269542496,
+          "retained_torque_gain": 0.9972656402519797
+        },
+        "hybrid": {
+          "background_fraction": 0.584812465275579,
+          "error_over_torque": 0.8397470232509545,
+          "retained_torque_gain": 1.522587958024281
+        }
+      }
+    },
+    {
+      "id": "9035a483442eca9410735b1d",
+      "block": 3,
+      "bus": 36,
+      "oracle_score": -0.4364779098885201,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.8052223503728007,
+          "retained_torque_gain": 1.4141451987660356
+        },
+        "physical": {
+          "background_fraction": 3.9916452688973982,
+          "error_over_torque": 3.214161985276033,
+          "retained_torque_gain": 3.22796084210583
+        },
+        "references": {
+          "background_fraction": 0.22601208700149325,
+          "error_over_torque": 0.1819899839080043,
+          "retained_torque_gain": 0.9895454673173936
+        },
+        "hybrid": {
+          "background_fraction": 0.916881682390899,
+          "error_over_torque": 0.7382936233085674,
+          "retained_torque_gain": 1.4864683440436166
+        }
+      }
+    },
+    {
+      "id": "907f07a15718ef9a9f01c8c5",
+      "block": 19,
+      "bus": 35,
+      "oracle_score": 2.3086231181466452,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.7047449871579646,
+          "retained_torque_gain": 1.2803334796443564
+        },
+        "physical": {
+          "background_fraction": 4.668363774870621,
+          "error_over_torque": 3.2900059685699032,
+          "retained_torque_gain": 3.212796846559445
+        },
+        "references": {
+          "background_fraction": 0.3002730733745297,
+          "error_over_torque": 0.21161594323921548,
+          "retained_torque_gain": 0.9947228202000465
+        },
+        "hybrid": {
+          "background_fraction": 1.2228204492378076,
+          "error_over_torque": 0.8617765817945952,
+          "retained_torque_gain": 1.4767899873134254
+        }
+      }
+    },
+    {
+      "id": "925763187726a1debcffbb51",
+      "block": 23,
+      "bus": 36,
+      "oracle_score": -0.25290316495916976,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5685695366669734,
+          "retained_torque_gain": 1.221568425958394
+        },
+        "physical": {
+          "background_fraction": 6.259393541500343,
+          "error_over_torque": 3.558900485707096,
+          "retained_torque_gain": 2.7666508223786623
+        },
+        "references": {
+          "background_fraction": 0.4486394075547102,
+          "error_over_torque": 0.255082700083927,
+          "retained_torque_gain": 1.0103569512644817
+        },
+        "hybrid": {
+          "background_fraction": 1.5691608493348255,
+          "error_over_torque": 0.8921770570622561,
+          "retained_torque_gain": 1.3161388011741477
+        }
+      }
+    },
+    {
+      "id": "93b3b9165c77c64ebabaeb95",
+      "block": 4,
+      "bus": 36,
+      "oracle_score": -0.3347809951717622,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5902334247697717,
+          "retained_torque_gain": 1.0311730961978702
+        },
+        "physical": {
+          "background_fraction": 4.738445817538506,
+          "error_over_torque": 2.7967891029717533,
+          "retained_torque_gain": 2.830990493940033
+        },
+        "references": {
+          "background_fraction": 0.31487211145786026,
+          "error_over_torque": 0.18584804471026217,
+          "retained_torque_gain": 0.9870015706106234
+        },
+        "hybrid": {
+          "background_fraction": 1.279860002700716,
+          "error_over_torque": 0.755416152619893,
+          "retained_torque_gain": 1.41876625240184
+        }
+      }
+    },
+    {
+      "id": "a0666e5fd492c339d3bbbb3d",
+      "block": 10,
+      "bus": 36,
+      "oracle_score": 0.25506540319768156,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.9771441347973454,
+          "retained_torque_gain": 1.544372104650059
+        },
+        "physical": {
+          "background_fraction": 3.1979888708435618,
+          "error_over_torque": 3.124896068291972,
+          "retained_torque_gain": 3.196031217838092
+        },
+        "references": {
+          "background_fraction": 0.1769476454391679,
+          "error_over_torque": 0.17290335390708317,
+          "retained_torque_gain": 0.9998398914516076
+        },
+        "hybrid": {
+          "background_fraction": 0.6221426236750282,
+          "error_over_torque": 0.6079230157314859,
+          "retained_torque_gain": 1.3119543472775574
+        }
+      }
+    },
+    {
+      "id": "a2108bb4965a9ffc479c3b60",
+      "block": 12,
+      "bus": 36,
+      "oracle_score": -0.21845927248240748,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.1178087488761377,
+          "retained_torque_gain": 1.5277134874234344
+        },
+        "physical": {
+          "background_fraction": 3.7043396158749067,
+          "error_over_torque": 4.140743231433442,
+          "retained_torque_gain": 3.751244752228962
+        },
+        "references": {
+          "background_fraction": 0.23355914436941053,
+          "error_over_torque": 0.261074454956152,
+          "retained_torque_gain": 0.999883985259713
+        },
+        "hybrid": {
+          "background_fraction": 0.8972358187099239,
+          "error_over_torque": 1.002938047958997,
+          "retained_torque_gain": 1.5234724485620588
+        }
+      }
+    },
+    {
+      "id": "b2c6d88c56f7d5cb83731f3b",
+      "block": 12,
+      "bus": 35,
+      "oracle_score": 2.538543793541784,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.1681155609601064,
+          "retained_torque_gain": 1.5516908914612833
+        },
+        "physical": {
+          "background_fraction": 3.7043396158749067,
+          "error_over_torque": 4.327096748384461,
+          "retained_torque_gain": 3.880286033566158
+        },
+        "references": {
+          "background_fraction": 0.23355914436941053,
+          "error_over_torque": 0.27282407094243644,
+          "retained_torque_gain": 0.9999160657072658
+        },
+        "hybrid": {
+          "background_fraction": 0.8972358187099239,
+          "error_over_torque": 1.048075121685843,
+          "retained_torque_gain": 1.5465728892786361
+        }
+      }
+    },
+    {
+      "id": "b6ac2942e04c509ca1e176bc",
+      "block": 19,
+      "bus": 36,
+      "oracle_score": -0.3244110573621253,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6744684070773834,
+          "retained_torque_gain": 1.2681318070885637
+        },
+        "physical": {
+          "background_fraction": 4.668363774870621,
+          "error_over_torque": 3.1486638788947485,
+          "retained_torque_gain": 3.1149510408722585
+        },
+        "references": {
+          "background_fraction": 0.3002730733745297,
+          "error_over_torque": 0.20252470148714932,
+          "retained_torque_gain": 0.9950415215346401
+        },
+        "hybrid": {
+          "background_fraction": 1.2228204492378076,
+          "error_over_torque": 0.8247537605390745,
+          "retained_torque_gain": 1.4550272491545166
+        }
+      }
+    },
+    {
+      "id": "b721ec01a98eeb775e8986d0",
+      "block": 14,
+      "bus": 35,
+      "oracle_score": 2.0861628133102936,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.559675136551093,
+          "retained_torque_gain": 1.747116272253053
+        },
+        "physical": {
+          "background_fraction": 2.2771328543702904,
+          "error_over_torque": 3.5515874955849625,
+          "retained_torque_gain": 3.4149520907183564
+        },
+        "references": {
+          "background_fraction": 0.12284876837561948,
+          "error_over_torque": 0.1916041695913779,
+          "retained_torque_gain": 1.0006432508523493
+        },
+        "hybrid": {
+          "background_fraction": 0.5597313829018805,
+          "error_over_torque": 0.8729991210594226,
+          "retained_torque_gain": 1.4778485048427636
+        }
+      }
+    },
+    {
+      "id": "ba96968724fbec242128fc64",
+      "block": 0,
+      "bus": 35,
+      "oracle_score": 1.8375750732386713,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5129936526583592,
+          "retained_torque_gain": 0.9812405600325708
+        },
+        "physical": {
+          "background_fraction": 5.678898771592365,
+          "error_over_torque": 2.9132390239162365,
+          "retained_torque_gain": 2.9837661698107794
+        },
+        "references": {
+          "background_fraction": 0.3697452798731194,
+          "error_over_torque": 0.1896769816752988,
+          "retained_torque_gain": 0.9966786266332968
+        },
+        "hybrid": {
+          "background_fraction": 1.3220722973508583,
+          "error_over_torque": 0.6782146968964451,
+          "retained_torque_gain": 1.3616929109071871
+        }
+      }
+    },
+    {
+      "id": "bcc9389d4472db8b0144313b",
+      "block": 14,
+      "bus": 36,
+      "oracle_score": -0.6374316027827973,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.4915828237299251,
+          "retained_torque_gain": 1.7145804959051714
+        },
+        "physical": {
+          "background_fraction": 2.2771328543702904,
+          "error_over_torque": 3.3965322529298216,
+          "retained_torque_gain": 3.3088340826179374
+        },
+        "references": {
+          "background_fraction": 0.12284876837561948,
+          "error_over_torque": 0.18323911282545002,
+          "retained_torque_gain": 1.000540531119558
+        },
+        "hybrid": {
+          "background_fraction": 0.5597313829018805,
+          "error_over_torque": 0.8348857166390429,
+          "retained_torque_gain": 1.4576180026348569
+        }
+      }
+    },
+    {
+      "id": "e0629def4c7b0bfe48d2acbe",
+      "block": 6,
+      "bus": 35,
+      "oracle_score": 1.6001271158149706,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.316297769057749,
+          "retained_torque_gain": 1.131449741362854
+        },
+        "physical": {
+          "background_fraction": 5.545774716787623,
+          "error_over_torque": 1.754116170616795,
+          "retained_torque_gain": 1.7519206891919914
+        },
+        "references": {
+          "background_fraction": 0.3826767901380148,
+          "error_over_torque": 0.12103981499083448,
+          "retained_torque_gain": 0.9941650794653802
+        },
+        "hybrid": {
+          "background_fraction": 1.5014012114906148,
+          "error_over_torque": 0.47488985365508296,
+          "retained_torque_gain": 1.1989914493202682
+        }
+      }
+    },
+    {
+      "id": "e092be1ffa8053bfd543adbd",
+      "block": 10,
+      "bus": 35,
+      "oracle_score": 2.4563167539161785,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.022401620028065,
+          "retained_torque_gain": 1.569555964173663
+        },
+        "physical": {
+          "background_fraction": 3.1979888708435618,
+          "error_over_torque": 3.26962900238218,
+          "retained_torque_gain": 3.299484702025095
+        },
+        "references": {
+          "background_fraction": 0.1769476454391679,
+          "error_over_torque": 0.18091155935715691,
+          "retained_torque_gain": 0.9998873958439903
+        },
+        "hybrid": {
+          "background_fraction": 0.6221426236750282,
+          "error_over_torque": 0.6360796263338595,
+          "retained_torque_gain": 1.3263886851343203
+        }
+      }
+    },
+    {
+      "id": "e7e847fbc303473681f372cd",
+      "block": 17,
+      "bus": 35,
+      "oracle_score": 2.3499298428840394,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 2.8697267734635967,
+          "retained_torque_gain": 0.7339575950627716
+        },
+        "physical": {
+          "background_fraction": 2.477007010164016,
+          "error_over_torque": 7.108333335124692,
+          "retained_torque_gain": 6.2502052613506685
+        },
+        "references": {
+          "background_fraction": 0.09410929795845481,
+          "error_over_torque": 0.2700679719832408,
+          "retained_torque_gain": 0.9979058995211004
+        },
+        "hybrid": {
+          "background_fraction": 0.48552470290755106,
+          "error_over_torque": 1.3933232391117578,
+          "retained_torque_gain": 2.0051893845333573
+        }
+      }
+    },
+    {
+      "id": "eb19867d9adce4043bacf20d",
+      "block": 7,
+      "bus": 36,
+      "oracle_score": -0.6600951131122113,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.0209163886260526,
+          "retained_torque_gain": 1.5653303363316775
+        },
+        "physical": {
+          "background_fraction": 3.7512232417465476,
+          "error_over_torque": 3.829685284894,
+          "retained_torque_gain": 3.7003931715778107
+        },
+        "references": {
+          "background_fraction": 0.19094659227667762,
+          "error_over_torque": 0.19494050540755703,
+          "retained_torque_gain": 1.0116627278106562
+        },
+        "hybrid": {
+          "background_fraction": 0.8829401578755933,
+          "error_over_torque": 0.9014080773512676,
+          "retained_torque_gain": 1.6454502274102112
+        }
+      }
+    },
+    {
+      "id": "ecd21a29d6334bb207919afe",
+      "block": 5,
+      "bus": 36,
+      "oracle_score": -0.5778529580288563,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.3949867988569102,
+          "retained_torque_gain": 1.5564166076134474
+        },
+        "physical": {
+          "background_fraction": 5.760610527450116,
+          "error_over_torque": 8.035975639149056,
+          "retained_torque_gain": 6.577449137494706
+        },
+        "references": {
+          "background_fraction": 0.14705138543152044,
+          "error_over_torque": 0.2051347414305904,
+          "retained_torque_gain": 1.0040077757789179
+        },
+        "hybrid": {
+          "background_fraction": 0.903443125254482,
+          "error_over_torque": 1.2602912332480325,
+          "retained_torque_gain": 1.8754287896326782
+        }
+      }
+    },
+    {
+      "id": "ee67480e6328a13a844d90f1",
+      "block": 2,
+      "bus": 36,
+      "oracle_score": -0.7391559103777734,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.5877751073042718,
+          "retained_torque_gain": 1.16630971083977
+        },
+        "physical": {
+          "background_fraction": 5.813571115566236,
+          "error_over_torque": 3.41707238627296,
+          "retained_torque_gain": 3.3869323349347975
+        },
+        "references": {
+          "background_fraction": 0.35130609560798987,
+          "error_over_torque": 0.20648897804263103,
+          "retained_torque_gain": 1.001269876967398
+        },
+        "hybrid": {
+          "background_fraction": 1.4158220304979372,
+          "error_over_torque": 0.832184945899677,
+          "retained_torque_gain": 1.5580715304546535
+        }
+      }
+    },
+    {
+      "id": "f1a0cc5e78c28e7c74ae0018",
+      "block": 21,
+      "bus": 36,
+      "oracle_score": -0.31872870114503904,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.0887394979991927,
+          "retained_torque_gain": 1.530909547392251
+        },
+        "physical": {
+          "background_fraction": 3.199088814888685,
+          "error_over_torque": 3.482974350376739,
+          "retained_torque_gain": 3.26114156769442
+        },
+        "references": {
+          "background_fraction": 0.19239863968287108,
+          "error_over_torque": 0.2094719983840566,
+          "retained_torque_gain": 0.9807070851726802
+        },
+        "hybrid": {
+          "background_fraction": 0.8083270585263244,
+          "error_over_torque": 0.8800575959191145,
+          "retained_torque_gain": 1.5448858516472834
+        }
+      }
+    },
+    {
+      "id": "f56d19f322fff42efb0b735b",
+      "block": 3,
+      "bus": 35,
+      "oracle_score": 2.1997081924734196,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.8423438113191857,
+          "retained_torque_gain": 1.4328067748807165
+        },
+        "physical": {
+          "background_fraction": 3.9916452688973982,
+          "error_over_torque": 3.36233768923723,
+          "retained_torque_gain": 3.3323251639015403
+        },
+        "references": {
+          "background_fraction": 0.22601208700149325,
+          "error_over_torque": 0.1903798827690412,
+          "retained_torque_gain": 0.9889949570245156
+        },
+        "hybrid": {
+          "background_fraction": 0.916881682390899,
+          "error_over_torque": 0.772329610873897,
+          "retained_torque_gain": 1.5090567191176232
+        }
+      }
+    },
+    {
+      "id": "f72546c12f07cff0bb53cbba",
+      "block": 11,
+      "bus": 35,
+      "oracle_score": 2.0783820536163926,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.6890115147383981,
+          "retained_torque_gain": 0.9583644185365944
+        },
+        "physical": {
+          "background_fraction": 4.55065784418939,
+          "error_over_torque": 3.1354556542811043,
+          "retained_torque_gain": 2.735899697048461
+        },
+        "references": {
+          "background_fraction": 0.26703790252910986,
+          "error_over_torque": 0.1839921897141467,
+          "retained_torque_gain": 0.9941645701851729
+        },
+        "hybrid": {
+          "background_fraction": 1.114588969898412,
+          "error_over_torque": 0.7679646344604155,
+          "retained_torque_gain": 1.3929628110695271
+        }
+      }
+    },
+    {
+      "id": "fbc92f7e3fa65b35d1e45c39",
+      "block": 22,
+      "bus": 36,
+      "oracle_score": -0.32488843727501227,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 1.3724597507097875,
+          "retained_torque_gain": 1.6449593672644907
+        },
+        "physical": {
+          "background_fraction": 2.3063114965474605,
+          "error_over_torque": 3.165319701610645,
+          "retained_torque_gain": 3.0134293307477176
+        },
+        "references": {
+          "background_fraction": 0.12218763810154568,
+          "error_over_torque": 0.16769761532866512,
+          "retained_torque_gain": 0.9974387629507155
+        },
+        "hybrid": {
+          "background_fraction": 0.584812465275579,
+          "error_over_torque": 0.8026315703040974,
+          "retained_torque_gain": 1.5000252436949215
+        }
+      }
+    },
+    {
+      "id": "fc58aa8f6bcb5ebea56df4e4",
+      "block": 13,
+      "bus": 35,
+      "oracle_score": 1.5938119981429786,
+      "edge_delay": 1,
+      "arms": {
+        "raw": {
+          "background_fraction": 1.0,
+          "error_over_torque": 0.46833548280142995,
+          "retained_torque_gain": 1.2379130536328085
+        },
+        "physical": {
+          "background_fraction": 4.17783500812931,
+          "error_over_torque": 1.9566283755969565,
+          "retained_torque_gain": 2.4119155946547335
+        },
+        "references": {
+          "background_fraction": 0.2445794605453712,
+          "error_over_torque": 0.11454523973782971,
+          "retained_torque_gain": 1.0026406436160005
+        },
+        "hybrid": {
+          "background_fraction": 0.9951361737656406,
+          "error_over_torque": 0.466057580393699,
+          "retained_torque_gain": 1.304645692119485
+        }
+      }
+    }
+  ]
+}
