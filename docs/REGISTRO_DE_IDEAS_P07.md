@@ -1,5 +1,12 @@
 # Registro de ideas y métodos de P07
 
+## Prueba agrupada 70/30, transferencia y disponibilidad
+
+| Pregunta | Intervención y evidencia | Decisión |
+|---|---|---|
+| ¿Mejora el lector al ampliar el entrenamiento? | [Ensayo en 80 bloques](../reproducibility/seven_7030/README.md), 46 de entrenamiento, 10 de calibración y 24 nuevos de prueba. Nueve simulaciones fallaron durante el desarrollo. Los 216 archivos de prueba se completaron. P07 y su predecesor empataron en 312/312 sin sobrantes. El Transformer obtuvo 294, ExtraTrees 283 y la GNN 281. | Conservar ambos resultados. La versión nueva perdió nueve torques al retirar PMU39. Calibrar por máscara antes de la próxima prueba independiente. |
+| ¿Qué permanece al cambiar el catálogo y las duraciones? | [Seis gráficas](../reproducibility/seven_7030/defensa.pdf). En el panel histórico de ANDES, 63/510 aciertos completos con P07 y 260/510 con el atlas. En RAW0001, 4/12 con P07 y 7/12 con atlas y secuencias ABC. | La contribución del atlas merece un ensayo sin confundir cobertura con inferencia. Siguen pendientes los cambios sostenidos y la reducción de llamadas de torque sin respaldo. |
+
 ## Ensayo de siete clases con tiempos y fuentes desconocidos
 
 | Pregunta | Propuesta y relación con el lector anterior | Estado, evidencia y decisión |

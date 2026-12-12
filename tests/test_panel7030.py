@@ -64,6 +64,34 @@ def test_separate_plant_failure_no_prediction_and_extra():
     assert r["confusion"][3][0]==r["confusion"][0][1]==1
 
 
+def test_archive_mixed_field_has_generator_and_lost_terminal():
+    from cli.score7030 import population
+    from cli.trial7030 import PANEL
+    if not (PANEL/"design.json").exists():
+        import pytest
+        pytest.skip("requires local andes7 historical archive")
+    events = [e for r in population("andes555").values() for e in r["truth"] if e["code"]==6]
+    assert len(events)==30
+    assert all(e["source"]==f'BUS{e["bus"]}' and e["pmu"].startswith("PMU") for e in events)
+
+
+def test_reader_replays_an_example_from_each_family():
+    from cli.locate7030 import read_inputs,locate
+    from cli.panel7030 import DEST,data
+    from threadpoolctl import threadpool_limits
+    expected = base.read(DEST/"calls_test.json")["rows"]
+    families = {r["id"]:r["family"] for r in base.read(PLAN)["rows"] if r["split"]=="test"}
+    with threadpool_limits(limits=1):
+        for arm in ("p07","atlas"):
+            inputs = read_inputs(arm=="atlas")
+            seen = set()
+            for rid,x in data("test"):
+                if families[rid] not in seen and x is not None:
+                    assert locate(x,*inputs)==expected[rid][arm]
+                    seen.add(families[rid])
+            assert len(seen)==9
+
+
 def test_sign_test_skips_ties_and_adjusts():
     b = {"p07":[2]*8,"previous":[2]*8,"tnn":[1]*8,"gnn":[0]*8,"trees":[0]+[2]*7}
     s = compare(b)
