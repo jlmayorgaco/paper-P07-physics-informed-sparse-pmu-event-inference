@@ -1,0 +1,165 @@
+{
+  "inputs": {
+    "reproducibility/seven_compare_20261212/design.json": "52e0d3bee4866668d74d5d1a1cb3e03fe74e0911f639abaa947fcb61902ade13",
+    "reproducibility/seven_compare_20261212/train.json": "01c3df5130ab83fc83a8ac56f83411a3388e467c03c5652e1b1b915a0b4a0962",
+    "reproducibility/seven_compare_20261212/train.zip": "b32c3eff598b975bb1ab6aadca18dc97bcd3bd321f659e21f30ae35da79236ea",
+    "reproducibility/seven_compare_20261212/cal.json": "d82f98fa2206ed7f616fce946914abf87ad78f217578f5e978b35702343f5db3",
+    "reproducibility/seven_compare_20261212/cal.zip": "b591aaf41981e2718fae510aa916e16f47fe93448c0211dae262f567f8b39bdc",
+    "reproducibility/seven_compare_20261212/trees.json": "c947bc1ba09ceff3d5641be7a97b745b8a1f4e27d2a7b1cfeafcf915656533d5",
+    "reproducibility/seven_compare_20261212/gnn.json": "e1ec13e859718684b35937d7865878da41f8698701cfa96e99483b1f09ffdbde",
+    "reproducibility/seven_compare_20261212/tnn.json": "4999feb3d00329f876db1626e29fb5c57d491287175f596ce3df9effddba4dba",
+    "reproducibility/seven_compare_20261212/gnn.npz": "46a910ec8e637e46586ba55a454d5ab2bb8ad2c1aa5674308f189598aa3ea105",
+    "reproducibility/seven_compare_20261212/tnn.npz": "94b6a5f45ef24b5162f21567df3b23695471c732cf219d01cf21e494dabc9a23",
+    "reproducibility/seven_reclosure_20261211/predictions.json": "7f3748cd8bad8ed658af7cf75c7ff5af44d782fe96186bbe1d58ad0cb1806bd7",
+    "reproducibility/seven_reclosure_20261211/observations.zip": "ab758b356969e115f995187f0e701a05051e7784aabe2e6c3bcb9d5862c18c55",
+    "reproducibility/seven_reclosure_20261211/protocol.json": "b2029014046503a19073d0cc21ceea37c2a36f55f21f686d2884b5bdb1acb2b8",
+    "reproducibility/seven_reclosure_20261211/generation.json": "282c72bc5253043e2af467b8aac003a5afbc0ec1f00592b568cbf1bc6d75c95a"
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.11.0+cpu",
+    "andes": "2.0.0"
+  },
+  "code": {
+    "cli/forensic_andes.py": "c23b4e996016851384dd32df3dfe97f1ea8325f667613e5d6177b1c828eec6dd",
+    "cli/forensic_stress.py": "d07b04e44b7e8f5d67972d5b771b0140ed15e0522ff36136db2b673b6e7ddf8c",
+    "cli/forensic_topology.py": "a9a068f05e17026a2d982f44b0a6f97e21b6d9fdb6247991f6eb15fee8b7ade5",
+    "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/paired_torque_plant.py": "88375f298a2350e152436ad72bd7f12e779e3fd857daee14eb1cdf41f59aaaad",
+    "cli/research_recovery_plant.py": "07fedfb7e633cc1fa179bc288d9ed7e83688b0f9d7edcdc35c6cea32f9e1baf9",
+    "cli/research_seven_transfer.py": "a33a6af2d2ca712613f63b032a8dbf6f9d7b0720537b64f86ad94d8f134c8b33",
+    "cli/seven_compare.py": "5c5448de1779603b9e3eb977f4c17813de3039b8281a32a9f363873f750efcdc",
+    "cli/seven_compare_data.py": "33c8591fcf16ce7c0789a4fc621927826ee8535957620493d84d68e4732f1db0",
+    "cli/seven_compare_ml.py": "b15a1d79cdae3767d11491a92cccffa2e915c9875ce2adbd319310a352002dd6",
+    "cli/seven_score.py": "f5fed92722c9a7c0d7e0f2d5f8b7374a87ea99879cc75f397a8a4b5329cc5c30",
+    "models/forensic_onset.py": "c4ed2149eb90b1687ed0ba2d0dd9c4e0789b64e088e5e3b109359b6591063048",
+    "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+    "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+    "models/physical_profile.py": "0e4030b028a27c9374ae3c5e91a3bdd515525ab88d66d884898bc767558609d9",
+    "models/research_corotating_grid.py": "a3831e7724feb1e511340a2bd995f5a2f6b619b6c57ce99755722cc659d3d61d",
+    "models/seven_contrast.py": "7f5508b6e406f89f6d891cbeddc16d0928dcb81a6e92481cfa3cecb17a46749c",
+    "models/seven_neural.py": "90ad16d67920983d261f33a890d0cc0d1d5447704fcc0e76e260e4c35c48f7d1",
+    "models/seven_windows.py": "166747c39b9e4ee2d3efe4fe33da7947982f543bb97c7feff8a745358012e75f",
+    "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7"
+  },
+  "thresholds": {
+    "p07": {
+      "rank": [
+        234,
+        0,
+        78,
+        100.0
+      ],
+      "threshold": 100.0,
+      "scheduled": 78,
+      "hit": 78,
+      "correct": 78,
+      "exact": 78,
+      "extra": 0
+    },
+    "unregistered_time": {
+      "rank": [
+        174,
+        -9,
+        69,
+        100.0
+      ],
+      "threshold": 100.0,
+      "scheduled": 78,
+      "hit": 72,
+      "correct": 69,
+      "exact": 69,
+      "extra": 9
+    },
+    "quiet_cov": {
+      "rank": [
+        129,
+        -24,
+        73,
+        100.0
+      ],
+      "threshold": 100.0,
+      "scheduled": 78,
+      "hit": 76,
+      "correct": 76,
+      "exact": 73,
+      "extra": 24
+    },
+    "trees": {
+      "rank": [
+        226,
+        0,
+        72,
+        0.26
+      ],
+      "threshold": 0.26,
+      "scheduled": 78,
+      "hit": 77,
+      "correct": 77,
+      "exact": 72,
+      "extra": 0,
+      "tree_sha256": "e562445758f262716f3400203eb3816d24431128749226c6e9e3680cfeebbf24",
+      "features": 1320
+    },
+    "gnn": {
+      "rank": [
+        228,
+        0,
+        72,
+        0.98
+      ],
+      "threshold": 0.98,
+      "scheduled": 78,
+      "hit": 78,
+      "correct": 78,
+      "exact": 72,
+      "extra": 0,
+      "epoch": 16,
+      "parameters": 25946
+    },
+    "tnn": {
+      "rank": [
+        228,
+        0,
+        72,
+        0.46
+      ],
+      "threshold": 0.46,
+      "scheduled": 78,
+      "hit": 78,
+      "correct": 78,
+      "exact": 72,
+      "extra": 0,
+      "epoch": 32,
+      "parameters": 106098
+    }
+  },
+  "arms": [
+    "p07",
+    "unregistered_time",
+    "quiet_cov",
+    "trees",
+    "gnn",
+    "tnn"
+  ],
+  "fits": {
+    "p07": "759f1da76583020654bc84a1a2a637dd8397c2b5e31f2ebc35720498502b3ab6",
+    "quiet_cov": "a68bb8f29fd761c5872a6e72831211aafe6f5c62e062ca521ea5eda125a5687c"
+  },
+  "protocol": [
+    "Known assets, new independent blocks. No event times, types, counts or reference twins in inference.",
+    "Use all 12 new test blocks and retain all failures. Common raw phasors, mask and 36-report minimum gaps.",
+    "Primary: number of correct time (one-to-one within 8 reports), class AND full asset incl. mixed PMU.",
+    "Secondary: time, class, extras, quiet alarms, errors by class, exact F1, matched torque sets and control calls.",
+    "Only call improvement over a baseline if primary count strictly increases with no additional extras.",
+    "Paired block bootstrap differences, 10000 resamples; descriptive, not an independent event analysis.",
+    "ML grid .02:.02:.98; P07 torque 0/10/25/50/100. Max time+class+exact-4*extras on cal, then fewer extras, more exact, higher threshold. NN checkpoints every 8 epochs through 32.",
+    "Only the P07 arm is primary. Remove timing refinement or replace recovery bank by quiet-only covariance.",
+    "Sensitivity: remove PMU29 throughout each same test file. Score electrical-only and quiet families, excluding gap_bias and mixed whose instrument labels could themselves become unobservable.",
+    "Torque singletons when conditional model odds >=19. Grade first choice regardless of set size.",
+    "Historical comparison only: replay the 32 earlier seven_reclosure records versus archived V2 and forecast_blend. Keep distinct from fresh test. No change to previous results."
+  ]
+}
