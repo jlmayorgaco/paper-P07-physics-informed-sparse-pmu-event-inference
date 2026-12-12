@@ -6,6 +6,8 @@
 
 ## Mapa de las 24 líneas y las seis preguntas abiertas
 
+La [síntesis del estimador forense](ESTIMADOR_FORENSE_P07.md) conecta estas familias con las ecuaciones del lector, la decisión óptima bajo una pérdida especificada y una [validación integrada sobre siete clases](../reproducibility/seven_reclosure_20261211/README.md). El ensayo compara las decisiones de V2 con la localización por historia después de una reconexión estimada, leyendo los mismos registros completos.
+
 Las cinco familias siguen las decisiones que hay que tomar desde que llega un fasor hasta que se publica un diagnóstico. Cada número conserva el identificador del registro histórico y aparece una sola vez en el catálogo detallado. Cada pregunta abierta figura bajo la familia que podría someterla a prueba. Los resultados se leen dentro de su cohorte y con su reloj de evaluación.
 
 | Familia | Líneas | Qué produce |
