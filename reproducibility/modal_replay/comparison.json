@@ -1,0 +1,1337 @@
+{
+  "scope": "Exploratory archival replay of a conditional torque query after seeing prior results.",
+  "sources": {
+    "cli/modal_replay.py": "b033268c3d5cf8977d60be83bf2f9d2ffd8b49ae2ba2dcd8181365e3ef20adf5",
+    "models/modal_torque.py": "d5bf16ab15c7bd501b929cf5c8b24510ab6da538ee9db6c6fc38e7237d556b1e"
+  },
+  "previous": "7330b49ee49e16693bfe5bc50d02b843f2fd5e16dbe65257a97614169c2954d2",
+  "continuation": "b2d4cdb807e2bec84960937046b090a80decf1e5d1c0687a3c2e45dbef348f95",
+  "calibration": "908624376a5673b0e33877f8a1b15c22fcf47b9ea2fe83855318d4d4820ec050",
+  "archives": {
+    "reproducibility/torque_continuation_holdout_20261211/cal.zip": "e592e3ce2504db50621791d1c7480fa7dc64d15d478a96030c050feaf9b45c2f",
+    "reproducibility/torque_continuation_holdout_20261211/test.zip": "b4db4a83eaf36b4952d3434c3de2acdf7ca3cc3102b6a2d7a8ba6a882c5ebfcb",
+    "reproducibility/torque_relative_holdout_20261211/test.zip": "96dd954e342cf4bb231499fc3edfd9a8afd655690e02a1bd5520f62883e715dd"
+  },
+  "training": {
+    "LINE16-17": 20,
+    "LINE21-22": 16,
+    "LINE28-29": 18
+  },
+  "modes": {
+    "grid": {
+      "hz": [
+        0.11163656777908677,
+        0.7274356629255053,
+        1.0845194563201594,
+        1.3166487495529458,
+        1.3576485750060328,
+        1.5168510636378283,
+        1.7091893767616821,
+        1.7848391526502625,
+        1.8627576621486923,
+        1.9217167626769565
+      ],
+      "growth_per_s": [
+        -0.22892863569674707,
+        -0.012660806551904314,
+        -0.0075041876080877935,
+        -0.0057627485308747485,
+        -0.004673435946670304,
+        -0.003695175518047776,
+        -0.0029568661905300256,
+        -0.0031589960685680213,
+        -0.0029690218151368283,
+        -0.002768165437481546
+      ],
+      "growing": 0
+    },
+    "midpoint": {
+      "hz": [
+        0.11164369697377632,
+        0.7302335709105079,
+        1.0937050975368199,
+        1.3329545354009036,
+        1.37549576247418,
+        1.5415761653328774,
+        1.7442396086497851,
+        1.8245960074230472,
+        1.907757599829527,
+        1.9709575246317206
+      ],
+      "growth_per_s": [
+        -0.2289885581447693,
+        -0.010785818325662564,
+        0.0022859006219662597,
+        0.015695359744655555,
+        0.019639572375227794,
+        0.03427735080342484,
+        0.05831859197758067,
+        0.06968397066818198,
+        0.08344705552512083,
+        0.09511208221941618
+      ],
+      "growing": 8
+    },
+    "uniform": {
+      "hz": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4,
+        1.6,
+        1.8,
+        2.0
+      ],
+      "growth_per_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "growing": 0
+    }
+  },
+  "thresholds": {
+    "full": {
+      "flat": {
+        "detection": 7661.480480366039,
+        "source": 330.5497972189278
+      },
+      "uniform": {
+        "detection": 23520.70940703327,
+        "source": 375.98876084301446
+      },
+      "midpoint": {
+        "detection": 9302.545078926305,
+        "source": 199.70386230637678
+      },
+      "grid": {
+        "detection": 9245.750574780861,
+        "source": 215.211644268315
+      },
+      "gate": {
+        "detection": -212.75620255106867,
+        "source": 27.529290341670276
+      },
+      "mixture": {
+        "detection": -212.75620255106912,
+        "source": 27.529290341670276
+      },
+      "mixture_uniform": {
+        "detection": 16132.642036157928,
+        "source": 150.41907385978266
+      },
+      "mixture_midpoint": {
+        "detection": 2905.9662642631565,
+        "source": 329.46028228107025
+      },
+      "mixture_grid": {
+        "detection": 3871.213755850434,
+        "source": 293.34505173410435
+      },
+      "learned_gate": {
+        "detection": -609.6979780357674,
+        "source": 1.3743644502173993
+      },
+      "learned_mixture": {
+        "detection": -452.0060079612268,
+        "source": 2.680657932122358
+      }
+    },
+    "absent": {
+      "flat": {
+        "detection": 7720.625073263188,
+        "source": 345.3442655290878
+      },
+      "uniform": {
+        "detection": 23476.856336716883,
+        "source": 343.45532519221524
+      },
+      "midpoint": {
+        "detection": 9206.520677093316,
+        "source": 159.09379649288348
+      },
+      "grid": {
+        "detection": 9434.999466338728,
+        "source": 164.78990478731703
+      },
+      "gate": {
+        "detection": 167.9419913439482,
+        "source": 28.445500359208836
+      },
+      "mixture": {
+        "detection": 167.94199134394296,
+        "source": 28.44550035921111
+      },
+      "mixture_uniform": {
+        "detection": 16249.758430606043,
+        "source": 143.01061164177372
+      },
+      "mixture_midpoint": {
+        "detection": 3976.45854911694,
+        "source": 326.2996196128479
+      },
+      "mixture_grid": {
+        "detection": 4902.380990992381,
+        "source": 246.48596556429402
+      },
+      "learned_gate": {
+        "detection": -551.2964886385943,
+        "source": 0.6051438881709146
+      },
+      "learned_mixture": {
+        "detection": -261.17539544635946,
+        "source": 3.3258303461907417
+      }
+    },
+    "gap": {
+      "flat": {
+        "detection": 7658.290925938742,
+        "source": 332.6691936742627
+      },
+      "uniform": {
+        "detection": 23511.1924271177,
+        "source": 375.22303351955634
+      },
+      "midpoint": {
+        "detection": 9323.690133687809,
+        "source": 228.24129702538266
+      },
+      "grid": {
+        "detection": 9267.540892803268,
+        "source": 223.10968794480596
+      },
+      "gate": {
+        "detection": -214.0395564785939,
+        "source": 28.677619705608322
+      },
+      "mixture": {
+        "detection": -214.03955647859254,
+        "source": 28.677619705609686
+      },
+      "mixture_uniform": {
+        "detection": 16116.510758835522,
+        "source": 151.99615843703214
+      },
+      "mixture_midpoint": {
+        "detection": 2888.0216767172683,
+        "source": 333.1276825572204
+      },
+      "mixture_grid": {
+        "detection": 3865.884310441533,
+        "source": 288.01793693297077
+      },
+      "learned_gate": {
+        "detection": -611.1878067992899,
+        "source": 0.8703161614259898
+      },
+      "learned_mixture": {
+        "detection": -444.34629837918794,
+        "source": 2.6632308985144846
+      }
+    }
+  },
+  "results": {
+    "LINE26-29_full": {
+      "flat": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 57,
+        "bus35": 21,
+        "bus36": 36,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 48,
+        "bus35": 28,
+        "bus36": 20,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 55,
+        "bus35": 16,
+        "bus36": 39,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 56,
+        "bus35": 13,
+        "bus36": 43,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 66,
+        "bus35": 19,
+        "bus36": 47,
+        "timed_rank": 66,
+        "singleton": 33,
+        "wrong_singleton": 2,
+        "both": 61,
+        "alarms": 14
+      },
+      "mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 66,
+        "bus35": 19,
+        "bus36": 47,
+        "timed_rank": 66,
+        "singleton": 33,
+        "wrong_singleton": 2,
+        "both": 61,
+        "alarms": 14
+      },
+      "mixture_uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 53,
+        "bus35": 30,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 41,
+        "rank": 63,
+        "bus35": 36,
+        "bus36": 27,
+        "timed_rank": 25,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 41,
+        "alarms": 1
+      },
+      "mixture_grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 22,
+        "rank": 66,
+        "bus35": 36,
+        "bus36": 30,
+        "timed_rank": 15,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 22,
+        "alarms": 1
+      },
+      "learned_gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 79,
+        "bus35": 31,
+        "bus36": 48,
+        "timed_rank": 79,
+        "singleton": 77,
+        "wrong_singleton": 13,
+        "both": 6,
+        "alarms": 9
+      },
+      "learned_mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 76,
+        "bus35": 28,
+        "bus36": 48,
+        "timed_rank": 76,
+        "singleton": 74,
+        "wrong_singleton": 13,
+        "both": 9,
+        "alarms": 5
+      }
+    },
+    "LINE6-7_full": {
+      "flat": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 36,
+        "bus35": 16,
+        "bus36": 20,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 29,
+        "bus35": 22,
+        "bus36": 7,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 35,
+        "bus35": 19,
+        "bus36": 16,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 33,
+        "bus35": 17,
+        "bus36": 16,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 44,
+        "bus35": 24,
+        "bus36": 20,
+        "timed_rank": 44,
+        "singleton": 11,
+        "wrong_singleton": 0,
+        "both": 37,
+        "alarms": 1
+      },
+      "mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 43,
+        "bus35": 23,
+        "bus36": 20,
+        "timed_rank": 43,
+        "singleton": 13,
+        "wrong_singleton": 0,
+        "both": 35,
+        "alarms": 1
+      },
+      "mixture_uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 31,
+        "bus35": 23,
+        "bus36": 8,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 30,
+        "rank": 37,
+        "bus35": 23,
+        "bus36": 14,
+        "timed_rank": 24,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 30,
+        "alarms": 0
+      },
+      "mixture_grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 10,
+        "rank": 32,
+        "bus35": 21,
+        "bus36": 11,
+        "timed_rank": 5,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 10,
+        "alarms": 0
+      },
+      "learned_gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 23,
+        "bus36": 23,
+        "timed_rank": 46,
+        "singleton": 46,
+        "wrong_singleton": 1,
+        "both": 1,
+        "alarms": 0
+      },
+      "learned_mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 47,
+        "bus35": 23,
+        "bus36": 24,
+        "timed_rank": 47,
+        "singleton": 41,
+        "wrong_singleton": 0,
+        "both": 7,
+        "alarms": 0
+      }
+    },
+    "quiet_full": {
+      "flat": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 46,
+        "bus35": 22,
+        "bus36": 24,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 22,
+        "bus36": 24,
+        "timed_rank": 46,
+        "singleton": 9,
+        "wrong_singleton": 0,
+        "both": 39,
+        "alarms": 0
+      },
+      "mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 45,
+        "singleton": 9,
+        "wrong_singleton": 0,
+        "both": 39,
+        "alarms": 0
+      },
+      "mixture_uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 31,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 28,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 31,
+        "alarms": 0
+      },
+      "mixture_grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 18,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 17,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 18,
+        "alarms": 0
+      },
+      "learned_gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 23,
+        "bus36": 23,
+        "timed_rank": 46,
+        "singleton": 43,
+        "wrong_singleton": 1,
+        "both": 4,
+        "alarms": 0
+      },
+      "learned_mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 23,
+        "bus36": 23,
+        "timed_rank": 46,
+        "singleton": 42,
+        "wrong_singleton": 1,
+        "both": 5,
+        "alarms": 0
+      }
+    },
+    "LINE26-29_absent": {
+      "flat": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 57,
+        "bus35": 22,
+        "bus36": 35,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 52,
+        "bus35": 26,
+        "bus36": 26,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 55,
+        "bus35": 16,
+        "bus36": 39,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 56,
+        "bus35": 11,
+        "bus36": 45,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 57,
+        "bus35": 22,
+        "bus36": 35,
+        "timed_rank": 48,
+        "singleton": 40,
+        "wrong_singleton": 24,
+        "both": 32,
+        "alarms": 19
+      },
+      "mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 66,
+        "bus35": 22,
+        "bus36": 44,
+        "timed_rank": 66,
+        "singleton": 28,
+        "wrong_singleton": 1,
+        "both": 67,
+        "alarms": 7
+      },
+      "mixture_uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 54,
+        "bus35": 31,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 19,
+        "rank": 61,
+        "bus35": 38,
+        "bus36": 23,
+        "timed_rank": 12,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 19,
+        "alarms": 0
+      },
+      "mixture_grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 6,
+        "rank": 67,
+        "bus35": 37,
+        "bus36": 30,
+        "timed_rank": 4,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 6,
+        "alarms": 0
+      },
+      "learned_gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 57,
+        "bus35": 9,
+        "bus36": 48,
+        "timed_rank": 57,
+        "singleton": 57,
+        "wrong_singleton": 39,
+        "both": 0,
+        "alarms": 41
+      },
+      "learned_mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 76,
+        "bus35": 28,
+        "bus36": 48,
+        "timed_rank": 76,
+        "singleton": 71,
+        "wrong_singleton": 15,
+        "both": 10,
+        "alarms": 1
+      }
+    },
+    "LINE26-29_gap": {
+      "flat": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 58,
+        "bus35": 21,
+        "bus36": 37,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 50,
+        "bus35": 29,
+        "bus36": 21,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 57,
+        "bus35": 17,
+        "bus36": 40,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 61,
+        "bus35": 15,
+        "bus36": 46,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 64,
+        "bus35": 17,
+        "bus36": 47,
+        "timed_rank": 64,
+        "singleton": 36,
+        "wrong_singleton": 2,
+        "both": 58,
+        "alarms": 13
+      },
+      "mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 64,
+        "bus35": 17,
+        "bus36": 47,
+        "timed_rank": 64,
+        "singleton": 36,
+        "wrong_singleton": 2,
+        "both": 58,
+        "alarms": 13
+      },
+      "mixture_uniform": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 0,
+        "rank": 55,
+        "bus35": 29,
+        "bus36": 26,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 42,
+        "rank": 66,
+        "bus35": 38,
+        "bus36": 28,
+        "timed_rank": 26,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 42,
+        "alarms": 1
+      },
+      "mixture_grid": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 21,
+        "rank": 69,
+        "bus35": 37,
+        "bus36": 32,
+        "timed_rank": 15,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 21,
+        "alarms": 1
+      },
+      "learned_gate": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 79,
+        "bus35": 31,
+        "bus36": 48,
+        "timed_rank": 79,
+        "singleton": 79,
+        "wrong_singleton": 17,
+        "both": 0,
+        "alarms": 9
+      },
+      "learned_mixture": {
+        "torques": 96,
+        "controls": 48,
+        "failed": 0,
+        "detected": 96,
+        "rank": 76,
+        "bus35": 28,
+        "bus36": 48,
+        "timed_rank": 76,
+        "singleton": 70,
+        "wrong_singleton": 16,
+        "both": 10,
+        "alarms": 5
+      }
+    },
+    "LINE6-7_gap": {
+      "flat": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 37,
+        "bus35": 17,
+        "bus36": 20,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 29,
+        "bus35": 22,
+        "bus36": 7,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 35,
+        "bus35": 19,
+        "bus36": 16,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 35,
+        "bus35": 19,
+        "bus36": 16,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 44,
+        "bus35": 24,
+        "bus36": 20,
+        "timed_rank": 44,
+        "singleton": 11,
+        "wrong_singleton": 0,
+        "both": 37,
+        "alarms": 1
+      },
+      "mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 43,
+        "bus35": 23,
+        "bus36": 20,
+        "timed_rank": 43,
+        "singleton": 13,
+        "wrong_singleton": 0,
+        "both": 35,
+        "alarms": 1
+      },
+      "mixture_uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 31,
+        "bus35": 23,
+        "bus36": 8,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 29,
+        "rank": 34,
+        "bus35": 23,
+        "bus36": 11,
+        "timed_rank": 21,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 29,
+        "alarms": 0
+      },
+      "mixture_grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 9,
+        "rank": 33,
+        "bus35": 22,
+        "bus36": 11,
+        "timed_rank": 4,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 9,
+        "alarms": 0
+      },
+      "learned_gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 47,
+        "bus35": 24,
+        "bus36": 23,
+        "timed_rank": 47,
+        "singleton": 46,
+        "wrong_singleton": 1,
+        "both": 1,
+        "alarms": 0
+      },
+      "learned_mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 48,
+        "bus35": 24,
+        "bus36": 24,
+        "timed_rank": 48,
+        "singleton": 41,
+        "wrong_singleton": 0,
+        "both": 7,
+        "alarms": 0
+      }
+    },
+    "quiet_gap": {
+      "flat": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 45,
+        "singleton": 8,
+        "wrong_singleton": 0,
+        "both": 40,
+        "alarms": 0
+      },
+      "mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 45,
+        "singleton": 8,
+        "wrong_singleton": 0,
+        "both": 40,
+        "alarms": 0
+      },
+      "mixture_uniform": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 0,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 0,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 0,
+        "alarms": 0
+      },
+      "mixture_midpoint": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 31,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 28,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 31,
+        "alarms": 0
+      },
+      "mixture_grid": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 16,
+        "rank": 45,
+        "bus35": 22,
+        "bus36": 23,
+        "timed_rank": 16,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "both": 16,
+        "alarms": 0
+      },
+      "learned_gate": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 23,
+        "bus36": 23,
+        "timed_rank": 46,
+        "singleton": 44,
+        "wrong_singleton": 1,
+        "both": 3,
+        "alarms": 0
+      },
+      "learned_mixture": {
+        "torques": 48,
+        "controls": 24,
+        "failed": 0,
+        "detected": 48,
+        "rank": 46,
+        "bus35": 23,
+        "bus36": 23,
+        "timed_rank": 46,
+        "singleton": 42,
+        "wrong_singleton": 1,
+        "both": 5,
+        "alarms": 0
+      }
+    }
+  }
+}
