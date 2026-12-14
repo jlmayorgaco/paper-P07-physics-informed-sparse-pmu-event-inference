@@ -1,5 +1,9 @@
 # Registro de ideas y métodos de P07
 
+## Localizador compartido y combinación de lectores
+
+El [ensayo retrospectivo con las ocho PMU](../reproducibility/shared_location_20261214/README.md) compara las siete clases con las mismas firmas disponibles para localizar. La combinación acierta 327/510 diagnósticos con 14 llamadas sobrantes frente a 232/510 con 15 de ExtraTrees y 242/510 con 69 de la GNN. Cambiar el detector de líneas explica 77 aciertos adicionales. La combinación retrocede a 284/312 en el catálogo conocido y en RAW0001 sólo recupera las cuatro pérdidas de PMU. Conservar el lector previo y evaluar una selección calibrada por evento antes de adoptar el cambio.
+
 ## Prueba agrupada 70/30, transferencia y disponibilidad
 
 | Pregunta | Intervención y evidencia | Decisión |
