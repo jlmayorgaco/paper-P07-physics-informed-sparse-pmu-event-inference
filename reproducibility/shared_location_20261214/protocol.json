@@ -1,0 +1,19 @@
+{
+  "parent": "92c01d22e0963dbcc8b9535cd34c723939d0d1fa979271624d2442f25ad7a77c",
+  "data": {
+    "pmu.npy": "cd764e832d9d03a037f7bcf56857235d9714363badd96e76a5941bbdd1630f9f",
+    "source_pmu.npy": "2185b4caf87b3388163e3799809fd18c7fd43550e3ccf6e7ab13651c5bfdc42d",
+    "design.json": "d90e9ccf3172efbe59f19779b70c94c70841bc7f999e63d8d4f3896433c38e64"
+  },
+  "code": {
+    "cli/score7030.py": "1e1a9dce3aee3e4bc681ca2e72b3ae28bd1b29be52dca00b282386444c818cf4",
+    "cli/seven_compare_ml.py": "b15a1d79cdae3767d11491a92cccffa2e915c9875ce2adbd319310a352002dd6",
+    "cli/shared_fusion.py": "a4b7420966de2f96680789880b5be5d8578ad11bac767ffebccafac21b45904b",
+    "cli/shared_location_audit.py": "f7d32600d24f747534e12dec69cc4d2e1a65e5db2b5ea6140e5fb98c943fcf21"
+  },
+  "original_bank": "aee318f939e2b0e89cc36b33e02ef9264c26589fb3623c9c51687fac49fc21ae",
+  "status": "Exploratory repeat on an existing ANDES archive, not an untouched trial.",
+  "origin": "Rules selected after reviewing andes7_comparison and the earlier seven-class results. Use different archived torque_recovery trajectories; the same simulator and site families.",
+  "method": "Compare the frozen 70/30 readers with and without the same point source ranker. Fusion uses tree alarms for shunt, demand and bias, atlas for line with reversal, observed gaps for loss, any mixed vote at a gap, two votes for a standalone torque. Ablation replaces only tree line declarations. No threshold search.",
+  "endpoints": "One-to-one absolute onset <=8, then full class and all assets. Primary pilot win requires strictly more exact diagnoses and no more extras than both shared-ranker ExtraTrees and GNN. Also report precision, F1, per-class counts, original endpoints, paired block gains and the contribution of the extra voters. No online claim."
+}
