@@ -6,11 +6,6 @@
     \node[overlay,anchor=north west,inner sep=0pt,outer sep=0pt] at (#2,#3)
       {\includegraphics[width=#1in]{figures/author_photos/#4}};
   \end{tikzpicture}}
-\newcommand{\YessicaPortrait}{%
-  \begin{tikzpicture}[x=1in,y=1in]
-    \path[fill=black!9] (0,0) rectangle (1,1.25);
-    \node[text=black!58,font=\sffamily\large] at (.5,.625) {YA};
-  \end{tikzpicture}}
 
 % J2/J3: self-entered ORCID education and Uniandes thesis; no degree-conferral
 % date, master's degree, or current university employment is asserted.
@@ -20,9 +15,9 @@ studied electronic engineering at Universidad de los Andes, Bogot\'a, Colombia. 
 
 % Y3/Y4: Uniandes thesis and IEEE-deposited publication metadata.
 % No degree-conferral claim, current job title, or middle-name addition.
-\begin{IEEEbiography}[{\YessicaPortrait}]{Yessica Africano Rodriguez}
+\begin{IEEEbiographynophoto}{Yessica Africano Rodriguez}
 carried out undergraduate thesis work on photovoltaic integration at Universidad de los Andes, Bogot\'a, Colombia. Her published research includes co-simulation and stochastic assessment of photovoltaic hosting capacity in distribution systems.
-\end{IEEEbiography}
+\end{IEEEbiographynophoto}
 
 % M1/M3/M4: Pitt institutional profile. Rank intentionally omitted because
 % its contact card says Associate Professor while its narrative says assistant.

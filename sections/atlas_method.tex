@@ -243,7 +243,8 @@ $D_{m,t}=(0.015,25)^\top\mathbf1_{[\tau,\kappa)}(t)$ and $\xi_m=\alpha$.
 Use $p_a(\eta,\xi_m\mid x_a,h,m)$; it allows a retained input correlated
 with arrival state, while an independent new input is a special case.
 
-The continuous variables are $X=(x_{a:k},z_{a:k},w_{a:k-1},\eta,\xi_m)$:
+Write $X=(x_{a:k},z_{a:k},w_{a:k-1},\eta,\xi_m)$ for the continuous
+variables. Here
 $x_t$ contains machine and controller states (rotor angles, speed
 deviations and governor states), $z_t$ contains algebraic bus voltages,
 and $w_t$ is additive state-transition noise. The discrete event family,
@@ -293,7 +294,8 @@ Clearance restores the
 electrical mode while retaining the differential state. A new input
 competes with continued recovery and removal of an already active input.
 
-For linear dynamics and Gaussian state, input and noise laws,
+For linear dynamics and observations, Gaussian state, input and noise
+laws, and a fixed discrete history without additional support constraints,
 \eqref{eq:atlas-mhe} reduces to Kalman smoothing \cite{rao2003constrained}.
 Positive-definite prior and noise covariances give a unique solution
 in the free coordinates. We verified the linear solver against a batch
@@ -303,8 +305,8 @@ restrict the support of the corresponding integral. The seven-class
 results in Section~\ref{sec:seven-comparison} come from
 Algorithm~\ref{alg:executed-observer}.
 
-Source probabilities require marginal evidence, rather than comparing
-minimum residuals of models with different dimensions. In local
+To compare sources with different numbers of free parameters,
+we integrate over those parameters. In local
 coordinates where the algebraic variables have been eliminated, let
 $\mathcal U=(x_a,w_{a:k-1},\eta,\xi_m)$. Then
 \begin{equation}

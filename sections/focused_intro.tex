@@ -34,17 +34,23 @@ the observer rejects a third event. (C) Required outputs for a grid event,
 an instrument failure, and their coincidence.}
 \label{fig:problem-method}\end{figure*}
 
-We develop a seven-class observer that fits the available phasors to
-predicted responses at candidate buses and lines. A parallel test checks
-each stream for loss or bias. Together the two tests can identify a
-physical source and a different instrument in the same alarm. Paired
-simulations then isolate a cost of removing expected recovery. The
-discarded motion can also carry information about a second torque pulse.
+The difficulty is that recovery and a new mechanical input excite
+some of the same modes. Removing all motion consistent with recovery
+can erase the component that locates a generator. Retaining that motion
+can produce repeated alarms. We investigate whether a second observation
+of the same intervention, when the input ends, helps resolve this ambiguity.
 
-Section~\ref{sec:narrative-related} reviews what existing methods infer
-from sparse PMUs. Section~\ref{sec:narrative-problem} defines the seven
-events, derives their terminal responses, and describes how the observer
-and learned comparators issue alarms. Section~\ref{sec:seven-comparison}
-compares timely diagnoses and unmatched alarms, then examines the effects
-of training coverage, recovery, and measurement error.
-Section~\ref{sec:conclusion} identifies the remaining localization problem.
+We study two decisions with different information available to the operator.
+First, a sequential observer must identify the event and all affected
+assets within 1.5~s. It tests the physical response and the integrity of
+each stream separately, so one alarm can name a generator and a missing
+PMU at different buses. Second, an analyst with a complete record can
+ask whether a single site explains both onset and removal. We derive a
+test that requires both changes to support the same site and weights
+generator signatures by the measured variability of recovery.
+
+Sections~\ref{sec:narrative-problem} and~\ref{sec:seven-comparison}
+describe and evaluate the sequential observer. Section~\ref{sec:paired}
+tests the full-record method with retrained tree, graph and temporal
+classifiers. Separate ablations measure what is lost when we remove
+the return test or give every recovery direction equal weight.

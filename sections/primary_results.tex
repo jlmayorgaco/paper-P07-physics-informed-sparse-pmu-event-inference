@@ -1,4 +1,4 @@
-\section{Experimental Results and Discussion}
+\section{Diagnosis Under a Delivery Deadline}
 \label{sec:seven-comparison}
 
 \subsection{Simulation design and scoring}
@@ -222,7 +222,13 @@ events, with 59 extras on ten wholly quiet records. Filtering alone
 preserves all 39 electrical families but reduces their exact sites
 from 39 to 31.
 
-\input{sections/forensic_stress}
-\input{sections/forensic_onset}
-\input{sections/forensic_iekf}
-\input{sections/forensic_sweep}
+\subsection{From an alarm to a retrospective diagnosis}
+An operator cannot wait indefinitely for an intervention to end.
+An analyst reconstructing a recorded event can use its removal as
+a second observation. Four earlier retrospective studies in the
+supplement examine inertia changes, onset refinement, an iterated
+Kalman filter and a search over onset times. In one bus-35 example
+the alternative bus~23 already fit better during the fault and gained
+further support after clearance. More observations can reinforce a
+model error. This motivates checking that the evidence at each
+transition supports the same physical site.

@@ -23,9 +23,12 @@ depicts the definition of an unknown event.}
 Every report has a timestamp $t_k=k/30$~s. The output for an event
 is a class, a publication time and a site or pair of sites.
 Classes 1--4 denote a bus fault, a line opening, a generator torque pulse
-and a load change. Class~5 names a missing PMU, and class~7 names an
-available PMU reporting corrupted values. Class~6 requires a torque
-pulse and a missing PMU in the same episode. In normal operation the
+and a load change. Class~5 names a missing PMU. Class~6 requires a torque
+pulse and a missing PMU in the same episode. Class~7 names an available
+PMU with a positive shift in both voltage and current magnitudes.
+These labels describe observable changes. A packet loss caused by
+equipment failure and one caused deliberately can yield identical
+reports. In normal operation the
 desired output is silence. Class~8 in Fig.~\ref{fig:reference-event-types}
 denotes an unknown event and lies outside the seven-class evaluation.
 Figure~\ref{fig:reference-event-types} illustrates the event definitions.

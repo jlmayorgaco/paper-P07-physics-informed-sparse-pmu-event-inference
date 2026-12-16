@@ -1,0 +1,24 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=.75in,columnsep=.25in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,newtxtext,newtxmath}
+\usepackage[hidelinks,bookmarksdepth=1]{hyperref}
+\setcounter{secnumdepth}{1}
+\title{Supplementary Experiments on Sparse-PMU Reconstruction During Recovery}
+\author{J. L. Mayorga Taborda, Y. Africano Rodriguez, M. Barati,\\ P. Dehghanian and D. F. Celeita Rodriguez}
+\date{}
+\begin{document}
+\maketitle
+\section{Reconstructing a recorded event}
+These earlier studies use complete records. Their onset tolerance
+concerns the estimated timestamp. They precede the paired test in the
+main paper and use different records and estimators. An exact diagnosis
+requires the event class and all affected sites. An extra is an
+unmatched call. All cases are simulations.
+\input{sections/forensic_stress}
+\input{sections/forensic_onset}
+\section{Testing the physical model}
+\input{sections/forensic_iekf}
+\input{sections/forensic_sweep}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,16 @@
+\begin{table*}[t]\centering\small
+\caption{Full-record diagnosis on \BoundBlocks{} new operating blocks. The first six numerical columns use all \BoundCount{} events. The interval gives the paired test minus each row in joint F1 percentage points (95\% block bootstrap). The final two columns use \BoundLossN{} physical events and quiet records with PMU~29 removed.}
+\label{tab:paired-diagnosis}
+\begin{tabular}{@{}lrrrrrrcrr@{}}\toprule
+&\multicolumn{7}{c}{Eight streams, all classes}&\multicolumn{2}{c}{Without PMU~29}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-10}
+Proposal rule & Matched & Class & Exact & Extra & Precision & Joint F1 & Gain interval & Exact & Extra\\\midrule
+ExtraTrees & 228 & 228 & 228 & 10 & 0.958 & 0.925 & $[3.7, 7.8]$ & 159 & 2\\
+GNN & 214 & 212 & 212 & 5 & 0.968 & 0.895 & $[6.6, 11.2]$ & 110 & 3\\
+Transformer & 228 & 226 & 226 & 1 & 0.987 & 0.934 & $[2.7, 7.1]$ & 79 & 0\\
+Multiscale GNN & 240 & 240 & 240 & 6 & 0.976 & 0.958 & $[0.7, 4.2]$ & 129 & 6\\
+\midrule
+Onset only & 205 & 198 & 198 & 5 & 0.943 & 0.852 & $[10.1, 16.2]$ & 165 & 16\\
+Identity covariance & 193 & 178 & 178 & 0 & 0.922 & 0.795 & $[17.7, 19.8]$ & 145 & 0\\
+Paired test & 252 & 252 & 252 & 6 & 0.977 & 0.982 & --- & 183 & 5\\
+\bottomrule\end{tabular}\end{table*}

@@ -1,5 +1,11 @@
 # Registro de ideas y métodos de P07
 
+## Inicio y retiro de una intervención en el mismo activo
+
+El [ensayo del 16 de diciembre](../reproducibility/boundary_20261216/README.md) busca una respuesta y su retorno en el mismo generador. La covarianza estimada en recuperación determina qué componentes del ángulo de corriente ayudan a separar el pulso. La prueba forense alcanzó 252/255 con seis alarmas extra en 15 bloques nuevos de sitios representados. Quitar el retorno redujo el resultado a 198 y usar covarianza identidad lo redujo a 178. La GNN multiescala obtuvo 240 con seis alarmas extra. La GNN básica y el Transformer emitieron menos alarmas extra, por lo que falló la condición global. Sin maniobras de línea ni eventos instrumentales, el método acertó 149/150. Sin PMU29 descendió de 59 a 38 torques sobre 60. La prueba no incluyó BUS36.
+
+El traslado al archivo 70/30 reveló dos problemas. El prefijo sin reportes dejó vacío el conjunto de terminales y la variación del ruido produjo llamadas de torque. Después de corregir ambos en desarrollo se alcanzaron 122/312 con 15 extra. En RAW0001 sólo se identificaron cuatro pérdidas. El aporte defendible es la prueba por activo con dos transiciones y su evaluación bajo cambio de condiciones. Sigue pendiente una prueba con generadores excluidos y ruido calibrado de forma independiente.
+
 ## Localizador compartido y combinación de lectores
 
 El [ensayo retrospectivo con las ocho PMU](../reproducibility/shared_location_20261214/README.md) compara las siete clases con las mismas firmas disponibles para localizar. La combinación acierta 327/510 diagnósticos con 14 llamadas sobrantes frente a 232/510 con 15 de ExtraTrees y 242/510 con 69 de la GNN. Cambiar el detector de líneas explica 77 aciertos adicionales. La combinación retrocede a 284/312 en el catálogo conocido y en RAW0001 sólo recupera las cuatro pérdidas de PMU. Conservar el lector previo y evaluar una selección calibrada por evento antes de adoptar el cambio.

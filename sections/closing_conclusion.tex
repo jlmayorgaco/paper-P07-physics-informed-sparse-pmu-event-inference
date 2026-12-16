@@ -12,27 +12,34 @@ located 40 of 90 torque pulses following fault clearance or line reclosure.
 In a paired development test, keeping the motion normally removed by the
 recovery projection recovered one more exact diagnosis and added 112
 unmatched alarms. Branch-current angles distinguished the two candidate
-generators when the pulse window was supplied. The open question is how
-to recognize that window from incoming reports while limiting alarms
-during recovery.
+generators when the pulse window was supplied. The difficulty for an
+online observer is to find that window while limiting alarms during
+recovery.
 
-A prospective comparison should set a common alarm budget on calibration
-data, then freeze the observer, a multiple-hypothesis filter, and the
-retrained forest. Testing on independent plant and measurement conditions
-would show how often each method locates a second disturbance or identifies
-both the generator and the lost PMU before the deadline.
+With the complete trajectory available, the paired test recovered
+\BoundPulse{} of \BoundPulses{} torque events and both assets in
+\BoundMixture{} of \BoundMixed{} mixed episodes on a new draw at known
+sites. Under different sensor noise and source coverage the same
+scores transferred poorly. The next comparison should hold out
+entire generators and calibrate recovery on independently measured
+noise. A practical online test would issue a provisional location at
+onset and permit a revision after removal. The latency of each decision
+and the cost of an incorrect initial location would then be observable.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/32a9e1f3dbda656bd3afa18ccc21eb69caeec7cf}{versioned research repository}
 contains the protocols, prediction records, scores, reconstruction
 commands, and supplementary validation source. Its
 \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/releases}{release archives}
-provide the corresponding runtime and experiment files.
+provide the corresponding runtime and experiment files. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/boundary_20261216}{paired-test archive}
+contains the protocol, eight-stream test records, fitted signatures,
+predictions and block scores. The four earlier reconstruction studies
+are collected in the accompanying forensic supplement.
 
 \section*{Acknowledgment}
-OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting,
-language editing, and translation of portions of Sections~I--V. It also assisted with the
-diagrams in Fig.~\ref{fig:three-methods} and with simulation code. The authors
-take full responsibility for the final manuscript. The scientific
-conception, study design, experiments, interpretation of results, and
-conclusions are the authors' work.
+OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting and
+editing, the diagrams in Fig.~\ref{fig:three-methods}, method
+development, simulation and analysis code, and the design and
+interpretation of the paired test. The authors are responsible for
+the final manuscript.

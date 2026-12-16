@@ -5,7 +5,7 @@ Sparse-PMU event diagnosis has used steady-state voltage angles for line
 outages, transient models and particle filters for dynamic disturbances,
 and voltage/current trajectories for fault localization
 \cite{tate2008outage,rovatsos2017outage,yang2021particle,warner2023highfidelity,azizi2021log}.
-Finite mechanical pulses pose a distinct problem: the generator remains
+During a finite mechanical pulse the generator remains
 connected, and its response depends on machine motion at onset. The task
 also asks for generator-level resolution, including both affected assets
 when an event coincides with instrument loss. Earlier work has estimated
@@ -21,12 +21,28 @@ Yuan et al.\ inferred the links directly from each window of PMU voltage
 magnitudes \cite{yuan2023gnn}. Their decoder extracts a feature vector at
 each PMU, forms a message from each pair of vectors, and sums the incoming
 messages using the inferred link weights. The classifier uses both the
-local and aggregated features to label the window
-(Fig.~\ref{fig:three-methods}(A)). A graph neural operator estimates a
+local and aggregated features to label the window.
+A graph neural operator estimates a
 different quantity, the machine trajectories between intermittent PMU
-reports \cite{le2026sparseoperator}. Here the required output includes
-the source asset and, during a coincident loss, the missing instrument.
-A GNN trained to predict these outputs remains an open comparison.
+reports \cite{le2026sparseoperator}.
+
+Recent methods already infer several event attributes together.
+Chanda and Soltani estimate fault type, location, resistance and current
+with a heterogeneous graph \cite{chanda2025mtl}. Sima et al.\ formulate
+joint detection, classification and localization at nodes and edges.
+Their PI-MSA model encodes network topology and shortest-path admittance
+at multiple scales \cite{sima2026pimsa}. Hou studies fault diagnosis
+with missing measurements on a reduced measurement graph
+\cite{hou2026missing}. Cao et al.\ combine PMU and supervisory control
+and data acquisition (SCADA) measurements to localize faults in an
+active distribution network \cite{cao2026hybridpmu}.
+
+Our question concerns the evidence for a second event. After a line
+recloses, does the same generator explain the change at the suspected
+pulse onset and the opposite change when the input ends? If a PMU
+also stops reporting, an exact diagnosis must identify both assets.
+Comparing window accuracy or conditional localization across studies
+would omit missed events, duplicate calls and errors in either asset.
 
 Generalized likelihood-ratio tests, multiple-model filters and parity
 tests provide the foundations for comparing competing explanations of a

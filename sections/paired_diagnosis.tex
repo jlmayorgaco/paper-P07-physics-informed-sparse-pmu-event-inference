@@ -1,0 +1,224 @@
+\section{Locating a Finite Intervention From Both Transitions}
+\label{sec:paired}
+
+A generator pulse changes shaft torque twice. The input increases at
+onset and decreases at removal. The rotor continues to move throughout
+both transitions. A detector that fits only the first change can mistake
+a large swing for a pulse. A detector that accepts the strongest onset
+and the strongest return independently can join two different sources.
+We therefore require a \emph{single} candidate generator to explain both
+changes. This test uses the full record. Its timestamp estimates when
+the input began, irrespective of when an analyst could issue the result.
+
+\subsection{A score for the surviving terminals}
+
+Let $b_t$ stack 25 consecutive increments in branch-current angle
+from reports $t-11$ through $t+13$. We use seven current angles, omitting
+bus~39 as in the physical fit. Each increment is in units of
+$0.021^\circ$. Let $s_j$ be the mean onset window for isolated pulses
+at generator $j$, scaled to the same input amplitude. We estimate the
+second moment $C$ of these windows during quiet operation and recovery
+without a new onset, adding $0.0002I$ in scaled units. For each record
+$M$ selects the angle channels that report continuously, repeated over
+all lags. Write $C_M=MCM^\top$, $b=Mb_t$ and $s=Ms_j$.
+
+Fitting a nonnegative amplitude $a$ gives
+\begin{align}
+ J(a)&=\tfrac12(b-as)^\top C_M^{-1}(b-as), \nonumber\\
+ J'(a)&=a\,s^\top C_M^{-1}s-s^\top C_M^{-1}b,\nonumber\\
+ \hat a&=\frac{[s^\top C_M^{-1}b]_+}{s^\top C_M^{-1}s},\quad
+ z_j(t)=\frac{s^\top C_M^{-1}b}{\sqrt{s^\top C_M^{-1}s}} .
+ \label{eq:pair-normal}
+\end{align}
+Here $[u]_+=\max(u,0)$. For a nonzero signature, the decrease in
+$J$ is $[z_j(t)]_+^2/2$. A zero signature contributes zero evidence.
+Selecting observed rows before solving the covariance system accounts
+for the unavailable terminals. Deleting rows of the full precision
+matrix would generally condition on their values.
+
+Let $\mathcal D$ be the allowed pulse lengths in reports. Define
+\begin{equation}
+ B_j(t)=\max_{d\in\mathcal D}
+ \min\{[z_j(t)]_+,[-z_j(t+d)]_+\}.
+ \label{eq:pair-bottleneck}
+\end{equation}
+We keep only transitions within the record. For a fixed site and start,
+the maximum over durations can be taken inside the minimum on its
+second argument. A sliding maximum thus evaluates all candidate returns
+in linear time per site after filtering. The amplitude can differ between
+the two fits because the machine state has changed.
+
+\noindent\textbf{What the minimum measures.}
+For a fixed $(j,t,d)$, suppose $z_j(t)$ and $-z_j(t+d)$ are independent
+unit-variance Gaussian variables with unknown nonnegative means.
+Under the null at least one mean is zero. The unrestricted fit gains
+$g_1+g_2$ over two zero means, where $g_i$ is half the squared positive
+part of observation $i$. The best null fit gains $\max(g_1,g_2)$.
+Subtracting gives $\min(g_1,g_2)$. This is half the squared score
+inside~\eqref{eq:pair-bottleneck}. It explains why arbitrarily strong
+evidence at one boundary cannot rescue a missing return. The actual
+windows can overlap, recovery can be correlated, and we search over
+times and sites. We calibrate the resulting scan on complete records
+and assign it no Gaussian tail probability.
+
+\noindent\textbf{When is a site ranking stable?}
+Fix the mask, admissible windows and switching exclusions. If each
+observed window changes by $e$ with $\|C_M^{-1/2}e\|_2\leq\rho$,
+Cauchy--Schwarz bounds the change in each normalized projection by
+$\rho$. Taking a positive part, a minimum or a maximum preserves this
+bound in the sup norm. A gap greater than $2\rho$ between the largest
+and second-largest site scores therefore preserves the winning site,
+including when each site optimizes its own duration and local time
+offset. This conditional bound protects a ranking. It provides no
+guarantee that the winning site is correct or that the event survives
+a change to the proposal set.
+
+\subsection{Extending the scan to the seven labels}
+
+For faults, openings and changes in demand we compute two adjacent
+curvature vectors $u_k=\Delta y_k-(\Delta y_{k-1}+\Delta y_{k+1})/2$
+from scaled increments. The two vectors capture the distinct report
+times of the branch-status and voltage changes. We compare the stack
+with the median training signature for each asset. For stack $u$ and
+signature $v$, we use the signed cosine multiplied by
+\[
+ \min\!\left(1,\frac{|u^\top v|}{0.47\|v\|^2}\right)
+ \min\!\left(1,\frac{2\|v\|}{\|u\|}\right).
+\]
+Zero energy gives zero score. In~\eqref{eq:pair-bottleneck}
+the reverse score receives a factor of 2.5 to tolerate a weaker return.
+For a paired magnitude bias we compare adjacent nine-report means of
+both magnitudes at the same PMU, requiring agreement in direction.
+Large current-angle curvature excludes nearby mechanical and bias
+proposals. These electrical and bias scores are empirical. The
+availability mask suppresses at least 36 reports from each loss
+onset for every method, so that a one-report difference in outage
+duration cannot directly identify the mixed class.
+
+The scan searches 7--56 reports for fault duration, 22--68 for
+line, torque and demand, and 17--64 for bias. Family thresholds are
+fitted independently. Among competing peaks within 36 reports,
+nonmechanical proposals take precedence, then the ratio of score to
+threshold determines priority. Site selection searches the proposed
+time $\pm8$ reports without changing the scored onset. An availability
+transition identifies a missing PMU. A torque proposal within 12 reports
+of the loss gives a mixed diagnosis at the earlier time. Both the
+generator and PMU must match. Removing a terminal for the whole
+record gives no loss onset.
+
+\subsection{A fresh draw at previously represented sites}
+
+We reassigned two previously examined ANDES archives to development.
+We fitted the templates, recovery covariance and classifiers on 45
+operating blocks and selected thresholds on 15 separate blocks. For
+each family a temporal match earns one unit and an unmatched proposal
+costs four, before resolving conflicts between families. The threshold
+lies midway between the last retained score and the first rejected
+score. All readers use the same availability rule, arbitration and
+site ranking, except where a component is explicitly removed.
+
+The learned controls use 90-report windows every three reports.
+ExtraTrees uses 500 trees with temporal, spectral and graph features.
+The graph neural network uses a reduced electrical graph. A second
+graph classifier aggregates two graph radii with two temporal dilation
+rates. A Transformer attends to the same pooled windows. These are
+local implementations. The multiscale comparator shares a design
+principle with PI-MSA \cite{sima2026pimsa} but lacks its joint
+node-and-edge training target. We used one fixed training seed per
+architecture. The controls estimate the family and
+use the paired localizer. Their comparison tests proposal quality
+under shared localization.
+
+We froze the code, weights and thresholds before drawing new operating
+points, interventions and noise. The simulator and site pools remain
+the same. The physical catalogue has nine fault buses, eight lines,
+three generator buses (32, 35 and 38) and four load buses.
+Thus this trial cannot resolve the earlier bus-35 versus bus-36
+ambiguity. One-to-one matching minimizes absolute onset error within
+eight reports, before inspecting the class or site. With $N$ scheduled
+events, $A$ calls and $E$ complete matches, the joint score is
+$F_1=2E/(N+A)$. A call at the wrong site contributes to $A$ but not
+to $E$. Extras count calls without a temporal match. We resample entire
+operating blocks together across methods for 12,000 paired draws.
+Intervals are pointwise percentiles. The prespecified comparison
+requires higher joint $F_1$ and at most as many extras as each learned
+control. The delivery-time criterion of Section~\ref{sec:seven-comparison}
+does not apply to this retrospective test.
+
+\input{tables/generated/boundary_results}
+
+\subsection{Where the second transition helped}
+
+The paired test gave \BoundComplete{} complete diagnoses with
+\BoundExtras{} unmatched calls (Table~\ref{tab:paired-diagnosis}).
+Every matched event had the correct class and site. The strongest
+learned proposal rule by joint F1 was the multiscale GNN. The paired
+test gained \BoundGain{} percentage points at the same number of
+unmatched calls. It also had higher joint F1 than the other three
+classifiers. The prespecified requirement across all four controls
+failed. The GNN issued \BoundGnnExtras{} unmatched calls and the
+Transformer issued \BoundTnnExtras{}.
+
+The advantage persisted after excluding openings and instrument
+events. Across \BoundPhysicalN{} faults, load changes and torque
+pulses, the paired test located \BoundPhysicalHit{}, the multiscale
+GNN \BoundGraphPhysical{} and ExtraTrees \BoundTreePhysical{}
+(Fig.~\ref{fig:boundaries}). The largest difference from the
+multiscale GNN was in torque detection, with \BoundPulse{} versus
+\BoundGraphTorque{} complete diagnoses in \BoundPulses{} events.
+The shared localizer identified the correct asset for every correctly
+classified temporal match from these two methods.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.96\textwidth]{figures/generated/paired_boundary_diagnosis.pdf}
+\caption{What changes when the intervention ends? (a) Complete diagnoses
+as a fraction of scheduled events in each family. Identity covariance
+keeps the return check but gives equal weight to all torque directions.
+(b) Each circle groups operating blocks with the same difference in
+complete diagnoses between the paired test and the named classifier.
+Area counts blocks. Labels mark groups of four or more. Each block
+contains ten physical events after excluding line openings.}
+\label{fig:boundaries}\end{figure*}
+
+Removing the return test reduced exact diagnoses to \BoundNoReturn{}.
+Replacing the recovery second moment by the identity gave \BoundUnit{}.
+In the latter ablation the calibration penalty suppressed all torque
+proposals. The ablation changes both the score and
+the selected operating point. It does not establish a limit on the
+information in the measurements.
+
+The \BoundMisses{} misses were two openings of line~1--39 and a
+bus-38 pulse following a bus-16 fault. All \BoundExtras{} unmatched
+calls were torque proposals. Four followed fault clearance and two
+occurred while line~21--22 was open. The \BoundQuiet{} quiet records
+produced no calls. Removing PMU~29 throughout each physical and quiet
+record reduced torque diagnoses to \BoundMaskTorque{} of \BoundPulses{}.
+The losses show why a score calibrated with eight streams requires
+separate checks for each missing terminal.
+
+\subsection{Where the fitted signatures fail to transfer}
+\label{sec:paired-transfer}
+We subsequently applied the frozen test to an earlier archive with
+different sites, inertia, measurement noise and a common 45-report
+empty prefix. Only \BoundShiftEligible{} of \BoundShiftN{} labels
+were representable by the fitted catalogue. The requirement that a
+terminal report throughout the record excluded every physical channel.
+The only \BoundShiftHit{} correct diagnoses were standalone losses.
+
+As a diagnostic we initialized the support check at the first live
+report, keeping internal gaps. This produced \BoundPrefixHit{} exact
+diagnoses and \BoundPrefixExtra{} unmatched calls. The current-angle
+filter was sensitive to the additional measurement noise. Estimating
+the excess increment variance from the first 31 startup reports and
+adding a differenced autoregressive covariance gave \BoundNoiseHit{}
+exact diagnoses and \BoundNoiseExtra{} unmatched calls. We designed
+both adjustments after seeing errors. They do not enter
+Table~\ref{tab:paired-diagnosis}.
+
+On the previously examined RAW0001 simulation we converted three-phase
+phasors to positive sequence and processed overlapping records with
+disjoint scoring interiors. The frozen test identified \BoundRawHit{}
+of \BoundRawN{} labels, all missing streams, and issued \BoundRawExtra{}
+unmatched calls. Neither adjustment recovered a physical event in that
+record. These checks limit the interpretation of the high nominal
+score to represented sites under the tested measurement law.

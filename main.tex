@@ -27,38 +27,45 @@
 \input{tables/generated/closure_macros}
 \input{tables/generated/primary_class_macros}
 \input{tables/generated/revision_metrics}
+\input{tables/generated/boundary_values}
 
 \begin{document}
 \input{metadata}
 \hypersetup{
-  pdftitle={Detection, Classification, and Localization of Grid Disturbances and PMU Measurement Failures Using Sparse PMUs},
+  pdftitle={Diagnosing Grid Disturbances and Measurement Failures From Sparse PMUs During Recovery},
   pdfauthor={Jorge Luis Mayorga Taborda; Yessica Africano Rodriguez; Masoud Barati; Payman Dehghanian; David Felipe Celeita Rodriguez},
-  pdfsubject={Causal physical event attribution, recovery, and source resolution from sparse PMUs},
+  pdfsubject={Online and forensic diagnosis of physical disturbances and PMU measurement failures},
   pdfkeywords={change detection and isolation, differential-algebraic equations, event attribution, phasor measurement units, physics-informed inference}
 }
 
 \begin{abstract}
-A phasor measurement unit (PMU) can stop reporting during a grid
-disturbance. The missing stream identifies the instrument, but locating
-the grid disturbance requires the remaining measurements. We develop
-a network observer for seven event classes covering physical disturbances,
-PMU loss or bias, and a generator torque pulse coincident with PMU loss.
-The observer fits the available voltage and branch-current phasors to
-candidate responses and tests each stream for loss or local bias.
-With eight paired streams on the simulated IEEE 39-bus system, it
-delivered \RevisionPrimaryBankExactN{} exact diagnoses in
-\RevisionPrimaryBankEvents{} events within 1.5~s and issued
-\RevisionPrimaryBankExtras{} unmatched alarms. It located
-\RevisionPrimaryBankElectricalExactN{} of \RevisionPrimaryBankElectricalEvents{}
-faults and line openings, both sites in 20 of 30 mixed events, and 40 of
-90 torque pulses following a fault or opening. Removing expected
-recovery also removed part of the signal that distinguished generators.
-On a separate development set, a retrained tree ensemble had the
-highest macro-averaged F1 score and issued one unmatched alarm.
+After a fault clears, a generator torque pulse can resemble the
+oscillation already present in the grid. A simultaneous loss of a
+phasor measurement unit (PMU) removes evidence needed to locate the
+generator. We study detection, classification and localization of
+seven physical, measurement and combined events using eight voltage
+and current streams on a simulated IEEE 39-bus system. A sequential
+observer compares new measurements with the response expected from
+previous events and tests each stream for loss or bias. It delivered
+\RevisionPrimaryBankExactN{} complete diagnoses in \RevisionPrimaryBankEvents{}
+events within 1.5~s and issued \RevisionPrimaryBankExtras{} unmatched
+alarms. For recorded events we develop a separate test that requires
+the same site to explain both the onset and removal of a finite
+intervention. It weights current-angle signatures by the variability
+of recovery at the surviving terminals. On \BoundRecords{} new records
+at previously represented sites, this test identified the class and
+all affected assets within eight reports of the true onset for
+\BoundComplete{} of \BoundCount{} events, with \BoundExtras{} unmatched
+calls. The onset-only test identified \BoundNoReturn{}, and the
+multiscale graph classifier with the same paired localizer identified
+\BoundGraph{}. Two learned classifiers issued fewer unmatched calls.
+Performance fell on records with different sites and measurement
+noise. The retrospective results use future reports and provide no
+delivery-time guarantee.
 \end{abstract}
 
 \begin{keywords}
-Event localization, measurement integrity, phasor measurement units, power system dynamics, sparse sensing.
+Cyber-physical systems, event detection, fault localization, measurement integrity, phasor measurement units, power system dynamics.
 \end{keywords}
 
 \titlepgskip=-21pt
@@ -73,6 +80,8 @@ Event localization, measurement integrity, phasor measurement units, power syste
 \input{sections/comparison_methods}
 \FloatBarrier
 \input{sections/primary_results}
+\FloatBarrier
+\input{sections/paired_diagnosis}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 
