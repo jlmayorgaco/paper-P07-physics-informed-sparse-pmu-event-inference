@@ -1,0 +1,19 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\caption{New plant draw with \PreN{} scheduled events under simultaneous changes. The first six rows give the proposed reader and five primary controls. Match counts onsets within eight reports. Class additionally requires the correct type. Exact requires all assets. The bus columns count exact diagnoses out of \PreSiteN{} each. The difference is prefix recovery minus the control in joint F1 points, with paired 99\% bootstrap intervals. Remaining rows are descriptive.}
+\label{tab:prefix-results}
+\begin{tabular}{@{}lrrrrrrrrl@{}}\toprule
+Reader & Match & Class & Exact & Extra & Bus 35 & Bus 36 & Macro-F1 (\%) & Joint F1 (\%) & Difference (pp)\\\midrule
+Prefix recovery & 324 & 323 & 300 & 0 & 59 & 55 & 98.57 & 90.91 & ---\\
+Previous P07 & 311 & 310 & 288 & 18 & 53 & 49 & 96.69 & 86.62 & $4.29\ [1.53,7.65]$\\
+ExtraTrees & 253 & 252 & 230 & 0 & 45 & 44 & 80.15 & 78.10 & $12.81\ [7.93,18.30]$\\
+ExtraTrees+ & 297 & 297 & 275 & 1 & 46 & 43 & 97.01 & 86.75 & $4.16\ [1.55,6.84]$\\
+GNN & 263 & 221 & 203 & 81 & 48 & 46 & 64.62 & 59.71 & $31.20\ [22.79,39.64]$\\
+Multiscale GNN & 266 & 236 & 215 & 30 & 50 & 47 & 70.79 & 68.04 & $22.87\ [15.61,30.57]$\\
+\midrule
+New cutoff only & 307 & 306 & 285 & 8 & 51 & 48 & 96.92 & 87.56 & ---\\
+Previous cutoff & 326 & 325 & 301 & 0 & 60 & 55 & 98.70 & 90.94 & ---\\
+Always active & 322 & 317 & 310 & 0 & 63 & 63 & 96.75 & 94.22 & ---\\
+Previous location & 324 & 323 & 297 & 0 & 55 & 56 & 98.57 & 90.00 & ---\\
+Trees, new location & 253 & 252 & 230 & 0 & 45 & 44 & 80.15 & 78.10 & ---\\
+Transformer & 256 & 232 & 211 & 0 & 51 & 48 & 76.54 & 71.28 & ---\\
+\bottomrule\end{tabular}\end{table*}

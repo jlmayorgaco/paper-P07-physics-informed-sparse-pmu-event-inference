@@ -71,7 +71,8 @@ def check():
                 segment[:] = 0.
             np.testing.assert_array_equal(v,data[i])
         else:
-            assert r["noise"]==noise[b] and (data[i,:,-1]==1).all()
+            assert r["noise"]==noise[b]
+            assert (data[i,:,:,4]==1).all()
             physical(r,labels["parameters"][b],nominal)
             rates[str(round(1/r["audit"]["integrator_step_s"]))]+=1
         for k,v in pred.items():

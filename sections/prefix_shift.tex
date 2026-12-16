@@ -1,0 +1,145 @@
+\section{Predicting Recovery From the Preceding Measurements}
+\label{sec:prefix-shift}
+
+The substitution in \eqref{eq:plant-pair} needs a companion record
+that an analyst would rarely have. We instead predict the short
+continuation of motion before testing each possible pulse onset.
+The predictor sees only measurements strictly before that candidate.
+The analyst can still use the complete record to verify removal
+and rank the sources.
+
+\subsection{A conditional forecast at every candidate onset}
+
+For candidate report $t$, stack the preceding 11 scaled current-angle
+increments in $p$ and the next 14, starting at $t$, in $f$.
+These are the two parts of the original mechanical window.
+The predictor uses the seven current-angle channels in the
+mechanical model. A missing report removes that channel from $p$
+if the gap affects any of its 11 increments. Let $n_p$ count the
+remaining entries. For $n_p>0$, choose the covariance index
+\begin{equation}
+ k_t=\mathbf{1}\left\{\|p\|^2/n_p\ge 0.6^2\right\}.
+ \label{eq:prefix-law}
+\end{equation}
+The nominal covariance is $C_0$. To estimate the second moment
+during stronger motion we used 48 archived records without torque,
+one opening, one fault and one load change in each of the first
+16 blocks of the previous combined test. For the \PreWindows{}
+windows $w=[p^\top,f^\top]^\top$ passing the motion threshold
+and the electrical jump exclusion, set
+\begin{equation}
+ C_1=\frac{1}{\PreWindows}\sum_w ww^\top+0.1C_0+0.0002I .
+ \label{eq:prefix-moment}
+\end{equation}
+The two regularization terms retain the earlier covariance
+structure and keep the linear solves nonsingular. The cutoffs
+and regularization are development choices. We examined the
+previous panel before freezing this rule.
+
+Partition $C_{k_t}$ into blocks $C_{pp}, C_{pf}, C_{fp}, C_{ff}$
+using the available prefix. Minimizing
+$\mathbb{E}\|f-Bp\|^2$ under these working moments gives
+$2(BC_{pp}-C_{fp})=0$. Hence
+\begin{align}
+ B_t &= C_{fp} C_{pp}^{-1}, & \widehat f_t&=B_t p,\notag\\
+ S_t &= C_{ff}-B_t C_{pf}, & e_t&=f-\widehat f_t .
+ \label{eq:prefix-schur}
+\end{align}
+This is the best linear predictor for the specified moments.
+A zero-mean joint Gaussian with these blocks gives the same
+conditional mean and covariance. Selecting the blocks from the
+observed prefix makes this a working model. It does not imply
+a globally optimal decision over the scanned hypotheses.
+
+For the onset score use \eqref{eq:tr-student} with
+$x=S_t^{-1/2}e_t$ and the corresponding whitened post-onset
+signature, normalized to unit length. Restrict both to the
+channels retained by the forensic mask before whitening. No
+mechanical call is made without an available current angle.
+Use the same $k_t$ for every removal paired with this onset.
+The removal score uses the full signed window with $C_{k_t}$.
+The common-amplitude location fit uses the covariance at the
+reported proposal. Electrical and measurement tests retain
+their previous rules. The new mechanical cutoff is 5.5.
+
+The benefit cannot come from subtracting a predicted mean alone.
+For fixed support and a signature $[0^\top,s^\top]^\top$,
+block elimination gives
+\begin{equation}
+ [0^\top,s^\top]\, C_{k_t}^{-1} w
+ =s^\top S_t^{-1}(f-B_t p).
+ \label{eq:prefix-equivalence}
+\end{equation}
+The numerator already accounts for the prefix under a fixed
+covariance. Here the prefix selects the moments, and only the
+post-onset innovation enters the onset residual scale.
+
+\subsection{New test under simultaneous parameter changes}
+
+We froze the rules before drawing \PreBlocks{} further blocks
+under the combined parameter changes of Section~\ref{sec:plant-shift}.
+The primary comparisons include the previous scaled reader,
+the two frozen GNNs, the original ExtraTrees and an additional
+forest fitted with the same 48 extra records used for $C_1$.
+The additional forest retains the earlier features, sampling
+scheme and thresholds. The GNNs retain their original training
+data. No reader sees a companion record or the test parameters.
+We again require a positive lower endpoint for the joint F1 gain
+and at most as many unmatched calls, now using 99\% intervals
+for five comparisons. All methods see identical records.
+Only \PreBlocks{} operating blocks are independent.
+
+\input{tables/generated/prefix_results}
+
+The prefix reader met the prespecified criterion against all
+five controls (Table~\ref{tab:prefix-results}). It retained every
+one of the previous reader's \PreOldExact{} exact diagnoses,
+recovered \PreGained{} and reduced the unmatched count from
+\PreOldExtra{} to zero on this draw. The closest primary comparison
+was ExtraTrees+, with a gain of \PrePlusDelta{} points
+($99\%$ interval $[\PrePlusLo,\PrePlusHi]$). Changing only the
+forest's location rule left its exact count unchanged. The earlier
+\ShiftExtra{} unmatched calls came from a different draw.
+
+All additional successes were pulses after line~21--22 reclosed.
+Exact diagnoses there increased from \PreNearOld{} to
+\PreNearCorrect{} out of 24. The prefix reader correctly diagnosed
+\PreTorque{} of \PreTorqueN{} torque events, \PreMixed{} of
+\PreMixedN{} mixed events and \PreLoad{} of \PreLoadN{} load
+changes. All scheduled faults, openings, isolated PMU losses and
+biases were correct. Of \PreWrong{} errors in location given the
+right class, \PreNeighbor{} interchanged buses 35 and 36.
+The four pulses at bus~39 were again missed.
+
+\subsection{Which part reduced the alarms?}
+
+Raising only the previous reader's cutoff left \PreCutExtra{}
+unmatched calls and \PreCutExact{} complete diagnoses. Using the
+prefix rule with the previous cutoff gave \PreOrigExact{} complete
+diagnoses and no unmatched calls. Keeping the previous location
+fit after the new proposals gave \PreSharedExact{} complete
+diagnoses. The reduction in alarms therefore persisted at the
+old threshold.
+
+As a separate check on the forecast itself, we compared the 14
+predicted increments with the corresponding line-only continuation
+at the scheduled onset, using one prefix per block. The companion
+record entered only this diagnostic. On line~21--22, the median
+Euclidean prediction error in scaled coordinates fell from
+\PreNearNom{} for the conditional predictor using $C_0$ to
+\PreNearNew{} with regime selection. On line~7--8 the error
+increased from \PreFarNom{} to \PreFarNew{}.
+
+One descriptive control did better on joint F1. Always using
+$C_1$ still forecasts from the measured prefix but removes the
+regime switch. It gave \PrePoolExact{} complete diagnoses and no
+unmatched calls. The number of interchanges between buses~35
+and~36 fell to \PrePoolNeighbor{}, while the number of mixed
+episodes classified correctly fell from \PreMainMixed{} to
+\PrePoolMixed{}. The descriptive 95\% interval for the joint F1
+difference (prefix minus always active) is
+$[\PrePoolLo,\PrePoolHi]$ points. This comparison leaves the
+benefit of switching covariances unresolved. The always-active
+variant requires a separate confirmatory draw. With only 24
+independent blocks, zero unmatched calls cannot establish a
+negligible false-alarm rate in service.

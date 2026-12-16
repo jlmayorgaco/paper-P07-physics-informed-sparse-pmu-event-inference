@@ -37,10 +37,16 @@ site alone would overstate location accuracy.
 When we changed inertia, controls and load response together, the
 same rule attained \ShiftFull{}\% joint F1. It outperformed both
 graph networks under the paired criterion. ExtraTrees traded fewer
-complete diagnoses for fewer unmatched calls. The priority for
-the next test is to estimate the post-reclosure motion from the
-record available before a candidate pulse. A separate check must
-address confusion between generators even for isolated pulses.
+complete diagnoses for fewer unmatched calls.
+
+On a fresh draw the prefix predictor eliminated all \PreOldExtra{}
+unmatched calls observed with the previous rule and recovered
+\PreGained{} diagnoses after one specific reclosure. Applying the
+same recovery covariance to every prefix gave a higher joint F1
+in a secondary comparison. A further test should separate the
+choice of covariance for detection from its use in ranking machines.
+It should include previously untested lines and longer periods
+without a second event.
 
 Transfer to a different network requires a compatible definition
 of the physical source and an independent test of the terminal map
@@ -65,6 +71,9 @@ provides the independent draw for the residual-scaled rule.
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/plant_shift}{plant-mismatch archive}
 includes the matched records, applied parameters, frozen decisions
 and independent event counts.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/prefix_shift}{prefix study}
+provides the recovery covariance, additional forest, independent
+draw and paired controls.
 The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 
