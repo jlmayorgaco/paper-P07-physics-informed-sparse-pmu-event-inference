@@ -43,10 +43,16 @@ On a fresh draw the prefix predictor eliminated all \PreOldExtra{}
 unmatched calls observed with the previous rule and recovered
 \PreGained{} diagnoses after one specific reclosure. Applying the
 same recovery covariance to every prefix gave a higher joint F1
-in a secondary comparison. A further test should separate the
-choice of covariance for detection from its use in ranking machines.
-It should include previously untested lines and longer periods
-without a second event.
+in a secondary comparison.
+
+The final draw isolated the two decisions. With a fixed location
+weight, adapting detection recovered \SplitFFGained{} complete
+diagnoses. With detection adaptive, fixing the location weight
+corrected \SplitAAGained{} interchanges between two machines.
+The resulting \SplitAF{}\% joint F1 is conditional on the tested
+disturbances and measurement law. The persistent misses at bus~39
+and short quiet periods motivate tests of additional current
+channels, previously untested lines and longer recovery periods.
 
 Transfer to a different network requires a compatible definition
 of the physical source and an independent test of the terminal map
@@ -74,6 +80,9 @@ and independent event counts.
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/prefix_shift}{prefix study}
 provides the recovery covariance, additional forest, independent
 draw and paired controls.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/split_shift}{crossed comparison}
+provides the four covariance assignments, sealed predictions and
+event-level audit for the final draw.
 The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 

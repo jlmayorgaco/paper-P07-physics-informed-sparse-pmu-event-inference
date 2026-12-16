@@ -1,0 +1,95 @@
+\subsection{Separating pulse detection from location}
+\label{sec:split-covariance}
+
+In the preceding experiment the adaptive rule classified more
+mixed episodes correctly, while a single recovery covariance
+produced fewer confusions between buses~35 and~36. We therefore
+crossed the two choices. Let A select $C_{k_t}$ from the prefix
+by~\eqref{eq:prefix-law}, and let F always select $C_1$.
+Both forecast from the observed prefix. The first letter denotes
+the detection rule and the second denotes the location rule.
+We specified AF as the primary method before the new draw.
+
+For a candidate onset $t$, AF uses $C_{k_t}$ for the forecast,
+onset test and removal check. Once a call has been admitted, AF
+uses $C_1$ throughout the local search in~\eqref{eq:transfer-profile}.
+For live-channel selector $M$, its location weight is
+\begin{equation}
+ W_{\rm F}=I_2\otimes(MC_1M^\top)^{-1}.
+ \label{eq:split-location}
+\end{equation}
+The adaptive location rule uses the covariance selected at the
+reported onset. Both retain every time, class and instrument
+declaration. Only the assigned generator may change.
+
+This restriction isolates the effect on joint F1. For detector
+$D\in\{\mathrm{A},\mathrm{F}\}$ let $B_D$ denote its number of
+calls. Switching its localizer from A to F gains $g_D$ complete
+diagnoses and loses $\ell_D$ among $N$ scheduled events. The
+change in joint F1 is exactly
+\begin{equation}
+ F_{D\mathrm F}-F_{D\mathrm A}
+   =\frac{2(g_D-\ell_D)}{N+B_D}.
+ \label{eq:split-gain}
+\end{equation}
+In particular, changing the location covariance alone cannot
+eliminate an unmatched call.
+
+We froze both matrices, the motion threshold, the 5.5 pulse
+cutoff and all classifier weights. The new test used \SplitBlocks{}
+independent blocks with simultaneous plant changes,
+\SplitRuns{} ANDES simulations and \SplitFiles{} records. The two
+primary comparisons were AF against AA and AF against FF.
+We required zero unmatched AF calls across the panel and a
+positive lower endpoint in each paired F1 contrast. We used
+50,000 whole-block bootstrap replicates and two-sided 97.5\%
+intervals, adjusting for both comparisons. FA and the previously
+fitted classifiers are secondary controls.
+
+\input{tables/generated/split_results}
+
+\subsection{Which decision improved?}
+
+The prespecified AF reader made \SplitAFExact{} complete diagnoses
+in \SplitN{} events, with joint F1 of \SplitAF{}\%
+(Table~\ref{tab:split-shift}). Both adjusted intervals excluded
+zero. All four covariance combinations produced zero unmatched
+calls. The distinction between them was which scheduled events
+they diagnosed correctly.
+
+Holding detection fixed at A, switching the localizer from A to F
+corrected \SplitAAGained{} locations across \SplitAABlocks{} blocks
+without losing a correct one. All were interchanges between buses
+35 and 36. Their count fell from \SplitAASwaps{} to \SplitAFSwaps{}.
+Of \SplitBusN{} pulses at each site, including mixed events, AF
+located \SplitEast{} at bus~35 and \SplitWest{} at bus~36.
+
+Holding location fixed at F, switching the detector from F to A
+recovered \SplitFFNewMixed{} complete mixed diagnoses and
+\SplitFFNewOther{} isolated pulses at bus~34. All \SplitFFExact{}
+correct FF diagnoses remained correct. Only \SplitFFBlocks{} of
+the \SplitBlocks{} blocks supplied the gain over FF. The lower
+endpoint of \SplitFFLo{} points warrants caution about the size
+of that advantage. The expanded forest reached \SplitPlusFixed{}\%
+when given the same F location rule. These classifier comparisons
+are descriptive.
+
+The \SplitMiss{} misses included all \SplitSlackN{} pulses at
+bus~39. Among the \SplitMatched{} time matches, \SplitFamily{}
+had the wrong class and \SplitWrong{} had the right class but
+the wrong location. AF completely diagnosed \SplitFault{} of
+\SplitFaultN{} faults, \SplitLine{} of \SplitLineN{} openings,
+\SplitTorque{} of \SplitTorqueN{} torque events, \SplitLoad{} of
+\SplitLoadN{} load changes, \SplitLoss{} of \SplitLossN{} PMU
+losses, \SplitMixed{} of \SplitMixedN{} mixed events and
+\SplitBias{} of \SplitBiasN{} magnitude biases.
+
+To interpret zero unmatched calls, let $p_b$ denote the probability
+of at least one such call in a block of design $b$. Independence
+and the arithmetic--geometric mean inequality give
+$\Pr(\text{zero across all blocks})=\prod_b(1-p_b)
+\leq (1-\bar p)^{\SplitBlocks}$, where $\bar p$ is the mean of the
+block probabilities. The one-sided 95\% upper bound after observing
+zero is $1-0.05^{1/\SplitBlocks}=\SplitBound{}\%$. This bound
+concerns the tested mix of blocks. Estimating an hourly field
+rate would require a separate exposure model.

@@ -33,6 +33,7 @@
 \input{tables/generated/scale_values}
 \input{tables/generated/plant_values}
 \input{tables/generated/prefix_values}
+\input{tables/generated/split_values}
 
 \begin{document}
 \input{metadata}
@@ -63,16 +64,17 @@ a matched onset, the correct class and all affected assets. Changing machine
 inertias, controller parameters and the voltage dependence of loads
 changed joint F1 from \ShiftNom{}\% to \ShiftFull{}\%.
 We then used eleven preceding increments to predict the next
-fourteen at each candidate onset. On a new draw under simultaneous
-changes, the frozen predictor increased complete diagnoses from
-\PreOldExact{} to \PreMainExact{} of \PreN{} events and reduced
-unmatched calls from \PreOldExtra{} to zero. Its joint F1 of
-\PreMain{}\% exceeded that of an expanded ExtraTrees classifier
-by \PrePlusDelta{} points (paired 99\% interval \PrePlusLo{} to
-\PrePlusHi{}). A secondary predictor using one recovery covariance
-scored \PrePool{}\%. All gains over the previous reader in complete
-diagnoses followed reclosure of one line. The tests share a network
-and terminal map. Only the recovery forecast uses past data alone.
+fourteen at each candidate onset. On \SplitBlocks{} new blocks
+with simultaneous parameter changes, we selected the detection
+covariance from the preceding measurements and held the location
+covariance fixed. This rule gave \SplitAFExact{} complete diagnoses
+in \SplitN{} events with no unmatched calls. Joint F1 reached
+\SplitAF{}\%, compared with \SplitAA{}\% for adapting both stages
+and \SplitFF{}\% for fixing both. Against the latter the paired gain
+was \SplitFFDelta{} points (97.5\% interval \SplitFFLo{} to
+\SplitFFHi{}). All \SplitSlackN{} pulses at bus~39 were missed.
+The tests share a network and terminal map. Only the recovery
+forecast uses past data alone.
 \end{abstract}
 
 \begin{keywords}
@@ -96,6 +98,7 @@ Cyber-physical systems, event detection, fault localization, measurement integri
 \input{sections/transfer_generator}
 \input{sections/plant_shift}
 \input{sections/prefix_shift}
+\input{sections/split_shift}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 

@@ -1,0 +1,17 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4.1pt}
+\caption{Independent covariance comparison, \SplitN{} events. The first letter controls detection and the second controls location. A selects a covariance from the prefix. F uses the recovery covariance throughout. Swaps count interchanges between buses 35 and 36. Brackets give 97.5\% paired intervals for AF minus the indicated reader in joint F1 points. Below the rule, the last column gives joint F1 after applying the F localizer to the same learned proposals.}
+\label{tab:split-shift}
+\begin{tabular}{@{}lrrrrrrrrl@{}}\toprule
+Reader & Match & Class & Exact & Extra & Swaps & Bus 35 & Bus 36 & Joint F1 (\%) & AF gain (pp)\\\midrule
+AF & 490 & 488 & 480 & 0 & 7 & 103 & 100 & 96.58 & ---\\
+AA & 490 & 488 & 462 & 0 & 25 & 100 & 85 & 92.96 & $3.62\,[1.41,6.23]$\\
+FF & 488 & 480 & 473 & 0 & 6 & 102 & 96 & 95.36 & $1.22\,[0.21,2.53]$\\
+FA & 488 & 480 & 455 & 0 & 24 & 99 & 81 & 91.73 & ---\\
+\midrule\multicolumn{9}{l}{Secondary controls, original location rule} & With F (\%)\\
+Earlier P07 & 464 & 463 & 435 & 20 & 27 & 85 & 71 & 88.06 & ---\\
+ExtraTrees & 383 & 382 & 358 & 0 & 23 & 78 & 65 & 80.72 & 84.55\\
+ExtraTrees+ & 444 & 443 & 419 & 0 & 23 & 77 & 65 & 88.40 & 91.98\\
+GNN & 415 & 334 & 309 & 92 & 25 & 78 & 61 & 61.13 & 64.89\\
+Multiscale GNN & 412 & 356 & 331 & 51 & 24 & 85 & 67 & 68.46 & 72.18\\
+Transformer & 387 & 347 & 321 & 1 & 25 & 86 & 69 & 71.97 & 76.23\\
+\bottomrule\end{tabular}\end{table*}
