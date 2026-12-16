@@ -1,0 +1,37 @@
+{
+  "files": {
+    "cli/student_trial.py": "5a4768ac70791acbd48010eb42594528e8dd3593894f2c0f2f5c6cb8141b09e8",
+    "models/student_transfer.py": "bd3b891e5588865da876ef032455284a0dff6dd3eec53498cf87f3a2f6e1635b",
+    "reproducibility/transfer_36/protocol.json": "0c14cb8ba937691550351730571fdf608b112811164a3f7b87fe099ec64326c5",
+    "reproducibility/transfer_36/results.json": "7f602ad7c95f22f6c40a985f0e45d6906477d3a7774f75d2d055ab3af60bbbbc",
+    "reproducibility/transfer_36/failure.json": "02d19379eff3a9da7652e27cc9b1db474cb3a59e766cf618e1c5edf5c48d3478",
+    "reproducibility/transfer_36/diagnostics.json": "0098ddd395625b9ab2cbee8b7f66ba0351adaadf4623cdb25c6f0cabb9170124"
+  },
+  "cuts": {
+    "1": 0.610902303454628,
+    "2": 0.8063478487535553,
+    "3": 4.584826997069824,
+    "4": 0.659865635512775,
+    "7": 0.5451650871856517
+  },
+  "blocks": 24,
+  "methods": [
+    "harmonic",
+    "fixed",
+    "profile",
+    "scaled",
+    "trees",
+    "gnn",
+    "multiscale",
+    "temporal",
+    "joint",
+    "direct"
+  ],
+  "views": {
+    "full": null,
+    "without22": 22,
+    "without29": 29
+  },
+  "design": "Second independent draw of exactly the preceding 24-block design, including all 10 generator candidates. Protocol developed after the first trial and PMU22 failure analysis. No labels from the second draw for tuning. No fit or calibration events at BUS36. Use nominal direction, residual-scaled score and one CAL threshold across all masks. For all learned proposals except direct and for the new detector, use the same conditioned common-amplitude location profile. Retain the fixed and original profile controls.",
+  "decision": "Primary joint F1 on 336 events relative to harmonic, fixed, profile, ExtraTrees, GNN, multiscale, temporal, joint/shared and direct. Require lower bound above zero versus every comparator and no more extra calls than any for overall superiority. Paired percentile intervals, 12000 whole-block resamples, pointwise 95%, fixed training. Always report BUS36, BUS35, other six, seven classes, extras, quiet. Secondary delete 22 or 29 for the nine original records per block, report especially 96 scheduled BUS35/36 pulses per view. No replacement or tuning."
+}
