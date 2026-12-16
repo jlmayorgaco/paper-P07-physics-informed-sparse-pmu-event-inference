@@ -34,7 +34,15 @@ tested implementations. The \ScFalseNames{} assignments from bus~35
 to bus~36 show why reporting recall at the excluded
 site alone would overstate location accuracy.
 
-Transfer to a different plant requires a compatible definition
+When we changed inertia, controls and load response together, the
+same rule attained \ShiftFull{}\% joint F1. It outperformed both
+graph networks under the paired criterion. ExtraTrees traded fewer
+complete diagnoses for fewer unmatched calls. The priority for
+the next test is to estimate the post-reclosure motion from the
+record available before a candidate pulse. A separate check must
+address confusion between generators even for isolated pulses.
+
+Transfer to a different network requires a compatible definition
 of the physical source and an independent test of the terminal map
 and measurement noise. The present experiments concern generator
 pulses on one known network. They leave the location of previously
@@ -54,6 +62,9 @@ adds the equilibrium matrices, paired trajectories, source exclusions,
 per-record decisions and terminal-deletion checks. The
 \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/transfer_scale}{replication archive}
 provides the independent draw for the residual-scaled rule.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/plant_shift}{plant-mismatch archive}
+includes the matched records, applied parameters, frozen decisions
+and independent event counts.
 The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 
@@ -61,5 +72,5 @@ are collected in the accompanying forensic supplement.
 OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting and
 editing, the diagrams in Fig.~\ref{fig:three-methods}, method
 development, simulation and analysis code, and the design and
-interpretation of the paired and generator-transfer tests. The authors are responsible for
+interpretation of the paired, generator-transfer and plant-mismatch tests. The authors are responsible for
 the final manuscript.

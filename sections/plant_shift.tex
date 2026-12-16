@@ -1,0 +1,176 @@
+\section{Does the Advantage Survive a Change of Plant?}
+\label{sec:plant-shift}
+
+The nominal experiments share the machine equations used to derive
+the pulse directions. We next change the generating dynamics while
+the reader continues to use exactly the same five nominal equilibria,
+recovery covariance, classifier weights and decision thresholds.
+The initial current window still selects an operating point by the
+rule of Section~\ref{sec:generator-transfer}. No method receives the
+plant parameters, the paired record or an event time.
+
+\subsection{Paired interventions with a fixed reader}
+
+We drew \ShiftBlocks{} new operating blocks, each containing nine
+physical or quiet trajectories and four measurement variants.
+The eight PMUs, branch map, noise realization, demand setpoints,
+disturbance times, strengths and missing streams match across plant
+conditions within a block. The initial demand multiplier is uniform
+on $[0.94,1.06]$. A second run of each block changes all
+three parameter groups below. For the first eight blocks we also
+change one group at a time. The five conditions together require
+\ShiftTotal{} time-domain simulations. The four measurement variants
+per block share their parent trajectories.
+
+\noindent\textbf{Inertia and controls.}
+For each machine and parameter group we independently draw a
+multiplier $1+\epsilon r$, with equiprobable signs $\epsilon=\pm1$
+and $r$ uniform on $[0.10,0.20]$. The inertia intervention changes
+the mass coefficient of each of the ten machines. The controller
+intervention changes governor droop, governor time constants,
+exciter time constants, exciter gain and stabilizer gain. The governor
+pair $(T_1,T_3)$ shares a multiplier within each machine, as does
+the exciter pair $(T_A,T_E)$. The two pairs vary independently.
+
+\noindent\textbf{Voltage-dependent demand.}
+For active or reactive demand $D$ at a load bus with equilibrium
+voltage magnitude $V_0$, set $v=|V|/V_0$ and use
+\begin{equation}
+ D(v,t)=D_0(1+\delta_t)
+ \big[(1-w_I-w_Z)+w_Iv+w_Zv^2\big].
+ \label{eq:plant-zip}
+\end{equation}
+Each block draws independent constant-current and impedance
+fractions $w_I\sim\mathcal U[0.10,0.20]$ and
+$w_Z\sim\mathcal U[0.20,0.40]$, shared across load buses.
+The nominal arm has $w_I=w_Z=0$. The fractional demand intervention
+$\delta_t$ acts only during the scheduled increase at its target bus.
+Scaling all three components preserves the scheduled fractional
+change at fixed voltage. Changing only the constant-power term would
+shrink the imposed event when the load law changes. We check the
+applied coefficients and their restoration in the simulation log.
+
+\noindent\textbf{Primary comparison.}
+The primary score under simultaneous changes is joint F1,
+$2E/(N+A)$, for $E$ complete diagnoses, $N$ scheduled events and
+$A$ calls. Each event can match one call within eight reports.
+We check its class and all assets only after matching in time.
+An incorrect location loses an exact match without adding an
+unmatched call.
+We resample the \ShiftBlocks{} whole blocks 50,000 times with the
+same indices across readers. Two-sided percentile intervals at
+98.33\% apply a Bonferroni adjustment for the three specified
+comparisons. A win requires a positive lower endpoint and no more
+unmatched calls than the comparator. This criterion applies separately
+to ExtraTrees, the GNN and the multiscale GNN. The classifiers and
+the scaled reader share the source-ranking step. Differences in
+proposal time can still affect its output. The single-factor runs
+are descriptive and use the same eight blocks as their reference.
+
+\input{tables/generated/plant_results}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.97\textwidth]{figures/generated/plant_shift.pdf}
+\caption{Changing the simulated plant without retraining.
+(a) Joint F1 relative to each method's own nominal value on the
+first eight blocks. Trees denotes ExtraTrees and MS-GNN denotes
+the multiscale GNN. (b) P07 errors under simultaneous changes on all
+\ShiftBlocks{} blocks. Each scheduled event contributes to at most one
+error group, in order of onset match, class and asset. The right
+column reports complete diagnoses over scheduled events.}
+\label{fig:plant-shift}\end{figure*}
+
+\subsection{More complete diagnoses at a cost in alarms}
+
+The scaled reader's joint F1 changed by $\ShiftChange$ percentage
+points from its paired nominal value (descriptive 95\% interval
+$[\ShiftLow,\ShiftHigh]$). Of \ShiftNomExact{} nominal successes,
+\ShiftLost{} were lost and no previous error became a success.
+Under the combined change the reader met both criteria against
+the two graph networks (Table~\ref{tab:plant-shift}). Its advantage
+over ExtraTrees was \ShiftTreesDelta{} points, but ExtraTrees issued
+no unmatched calls and the scaled reader issued \ShiftExtra{}.
+The prespecified requirement to win all three comparisons failed.
+
+The difference matters for the types of alarm an analyst must
+review. ExtraTrees located \ShiftTreeFault{} of \ShiftFaultN{}
+faults and \ShiftTreeLine{} of \ShiftLineN{} openings. The scaled
+reader located every one of these events. All its unmatched calls
+reported torque pulses, \ShiftExtraFault{} in fault records and
+\ShiftExtraNear{} in records containing the opening of line~21--22.
+None occurred in the \ShiftBlocks{} quiet records.
+On the first eight blocks, changing inertia alone cost the scaled
+reader more joint F1 than changing the load law or controllers
+alone (Fig.~\ref{fig:plant-shift}). ExtraTrees scored higher on
+that inertia subset.
+
+All \ShiftClass{} time matches had the right class. Of the
+\ShiftAsset{} location errors, \ShiftToNeighbor{} assigned bus~36
+to bus~35. The number of complete diagnoses at bus~36 fell from
+\ShiftNomB{} to \ShiftPairB{} out of \ShiftSiteN{}. The latter
+total comprises \ShiftIsolatedB{} isolated pulses, \ShiftSwitch{}
+pulses following reclosure and \ShiftMixed{} mixed events, each
+out of \ShiftBlocks{} trials. Of
+\ShiftUnmatched{} missed onsets, \ShiftNearMiss{} were pulses
+following reclosure of line~21--22. The others were the
+\ShiftSlackN{} pulses at bus~39, also missed in the nominal arm.
+
+\subsection{How much error can a pulse signature tolerate?}
+
+At a fixed transition let $u$ point along the signed, whitened
+response of the candidate machine. Reverse its sign for removal.
+Write $r=\|x-zu\|$, with $z=u^\top x$ as in
+\eqref{eq:tr-student}. For a positive threshold $\gamma$ and
+$\beta=\gamma/\sqrt{n-1}$, a strict pass requires both $z>\gamma$
+and $z>\beta r$. The largest open ball that preserves this pass
+under additive perturbations of $x$ has radius
+\begin{equation}
+ \rho=\min\left\{z-\gamma,\frac{z-\beta r}{\sqrt{1+\beta^2}}\right\}.
+ \label{eq:plant-radius}
+\end{equation}
+The first term is the distance to the threshold plane. On the
+cone boundary, a point of residual norm $s$ is closest when its
+residual aligns with that of $x$. Its squared distance is
+$(z-\beta s)^2+(r-s)^2$. Setting the derivative to zero gives
+$s=(r+\beta z)/(1+\beta^2)$, which yields the second term.
+Crossing either boundary loses the strict pass.
+
+We evaluated this bound after scoring, using the scheduled machine
+and both transition times. Of \ShiftGateN{} pulses including mixed
+episodes, \ShiftInitial{} passed both thresholds in the nominal
+records. The observed changes at both transitions fell inside
+their respective radii in \ShiftCertified{} cases. In total,
+\ShiftRetained{} initial passes survived. This bound concerns two
+fixed projections. A different peak can still win the scan, a
+veto can suppress a proposal, or a competing machine can fit better.
+
+\subsection{Separating the recovery from the pulse}
+
+For the \ShiftLinePairs{} pulses at buses~35 and~36 following a
+reclosure, each block supplies a trajectory with the switching
+operation alone. Let $y_k$ stack the two whitened windows with the
+pulse and $l_k$ the corresponding windows without it, where $k=0$
+denotes nominal dynamics and $k=1$ the changed plant. Then
+\begin{align}
+ a&=l_1-l_0,\qquad d=(y_1-l_1)-(y_0-l_0),\notag\\
+ y_1-y_0&=a+d .
+ \label{eq:plant-pair}
+\end{align}
+The increment $d$ includes any interaction between the pulse and
+the preceding switch. This identity requires no superposition
+assumption. We divide each norm by $\|y_0-l_0\|$. After line~21--22
+reclosed, the median relative change in recovery was
+\ShiftNearRecovery{}, compared with \ShiftNearTorque{} for the
+pulse increment. After line~7--8 reclosed, the corresponding
+medians were \ShiftFarRecovery{} and \ShiftFarTorque{}.
+
+An exploratory substitution after grading tests how the two changes
+affect the threshold. On line~21--22, both windows passed at the
+true machine in \ShiftNearNom{} of \ShiftNearN{} nominal cases
+and \ShiftNearJoint{} changed cases. Changing only recovery
+($y_0+a$) gave \ShiftNearRec{} passes. Changing only the incremental
+response ($y_0+d$) gave \ShiftNearPulse{}. All \ShiftFarN{} pairs
+passed in all four conditions for line~7--8. These substitutions
+use unavailable comparison trajectories and true event times.
+They isolate a sensitivity of the threshold to recovery on one
+line. They cannot explain wrong locations for isolated pulses.

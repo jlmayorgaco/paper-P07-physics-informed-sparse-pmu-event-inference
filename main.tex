@@ -31,6 +31,7 @@
 \input{tables/generated/transfer_values}
 \input{tables/generated/scale_start}
 \input{tables/generated/scale_values}
+\input{tables/generated/plant_values}
 
 \begin{document}
 \input{metadata}
@@ -42,35 +43,34 @@
 }
 
 \begin{abstract}
-Can a sparse set of phasor measurement units (PMUs) locate a
-generator disturbance when the grid is still recovering and the
-training data contain no pulses at that generator? We study seven
-classes of grid disturbances, measurement failures and their
-coincidence on a simulated IEEE 39-bus network with eight PMUs.
-A sequential observer delivered
+Can eight phasor measurement units (PMUs) locate a generator
+disturbance during recovery when training excludes that generator
+and the assumed machine parameters are inaccurate? We study seven
+classes of physical disturbances, measurement failures and their
+coincidence on the simulated IEEE 39-bus system. A sequential
+observer delivered
 \RevisionPrimaryBankExactN{} complete diagnoses in \RevisionPrimaryBankEvents{}
 events within 1.5~s and issued \RevisionPrimaryBankExtras{} unmatched
-alarms. For recorded events we require the same source to explain
-both the onset and removal of a finite input. At previously
-represented sites this test identified the class and all affected
-assets within eight reports of onset for \BoundComplete{} of
-\BoundCount{} events. To extend the search from three fitted
-generators to ten, we derive the current-angle response at both
-transitions from equilibrium network equations. At bus~36, excluded
-from fitting and calibration, the nominal model located \TrFixed{}
-of \TrSiteN{} pulses and graph interpolation located \TrHarm{}.
-Removing PMU~22 suppressed every target pulse at buses~35 and~36.
-We therefore scale each projection by the energy unexplained by
-its candidate direction. On an independent draw the revised test
-gave \ScExact{} complete diagnoses in \ScEvents{} events and
-no unmatched calls. Its joint F1 of \ScPct{}\% exceeded ExtraTrees
-by \ScForestGain{} percentage points with a paired 95\% interval
-of \ScForestLo{} to \ScForestHi{} points. Both used the same
-location rule. All \ScSites{} bus-36 pulses were identified, but
-\ScFalseNames{} bus-35 events were also assigned to bus~36.
-On a historical simulation with a different source catalogue, only
-\ScRawExact{} of \BoundRawN{} labels were recovered. The full-record
-tests use future samples and have no delivery-time guarantee.
+alarms. For complete records we require the same source to explain
+both the onset and removal of a finite input. We derive current-angle
+signatures from the network and machine equations, weight them by
+recovery covariance and scale each projection by its unexplained
+energy. This extends the search from three fitted generators to
+ten. We froze the method and generated \ShiftBlocks{} paired blocks
+in ANDES with identical event schedules and noise. Joint F1 requires
+a matched onset, the correct class and all affected assets. Changing machine
+inertias, controller parameters and the voltage dependence of loads
+changed joint F1 from \ShiftNom{}\% to \ShiftFull{}\%.
+Under these changes the method gave \ShiftExact{} complete diagnoses
+in \ShiftN{} events with \ShiftExtra{} unmatched calls.
+Two graph neural networks using the same location rule scored
+\ShiftGnn{}\% and \ShiftMulti{}\% and issued more unmatched calls.
+ExtraTrees scored \ShiftTrees{}\% with none. Of \ShiftUnmatched{}
+missed onsets, \ShiftNearMiss{} followed reclosure of the same
+line. All pairs shared the network and terminal map.
+On a historical simulation with a different source catalogue the
+method recovered \ScRawExact{} of \BoundRawN{} labels. The
+full-record tests use future samples and have no delivery deadline.
 \end{abstract}
 
 \begin{keywords}
@@ -92,6 +92,7 @@ Cyber-physical systems, event detection, fault localization, measurement integri
 \FloatBarrier
 \input{sections/paired_diagnosis}
 \input{sections/transfer_generator}
+\input{sections/plant_shift}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 
