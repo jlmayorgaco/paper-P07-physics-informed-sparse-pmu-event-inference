@@ -77,3 +77,12 @@ def test_previous_measurements_give_identical_frozen_predictions():
     with exp.ref.threadpool_limits(limits=1,user_api="blas"):
         out = exp.read(data)
     assert out==[{k:r["calls"][k] for k in exp.ARMS} for r in old]
+
+
+def test_recovery_decomposition_includes_the_cross_term():
+    from cli.plant_recovery import separate
+    origin = np.zeros(2)
+    a = np.array([1.,0.])
+    z = separate(3*a,2*a,2*a,4*a,a,a,origin,origin)
+    assert z["recovery"]==2. and z["pulse"]==3. and z["total"]==1.
+    assert z["isolated"]==0. and z["interaction"]==3. and z["cross_term"]==-12.
