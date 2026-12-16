@@ -84,7 +84,26 @@ def score():
 
 def exhibit(r):
     m = r["full"]["summary"]["scaled"]
+    import json
+    labels = json.loads(s.member("labels.json","labels"))
+    recorded = base.read(s.PRED)["full"]
+    named = [(row,p) for row,y in zip(labels,recorded,strict=True) for p in y["calls"]["scaled"]
+             if p["code"] in (3,6) and p["i"]==36]
+    wrong = [row for row,p in named if row["truth"][-1]["source"]!="BUS36"]
+    assert len(named)-len(wrong)==m["sites"]["36"][3]
+    assert all(row["truth"][-1]["source"]=="BUS35" for row in wrong)
+    line = [row for row in wrong if row["family"]=="line35"]
+    assert all(row["truth"][0]["source"]=="LINE21-22" for row in line)
+    assert all(m["other"][str(k)][3]==4 for k in [30,31,33,34,37])
+    forest = r["full"]["contrasts"]["trees"]
     vals = dict(Events=m["scheduled"],Sites=m["sites"]["36"][0],Site=m["sites"]["36"][3],
+                Named=len(named),FalseNames=len(wrong),FalseLine=len(line),
+                LastMiss=m["other"]["39"][0]-m["other"]["39"][3],Miss=m["missed"],
+                WrongAsset=m["wrong_asset"],WrongClass=m["wrong_class"],Episodes=m["by_class"]["6"]["exact"],
+                TotalEpisodes=m["by_class"]["6"]["n"],Pulses=m["by_class"]["3"]["exact"],
+                TotalPulses=m["by_class"]["3"]["n"],Demand=m["by_class"]["4"]["exact"],
+                ForestGain=f'{100*forest["delta"][1]:.2f}',ForestLo=f'{100*forest["lo"][1]:.2f}',
+                ForestHi=f'{100*forest["hi"][1]:.2f}',Pct=f'{100*m["f1_observed"]:.2f}',
                 Other=m["pulses"]["other"][3],Neighbor=m["sites"]["35"][3],Exact=m["exact"],
                 Match=m["matched"],Class=m["correct_class"],Fone=f'{m["f1_observed"]:.3f}',
                 Extra=m["extra"],Quiet=m["quiet_with_alarm"],Mix=m["pulses"]["mixed36"][3],

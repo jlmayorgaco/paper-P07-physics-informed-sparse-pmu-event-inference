@@ -1,0 +1,292 @@
+\section{Locating a Generator Excluded From Fitting}
+\label{sec:generator-transfer}
+
+The three fitted torque signatures cannot identify bus~36. Expanding
+the output list alone gives no rule for comparing that machine with
+its neighbor at bus~35. We test two extensions with the same ten
+generator candidates. The first interpolates the three measured
+signatures over the network. The second computes how each machine
+accelerates and changes the observed branch currents.
+
+\subsection{From equilibrium to a rectangular input}
+
+For interpolation let $L$ be the branch Laplacian with weights
+$1/(x_e\tau_e)$ for reactance $x_e$ and tap ratio $\tau_e$. With known
+rows $A=\{32,35,38\}$ and remaining buses $U$, minimizing
+$\operatorname{tr}(S^\top L S)/2$ gives
+$L_{UU}S_U=-L_{UA}S_A$. We retain the generator rows and recompute
+the masked projections. In particular, a leaf without a fitted
+signature inherits its neighbor's row. This rule has no machine
+inertia or control parameters.
+
+The dynamic extension starts from the differential and algebraic
+equations at an equilibrium. After eliminating algebraic constraints
+in a consistent local chart, let $x$ denote 150 independent state
+deviations and $u$ the ten mechanical inputs. With $h=1/30$~s,
+\begin{align}
+ \dot x&=A_\lambda x+B_\lambda u,\qquad y=H_\lambda x,\nonumber\\
+ \begin{bmatrix}F_\lambda&\Gamma_\lambda\\0&I\end{bmatrix}
+ &=\exp\!\left(h\begin{bmatrix}A_\lambda&B_\lambda\\0&0\end{bmatrix}\right).
+ \label{eq:equilibrium-transfer}
+\end{align}
+Here $\lambda$ scales constant-power demand. Each column of
+$B_\lambda$ comes from differentiating the mechanical torque residual
+of one machine. For terminal operator $T$, voltage $V$ and current
+$I=TV$, the rows of $H_\lambda$ use
+$\delta\arg I=\operatorname{Im}(\operatorname{diag}(I)^{-1}T\delta V)$
+in the units of Section~\ref{sec:paired}. There is no direct torque
+feedthrough. We export equilibrium Jacobians from the same ANDES case
+used for testing. This gives the reader the machine model and network
+parameters, including those of bus~36. It needs neither disturbed
+training trajectories from that bus nor a simulator during inference.
+
+At five operating points from 0.94 to 1.06 in steps of 0.03 we
+store the equilibrium current magnitudes $c_i$ and compute the step
+increments for a 0.1-unit input at $j$. For $k>0$,
+\begin{equation}
+ g_j(k)=0.1 H_\lambda F_\lambda^{k-1}\Gamma_\lambda e_j .
+ \label{eq:step-increments}
+\end{equation}
+Set $g_j(k)=0$ for $k\leq0$. Let $m$ be the median current magnitudes over the first 45 reports
+from terminals available throughout that interval. For each adjacent
+pair set $v_i=c_{i+1}-c_i$ on those terminals. Differentiating the
+squared distance to the segment gives
+$w_i=[v_i^\top(m-c_i)/\|v_i\|^2]_{[0,1]}$, clipped to the unit
+interval for nonzero $v_i$. Use the nearest segment and interpolate
+its two sequences $g_j$ with those weights. The fixed version uses
+$\lambda=1$. Both assume a quiet start and the specified current
+calibration.
+
+At removal the state does not restart. Superposition gives the two
+increment windows for a pulse lasting $d$ reports. For
+$-11\le k\le13$,
+\begin{equation}
+ s_j=M[g_j(k)]_k,\quad
+ r_{jd}=M[g_j(d+k)-g_j(k)]_k .
+ \label{eq:transfer-restoration}
+\end{equation}
+Brackets stack the reports. The first term in $r_{jd}$ carries the
+response to the initial step through the removal window. The second
+subtracts the response to a new step at removal. We first use $s_j$
+in~\eqref{eq:pair-bottleneck} to propose calls. We then ask whether
+a common amplitude improves their location.
+
+Write $q=(s_j^\top,r_{jd}^\top)^\top$,
+$b=(b_{\rm on}^\top,b_{\rm off}^\top)^\top$ for the masked
+observations, and $W=\operatorname{diag}(C_M^{-1},C_M^{-1})$.
+Differentiating $\|b-aq\|_W^2/2$ gives
+\begin{equation}
+ \hat a=\frac{[q^\top Wb]_+}{q^\top Wq},\qquad
+ \Delta J=\frac{[q^\top Wb]_+^2}{2q^\top Wq}.
+ \label{eq:transfer-profile}
+\end{equation}
+For each accepted torque or mixed call we maximize the improvement
+over all ten generators, starts within eight reports of the proposal
+and $25\le d\le68$, with both signed transitions present and outside
+the switching veto. These windows do not overlap. If no positive fit
+remains we keep the initial site. We preserve the proposed time, class
+and PMU. This is a conditional weighted fit. Correlation between
+windows can persist, and the gain has no posterior interpretation.
+
+\subsection{A matched test of transfer}
+
+We reused the 45 fitting and 15 calibration blocks. An audit found
+no bus~36 source or incident line in either split. Earlier research
+had examined that bus. We froze the new methods and thresholds before
+drawing \TrBlocks{} operating points with independent noise realizations.
+Each block shares load, noise, onset, duration and strength across
+two generator locations. We compare isolated inputs, inputs starting
+28--69 reports after line 7--8 or 21--22 recloses, and simultaneous
+loss of one PMU. A further pulse rotates over buses 30, 31, 33, 34,
+37 and 39. Quiet, switching-only, fault and load records complete the
+nine trajectories per block. Applying two mixed masks, a loss and a
+bias to existing trajectories gives four additional records. All
+comparisons resample whole blocks. No reader receives event times,
+the partner trajectory or the actual load.
+
+The learned controls share the dynamic location rule. We also
+trained a local graph model with four parallel maps from the eight
+terminals to 39 buses and 46 branches. The maps weight one-hop
+neighbors, hop distances and two powers of inverse shortest-path
+impedance. A learned gate mixes the maps. A shared encoder predicts
+the family and a class-specific site distribution. We score this
+model with its own site head and with the shared location rule.
+It implements selected ideas from PI-MSA \cite{sima2026pimsa}.
+Its loss, architecture and decoder are local choices, so a direct
+comparison with the published model remains open.
+
+\input{tables/generated/transfer_results}
+
+The primary comparison required a positive lower endpoint for the
+gain in exact bus-36 recall against graph interpolation, ExtraTrees
+and the GNN, with at most as many unmatched calls as each.
+The common-amplitude method matched \TrSiteDetect{} of \TrSiteN{}
+bus-36 events in time, assigned \TrSiteClass{} correct classes and
+located \TrSite{}. The gain over interpolation was clear
+(Table~\ref{tab:tr-results}). Both intervals against learned
+controls included zero. ExtraTrees also issued \ScForestExtra{}
+unmatched call against \TrExtra{} for the proposed method.
+
+The simpler fixed equilibrium gave \TrFixed{} complete bus-36
+diagnoses. It located \ScRecloseFixed{} of \TrBlocks{} after
+reclosure, compared with \ScRecloseTrees{} for ExtraTrees and
+\ScRecloseGnn{} for the GNN. It located only \ScMixedFixed{} mixed
+episodes. Estimating load gave a mean absolute scale error of
+\TrLoadError{} on the original trajectories but reduced the
+bus-36 count to \TrAdapt{}. The common-amplitude fit changed that
+count to \TrSite{} while increasing the total across classes from
+\TrAdaptExact{} to \TrExact{}. These comparisons include separate
+calibrations for fixed and estimated load. They give no reason to
+attribute a benefit to greater model detail alone.
+
+With PMU~29 removed, the common-amplitude reader located
+\TrSiteDrop{} of \TrSiteDropN{} bus-36 pulses. Removing a terminal
+throughout a record differs from a loss during a pulse. The first
+case changes the available directions, while the second must also
+produce the correct mixed label.
+
+\subsection{Which terminal separates buses 35 and 36?}
+
+Consider two candidate pulses at the same prescribed time and
+duration. Let $v_j=W^{1/2}q_j$, $u_j=v_j/\|v_j\|$ and
+$n=(u_{35}-u_{36})/\|u_{35}-u_{36}\|$ for distinct directions.
+The signed scores tie on the plane perpendicular to $n$.
+For positive amplitude $a$ the smaller distance from the two ideal
+responses to this plane is
+\begin{align}
+ R&=a\min\{n^\top v_{35},-n^\top v_{36}\}\nonumber\\
+  &=a\min_{j\in\{35,36\}}\|v_j\|\sqrt{(1-u_{35}^\top u_{36})/2}.
+ \label{eq:transfer-margin}
+\end{align}
+The second line follows by expanding the squared norm of the
+difference of unit vectors. A perturbation of norm less than $R$
+in these weighted coordinates preserves the ordering by
+Cauchy--Schwarz. A perturbation along the normal attains the nearer
+tie. This distance depends on signal strength as well as direction.
+It says nothing about the other eight machines, the survival of a
+proposal or the effect of searching over time.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.96\textwidth]{figures/generated/transfer_masks.pdf}
+\caption{First transfer draw, before residual scaling. (a) Predicted separation of buses
+35 and 36 for a 0.1-unit input. Dots give the median and segments the
+range across five equilibria and 44 durations. (b) The same reader
+searches \TrMaskN{} isolated and post-reclosure pulses without their
+times or durations. Open squares count correct classifications within
+the time tolerance. Filled dots and numbers count exact locations.
+The orange row marks the smallest median separation. The panels share
+the same row order. Table~\ref{tab:tr-scaled} uses a separate draw.}
+\label{fig:tr-masks}\end{figure*}
+
+An exploratory deletion test on the same records identified a
+different failure (Fig.~\ref{fig:tr-masks}). The median distance
+fell from \TrMarginFull{} to \TrMarginWest{} without PMU~29 and
+to \TrMarginEast{} without PMU~22. The corresponding counts were
+\TrHitsFull{}, \TrHitsWest{} and \TrHitsEast{} of \TrMaskN{}.
+Without PMU~22, \ScGatePeaks{} records still had a local peak within
+the time tolerance. The largest paired score in any target window
+was \ScGateMax{}, below the threshold of \ScInitialCut{}. Supplying
+the true onset and torque family to the location step recovered
+\ScOracle{} sites. This last calculation uses labels. It isolates
+the effect of rejecting a proposal before ranking its source.
+
+\subsection{Scaling each transition by its unexplained energy}
+
+The failure suggests a distinction between a weak, coherent pulse
+and a large swing that projects partly onto many directions.
+Matched subspace detectors compare projected and residual energies
+when the variance is unknown \cite{scharf1994matched}. Here we use
+a separate scale for each signed transition, with a lower bound
+set by the measured recovery covariance. Let
+$x=C_M^{-1/2}b$ be a single window of dimension $n$ and let $u$
+be its unit, whitened candidate direction. Set $z=u^\top x$.
+For a signed amplitude $\alpha$, minimization of
+$\|x-\alpha u\|^2$ gives $\hat\alpha=z$ and residual energy
+$\|x\|^2-z^2$. We use the signed statistic
+\begin{equation}
+ Z=\frac{z}{\sqrt{\max\{1,(\|x\|^2-z^2)/(n-1)\}}}.
+ \label{eq:tr-student}
+\end{equation}
+One fitted scalar leaves $n-1$ residual coordinates. The floor
+prevents an exceptionally quiet window from amplifying a small
+projection. For a fixed direction the score never increases in
+magnitude. Its purpose is to penalize competing peaks with large
+unexplained motion so that calibration can accept weaker coherent
+peaks. We assume no Student distribution for the scan.
+
+We substitute $Z$ for $z$ at both transitions of
+\eqref{eq:pair-bottleneck}, using the nominal directions. Repeating
+the original calibration on the same 15 development blocks gives a
+single threshold of \ScScaledCut{} for all masks. Accepted calls use
+the same estimated-load location fit as the learned proposals.
+The first trial motivated this change. We froze it before a second
+independent draw with the same block design. The new primary
+comparison uses joint F1 across all seven classes and requires a
+positive lower endpoint against every comparator with no additional
+unmatched calls. The two deletion analyses are secondary.
+
+\input{tables/generated/scale_results}
+
+\subsection{Replication and the cost of a wrong location}
+
+The scaled reader matched \ScMatch{} of \ScEvents{} events in time,
+assigned \ScClass{} correct classes and made \ScExact{} complete
+diagnoses (Table~\ref{tab:tr-scaled}). It met the prespecified
+joint-F1 and unmatched-call criterion against every local control.
+The smallest gain was \ScForestGain{} points against ExtraTrees.
+The intervals condition on the training runs and are pointwise.
+The comparison measures the performance of the complete rules.
+The new rule changes the direction used for proposals relative to
+the common-amplitude reader and the location fit relative to the
+fixed reader. The table cannot assign the gain to scaling alone.
+
+No call lacked a temporal match, yet \ScWrongAsset{} calls had a
+wrong asset and \ScWrongClass{} had the wrong class. Of \ScMiss{}
+missed events, \ScLastMiss{} were the entire set of pulses at
+generator~39. The remaining miss was a load change. The reader
+located \ScPulses{} of \ScTotalPulses{} pure pulses, \ScEpisodes{}
+of \ScTotalEpisodes{} mixed events and \ScDemand{} of \TrBlocks{}
+load changes. All faults, openings, isolated losses and biases in
+this draw were correct at the tested sites.
+
+The bus-36 result is asymmetric. All \ScSites{} pulses there were
+correct, but the reader named bus~36 on \ScNamed{} occasions.
+All \ScFalseNames{} incorrect assignments came from bus~35,
+including \ScFalseLine{} after line 21--22 reclosed. Conversely,
+the reader located \ScNeighbor{} of \ScSites{} pulses at bus~35.
+This concentration of errors warrants a separate test of the
+state left by that particular switching operation.
+
+When PMU~22 was removed, the new rule located \ScPairEast{} of
+\TrMaskN{} target pulses against \ScBaseEast{} for the previous
+common-amplitude rule on the same draw. The improvement came with
+\ScExtraEast{} unmatched calls on the physical and quiet subset.
+Without PMU~29 the scaled reader located \ScPairWest{} of
+\TrMaskN{} target pulses and issued \ScExtraWest{} unmatched calls.
+The two missing terminals have different consequences even though
+the number of available streams is identical.
+
+\subsection{What the reader can report on RAW0001}
+
+Let $\mathcal A_c$ be the set of asset tuples that the reader can
+return for class $c$. Even with perfect times and classes, the
+number of exact diagnoses is bounded by
+$\sum_{\ell=1}^{N}\mathbf{1}\{a_\ell\in\mathcal A_{c_\ell}\}$.
+On RAW0001 the fault at bus~39, opening of line 23--24, demand
+change at bus~7 and both labels involving generation at bus~2 fall
+outside their respective sets. Bus~2 is a measurement location here.
+The ten mechanical inputs in this network are at buses 30--39.
+Equating a change in generation at bus~2 with an arbitrary shaft
+input would change the target.
+
+The resulting upper bound is \TrRawCeil{} of \BoundRawN{} labels.
+Historical replay with the common-amplitude method recovered
+\TrRawExact{}, all missing streams, with \TrRawExtra{} unmatched calls.
+Residual scaling recovered \ScRawExact{} with \ScRawExtra{} unmatched
+calls. The nominal time and duration assumptions also differ from
+this record. The bus-2 generation label spans more than five minutes,
+whereas the scan requires a return within 68 reports.
+The three remaining representable labels are measurement anomalies.
+Their absence from the detections cannot be explained by a missing
+source in the catalogue. This simulation was previously inspected
+and serves as a check on the scope of the method.

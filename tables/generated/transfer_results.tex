@@ -1,0 +1,21 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Transfer from three fitted generators to ten candidates. Match, class, exact and extra count events or calls across all seven classes. Site columns count complete diagnoses among \TrSiteN{} scheduled events per bus, including mixed cases. The interval gives the common-amplitude minus row difference in exact bus-36 recall in percentage points (paired block bootstrap, pointwise 95\%). The last column excludes derived records and removes PMU~29 throughout.}
+\label{tab:tr-results}
+\begin{tabular}{@{}lrrrrrrrrcr@{}}\toprule
+&\multicolumn{5}{c}{Full panel, \TrN{} events}&\multicolumn{4}{c}{Generator transfer}&Without 29\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-11}
+Method & Match & Class & Exact & Extra & Joint F1 & Bus 35 & Bus 36 & Other six & Gain interval & Exact/\TrDropN{}\\\midrule
+Three fitted sites & 311 & 303 & 234 & 20 & 0.702 & 69 & 0 & 0/24 & $[75.0,93.1]$ & 163\\
+Graph interpolation & 311 & 303 & 234 & 24 & 0.697 & 68 & 1 & 0/24 & $[73.6,91.7]$ & 163\\
+Fixed equilibrium & 320 & 306 & 302 & 2 & 0.918 & 59 & 66 & 12/24 & $[-13.9,-1.4]$ & 209\\
+Estimated load & 317 & 299 & 295 & 2 & 0.901 & 56 & 62 & 12/24 & $[-4.2,0.0]$ & 205\\
+Common amplitude & 317 & 299 & 297 & 2 & 0.907 & 59 & 61 & 12/24 & --- & 205\\
+\midrule
+ExtraTrees & 298 & 298 & 295 & 1 & 0.929 & 53 & 56 & 18/24 & $[-4.2,16.7]$ & 172\\
+GNN & 289 & 285 & 281 & 9 & 0.886 & 53 & 58 & 5/24 & $[-6.9,13.9]$ & 111\\
+Transformer & 297 & 295 & 292 & 0 & 0.923 & 59 & 61 & 4/24 & $[-9.7,9.7]$ & 54\\
+Multiscale GNN & 306 & 306 & 303 & 7 & 0.934 & 63 & 66 & 6/24 & $[-18.1,2.8]$ & 105\\
+\midrule
+Joint graph, shared & 296 & 296 & 291 & 13 & 0.902 & 60 & 63 & 0/24 & $[-12.5,5.6]$ & 92\\
+Joint graph, own & 296 & 296 & 120 & 13 & 0.372 & 0 & 0 & 0/24 & $[75.0,93.1]$ & 26\\
+\bottomrule\end{tabular}\end{table*}

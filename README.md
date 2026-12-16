@@ -1,5 +1,7 @@
 # Diagnosing Grid Disturbances and Measurement Failures From Sparse PMUs During Recovery
 
+The [BUS36 exclusion study](reproducibility/transfer_36/README.md) and [independent replication](reproducibility/transfer_scale/README.md) examine whether a reader trained on pulses at three generators can search all ten. The two studies use different draws. The first exposed a proposal failure after deleting PMU22. The second tests a correction that scales each projection by residual energy. Both require the same known network and machine parameters. [Derivation](docs/transfer_equations.md) · [Single-record inference](cli/transfer_read.py) · [Seven-class grading](cli/student_report.py)
+
 The [December 16 comparison](reproducibility/boundary_20261216/README.md) tests whether the same source explains a finite intervention and its removal. On 15 new ANDES blocks at represented sites the paired test obtained 252/255 complete diagnoses and six unmatched calls. A retrained multiscale GNN with shared localization obtained 240/255 with six. Two other comparators issued fewer extras. Performance deteriorated under a different measurement law and catalogue. This full-record analysis and the primary 1.5-second delivery experiment answer separate questions.
 
 [Forensic supplement](forensic_appendix.tex) · [Method review and 2026 comparison](docs/review_20261216.md) · [Single-record reader](cli/paired_read.py) · [Predictions and test data](reproducibility/boundary_20261216/)

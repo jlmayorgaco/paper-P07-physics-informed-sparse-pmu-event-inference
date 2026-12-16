@@ -1,0 +1,20 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.7pt}
+\caption{Independent replication after residual scaling. The first group scores \ScEvents{} events. Bus 36 counts complete diagnoses out of \ScSites{}. The interval is the scaled minus row difference in joint F1 in percentage points (pointwise 95\%). Each deletion column gives exact diagnoses among the same \TrMaskN{} bus-35 and bus-36 pulses, followed by unmatched calls across all \TrDropN{} scheduled events in the physical and quiet subset.}
+\label{tab:tr-scaled}
+\begin{tabular}{@{}lrrrrrrcrr@{}}\toprule
+&\multicolumn{7}{c}{Eight PMUs, all seven classes}&\multicolumn{2}{c}{PMU removed}\\
+\cmidrule(lr){2-8}\cmidrule(lr){9-10}
+Proposal rule & Match & Class & Exact & Extra & Bus 36 & Joint F1 & Gain interval & PMU 22 & PMU 29\\\midrule
+Graph interpolation & 311 & 306 & 235 & 13 & 0 & 0.712 & $[24.3,27.6]$ & 2 / 7 & 48 / 13\\
+Fixed equilibrium & 324 & 313 & 302 & 0 & 67 & 0.915 & $[2.4,9.2]$ & 0 / 0 & 90 / 1\\
+Common amplitude & 324 & 309 & 304 & 0 & 65 & 0.921 & $[2.4,7.9]$ & 0 / 0 & 85 / 0\\
+Residual scaling & 331 & 330 & 324 & 0 & 72 & 0.972 & --- & 64 / 9 & 92 / 0\\
+\midrule
+ExtraTrees & 303 & 302 & 300 & 0 & 58 & 0.939 & $[1.1,5.5]$ & 38 / 0 & 46 / 0\\
+GNN & 293 & 293 & 291 & 8 & 59 & 0.914 & $[3.5,8.3]$ & 0 / 0 & 0 / 3\\
+Multiscale GNN & 309 & 309 & 304 & 7 & 66 & 0.933 & $[1.6,6.4]$ & 0 / 32 & 2 / 21\\
+Transformer & 294 & 294 & 292 & 0 & 62 & 0.927 & $[2.5,6.3]$ & 0 / 0 & 0 / 0\\
+\midrule
+Joint graph, shared & 296 & 296 & 293 & 8 & 64 & 0.916 & $[3.4,7.9]$ & 0 / 0 & 0 / 0\\
+Joint graph, own & 296 & 296 & 129 & 8 & 0 & 0.403 & $[53.8,60.2]$ & 0 / 0 & 0 / 0\\
+\bottomrule\end{tabular}\end{table*}

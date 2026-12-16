@@ -28,6 +28,9 @@
 \input{tables/generated/primary_class_macros}
 \input{tables/generated/revision_metrics}
 \input{tables/generated/boundary_values}
+\input{tables/generated/transfer_values}
+\input{tables/generated/scale_start}
+\input{tables/generated/scale_values}
 
 \begin{document}
 \input{metadata}
@@ -39,29 +42,35 @@
 }
 
 \begin{abstract}
-After a fault clears, a generator torque pulse can resemble the
-oscillation already present in the grid. A simultaneous loss of a
-phasor measurement unit (PMU) removes evidence needed to locate the
-generator. We study detection, classification and localization of
-seven physical, measurement and combined events using eight voltage
-and current streams on a simulated IEEE 39-bus system. A sequential
-observer compares new measurements with the response expected from
-previous events and tests each stream for loss or bias. It delivered
+Can a sparse set of phasor measurement units (PMUs) locate a
+generator disturbance when the grid is still recovering and the
+training data contain no pulses at that generator? We study seven
+classes of grid disturbances, measurement failures and their
+coincidence on a simulated IEEE 39-bus network with eight PMUs.
+A sequential observer delivered
 \RevisionPrimaryBankExactN{} complete diagnoses in \RevisionPrimaryBankEvents{}
 events within 1.5~s and issued \RevisionPrimaryBankExtras{} unmatched
-alarms. For recorded events we develop a separate test that requires
-the same site to explain both the onset and removal of a finite
-intervention. It weights current-angle signatures by the variability
-of recovery at the surviving terminals. On \BoundRecords{} new records
-at previously represented sites, this test identified the class and
-all affected assets within eight reports of the true onset for
-\BoundComplete{} of \BoundCount{} events, with \BoundExtras{} unmatched
-calls. The onset-only test identified \BoundNoReturn{}, and the
-multiscale graph classifier with the same paired localizer identified
-\BoundGraph{}. Two learned classifiers issued fewer unmatched calls.
-Performance fell on records with different sites and measurement
-noise. The retrospective results use future reports and provide no
-delivery-time guarantee.
+alarms. For recorded events we require the same source to explain
+both the onset and removal of a finite input. At previously
+represented sites this test identified the class and all affected
+assets within eight reports of onset for \BoundComplete{} of
+\BoundCount{} events. To extend the search from three fitted
+generators to ten, we derive the current-angle response at both
+transitions from equilibrium network equations. At bus~36, excluded
+from fitting and calibration, the nominal model located \TrFixed{}
+of \TrSiteN{} pulses and graph interpolation located \TrHarm{}.
+Removing PMU~22 suppressed every target pulse at buses~35 and~36.
+We therefore scale each projection by the energy unexplained by
+its candidate direction. On an independent draw the revised test
+gave \ScExact{} complete diagnoses in \ScEvents{} events and
+no unmatched calls. Its joint F1 of \ScPct{}\% exceeded ExtraTrees
+by \ScForestGain{} percentage points with a paired 95\% interval
+of \ScForestLo{} to \ScForestHi{} points. Both used the same
+location rule. All \ScSites{} bus-36 pulses were identified, but
+\ScFalseNames{} bus-35 events were also assigned to bus~36.
+On a historical simulation with a different source catalogue, only
+\ScRawExact{} of \BoundRawN{} labels were recovered. The full-record
+tests use future samples and have no delivery-time guarantee.
 \end{abstract}
 
 \begin{keywords}
@@ -82,6 +91,7 @@ Cyber-physical systems, event detection, fault localization, measurement integri
 \input{sections/primary_results}
 \FloatBarrier
 \input{sections/paired_diagnosis}
+\input{sections/transfer_generator}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 

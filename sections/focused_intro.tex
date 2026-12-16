@@ -49,8 +49,15 @@ ask whether a single site explains both onset and removal. We derive a
 test that requires both changes to support the same site and weights
 generator signatures by the measured variability of recovery.
 
+A third question concerns the source catalogue. A reader fitted on
+pulses at three generators can appear accurate if it only ever has to
+choose among those machines. Can it locate a pulse at a fourth machine
+given its electrical and mechanical parameters but no labeled examples
+from that site? We use the network equations to predict both changes
+at all ten generators. We then remove one terminal at a time to compare
+the predicted loss of separation with the observed errors.
+
 Sections~\ref{sec:narrative-problem} and~\ref{sec:seven-comparison}
-describe and evaluate the sequential observer. Section~\ref{sec:paired}
-tests the full-record method with retrained tree, graph and temporal
-classifiers. Separate ablations measure what is lost when we remove
-the return test or give every recovery direction equal weight.
+evaluate the sequential observer. Section~\ref{sec:paired} tests the
+full-record method at represented sites. Section~\ref{sec:generator-transfer}
+isolates transfer to generators excluded from fitting and calibration.

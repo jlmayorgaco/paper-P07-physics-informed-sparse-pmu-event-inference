@@ -19,12 +19,26 @@ recovery.
 With the complete trajectory available, the paired test recovered
 \BoundPulse{} of \BoundPulses{} torque events and both assets in
 \BoundMixture{} of \BoundMixed{} mixed episodes on a new draw at known
-sites. Under different sensor noise and source coverage the same
-scores transferred poorly. The next comparison should hold out
-entire generators and calibrate recovery on independently measured
-noise. A practical online test would issue a provisional location at
-onset and permit a revision after removal. The latency of each decision
-and the cost of an incorrect initial location would then be observable.
+sites. In the first transfer test a linearization at nominal demand
+located \TrFixed{} of \TrSiteN{} pulses at the excluded generator.
+Fitting the operating point and a common amplitude located
+\TrSite{}. The largest loss from a single missing current angle
+occurred at PMU~22. With the true onset supplied, most of those
+locations remained identifiable by the fitted reader. A low count
+of complete diagnoses can therefore reflect the proposal threshold
+even when the surviving measurements distinguish the two generators.
+On a second draw, scaling by unexplained energy recovered
+\ScPairEast{} of \TrMaskN{} target pulses without PMU~22. With
+eight PMUs, the revised reader had the highest joint F1 among the
+tested implementations. The \ScFalseNames{} assignments from bus~35
+to bus~36 show why reporting recall at the excluded
+site alone would overstate location accuracy.
+
+Transfer to a different plant requires a compatible definition
+of the physical source and an independent test of the terminal map
+and measurement noise. The present experiments concern generator
+pulses on one known network. They leave the location of previously
+unrepresented faults, line openings and load changes unresolved.
 
 \section*{Data and Code Availability}
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/32a9e1f3dbda656bd3afa18ccc21eb69caeec7cf}{versioned research repository}
@@ -34,12 +48,18 @@ commands, and supplementary validation source. Its
 provide the corresponding runtime and experiment files. The
 \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/boundary_20261216}{paired-test archive}
 contains the protocol, eight-stream test records, fitted signatures,
-predictions and block scores. The four earlier reconstruction studies
+predictions and block scores. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/transfer_36}{generator-transfer archive}
+adds the equilibrium matrices, paired trajectories, source exclusions,
+per-record decisions and terminal-deletion checks. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/transfer_scale}{replication archive}
+provides the independent draw for the residual-scaled rule.
+The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 
 \section*{Acknowledgment}
 OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting and
 editing, the diagrams in Fig.~\ref{fig:three-methods}, method
 development, simulation and analysis code, and the design and
-interpretation of the paired test. The authors are responsible for
+interpretation of the paired and generator-transfer tests. The authors are responsible for
 the final manuscript.
