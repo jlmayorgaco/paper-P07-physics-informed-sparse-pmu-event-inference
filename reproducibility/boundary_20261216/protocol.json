@@ -1,0 +1,1346 @@
+{
+  "inputs": {
+    "code_data": {
+      "cli/boundary_trial.py": "af4503b8325545097bdbf2d1efdc898bc407ebb213f633924b959fcffc57b1a0",
+      "cli/paired_controls.py": "2e7c889c22e8da54406c393e1bab77462e7492368433ced3bf8597f4ce3e30ad",
+      "models/paired_boundaries.py": "19e67c5ae0e881274f89d221f94b3a97fb438c4184d27074d5344d958a5b8700",
+      "models/seven_windows.py": "166747c39b9e4ee2d3efe4fe33da7947982f543bb97c7feff8a745358012e75f",
+      "models/seven_neural.py": "90ad16d67920983d261f33a890d0cc0d1d5447704fcc0e76e260e4c35c48f7d1",
+      "models/seven_contrast.py": "7f5508b6e406f89f6d891cbeddc16d0928dcb81a6e92481cfa3cecb17a46749c",
+      "models/physical_profile.py": "0e4030b028a27c9374ae3c5e91a3bdd515525ab88d66d884898bc767558609d9",
+      "models/iekf_grid.py": "a70a983b477f9976df9e5c11e3f4d934c739812f616d2518e2f6534d31dcc7f5",
+      "models/iekf_reader.py": "63c4ecb8c74ae7efa4fc62638de2a39ffeef7b97d73ef5cf2907e2591225f6f1",
+      "cli/seven_compare_ml.py": "b15a1d79cdae3767d11491a92cccffa2e915c9875ce2adbd319310a352002dd6",
+      "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+      "cli/score7030.py": "1e1a9dce3aee3e4bc681ca2e72b3ae28bd1b29be52dca00b282386444c818cf4",
+      "cli/iekf_read.py": "9551a974acca575f692a322998771536d2c62211086d7148977ae5fc6b6a1b8e",
+      "simulators/blind_panel.py": "0647b24985699f5dfdc23252068dfbd2d591ba446f2b133a8d74ad5b25a9a538",
+      "reproducibility/iekf/grid.json": "3cb8a396f51d731ba9b8bc7824c90df2d8b30e983f87ab637e696df988097ff7",
+      "reproducibility/bootstrap.py": "9745d057c850ae4f6beba6dd3022afe7a9200fea5ade1a43279a16064827c626",
+      "output/andes7_comparison/blind/pmu.npy": "e7093a25a9002cb8385348761923f06733e82f0afe48770f55abc2ccabc7aa65",
+      "output/andes7_comparison/blind/design.json": "432bb535986a1a2ce119fcd158a3850dae47d1e297de4586e34d646c0bfe124c",
+      "output/torque_recovery/blind/pmu.npy": "cd764e832d9d03a037f7bcf56857235d9714363badd96e76a5941bbdd1630f9f",
+      "output/torque_recovery/blind/design.json": "d90e9ccf3172efbe59f19779b70c94c70841bc7f999e63d8d4f3896433c38e64",
+      "output/reproducibility/runtime/src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+      "output/reproducibility/runtime/src/bayes_v3/andes_solver.py": "4f49f62d40b4d6462fdfda2f6e6b84ba22742e58902d3ddf3d974b943ffb35c5",
+      "output/reproducibility/runtime/runtime_manifest.json": "fc505775472dcc80b4119b83889901ffbae6215571ad0e444bb3447328481d00"
+    },
+    "weights": {
+      "bank.npz": "f0fa432bc7424c788371a6d09c7bfa1975803b71072332d589cb7ca3fb13c8fa",
+      "trees.joblib": "9e510507af3dbef4450203de7933e042fcbd969fe70d0854c768c3e05b530b2d",
+      "gnn.npz": "bc33dbc267d6647ef1dd4e9fbb2ab0bb5d3d24ab93f0dccf2243c25941b175aa",
+      "temporal.npz": "87b50b5be305f3eaa29b2fc71854a1c519123cd7db5685edb6c58094074d80fd",
+      "multiscale.npz": "80b56ccff24caf61ea0e1b05b8e351cc975e6b00e16720616d7e6185200cd86e"
+    },
+    "versions": {
+      "andes": "2.0.0",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cpu",
+      "scikit-learn": "1.7.2"
+    }
+  },
+  "cuts": {
+    "trees": {
+      "1": 0.437,
+      "2": 0.2,
+      "3": 0.628,
+      "4": 0.316,
+      "7": 0.262
+    },
+    "gnn": {
+      "1": 0.5160113926976919,
+      "2": 0.8701172769069672,
+      "3": 0.9999344348907471,
+      "4": 0.9992718994617462,
+      "7": 0.5036733564920723
+    },
+    "temporal": {
+      "1": 0.5056772325187922,
+      "2": 0.5094134714454412,
+      "3": 0.9999301135540009,
+      "4": 0.9997616410255432,
+      "7": 0.5434758402407169
+    },
+    "multiscale": {
+      "1": 0.5218678582459688,
+      "2": 0.5026407088153064,
+      "3": 0.9990319907665253,
+      "4": 0.8736457526683807,
+      "7": 0.5158516801893711
+    },
+    "front": {
+      "1": 0.8947712980676773,
+      "2": 0.8651692746918478,
+      "3": 16.804636584346053,
+      "4": 0.8555001030909022,
+      "7": 1.0718379877257709
+    },
+    "isotropic": {
+      "1": 0.610902303454628,
+      "2": 0.8063478487535553,
+      "3": 1000000.0,
+      "4": 0.659865635512775,
+      "7": 0.5451650871856517
+    },
+    "paired": {
+      "1": 0.610902303454628,
+      "2": 0.8063478487535553,
+      "3": 5.899186181196313,
+      "4": 0.659865635512775,
+      "7": 0.5451650871856517
+    }
+  },
+  "calibration": {
+    "trees": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 239,
+      "missed": 16,
+      "correct_class": 239,
+      "wrong_class": 0,
+      "wrong_asset": 0,
+      "exact": 239,
+      "extra": 3,
+      "calls": 242,
+      "full_files": 269,
+      "f1_planned": 0.9617706237424547,
+      "f1_observed": 0.9617706237424547,
+      "precision": 0.987603305785124,
+      "recall": 0.9372549019607843,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        2.0,
+        5.0,
+        8.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 77,
+      "exact_other": 162,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 44,
+          "correct": 44,
+          "exact": 44,
+          "extra": 3
+        },
+        "4": {
+          "n": 30,
+          "hit": 30,
+          "correct": 30,
+          "exact": 30,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          44,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "gnn": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 224,
+      "missed": 31,
+      "correct_class": 222,
+      "wrong_class": 2,
+      "wrong_asset": 0,
+      "exact": 222,
+      "extra": 1,
+      "calls": 225,
+      "full_files": 251,
+      "f1_planned": 0.925,
+      "f1_observed": 0.925,
+      "precision": 0.9866666666666667,
+      "recall": 0.8705882352941177,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        1.0,
+        4.0,
+        8.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 67,
+      "exact_other": 155,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 36,
+          "correct": 36,
+          "exact": 36,
+          "extra": 1
+        },
+        "4": {
+          "n": 30,
+          "hit": 23,
+          "correct": 23,
+          "exact": 23,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 13,
+          "exact": 13,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "temporal": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 227,
+      "missed": 28,
+      "correct_class": 227,
+      "wrong_class": 0,
+      "wrong_asset": 0,
+      "exact": 227,
+      "extra": 2,
+      "calls": 229,
+      "full_files": 257,
+      "f1_planned": 0.9380165289256198,
+      "f1_observed": 0.9380165289256198,
+      "precision": 0.9912663755458515,
+      "recall": 0.8901960784313725,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 74,
+      "exact_other": 153,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 39,
+          "correct": 39,
+          "exact": 39,
+          "extra": 1
+        },
+        "4": {
+          "n": 30,
+          "hit": 23,
+          "correct": 23,
+          "exact": 23,
+          "extra": 1
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "multiscale": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 244,
+      "missed": 11,
+      "correct_class": 244,
+      "wrong_class": 0,
+      "wrong_asset": 0,
+      "exact": 244,
+      "extra": 2,
+      "calls": 246,
+      "full_files": 274,
+      "f1_planned": 0.9740518962075848,
+      "f1_observed": 0.9740518962075848,
+      "precision": 0.991869918699187,
+      "recall": 0.9568627450980393,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 77,
+      "exact_other": 167,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 49,
+          "correct": 49,
+          "exact": 49,
+          "extra": 2
+        },
+        "4": {
+          "n": 30,
+          "hit": 30,
+          "correct": 30,
+          "exact": 30,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          49,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "front": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 206,
+      "missed": 49,
+      "correct_class": 197,
+      "wrong_class": 9,
+      "wrong_asset": 1,
+      "exact": 196,
+      "extra": 1,
+      "calls": 207,
+      "full_files": 226,
+      "f1_planned": 0.8484848484848485,
+      "f1_observed": 0.8484848484848485,
+      "precision": 0.9468599033816425,
+      "recall": 0.7686274509803922,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 59,
+      "exact_other": 137,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 57,
+          "correct": 57,
+          "exact": 57,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 30,
+          "correct": 30,
+          "exact": 29,
+          "extra": 1
+        },
+        "4": {
+          "n": 30,
+          "hit": 25,
+          "correct": 25,
+          "exact": 25,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 6,
+          "exact": 6,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 4,
+          "correct": 4,
+          "exact": 4,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          57,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          6,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    "isotropic": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 194,
+      "missed": 61,
+      "correct_class": 179,
+      "wrong_class": 15,
+      "wrong_asset": 0,
+      "exact": 179,
+      "extra": 0,
+      "calls": 194,
+      "full_files": 210,
+      "f1_planned": 0.7973273942093542,
+      "f1_observed": 0.7973273942093542,
+      "precision": 0.9226804123711341,
+      "recall": 0.7019607843137254,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 57,
+      "exact_other": 122,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 59,
+          "correct": 59,
+          "exact": 59,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 0,
+          "correct": 0,
+          "exact": 0,
+          "extra": 0
+        },
+        "4": {
+          "n": 30,
+          "hit": 30,
+          "correct": 30,
+          "exact": 30,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 0,
+          "exact": 0,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          59,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "paired": {
+      "scheduled": 255,
+      "usable": 255,
+      "failed_events": 0,
+      "failed_files": 0,
+      "records": 285,
+      "matched": 251,
+      "missed": 4,
+      "correct_class": 251,
+      "wrong_class": 0,
+      "wrong_asset": 0,
+      "exact": 251,
+      "extra": 2,
+      "calls": 253,
+      "full_files": 280,
+      "f1_planned": 0.9881889763779528,
+      "f1_observed": 0.9881889763779528,
+      "precision": 0.9920948616600791,
+      "recall": 0.984313725490196,
+      "quiet_files": 90,
+      "quiet_with_alarm": 0,
+      "quiet_extra": 0,
+      "onset_abs_quantiles": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "covered_assets": 82,
+      "exact_covered": 81,
+      "exact_other": 170,
+      "after_switch": {
+        "line35": [
+          0,
+          0
+        ],
+        "line36": [
+          0,
+          0
+        ]
+      },
+      "classified_torque_with_set": 0,
+      "singletons": 0,
+      "wrong_singletons": 0,
+      "single_extras": 0,
+      "by_class": {
+        "1": {
+          "n": 60,
+          "hit": 60,
+          "correct": 60,
+          "exact": 60,
+          "extra": 0
+        },
+        "2": {
+          "n": 60,
+          "hit": 59,
+          "correct": 59,
+          "exact": 59,
+          "extra": 0
+        },
+        "3": {
+          "n": 60,
+          "hit": 57,
+          "correct": 57,
+          "exact": 57,
+          "extra": 2
+        },
+        "4": {
+          "n": 30,
+          "hit": 30,
+          "correct": 30,
+          "exact": 30,
+          "extra": 0
+        },
+        "5": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "6": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        },
+        "7": {
+          "n": 15,
+          "hit": 15,
+          "correct": 15,
+          "exact": 15,
+          "extra": 0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          59,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          57,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ]
+    }
+  },
+  "blocks": 15,
+  "development": "All 30 andes7_comparison and first 15 torque_recovery blocks for fitting. Remaining 15 torque_recovery blocks for calibration. Both archives previously examined.",
+  "design": "Fresh reserved-pool ANDES draws. Same sites, new operating points and noise. No redraw. Abort incomplete campaign. Sealed predictions before opening labels. All controls learn the family. Common paired localization, observed gaps and suppression. Front ablation removes reversal at proposal and ranking. Pulse time is unknown.",
+  "metric": "Forensic one-to-one +/-8 reports, class and all assets. Primary paired joint F1 vs each retrained control. Win only with higher F1 and no more extras than each. Report all 7 classes, quiet, physical-only with and without lines, onset ablation. Paired block bootstrap 12000 draws, pointwise percentile 95% intervals. Ablate reversal and separately replace torque covariance by identity. Secondary paired view removes PMU29 throughout, score physical and quiet records only. No independent-site, field, online or publication-superiority claim."
+}
