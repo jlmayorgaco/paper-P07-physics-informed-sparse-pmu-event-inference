@@ -1,0 +1,53 @@
+{
+  "source": {
+    "cli/plant_shift.py": "64a56ad4d0ec53dd2e7b9109e70370e49644fc0d3e6adda73fe90d331b3ccb3b",
+    "simulators/plant_shift.py": "ec0a3c9952c2d05fa6c0955f5635593cdf079fc74a48e5a0ad844723e55cd8fa",
+    "cli/transfer_read.py": "964f8f64174776c48b7d2eed73a55c2c5fb7d1b2f4a2ebb0e1eaddc94b6f3e22",
+    "cli/student_trial.py": "5a4768ac70791acbd48010eb42594528e8dd3593894f2c0f2f5c6cb8141b09e8",
+    "models/student_transfer.py": "bd3b891e5588865da876ef032455284a0dff6dd3eec53498cf87f3a2f6e1635b",
+    "cli/transfer_panel.py": "b65af37226efda5ac55c071d74de72d77cc2133a727a7402c2832f09835b954c",
+    "cli/paired_controls.py": "2e7c889c22e8da54406c393e1bab77462e7492368433ced3bf8597f4ce3e30ad",
+    "cli/boundary_trial.py": "af4503b8325545097bdbf2d1efdc898bc407ebb213f633924b959fcffc57b1a0",
+    "models/transfer_36.py": "d07b8d5340fd2365962900303d7d4f578dec952b143858ee7255c744a3a21684",
+    "models/paired_boundaries.py": "19e67c5ae0e881274f89d221f94b3a97fb438c4184d27074d5344d958a5b8700",
+    "cli/transfer_trial.py": "941c983419bffdb494fa9ce275e93f59a5d07ff95ce568daa35ffa01c6e46247",
+    "simulators/blind_panel.py": "0647b24985699f5dfdc23252068dfbd2d591ba446f2b133a8d74ad5b25a9a538",
+    "cli/iekf_trial.py": "5ede29465984730e27b774dd0d2a86c2d311963ad49df6e66fec0bd2c7dcefef",
+    "cli/score7030.py": "1e1a9dce3aee3e4bc681ca2e72b3ae28bd1b29be52dca00b282386444c818cf4",
+    "reproducibility/transfer_scale/protocol.json": "87db3fa1b06fe435bea1fb65d020b8829102536849614afc6efd80fabec27d53",
+    "reproducibility/transfer_36/protocol.json": "0c14cb8ba937691550351730571fdf608b112811164a3f7b87fe099ec64326c5",
+    "reproducibility/boundary_20261216/protocol.json": "ad1baec968f2da9bbfee14a58b24f523690b2ecfb07315a897f1e9dfad9654b4",
+    "reproducibility/transfer_36/controls.zip": "f2eb14fece2f6abc03f4a21124d5783d6e030d0e0e84928c3ec2979aa31ee74b",
+    "reproducibility/transfer_36/equilibria.npz": "35ead915bf91b0eb2eedb845b85fb8040a17f8d02281fe7b1a69d0579b12d6ac",
+    "reproducibility/transfer_scale/calls.json": "44663af9b20694dcafc0620e591b4485f519112fd26f398c92c2e6a37262b200",
+    "output/reproducibility/runtime/src/bayes_v2/plants.py": "aa480dbb31b52d304b806e4a5f132a85da97d67134ca8f58dd99a4bc5bfd1f18",
+    "output/reproducibility/runtime/src/bayes_v3/andes_solver.py": "4f49f62d40b4d6462fdfda2f6e6b84ba22742e58902d3ddf3d974b943ffb35c5"
+  },
+  "parent": "dd4b96a",
+  "sizes": {
+    "nominal": 24,
+    "joint": 24,
+    "inertia": 8,
+    "control": 8,
+    "load": 8
+  },
+  "arms": [
+    "scaled",
+    "trees",
+    "gnn",
+    "multiscale",
+    "temporal",
+    "profile",
+    "fixed"
+  ],
+  "primary": [
+    "trees",
+    "gnn",
+    "multiscale"
+  ],
+  "reps": 50000,
+  "conditions": "Per operating block draw 10 independent signs and magnitudes U(.10,.20) per parameter group and multiply by 1+signed magnitude. Groups GENROU M, TGOV1N R, TGOV1N T1/T3, IEEEX1 TA/TE, IEEEX1 KA, IEEEST KS. Draw a common ZIP law for P and Q with Z fraction U(.2,.4), I U(.1,.2), P the balance. Scale and restore all six services in demand events. Equilibrium demand follows the previous uniform .94 to 1.06 design.",
+  "panel": "Fresh 24-block schedules from transfer_panel.plan. Per block original vs all three changes on identical events, disturbances, masks, gains, initial demand and noise seeds. First eight paired blocks also isolate inertia, controls and load law one at a time. Retry only the identical simulation with the inherited integration policy. No replacements. Mixed, bias and loss variants inherit parent trajectories. Only 24 independent draws. Post-training BUS36 exclusion, historical exposure. Same topology and PMU mapping.",
+  "inference": "No training or threshold changes. Eight PMUs, 30 Hz, 720 reports. Previously frozen proposal models with common estimated-load paired location. No labels, plant parameters, arm-specific adaptation or matched partners supplied. Seal calls before grading.",
+  "decision": "Primary joint F1 in the combined mismatch arm. One-to-one assignment within 8 reports before checking class and all assets. Win against each primary comparator requires strictly positive paired percentile lower endpoint and no more temporally unmatched calls. Use two-sided Bonferroni intervals over three primary comparisons with 95% family target and 50000 paired whole-block bootstrap draws conditional on fits. Report every arm, per-class and per-site counts, extras, quiet records, macro class F1 and exact recall. Paired change vs nominal and isolated effects are descriptive; use identical blocks. No online, different-grid or state-of-the-art claim."
+}
