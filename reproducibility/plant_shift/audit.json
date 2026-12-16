@@ -1,0 +1,332 @@
+{
+  "predictions": "96613833cf45023dfa81c88809f90ca43a11006138ef7e3dd04cb229264ef50a",
+  "results": "a5479a99cd31cac295d7114cba004cb3a733d54f2cbaf761b5fe9d0bf35c4d06",
+  "arms": {
+    "nominal": {
+      "rates": {
+        "128": 216
+      },
+      "changed": {},
+      "transitions": {
+        "scaled": {
+          "exact_to_exact": 326,
+          "miss_to_miss": 8,
+          "asset_to_asset": 2
+        },
+        "trees": {
+          "exact_to_exact": 302,
+          "miss_to_miss": 34
+        },
+        "gnn": {
+          "exact_to_exact": 295,
+          "miss_to_miss": 38,
+          "family_to_family": 2,
+          "asset_to_asset": 1
+        },
+        "multiscale": {
+          "exact_to_exact": 302,
+          "miss_to_miss": 32,
+          "asset_to_asset": 2
+        },
+        "temporal": {
+          "exact_to_exact": 293,
+          "miss_to_miss": 42,
+          "asset_to_asset": 1
+        },
+        "profile": {
+          "exact_to_exact": 296,
+          "family_to_family": 18,
+          "miss_to_miss": 20,
+          "asset_to_asset": 2
+        },
+        "fixed": {
+          "exact_to_exact": 296,
+          "family_to_family": 16,
+          "miss_to_miss": 17,
+          "asset_to_asset": 7
+        }
+      }
+    },
+    "joint": {
+      "rates": {
+        "128": 216
+      },
+      "changed": {
+        "quiet": 14,
+        "isolated35": 24,
+        "line36": 24,
+        "load": 24,
+        "switch": 24,
+        "other": 24,
+        "fault": 24,
+        "line35": 24,
+        "isolated36": 24
+      },
+      "transitions": {
+        "scaled": {
+          "exact_to_exact": 296,
+          "exact_to_asset": 15,
+          "exact_to_miss": 15,
+          "asset_to_miss": 2,
+          "miss_to_miss": 8
+        },
+        "trees": {
+          "exact_to_exact": 246,
+          "miss_to_miss": 33,
+          "exact_to_miss": 44,
+          "exact_to_asset": 12,
+          "miss_to_asset": 1
+        },
+        "gnn": {
+          "exact_to_exact": 196,
+          "exact_to_miss": 34,
+          "miss_to_miss": 33,
+          "exact_to_family": 52,
+          "exact_to_asset": 13,
+          "miss_to_exact": 1,
+          "asset_to_family": 1,
+          "miss_to_family": 4,
+          "family_to_exact": 2
+        },
+        "multiscale": {
+          "exact_to_exact": 217,
+          "exact_to_miss": 41,
+          "miss_to_miss": 26,
+          "exact_to_family": 31,
+          "exact_to_asset": 13,
+          "asset_to_family": 2,
+          "miss_to_exact": 2,
+          "miss_to_family": 4
+        },
+        "temporal": {
+          "exact_to_exact": 215,
+          "exact_to_miss": 45,
+          "miss_to_miss": 41,
+          "exact_to_asset": 14,
+          "exact_to_family": 19,
+          "asset_to_miss": 1,
+          "miss_to_exact": 1
+        },
+        "profile": {
+          "miss_to_exact": 2,
+          "exact_to_exact": 252,
+          "exact_to_miss": 24,
+          "miss_to_miss": 18,
+          "exact_to_asset": 16,
+          "family_to_family": 15,
+          "exact_to_family": 4,
+          "asset_to_miss": 2,
+          "family_to_exact": 3
+        },
+        "fixed": {
+          "miss_to_exact": 2,
+          "exact_to_exact": 255,
+          "exact_to_miss": 23,
+          "exact_to_asset": 14,
+          "family_to_family": 13,
+          "exact_to_family": 4,
+          "asset_to_miss": 2,
+          "miss_to_miss": 15,
+          "family_to_exact": 3,
+          "asset_to_family": 1,
+          "asset_to_exact": 3,
+          "asset_to_asset": 1
+        }
+      }
+    },
+    "inertia": {
+      "rates": {
+        "128": 72
+      },
+      "changed": {
+        "line35": 8,
+        "switch": 8,
+        "isolated35": 8,
+        "fault": 8,
+        "quiet": 4,
+        "isolated36": 8,
+        "line36": 8,
+        "other": 8,
+        "load": 8
+      },
+      "transitions": {
+        "scaled": {
+          "exact_to_exact": 103,
+          "exact_to_asset": 3,
+          "miss_to_miss": 3,
+          "exact_to_miss": 3
+        },
+        "trees": {
+          "exact_to_exact": 100,
+          "miss_to_miss": 11,
+          "exact_to_asset": 1
+        },
+        "gnn": {
+          "exact_to_exact": 91,
+          "miss_to_miss": 14,
+          "family_to_exact": 2,
+          "exact_to_miss": 3,
+          "miss_to_exact": 1,
+          "exact_to_asset": 1
+        },
+        "multiscale": {
+          "exact_to_exact": 99,
+          "miss_to_miss": 9,
+          "exact_to_asset": 2,
+          "exact_to_miss": 2
+        },
+        "temporal": {
+          "exact_to_exact": 96,
+          "exact_to_asset": 2,
+          "miss_to_miss": 14
+        },
+        "profile": {
+          "exact_to_exact": 82,
+          "miss_to_miss": 9,
+          "family_to_family": 7,
+          "family_to_exact": 2,
+          "miss_to_exact": 2,
+          "exact_to_miss": 8,
+          "exact_to_asset": 2
+        },
+        "fixed": {
+          "exact_to_exact": 81,
+          "exact_to_miss": 10,
+          "family_to_family": 7,
+          "asset_to_exact": 2,
+          "family_to_exact": 2,
+          "miss_to_miss": 7,
+          "miss_to_exact": 2,
+          "exact_to_asset": 1
+        }
+      }
+    },
+    "control": {
+      "rates": {
+        "128": 72
+      },
+      "changed": {
+        "switch": 8,
+        "isolated35": 8,
+        "isolated36": 8,
+        "load": 8,
+        "line35": 8,
+        "other": 8,
+        "line36": 8,
+        "fault": 8
+      },
+      "transitions": {
+        "scaled": {
+          "exact_to_exact": 108,
+          "miss_to_asset": 1,
+          "exact_to_asset": 1,
+          "miss_to_exact": 1,
+          "miss_to_miss": 1
+        },
+        "trees": {
+          "exact_to_exact": 100,
+          "miss_to_miss": 10,
+          "miss_to_exact": 1,
+          "exact_to_miss": 1
+        },
+        "gnn": {
+          "exact_to_exact": 92,
+          "exact_to_miss": 3,
+          "miss_to_miss": 15,
+          "family_to_family": 2
+        },
+        "multiscale": {
+          "exact_to_exact": 98,
+          "exact_to_asset": 1,
+          "exact_to_miss": 4,
+          "miss_to_miss": 8,
+          "miss_to_exact": 1
+        },
+        "temporal": {
+          "exact_to_exact": 98,
+          "miss_to_miss": 12,
+          "miss_to_exact": 2
+        },
+        "profile": {
+          "exact_to_exact": 90,
+          "miss_to_miss": 9,
+          "miss_to_exact": 2,
+          "family_to_family": 9,
+          "exact_to_miss": 2
+        },
+        "fixed": {
+          "exact_to_exact": 90,
+          "asset_to_asset": 2,
+          "miss_to_miss": 5,
+          "miss_to_exact": 4,
+          "family_to_family": 9,
+          "exact_to_miss": 2
+        }
+      }
+    },
+    "load": {
+      "rates": {
+        "128": 72
+      },
+      "changed": {
+        "other": 8,
+        "quiet": 6,
+        "line35": 8,
+        "line36": 8,
+        "switch": 8,
+        "fault": 8,
+        "load": 8,
+        "isolated36": 8,
+        "isolated35": 8
+      },
+      "transitions": {
+        "scaled": {
+          "exact_to_exact": 103,
+          "miss_to_miss": 3,
+          "exact_to_miss": 6
+        },
+        "trees": {
+          "exact_to_exact": 93,
+          "miss_to_miss": 11,
+          "exact_to_miss": 8
+        },
+        "gnn": {
+          "miss_to_miss": 14,
+          "exact_to_exact": 69,
+          "exact_to_miss": 12,
+          "exact_to_family": 14,
+          "family_to_exact": 2,
+          "miss_to_exact": 1
+        },
+        "multiscale": {
+          "miss_to_miss": 7,
+          "exact_to_exact": 77,
+          "exact_to_miss": 20,
+          "miss_to_exact": 2,
+          "exact_to_family": 6
+        },
+        "temporal": {
+          "miss_to_miss": 14,
+          "exact_to_exact": 78,
+          "exact_to_miss": 15,
+          "exact_to_family": 5
+        },
+        "profile": {
+          "miss_to_miss": 10,
+          "exact_to_exact": 89,
+          "family_to_family": 9,
+          "miss_to_exact": 1,
+          "exact_to_miss": 3
+        },
+        "fixed": {
+          "miss_to_miss": 8,
+          "exact_to_exact": 89,
+          "family_to_family": 9,
+          "exact_to_miss": 3,
+          "miss_to_exact": 1,
+          "asset_to_asset": 2
+        }
+      }
+    }
+  }
+}
