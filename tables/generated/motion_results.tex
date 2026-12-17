@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{New test after reclosure. The first panel scores 504 events. The second counts
+complete diagnoses of the bus 39 pulse in 36 blocks per condition. Loss requires both
+the generator and the missing instrument. Reclosure scores the second event.
+Extra counts all unmatched calls in the indicated panel. Peak time uses no
+timing pool. Smooth error only omits the empirical recovery covariance.}
+\label{tab:joint-motion}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+&\multicolumn{5}{c}{Seven classes, 468 records}&\multicolumn{4}{c}{Bus 39, 108 records}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+Rule & Match & Class & Exact & Extra & Joint F1 (\%) & Alone & Loss & Reclosure & Extra\\\midrule
+Joint fit & 504 & 504 & 491 & 0 & 97.42 & 36 & 36 & 32 & 1\\
+Previous reader & 497 & 497 & 485 & 0 & 96.90 & 36 & 36 & 0 & 0\\
+Peak time & 504 & 504 & 492 & 0 & 97.62 & 36 & 36 & 29 & 5\\
+Smooth error only & 497 & 497 & 485 & 0 & 96.90 & 36 & 36 & 10 & 3\\
+\bottomrule\end{tabular}\end{table*}
