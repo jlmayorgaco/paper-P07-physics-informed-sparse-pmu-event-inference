@@ -44,7 +44,12 @@ def test_fast_score_and_joint_normal_equations(reader,point,mask,t,d,j):
     assert amp[pos]==pytest.approx(a,rel=1.e-6)
     expected = u/np.sqrt(v*max(1.,(y@wy-u*u/v)/(len(y)-1)))
     assert z[pos]==pytest.approx(expected,rel=1.e-6)
-    assert s@ws<=s@np.linalg.solve(R,s)*(1+1.e-7)
+    whitened = np.linalg.solve(R,s)
+    eta = (s@ws)/(s@whitened)
+    assert 0<eta<=1.+1.e-7
+    # A fit of recovery to the whole record under H0 shrinks an uncorrected second fit.
+    two_pass = max(0.,float(whitened@(y-K@wy)/(s@whitened)))
+    assert two_pass==pytest.approx(eta*a/.1,abs=1.e-6)
     # No covariance inverse of the low-rank recovery matrix is required.
     residual = cho_solve((bank.L,True),y-pulse)
     assert abs(s@residual)<1.e-5
