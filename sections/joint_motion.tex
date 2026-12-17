@@ -227,3 +227,138 @@ pulse. These results point to uncertainty in pulse onset and
 duration after reclosure, even when the machine ranks first.
 The timing comparison is descriptive and leaves the original
 failed criterion unchanged.
+
+\subsection{Joint endpoint decision on an excluded line}
+\label{sec:edge-shift}
+
+The previous comparisons used lines represented during fitting.
+We excluded line 8--9 from fitting, calibration and timing
+development while retaining the known network. Neither endpoint
+of the line carries a PMU. To make this branch a possible answer,
+we augmented the same eight empirical opening signatures for
+all four readers. For each of the 38 other branches, we removed
+its admittance stamp, held machine states fixed and solved the
+algebraic network tangent at the nominal AC operating point.
+A scaled change $v$ in terminal measurements gives the adjacent
+curvature samples $(-v/2,v)$. All 46 branches compete. The reader
+receives neither the opening time nor the line identity.
+
+We now select one machine and two times. Let $s$ denote onset,
+$e$ removal and $j$ the machine. The signature in
+\eqref{eq:motion-observation} is the difference of two step
+responses delayed by $s$ and $e$. We repeat the same solve with
+$C_\lambda=R+\lambda K$ for $\lambda=1$ and $0.1$ to allow
+for uncertain recovery magnitude. For each scale let $z_\lambda$
+be the residual-scaled score, $z_\lambda^*$ its maximum and
+$a_\lambda=0.1\widehat\alpha_\lambda$ the fitted input.
+Normalize over all triples within each scale,
+\begin{equation}
+ w_\lambda(s,e,j)\propto\exp\left[
+ \frac{z_\lambda/z_\lambda^*-1}{0.04}
+ -\frac{(a_\lambda-0.10)^2}{2(0.025)^2}\right].
+\end{equation}
+We average the two normalized arrays to obtain $w$. The
+admissible starts and durations are unchanged. For each
+candidate decision $(a,b,j)$ compute
+\begin{equation}
+ Q(a,b,j)=\sum_{\substack{|s-a|\le8\\ |e-b|\le8}}w(s,e,j).
+ \label{eq:edge-decision}
+\end{equation}
+Maximizing $Q$ minimizes the weighted risk of an error
+in the machine or either time. The sum is
+a moving square on the start and end axes with zeros outside
+the admissible region. A sum on the start and duration axes
+would give a different loss. The weights are empirical.
+
+Both score maxima must be positive. We keep the original
+full-scale score and amplitude cutoffs and require the selected
+square, summed across machines, to contain at least 65\% of
+total weight. A previous torque call may be refined if its time
+changes by at most eight reports. An unrefined call without
+an estimated end gets no credit for a complete interval.
+
+We froze this rule before drawing 36 new blocks under the
+same plant changes. The 468 seven-class records contain 504
+events, including 108 openings of line 8--9. Another 36 records
+pair each switch-only control with a pulse at generator~39.
+The two panels share controls. The test required zero unmatched
+calls in both panels, at least 30 of 36 correct machines with
+both times within tolerance, and at least as many complete
+seven-class diagnoses as the stable-prefix reader. For a
+secondary comparison specified during generation, we estimated
+the end for the two earlier joint rules by maximizing the
+original score over duration at their reported start and site.
+
+\input{tables/generated/edge_results}
+
+The two-endpoint rule failed the criterion
+(Table~\ref{tab:edge-shift}). In the seven-class panel, it
+matched 444 of 504 times and classes. Seven correct diagnoses
+of generator 36 by the previous joint fit were reassigned to
+the wrong generator. The line detector admitted only 54 of 108
+openings. It located 45 and assigned nine to line 13--14.
+The three openings within each block share a trajectory until
+the second event. Thus 54 missed openings represent 18 blocks.
+
+In the separate challenge, 11 of 36 pulses at generator 39 met
+both time tolerances and the machine requirement. Two more
+calls named the correct machine but began 19 and 11 reports
+early. The respective end estimates were eight reports early
+and exact. The 36 switch-only controls produced no extra calls.
+
+We then supplied the scheduled line opening time as a diagnostic
+while withholding the reclosure and both pulse times. The
+estimated reclosure was one report late in all 36 pulse records.
+With this privileged trigger the count with both pulse times
+correct rose to 22 of 36, and one switch-only control produced a
+spurious pulse. Bypassing the line detector therefore explains
+part of the deficit while exposing a separate admission error.
+
+\subsection{Changing the operating point of the line signatures}
+\label{sec:edge-transfer}
+
+One independent follow-up used line 1--2, excluded from fitting
+and calibration. The line 8--9 results informed this follow-up.
+We kept all 36 blocks in each study separate. The protocol
+retained the same sample sizes, tolerances and success criterion.
+For the 38 analytical signatures we solved the nominal AC problem
+at five demand levels from 94\% to 106\% in steps of three
+percentage points. We interpolated the signatures from the
+startup currents using the same weights as for generator
+response. This change applies to all four readers. A further
+control replays the entire original two-endpoint rule with
+fixed line signatures on the new records.
+
+For a previously declared torque we kept its machine and
+maximized~\eqref{eq:edge-decision} within four reports of its
+onset. We attach a refined interval only if $Q\ge0.05$.
+For a new pulse the separate optima for the two recovery scales
+must agree on the machine and within eight reports on both
+times. We require $z_1^*\ge10.5$ and either $z_1^*\ge14$ or
+$z_{0.1}^*\ge20$. The timing mass must reach 55\% and the
+amplitude must satisfy the original limits. We fixed these
+empirical choices before the second draw.
+
+On these new records the original two-endpoint rule with a
+fixed operating point located 12 of 108 openings. The revised
+method located all 108. The four readers using interpolated
+line signatures each matched 501 of 504 times and classes,
+identified all assets in 499 and had no unmatched alarms
+(99.30\% joint F1). Each missed three load changes at bus~24
+and assigned two pulses at machine~36 to machine~35. Both
+times and the machine were correct for all 72 post-reclosure
+pulses at 35 and 36 under the revised rule and both joint
+controls with a secondary duration fit.
+
+The separate test at machine 39 gave a different result.
+With the same interpolated line signatures, the earlier joint
+rule identified 26 of 36 onsets and machines, including 25
+with the correct end, and issued three unmatched calls.
+The revised rule identified 19, including 18 with the correct
+end, and issued one unmatched call. Its onset was 15 reports
+late even though the estimated end was only three reports
+early. None of the 36 switch-only records produced an extra
+alarm. The revised rule gained one complete interval and lost
+eight relative to the earlier joint rule. Seven losses were
+score rejections and one arose from disagreement between
+scales. The second test also failed its registered criterion.
