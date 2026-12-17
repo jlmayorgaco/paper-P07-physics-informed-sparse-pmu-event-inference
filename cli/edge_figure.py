@@ -40,7 +40,9 @@ def make():
                          "axes.spines.top":False,"axes.spines.right":False,
                          "axes.spines.left":False,"axes.spines.bottom":False})
     fig = plt.figure(figsize=(12,7.5))
-    fig.text(.047,.928,"BUS39 después de reconectar la línea 8–9",weight="bold",fontsize=21)
+    held = json.loads((OUT/"protocol.json").read_text(encoding="utf8"))["exclusion"]["held"]
+    title = "BUS39 después de reconectar la línea "+held.removeprefix("LINE").replace("-","–")
+    fig.text(.047,.928,title,weight="bold",fontsize=21)
     fig.text(.047,.883,"36 pares nuevos de ANDES   /   8 PMU   /   30 reportes por segundo   /   "
              "Línea excluida del ajuste",fontsize=11)
     a = fig.add_axes([.215,.635,.605,.163])
@@ -49,7 +51,7 @@ def make():
     a.set_xticks([])
     a.set_yticks(range(3),NAMES)
     a.tick_params(length=0,pad=10)
-    fig.text(.838,.811,"Ambos",ha="center",fontsize=10,weight="bold")
+    fig.text(.863,.811,"Ambos",ha="center",fontsize=10,weight="bold")
     fig.text(.928,.811,"Extras",ha="center",fontsize=10,weight="bold")
     for y,key in enumerate(METHODS):
         seq = [data[key,i] for i in range(36)]
@@ -60,7 +62,7 @@ def make():
             color = (RED if r.get("extra") else TEAL if r["both"]=="1" else
                      ORANGE if r["status"]!="miss" else GRAY)
             a.bar(i,.66,width=.84,bottom=y-.33,color=color)
-        for pos,txt in [(1.03,f"{count}/36"),(1.18,str(value["extra"]))]:
+        for pos,txt in [(1.07,f"{count}/36"),(1.18,str(value["extra"]))]:
             a.text(pos,y,txt,transform=a.get_yaxis_transform(),clip_on=False,ha="center",
                    va="center",weight="bold",fontsize=11)
     patches = [Patch(color=c,label=l) for c,l in [
@@ -88,8 +90,7 @@ def make():
     b.set_xlim(-.7,35.7)
     b.set_xticks(range(36),range(36),fontsize=8)
     b.set_ylim(min(limits)-1,max(limits)+1)
-    b.set_yticks(sorted(set([-8,0,8]+[y for y in range(-150,151,10)
-                                      if (y<-12 or y>12) and min(limits)<=y<=max(limits)])))
+    b.set_yticks(sorted(set([-8,0,8]+[y for y in limits if y<-12 or y>12])))
     b.set_xlabel("Bloque de simulación",labelpad=8)
     b.set_ylabel("Error (reportes)")
     b.tick_params(length=0,pad=5)
