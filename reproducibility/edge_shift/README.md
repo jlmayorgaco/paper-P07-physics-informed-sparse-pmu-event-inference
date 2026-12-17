@@ -2,6 +2,16 @@
 
 The [protocol](protocol.json) and reader were published at [ea56304](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/commit/ea56304) before generating the [seed](draw.json). The [secondary comparisons](secondary.json) and seed were published at [53de1b7](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/commit/53de1b7) while generation was running, before reading any predictions or scores. The main method is **endpoints**. No selection among readers or change to the time tolerance is allowed.
 
+## Outcome
+
+**The registered criterion failed.** The [archives](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/commit/1275031) and [calls](https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/commit/838eae4) were published before scoring. The endpoint reader matched 444/504 times and classes and identified all assets in 424 (joint F1 89.45%) with zero extras. The previous joint rule, with identical branch candidates, gave 431 complete diagnoses and zero extras. The new fit moved seven correct line-then-36 calls to incorrect sites. The previous reader with no catalogue expansion had 386/504 complete diagnoses.
+
+In the separate challenge the endpoint reader identified 11/36 generator 39 pulses with both times. Two calls named 39 but began 19 and 11 reports too early. Their ends were eight reports early and exact, respectively. Both count as misses and extras. No pulse was declared in the 36 switch-only controls. The earlier joint reader gave 13/36 with both times and four extras under the secondary end fit. Duration averaging gave 10/36 and four extras.
+
+The [post-score diagnostic](attribution.csv) supplies just the true opening time to bypass line admission. This privileged comparison increases the count with both times from 11 to 22 of 36 and introduces a spurious pulse on one switch-only control. On ordinary PMU input the best opening/reclosure pair fell below the 0.80635 cutoff in 18/36 operating blocks, including all three main-panel records with this line in each block. Another three blocks favored 13–14. Thus only 45/108 openings were located correctly. Even a perfect opening trigger would leave unresolved timing and source errors. No diagnostic is included in the blind score.
+
+[Seven classes](classes.csv) · [Decision gates](diagnostics.csv) · [Timing graphic in Spanish](extremos.png)
+
 ## What was withheld
 
 We selected line 8–9 because it connects to the corridor toward generator 39, has no terminal among the eight PMUs and is absent from the fitted catalogue. The known network still contains its electrical parameters. The exclusion manifest in the protocol lists the lines observed in each fit, calibration and development archive. We checked the archived training and calibration designs, the empirical bank and the past recovery and timing panels. The 84 switch-only histories used for the recovery second moment cover lines 7–8 and 21–22. No pulse timing, companion trace, operating condition, line label or generator is supplied during prediction.
@@ -73,6 +83,8 @@ The original draw used the frozen generator with twelve workers. Its sealed arch
     python -m cli.edge_controls predict
     python -m cli.edge_shift grade
     python -m cli.edge_audit
+    python -m cli.edge_report
+    python -m cli.edge_attribution
     python -m cli.edge_figure
     python -m pytest -q tests/test_torque_endpoints.py tests/test_edge_evidence.py
 

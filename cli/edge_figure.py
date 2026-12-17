@@ -86,7 +86,7 @@ def make():
         b.scatter(xs,ys,s=30,color=clr,label=label,marker=marker,zorder=3)
     b.legend(loc="lower right",ncol=2,bbox_to_anchor=(1,1.04),frameon=False)
     b.set_xlim(-.7,35.7)
-    b.set_xticks(range(36),fontsize=8)
+    b.set_xticks(range(36),range(36),fontsize=8)
     b.set_ylim(min(limits)-1,max(limits)+1)
     b.set_yticks(sorted(set([-8,0,8]+[y for y in range(-150,151,10)
                                       if (y<-12 or y>12) and min(limits)<=y<=max(limits)])))
