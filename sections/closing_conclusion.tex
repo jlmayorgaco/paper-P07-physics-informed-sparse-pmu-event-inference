@@ -45,14 +45,17 @@ unmatched calls observed with the previous rule and recovered
 same recovery covariance to every prefix gave a higher joint F1
 in a secondary comparison.
 
-The final draw isolated the two decisions. With a fixed location
+The crossed comparison isolated the two decisions. With a fixed location
 weight, adapting detection recovered \SplitFFGained{} complete
 diagnoses. With detection adaptive, fixing the location weight
 corrected \SplitAAGained{} interchanges between two machines.
-The resulting \SplitAF{}\% joint F1 is conditional on the tested
-disturbances and measurement law. The persistent misses at bus~39
-and short quiet periods motivate tests of additional current
-channels, previously untested lines and longer recovery periods.
+At bus~39, fitting the motion between the two edges recovered
+all isolated pulses on a further draw. Dropping the additional
+current phase preserved those diagnoses. After reclosure, ongoing
+motion prevented the scan from admitting a candidate near 35 of
+36 target onsets. This failure motivates a joint fit of recovery
+and torque, tested on previously excluded lines with longer quiet
+and recovery periods.
 
 Transfer to a different network requires a compatible definition
 of the physical source and an independent test of the terminal map
@@ -82,7 +85,10 @@ provides the recovery covariance, additional forest, independent
 draw and paired controls.
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/split_shift}{crossed comparison}
 provides the four covariance assignments, sealed predictions and
-event-level audit for the final draw.
+event-level audit for the four rules.
+The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/trajectory_shift}{trajectory study}
+contains the six earlier missed cases in score form, the new test
+records and the paired checks at bus~39.
 The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 

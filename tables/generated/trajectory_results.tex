@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{New test of the trajectory scan. The main panel scores 504 events.
+The paired panel counts complete diagnoses of the target pulse in each of
+36 blocks per condition. Loss requires both the correct machine and PMU.
+Reclosure requires the correct pulse after switching. Extra counts include
+all unmatched calls in each panel. The seven-angle variant drops only the
+additional current phase from the trajectory scan.}
+\label{tab:trajectory}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+&\multicolumn{5}{c}{Seven classes, 468 records}&\multicolumn{4}{c}{Bus 39, 108 records}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+Rule & Match & Class & Exact & Extra & Joint F1 (\%) & Alone & Loss & Reclosure & Extra\\\midrule
+AF + trajectory & 491 & 491 & 483 & 0 & 97.09 & 36 & 36 & 1 & 0\\
+AF & 485 & 481 & 473 & 0 & 95.65 & 0 & 0 & 0 & 0\\
+AF + trajectory, seven angles & 491 & 491 & 483 & 0 & 97.09 & 36 & 36 & 1 & 0\\
+\bottomrule\end{tabular}\end{table*}

@@ -8,6 +8,7 @@
 \input{preamble}
 \renewcommand{\PSevenDraftFooter}{}
 \usepackage{placeins}
+\usepackage{needspace}
 \input{generated/c01_macros}
 \input{generated/recovery_comparison_macros}
 \input{generated/recovery_c03_macros}
@@ -34,6 +35,7 @@
 \input{tables/generated/plant_values}
 \input{tables/generated/prefix_values}
 \input{tables/generated/split_values}
+\input{tables/generated/trajectory_values}
 
 \begin{document}
 \input{metadata}
@@ -64,17 +66,16 @@ a matched onset, the correct class and all affected assets. Changing machine
 inertias, controller parameters and the voltage dependence of loads
 changed joint F1 from \ShiftNom{}\% to \ShiftFull{}\%.
 We then used eleven preceding increments to predict the next
-fourteen at each candidate onset. On \SplitBlocks{} new blocks
-with simultaneous parameter changes, we selected the detection
-covariance from the preceding measurements and held the location
-covariance fixed. This rule gave \SplitAFExact{} complete diagnoses
-in \SplitN{} events with no unmatched calls. Joint F1 reached
-\SplitAF{}\%, compared with \SplitAA{}\% for adapting both stages
-and \SplitFF{}\% for fixing both. Against the latter the paired gain
-was \SplitFFDelta{} points (97.5\% interval \SplitFFLo{} to
-\SplitFFHi{}). All \SplitSlackN{} pulses at bus~39 were missed.
-The tests share a network and terminal map. Only the recovery
-forecast uses past data alone.
+fourteen at each candidate onset. Adapting the detection covariance
+and fixing the location covariance gave \SplitAF{}\% joint F1
+but missed all six pulses at bus~39. For stable prefixes we added
+a fit to the intervening motion. On 36 new operating blocks it
+raised joint F1 from \TrajPrevious{}\% to \TrajScore{}\%
+(\TrajDelta{} points, 95\% interval \TrajLower{} to \TrajUpper{}),
+with \TrajExact{} complete diagnoses in 504 events and no unmatched
+calls. In paired tests at bus~39 it located \TrajAlone{} of 36
+isolated pulses but only \TrajLine{} of 36 following reclosure.
+These retrospective results use a known network and terminal map.
 \end{abstract}
 
 \begin{keywords}
@@ -99,6 +100,7 @@ Cyber-physical systems, event detection, fault localization, measurement integri
 \input{sections/plant_shift}
 \input{sections/prefix_shift}
 \input{sections/split_shift}
+\input{sections/trajectory_shift}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 

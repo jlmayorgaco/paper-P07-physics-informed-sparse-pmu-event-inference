@@ -1,0 +1,156 @@
+\Needspace{9\baselineskip}
+\section{Why a Pulse Can Be Missed at an Instrumented Bus}
+\label{sec:trajectory-shift}
+
+\subsection{Did the recovery forecast remove the pulse?}
+
+The six misses at generator~39 in Table~\ref{tab:split-shift}
+occurred in isolated pulses. PMU~39 measures a branch current on
+line~1--39. It cannot measure the torque directly. In these blocks
+the effective swing coefficient $M_{39}$ was 15.6 to 28.5 times
+the median of the other nine machines. For a torque step $\Delta u$
+at equilibrium the initial speed derivative is $\Delta u/M_{39}$
+in the machine model. The first few reports can therefore contain
+little motion even when the subsequent displacement is large.
+
+We used the known times and matched quiet records only to diagnose
+the earlier six misses. In each pair the 12 reports preceding the
+input were identical to measurement precision. Hence the forecast
+selected the same regime ($C_0$) and subtracted the same predicted
+motion in both records. If $p$ denotes the common prefix,
+\begin{equation}
+ (f_{\rm pulse}-B_t p)-(f_{\rm quiet}-B_t p)
+ = f_{\rm pulse}-f_{\rm quiet}.
+ \label{eq:trajectory-cancel}
+\end{equation}
+This identity concerns the signal difference at the true onset.
+It does not imply that whitening or normalizing a noisy score
+preserves its value. The six onset scores ranged from 2.70 to
+4.78. All twelve boundaries passed the switching veto.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/generated/trajectory39.pdf}
+\caption{Development analysis of the six misses in the crossed
+comparison. (a) Measured change in current phase at terminal~39
+and the trajectory fitted to all eight streams in the first missed
+record in archive order. Shading marks the scheduled input.
+(b) Replacing the negative onset signature with the state-dependent
+removal in~\eqref{eq:transfer-restoration} increases the score at
+the true end in every block. Each still falls short of 5.5.}
+\label{fig:trajectory39}
+\end{figure}
+
+The admission test compared the removal with $-s_j$.
+The location fit already used $r_{jd}$ from
+\eqref{eq:transfer-restoration}, but only for accepted calls.
+The best paired score within eight reports of each true onset,
+maximized over sites and admissible delays, was at most 1.65.
+Even using $r_{jd}$ at the true end gave scores of 2.84 to 4.05
+(Fig.~\ref{fig:trajectory39}). We therefore moved the finite-input
+response into detection and accumulated motion between the edges.
+
+\subsection{A finite trajectory following a stable prefix}
+
+For a candidate start $t$, let $y_k$ be the vector of unwrapped
+current angles in degrees at $t+k$, centered on the previous 18
+reports. For this additional test we included the eighth phase by
+exporting the remaining terminal row of $H_\lambda$ at the same five
+equilibria. The earlier seven rows and both state matrices were
+checked for agreement. Express the increments in
+\eqref{eq:step-increments} in degrees. With $q_j(k)=0$ for $k\le0$,
+\begin{align}
+ q_j(k)&=\sum_{\ell=1}^{k}g_j(\ell),\qquad k>0,\nonumber\\
+ h_{jd}(k)&=q_j(k)-q_j(k-d),\qquad 0\le k<90 .
+ \label{eq:trajectory-pulse}
+\end{align}
+Each $h_{jd}$ is the response to a 0.1-unit rectangular input.
+The scan covers ten machines and integer durations from 25 to
+68 reports. The operating point is obtained from the startup
+currents as in Section~\ref{sec:generator-transfer}.
+
+Restrict both $y$ and $h$ to angles available throughout the
+108 reports. Use at least five angles. Write $D$ for a diagonal
+scale of $0.005^\circ$ per terminal, with $0.020^\circ$ at
+terminal~39 to reduce its influence. Define the weighted product
+\begin{equation}
+ \langle y,h\rangle_w =
+ \sum_{k=0}^{89} e^{-2k/48}(D^{-1}y_k)^\top D^{-1}h_k .
+\end{equation}
+The decay gives greater weight to earlier motion, before errors
+in the model accumulate. With $u=\langle y,h\rangle_w$,
+$v=\langle h,h\rangle_w>0$ and $E=\langle y,y\rangle_w>0$,
+the derivative of $\tfrac12\|y-\alpha h\|_w^2$ is $\alpha v-u$.
+For $\alpha\ge0$, the minimizing amplitude in input units and
+the relative residual are
+\begin{equation}
+ \widehat a=0.1\frac{[u]_+}{v},\qquad
+ \epsilon=\sqrt{1-\frac{[u]_+^2}{Ev}}.
+ \label{eq:trajectory-profile}
+\end{equation}
+This optimum is conditional on the signature and weights.
+The residual measures agreement with a waveform. It is not a
+calibrated probability.
+
+We keep the AF calls and apply the scan to remaining eligible
+windows. Every retained angle must span less than eight of its
+scales in the prefix. At least one must move by eight scales
+within the first 25 fitted reports. The window must pass the
+switching veto. At each start we retain the smallest $\epsilon$
+and require $\epsilon\le0.125$ and $0.04\le\widehat a\le0.20$.
+Candidates enter in order of increasing error with a 90-report
+separation from existing physical or bias calls. A loss within
+12 reports joins the pulse in one mixed declaration. These choices
+used earlier records. The scan is designed for a stable prefix
+and needs future observations.
+
+\subsection{Independent test and paired checks at bus 39}
+
+We froze the additional scan and repeated the seven-class experiment
+under simultaneous parameter changes in 36 new blocks. In each block
+we also tested a pulse at bus~39 alone, with loss of PMU~39 during
+the pulse, and following a line reclosure. Six isolated cases already
+belong to the main panel. We report the paired tests separately.
+The two panels required 390 distinct ANDES simulations.
+The registered criterion required zero unmatched calls in both panels,
+more exact isolated diagnoses at bus~39 than AF, and a positive lower
+endpoint for the gain in main-panel joint F1 using 50,000 paired
+block resamples and a two-sided 95\% percentile interval.
+
+\input{tables/generated/trajectory_results}
+
+Table~\ref{tab:trajectory} shows that the scan retained all
+\TrajBase{} complete AF diagnoses. It recovered six missed pulses
+at generator~39 and recovered the pulse at bus~35 in four mixed
+episodes previously reported as losses of PMU~22 alone.
+Joint F1 rose from \TrajPrevious{}\%
+to \TrajScore{}\%, a gain of \TrajDelta{} points (95\% interval
+\TrajLower{} to \TrajUpper{}). All three rules had zero unmatched
+calls in both panels. The scan missed ten pulses after reclosure
+and three load changes in the main panel. Eight more diagnoses
+had the right class and the wrong generator. This gives 165 of
+180 complete pulse diagnoses, 69 of 72 mixed episodes and 33 of
+36 load changes. All 36 faults, 108 line openings, 36 isolated
+losses and 36 biases were correctly diagnosed.
+
+The paired experiment separates two explanations for the gain.
+The scan identified \TrajAlone{} of 36 isolated pulses and both
+assets in \TrajLoss{} of 36 simultaneous losses at PMU~39. Omitting
+the additional current angle yielded the same event outcomes.
+The other terminals therefore carried enough information for
+these cases. This test does not isolate the separate effects of
+the longer window, weighting and admission rule.
+
+Reclosure exposed the limit. Only \TrajLine{} of 36 pulses at
+bus~39 was identified. After grading, we compared each record
+against its matched switch-only control. All pairs had identical
+prefixes at the scheduled start. For the 14 increments after
+onset, subtracting the common forecast changed the difference
+between the two records by a relative norm below
+$2\times10^{-15}$. Yet 35 blocks had no start within the timing
+tolerance that satisfied the stable-prefix condition. Admitting a
+pulse during oscillation will require estimating the ongoing
+motion jointly with the pulse or testing another recovery model.
+This paired diagnostic uses information unavailable to the reader.
+The absence of extra calls in 36 blocks remains subject to the
+same block-level uncertainty as in the crossed comparison.
