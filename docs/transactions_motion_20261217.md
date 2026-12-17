@@ -2,6 +2,12 @@
 
 **Evaluación editorial del 17 de diciembre de 2026.** El tema encaja en el análisis y la operación de sistemas eléctricos. La pregunta con mayor valor es cuánto mejora la identificación de un segundo evento cuando la primera maniobra todavía domina las mediciones. La evidencia necesaria incluye el coste en alarmas adicionales. Por ahora mantendría el artículo largo como informe de investigación. [IEEE PES limita el primer envío a diez páginas](https://ieee-pes.org/publications/transactions-on-power-systems/) y distingue ese límite del que aplica a los cargos por extensión tras la aceptación.
 
+## Qué cambió con los dos ensayos del 17 de diciembre
+
+El [primer ensayo](../reproducibility/joint_motion/README.md) pasó de 0/36 a 32/36 diagnósticos completos de BUS39 después de la reconexión. En la [réplica independiente](../reproducibility/timing_shift/README.md) pasó de 0/36 a 33/36. Ambas comparaciones usan el lector anterior en los mismos registros. El 1/36 histórico pertenece a otro conjunto. Hubo una y dos alarmas tardías, respectivamente, por lo que el criterio conjunto falló. Ambas pruebas de siete clases tuvieron cero alarmas adicionales. El promedio sobre duraciones perdió tres aciertos y mantuvo una alarma tardía en la réplica.
+
+El dato que cambia la interpretación es el [desglose por pareja](../reproducibility/timing_shift/tiempos.png). BUS39 encabezó las 36 comparaciones con pulso en cada ensayo. También encabezó cuatro de las 36 maniobras sin pulso en la réplica, todas por debajo del umbral. Identificar el candidato con mayor puntuación es una tarea más sencilla que emitir un diagnóstico completo en el intervalo exigido. En el bloque 19 el retorno quedó a un reporte de su valor real, pero la duración estimada fue nueve reportes demasiado corta. La evidencia favorece estudiar cómo identificar conjuntamente los dos extremos del pulso. No justifica ajustar la tolerancia sobre estos datos.
+
 ## Delimitación de la contribución
 
 La revisión fue dirigida a interferencia estructurada, estimación de entradas desconocidas, eventos sucesivos, localización de oscilaciones y diagnóstico conjunto. No constituye una búsqueda sistemática de prioridad.

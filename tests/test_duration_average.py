@@ -25,6 +25,21 @@ def test_dispersed_modes_are_suppressed():
     assert timing(z,dict(i=30,onset=150),100) is None
 
 
+def test_gate_and_timing_diagnostics():
+    with (r.OUT/"diagnostics.csv").open(encoding="utf8",newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows)==len({x["block"] for x in rows})==36
+    assert all(abs(int(x["anchor_error"]))<=1 and x["grid"]=="True" for x in rows)
+    assert all(float(x["control_score"])<10.5 and x["candidate_site"]=="39" for x in rows)
+    assert sum(x["control_site"]=="39" for x in rows)==4
+    assert {int(x["block"]) for x in rows if x["average_gate"]=="support"}=={1,6,26,29}
+    scores = r.doc("results.json")["challenge"]
+    for name,gate,field in [("joint","gate","dt"),("average","average_gate","average_dt")]:
+        dt = [abs(int(x[field])) for x in rows if x[gate]=="accepted"]
+        assert sum(t<=8 for t in dt)==scores[name]["exact"]
+        assert sum(t>8 for t in dt)==scores[name]["extra"]
+
+
 def test_event_accounting():
     results = r.doc("results.json")
     audit = r.doc("audit.json")

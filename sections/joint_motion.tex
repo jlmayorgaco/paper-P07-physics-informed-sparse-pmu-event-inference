@@ -1,0 +1,229 @@
+\Needspace{8\baselineskip}
+\section{Separating a Pulse From Line Recovery}
+\label{sec:joint-motion}
+
+\subsection{One observation interval for competing explanations}
+
+After a reclosure, both a switch alone and a switch followed by
+a torque pulse can produce several seconds of oscillation. We
+compare them on the same 180 reports. This removes the requirement
+that motion subside before a second input. It also prevents each
+candidate start from selecting a different part of the recovery
+on which to measure its fit.
+
+We retain the previous reader's declarations. For each line call
+we locate the largest vector change in available current phases
+18 to 74 reports after the reported opening. The interval starts
+three reports after that change. We require at least five continuous
+current angles and no competing declaration in the interval or
+the preceding 12 reports. We unwrap the reported phase deviations
+without recentering on the oscillation. Let $y$ stack the retained
+angles in degrees. For a proposed start $\tau$, duration $d$ and
+generator $j$, let $s$ stack \eqref{eq:trajectory-pulse} at
+$k-\tau$, extended to this interval. A single model describes
+both explanations,
+\begin{equation}
+ y=Bb+\alpha s+e,\quad b\sim{\cal N}(0,I),\quad
+ e\sim{\cal N}(0,R),\qquad \alpha\ge0 .
+ \label{eq:motion-observation}
+\end{equation}
+Here $Bb$ is the unknown recovery at the terminals. The input
+amplitude is $0.1\alpha$, and $\alpha=0$ gives recovery alone.
+This is a model of observed motion. It does not identify all
+internal machine states.
+
+We formed $K=BB^\top$ as the uncentered second moment of 180-report
+windows starting 2 through 31 reports after known reclosure in
+84 earlier switch-only histories. The 30 windows per history
+overlap. They serve as basis examples, not independent trials.
+The discrepancy model is
+\begin{equation}
+ R=(I+500G)\otimes (D/4)^2,\qquad
+ G_{kl}=\exp[-(k-l)^2/32],
+ \label{eq:motion-error}
+\end{equation}
+with the angular scales $D$ from Section~\ref{sec:trajectory-shift}.
+We apply the same channel restriction to $K$, $R$ and $s$.
+The smooth component allows short correlated errors in the
+predicted waveform. Its scale, the search ranges and the decision
+thresholds were selected on earlier draws.
+
+\subsection{What is lost by fitting the recovery first?}
+
+For a fixed candidate minimize
+\begin{equation}
+ J=\tfrac12\|y-Bb-\alpha s\|_{R^{-1}}^2+\tfrac12 b^\top b.
+\end{equation}
+The derivative with respect to $b$ vanishes when
+$(I+B^\top R^{-1}B)b=B^\top R^{-1}(y-\alpha s)$.
+Eliminating $b$ gives the profile cost
+$\tfrac12\|y-\alpha s\|_{C^{-1}}^2$, with $C=K+R$.
+Its derivative is $\alpha v-u$, where
+$u=s^\top C^{-1}y$ and $v=s^\top C^{-1}s$.
+For a visible signature the joint solution is
+\begin{equation}
+ \widehat\alpha=\frac{[u]_+}{v},\qquad
+ \widehat r=KC^{-1}(y-\widehat\alpha s).
+ \label{eq:motion-solution}
+\end{equation}
+This is a conditional quadratic optimum. The positive definite
+$R$ makes the solve well defined even when $K$ is singular.
+
+Consider fitting recovery to the entire interval under the null,
+$r_0=KC^{-1}y$, and then fitting the unmodified pulse to $y-r_0$.
+Since $I-KC^{-1}=RC^{-1}$, the amplitude would satisfy
+\begin{equation}
+ \frac{[s^\top R^{-1}(y-r_0)]_+}{s^\top R^{-1}s}
+ =\eta_s\widehat\alpha,\qquad
+ \eta_s=\frac{s^\top C^{-1}s}{s^\top R^{-1}s}\in(0,1].
+ \label{eq:motion-shrink}
+\end{equation}
+The inequality follows from $C\succeq R\succ0$. Thus small
+$\eta_s$ identifies pulses that a whole-interval background fit
+could absorb. A correctly normalized two-stage solve can give the
+same answer as~\eqref{eq:motion-solution}. This identity does not
+apply to subtracting a forecast based solely on earlier samples
+in~\eqref{eq:trajectory-cancel}.
+
+\subsection{Reporting time and source}
+
+We search $\tau=22,\ldots,95$ relative to the interval start,
+$d=25,\ldots,68$ and all ten machines. Each of the 32,560
+candidates uses the same Cholesky factor of $C$. To avoid solving
+for every rectangular input, first whiten the delayed steps.
+Subtracting their projections gives $u$. Two squared norms and
+their cross product give $v$.
+
+Let $m$ be the length of $y$. Scale the signed fit by residual
+energy as in~\eqref{eq:tr-student},
+\begin{equation}
+ z_{\tau dj}=\frac{u/\sqrt v}
+ {\sqrt{\max\{1,(y^\top C^{-1}y-u^2/v)/(m-1)\}}}.
+\end{equation}
+If $z_*=\max z_{\tau dj}<10.5$, retain recovery alone.
+Otherwise set $w_{\tau j}=\exp[(\max_d z_{\tau dj}/z_*-1)/0.02]$.
+Choose the machine and 17-report interval with the greatest
+sum of its weights, and report the midpoint. Require this
+interval, summed over all machines, to contain at least 70\%
+of the total weight. At the midpoint use the best duration for
+the chosen machine and require $0.055\le0.1\widehat\alpha\le0.15$.
+A new call must be more than 36 reports from existing calls.
+The interval corresponds to the eight-report timing tolerance.
+The weights define a decision rule, not calibrated posterior
+probabilities.
+
+\subsection{Frozen test after reclosure}
+
+We repeated both panels from Section~\ref{sec:trajectory-shift}
+on 36 independent new operating blocks with simultaneous plant
+changes. The two lines had been seen during development. All
+390 simulations were new. We required more complete diagnoses
+of generator~39 after reclosure, zero unmatched calls across
+both panels and a positive lower endpoint for the main-panel
+joint F1 gain against the previous reader. The 95\% percentile
+interval uses 50,000 paired whole-block resamples with fixed fits.
+Two secondary controls replace $C$ with $R$ or use the peak
+instead of pooling times and checking concentration. The controls
+retain the numerical score cutoff without recalibration.
+
+\input{tables/generated/motion_results}
+
+The new fit supplied seven missed pulses in the seven-class
+panel (Table~\ref{tab:joint-motion}). Six also had the right
+source. All 504 events now had a matched time and class.
+The \JointMSite{} remaining errors concerned location, including
+ten interchanges of machines 35 and 36. Joint F1 increased
+by \JointMDelta{} percentage points (95\% interval
+\JointMLower{} to \JointMUpper{}). Peak timing gave one more
+complete diagnosis here but five extra calls in the second panel.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{reproducibility/joint_motion/separation.pdf}
+ \caption{Separating a generator pulse from reclosure motion.
+ (a) Current phase at terminal~39 in the first block with line
+ 21--22, chosen before scoring. Shading marks the scheduled pulse.
+ (b) Fitted pulse and the measured difference from a matched
+ switching record without a pulse. The companion record and the
+ shading are used only for evaluation.
+ (c) Outcomes for all 36 post-reclosure pulses. A call outside the
+ tolerance counts as a miss and an unmatched call.}
+ \label{fig:motion-separation}
+\end{figure*}
+
+The separate challenge at bus~39 shows why a PMU at the source
+does not guarantee diagnosis. The previous rule located
+\JointMBefore{} of 36 post-reclosure pulses on this draw.
+The joint fit located 18 of 18 after switching line 7--8 and
+14 of 18 after switching line 21--22. Two pulses fell below the
+score cutoff and one failed the timing concentration test.
+The fourth was declared at report 324 instead of 314.
+Although the machine was correct, the delay exceeded eight
+reports. The resulting unmatched call failed the composite
+criterion. The 36 switch-only controls had no additional calls.
+
+We checked the waveform decomposition against paired switches
+(Fig.~\ref{fig:motion-separation}). For each accepted pulse let
+$y_0$ denote its switch-only counterpart. We divided the norm
+of the recovery error by $\|y-y_0\|_2$. For lines 7--8 and
+21--22, respectively, the median normalized errors using $r_0$
+were 1.00 and 1.00. Using $\widehat r$ gave 0.14 and 0.22
+(18 and 15 accepted calls, including the late one).
+Median $\eta_s$ at the scheduled signatures was 0.0010 and
+0.0011 in these groups. These conditional diagnostics quantify
+absorption under the full-interval null fit. The paired difference
+also includes nonlinear interaction with switching.
+
+\subsection{Independent check of the reported onset}
+
+The late call prompted one further test. We froze a rule that
+can shift or suppress only a new joint declaration. For the
+selected machine $j$, define $z_j=\max_{\tau,d} z_{\tau dj}$ and
+\begin{equation}
+ \begin{aligned}
+ w_\tau'&=\sum_d \exp[(z_{\tau dj}/z_j-1)/0.04],\\
+ \bar\tau&=\operatorname{round}
+ \left(\frac{\sum_\tau \tau w_\tau'}{\sum_\tau w_\tau'}\right).
+ \end{aligned}
+\end{equation}
+Report $\bar\tau$ if it lies within eight reports of the original
+time and at least 65\% of the weight lies within eight reports
+of $\bar\tau$. Otherwise suppress this extra declaration.
+The machine, physics, previous calls and fitted matrices stay fixed.
+
+We generated 168 further ANDES trajectories. Twelve complete
+blocks supplied 156 records with 168 events in seven classes.
+A separate check paired 36 switches with and without a pulse
+at machine~39, sharing 12 controls with the first panel.
+Before sampling we required zero extras in both panels, at
+least 30 complete post-reclosure pulses and more than the
+stable-prefix rule, with no loss in complete diagnoses against
+that rule in the seven-class panel.
+
+All three readers matched the times and classes of all 168
+events and located 163 completely, with no unmatched calls.
+Four of the five errors assigned machine 36 to 35. One assigned
+machine 30 to 37. Joint F1 was 97.02\% for each reader.
+
+In the separate paired check all 72 line operations were located.
+The stable-prefix reader recovered none of the 36 subsequent
+pulses at bus~39. The original joint fit located 33, with two
+unmatched calls. Duration averaging located 30, with one
+unmatched call. Both joint rules missed the zero-extra target.
+Neither called a pulse on any of the 36 switch-only records.
+The concentration check removed a call 19 reports late and
+three correct calls. In the remaining late case the fitted pulse
+began ten reports late and lasted 32 reports instead of 41.
+Its end was within one report of the true end. Averaging reduced
+the onset error to nine reports, still beyond tolerance.
+
+In a post hoc check, machine~39 ranked first before thresholding
+in all 36 pulse records on each draw. It also ranked first on
+four of the 36 switch-only records in the replication. Their
+scores were below the cutoff. A rank alone cannot establish
+that a pulse occurred. The largest phase change located the
+reclosure within one report in all 36 replication pairs with a
+pulse. These results point to uncertainty in pulse onset and
+duration after reclosure, even when the machine ranks first.
+The timing comparison is descriptive and leaves the original
+failed criterion unchanged.

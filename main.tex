@@ -36,6 +36,7 @@
 \input{tables/generated/prefix_values}
 \input{tables/generated/split_values}
 \input{tables/generated/trajectory_values}
+\input{tables/generated/motion_values}
 
 \begin{document}
 \input{metadata}
@@ -48,34 +49,30 @@
 
 \begin{abstract}
 Can eight phasor measurement units (PMUs) locate a generator
-disturbance during recovery when training excludes that generator
-and the assumed machine parameters are inaccurate? We study seven
-classes of physical disturbances, measurement failures and their
-coincidence on the simulated IEEE 39-bus system. A sequential
-observer delivered
-\RevisionPrimaryBankExactN{} complete diagnoses in \RevisionPrimaryBankEvents{}
-events within 1.5~s and issued \RevisionPrimaryBankExtras{} unmatched
-alarms. For complete records we require the same source to explain
-both the onset and removal of a finite input. We derive current-angle
-signatures from the network and machine equations, weight them by
-recovery covariance and scale each projection by its unexplained
-energy. This extends the search from three fitted generators to
-ten. We froze the method and generated \ShiftBlocks{} paired blocks
-in ANDES with identical event schedules and noise. Joint F1 requires
-a matched onset, the correct class and all affected assets. Changing machine
-inertias, controller parameters and the voltage dependence of loads
-changed joint F1 from \ShiftNom{}\% to \ShiftFull{}\%.
-We then used eleven preceding increments to predict the next
-fourteen at each candidate onset. Adapting the detection covariance
-and fixing the location covariance gave \SplitAF{}\% joint F1
-but missed all six pulses at bus~39. For stable prefixes we added
-a fit to the intervening motion. On 36 new operating blocks it
-raised joint F1 from \TrajPrevious{}\% to \TrajScore{}\%
-(\TrajDelta{} points, 95\% interval \TrajLower{} to \TrajUpper{}),
-with \TrajExact{} complete diagnoses in 504 events and no unmatched
-calls. In paired tests at bus~39 it located \TrajAlone{} of 36
-isolated pulses but only \TrajLine{} of 36 following reclosure.
-These retrospective results use a known network and terminal map.
+disturbance while a transmission line reclosure still dominates
+the measured motion? We examine seven classes of physical
+events, measurement failures and their coincidence on the
+simulated IEEE 39-bus system. A sequential observer delivered
+\RevisionPrimaryBankExactN{} complete diagnoses in
+\RevisionPrimaryBankEvents{} events within 1.5~s and issued
+\RevisionPrimaryBankExtras{} unmatched alarms. For retrospective
+analysis we derive current-angle responses from the network and
+machine equations. We estimate recovery and a finite torque input
+on a common six-second interval, using earlier switching records
+to weight the recovery. The fit compares ten generators without
+requiring a stable interval before the pulse. We froze the rule
+and varied inertia, controls and voltage-dependent loads in ANDES.
+On 504 new events all times and classes matched. The method
+identified every affected asset in \JointMExact{} cases and
+issued no extra calls. Joint F1 rose from \JointMPrevious{}\%
+to \JointMScore{}\% (paired gain \JointMDelta{} percentage points,
+95\% interval \JointMLower{} to \JointMUpper{}).
+In a separate challenge at bus~39, complete post-reclosure
+diagnoses increased from \JointMBefore{} to \JointMLine{} of 36.
+One late call failed the zero-extra requirement. On an independent
+draw, averaging over durations reduced the late calls from two to
+one but also reduced complete diagnoses from 33 to 30 of 36.
+Both switched lines were represented in development.
 \end{abstract}
 
 \begin{keywords}
@@ -101,6 +98,7 @@ Cyber-physical systems, event detection, fault localization, measurement integri
 \input{sections/prefix_shift}
 \input{sections/split_shift}
 \input{sections/trajectory_shift}
+\input{sections/joint_motion}
 \input{sections/closing_discussion}
 \input{sections/closing_conclusion}
 

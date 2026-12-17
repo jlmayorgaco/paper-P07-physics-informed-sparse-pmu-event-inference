@@ -53,9 +53,13 @@ At bus~39, fitting the motion between the two edges recovered
 all isolated pulses on a further draw. Dropping the additional
 current phase preserved those diagnoses. After reclosure, ongoing
 motion prevented the scan from admitting a candidate near 35 of
-36 target onsets. This failure motivates a joint fit of recovery
-and torque, tested on previously excluded lines with longer quiet
-and recovery periods.
+36 target onsets. Estimating recovery and torque on the same
+interval located \JointMLine{} of 36 pulses after reclosure in
+the next draw. One correct location arrived ten reports late,
+violating the zero-extra criterion. On an independent draw
+averaging over durations eliminated one of two late calls
+at the cost of three correct diagnoses. Better onset estimates
+are needed before this rule can meet the alarm requirement.
 
 Transfer to a different network requires a compatible definition
 of the physical source and an independent test of the terminal map
@@ -88,7 +92,13 @@ provides the four covariance assignments, sealed predictions and
 event-level audit for the four rules.
 The \href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/trajectory_shift}{trajectory study}
 contains the six earlier missed cases in score form, the new test
-records and the paired checks at bus~39.
+records and the paired checks at bus~39. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/joint_motion}{joint recovery study}
+adds the recovery covariance, the frozen post-reclosure rules and
+the new paired tests. The
+\href{https://github.com/jlmayorgaco/paper-P07-physics-informed-sparse-pmu-event-inference/tree/main/reproducibility/timing_shift}{timing replication}
+contains the independent draw, three sets of calls, and a
+record of every match and unmatched alarm.
 The four earlier reconstruction studies
 are collected in the accompanying forensic supplement.
 
@@ -96,5 +106,6 @@ are collected in the accompanying forensic supplement.
 OpenAI Codex \cite{openaiCodexEditorial} assisted with drafting and
 editing, the diagrams in Fig.~\ref{fig:three-methods}, method
 development, simulation and analysis code, and the design and
-interpretation of the paired, generator-transfer and plant-mismatch tests. The authors are responsible for
+interpretation of the paired, generator-transfer, plant-mismatch
+and reclosure tests. The authors are responsible for
 the final manuscript.
